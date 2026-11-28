@@ -7,7 +7,7 @@ import { NUZ_GAMES, loadGame } from "@/lib/nuzlocke/games";
 import { buildView, formFor, generation, specieFor } from "@/lib/nuzlocke/view.server";
 import { allAreas, artSrc, bossKeys, inVersion, type GameView } from "@/lib/nuzlocke/view";
 import { availableGames, gameSummaries, gameView } from "@/lib/nuzlocke/games.server";
-import { groupByMethod, methodLabel, sameButLevels } from "@/lib/nuzlocke/group";
+import { groupByMethod, methodLabel, saidLines, sameButLevels } from "@/lib/nuzlocke/group";
 import { compactEncounters } from "@/lib/nuzlocke/compact";
 import { matchupSummary, multiplier, teamMatchups } from "@/lib/nuzlocke/matchups";
 import {
@@ -210,6 +210,47 @@ describe("the game data the screens use", () => {
     expect(allAreas(mice)[0].encounters.map((e) => e.mon)).toEqual(["924", "maushold-four"]);
   });
 
+  it("offers the evolutions that happen in each game (Bulbapedia: a regional form evolves in its own region)", () => {
+    // `species` and `form` (PokéAPI's) in the game `id`; its evolutions as the evolve sheet offers them.
+    const evos = (id: string, gen: number, species: number, form?: string) => buildView({ ...game(gen, [{ species, ...(form && { form }) }]), id }).mons[form ?? String(species)].evos;
+    // A regional form evolves into its own line, whatever the game.
+    expect(evos("sword-shield", 8, 77, "ponyta-galar")).toEqual(["rapidash-galar"]);
+    expect(evos("sword-shield", 8, 52, "meowth-galar")).toEqual(["863"]); // Perrserker
+    expect(evos("sword-shield", 8, 83, "farfetchd-galar")).toEqual(["865"]); // Sirfetch'd
+    expect(evos("sword-shield", 8, 264, "linoone-galar")).toEqual(["862"]); // Obstagoon
+    expect(evos("legends-arceus", 8, 58, "growlithe-hisui")).toEqual(["arcanine-hisui"]);
+    expect(evos("legends-arceus", 8, 211, "qwilfish-hisui")).toEqual(["904"]); // Overqwil
+    expect(evos("legends-arceus", 8, 215, "sneasel-hisui")).toEqual(["903"]); // Sneasler
+    expect(evos("scarlet-violet", 9, 194, "wooper-paldea")).toEqual(["980"]); // Clodsire
+    expect(evos("sun-moon", 7, 19, "rattata-alola")).toEqual(["raticate-alola"]);
+    // A plain Pokémon evolves into the regional form only in that region's games: Alola…
+    expect(evos("sun-moon", 7, 25)).toEqual(["raichu-alola"]);
+    expect(evos("sun-moon", 7, 102)).toEqual(["exeggutor-alola"]);
+    expect(evos("sun-moon", 7, 104)).toEqual(["marowak-alola"]);
+    // …where Ultra Sun and Ultra Moon's Ultra Space gives the Kantonian form too.
+    expect(evos("ultra-sun-ultra-moon", 7, 25)).toEqual(["raichu-alola", "26"]);
+    expect(evos("ultra-sun-ultra-moon", 7, 104)).toEqual(["marowak-alola", "105"]);
+    expect(evos("lets-go-pikachu-eevee", 7, 25)).toEqual(["26"]);
+    // Galar…
+    expect(evos("sword-shield", 8, 109)).toEqual(["weezing-galar"]);
+    expect(evos("sword-shield", 8, 439)).toEqual(["mr-mime-galar"]);
+    expect(evos("sword-shield", 8, 25)).toEqual(["26"]);
+    expect(evos("brilliant-diamond-shining-pearl", 8, 109)).toEqual(["110"]);
+    // …and Hisui: its starters' finals, Lilligant, Braviary, Sliggoo and Avalugg.
+    for (const [from, to] of [[156, "typhlosion-hisui"], [502, "samurott-hisui"], [723, "decidueye-hisui"], [548, "lilligant-hisui"], [627, "braviary-hisui"], [704, "sliggoo-hisui"], [712, "avalugg-hisui"]] as const)
+      expect(evos("legends-arceus", 8, from), String(from)).toEqual([to]);
+    expect(evos("legends-arceus", 8, 25)).toEqual(["26"]);
+    expect(evos("legends-arceus", 8, 439)).toEqual(["122"]);
+    // Scarlet & Violet and Legends: Z-A: the original forms (Bulbapedia's Game locations: "Evolve Quilava (Johtonian Form)").
+    for (const [from, to] of [[156, "157"], [502, "503"], [723, "724"], [548, "549"], [627, "628"], [704, "705"], [712, "713"], [25, "26"], [102, "103"], [109, "110"]] as const)
+      expect(evos("scarlet-violet", 9, from), String(from)).toEqual([to]);
+    for (const [from, to] of [[704, "705"], [712, "713"], [25, "26"], [104, "105"], [439, "122"]] as const) expect(evos("legends-za", 9, from), String(from)).toEqual([to]);
+    // Evolutions that have nothing to do with a region stay as they are.
+    expect(evos("scarlet-violet", 9, 133)).toEqual(["134", "135", "136", "196", "197", "470", "471", "700"]);
+    expect(evos("sword-shield", 8, 79)).toEqual(["80", "199"]); // Slowpoke: Slowbro, Slowking
+    expect(evos("sword-shield", 8, 79, "slowpoke-galar")).toEqual(["slowbro-galar", "slowking-galar"]);
+  });
+
   it("offers each generation's own evolutions", () => {
     const g1 = buildView(game(1, [{ species: 133 }, { species: 42 }]));
     const g3 = buildView(game(3, [{ species: 133 }, { species: 42 }]));
@@ -397,6 +438,29 @@ describe("an area's encounters, summed up", () => {
     expect(apple.encounters.every((e) => ![e.condition, ...(e.when ?? [])].join(" ").includes("Teal Mask"))).toBe(true);
     expect(allAreas(v).find((a) => a.id === "south-province-area-two")!.addOn).toBeUndefined();
     expect(apple.encounters.filter((e) => e.mon === "23").map((e) => [e.levels, e.post])).toEqual([[[11, 15], undefined], [[55, 60], "After The Way Home"]]);
+  });
+
+  it("says each condition once in a row, and keeps an alpha apart", () => {
+    const line = (condition: string, rate?: number, levels: [number, number] = [13, 16]): NuzEncounter => ({ species: 19, kind: "wild", method: "Walking", levels, ...(rate !== undefined && { rate }), condition });
+    // An alpha is a line of its own, like the post-game's: Legends: Arceus's Silcoon is Lv 5–9, its alpha Lv 22–24.
+    const silcoon = compactEncounters([line("Morning, Day, Evening", undefined, [5, 9]), line("Alpha; Morning, Day, Evening", undefined, [22, 24])], ["la"], ["Morning", "Day", "Evening", "Night"]);
+    expect(silcoon).toEqual([expect.objectContaining({ condition: "Morning, Day, Evening", levels: [5, 9] }), expect.objectContaining({ condition: "Morning, Day, Evening", levels: [22, 24], post: "Alpha" })]);
+    expect(sameButLevels(silcoon.filter((e) => e.post), silcoon.filter((e) => !e.post))).toBe(true); // "Alpha: Lv 22–24"
+    // A few plain lines: what all of them say, or two of three, is said once before theirs.
+    const said = (lines: NuzEncounter[]) => saidLines(compactEncounters(lines, ["a"]), (e) => [e.condition, e.rate !== undefined && `${e.rate}%`].filter(Boolean).join(" "));
+    expect(said([line("1F", 50), line("B1F; Day", 35), line("B1F; Morning, Night", 40)])).toEqual(["1F 50%", "B1F: Day 35% / Morning, Night 40%"]);
+    expect(said([line("South; Day", 50), line("South; Morning, Night", 30)])).toEqual(["South: Day 50% / Morning, Night 30%"]);
+    expect(said([line("Route 1 proper; Night", 35), line("Route 1 proper; Night", 20)])).toEqual(["Route 1 proper; Night: 35% / 20%"]);
+    // …but not when a line would have nothing of its own left: Sea Mauville's Spiritomb is there, and there after Groudon.
+    expect(said([line("Inside"), line("Inside; Defeated or captured Groudon or Kyogre")])).toEqual(["Inside", "Inside; Defeated or captured Groudon or Kyogre"]);
+    // Summed up lines: every pairing of a few things gives each its own chip (Mt. Silver's Headbutt trees)…
+    const tree = (place: string, kind: string): NuzEncounter => ({ species: 214, kind: "wild", method: "Headbutt", levels: [39, 48], rate: 50, condition: `${place}; Headbutt Tree (${kind})` });
+    const mt = compactEncounters([tree("Mountainside", "Common"), tree("Mountainside", "Rare"), tree("Outside", "Common"), tree("Outside", "Rare")], ["a"]);
+    expect(mt[0].when).toEqual(["Mountainside", "Outside", "Headbutt Tree (Common)", "Headbutt Tree (Rare)"]);
+    // …and a part several lines repeat is said once, with what goes with it (the Great Marsh's daily Pokémon).
+    const marsh = (c: string): NuzEncounter => ({ species: 194, kind: "wild", method: "Grass", levels: [20, 26], rate: 20, condition: c });
+    const gm = compactEncounters(["Area 1", "Area 1 / Area 2; Daily Chance: 2 in 32", "Area 3", "Area 3 / Area 4; Daily Chance: 2 in 32"].map(marsh), ["a"]);
+    expect(gm[0].when).toEqual(["Area 1", "Daily Chance: 2 in 32: Area 1 / Area 2 / Area 3 / Area 4", "Area 3"]);
   });
 
   it("keeps the story's levels apart from the post-game's", async () => {

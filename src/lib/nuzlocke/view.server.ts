@@ -8,6 +8,7 @@ import { TYPES } from "@/lib/pokemon/type-matrix";
 import type { NuzArea, NuzGame } from "./model";
 import { bossKeys, monKey, type GameView, type ViewArea, type ViewMon, type ViewStep } from "./view";
 import { addOnOf, compactEncounters, dayOf, withoutPart } from "./compact";
+import { gameEvolutions } from "./evolutions";
 import { COSMETIC_FORMS, FORM_ART, POKEAPI_DEFAULTS, SHOWDOWN_DEFAULTS, cosmeticArt } from "./form-art";
 
 /**
@@ -164,7 +165,7 @@ function viewMon(gen: Generation, species: number, form: string | undefined, art
  * Each Pokémon of the game, and everything it can evolve into up to the game's generation (`upTo`), each with its own
  * evolutions, looked up in `gen`'s Pokédex.
  */
-function collectMons(gen: Generation, upTo: number, abilities: boolean, seeds: { species: number; form?: string; art?: number }[]): Record<string, ViewMon> {
+function collectMons(game: string, gen: Generation, upTo: number, abilities: boolean, seeds: { species: number; form?: string; art?: number }[]): Record<string, ViewMon> {
   const mons: Record<string, ViewMon> = {};
   const queue = [...seeds];
   while (queue.length) {
@@ -184,7 +185,9 @@ function collectMons(gen: Generation, upTo: number, abilities: boolean, seeds: {
       continue;
     }
     const specie = specieFor(gen, species, form);
-    const evos = (specie?.evos ?? []).map((name) => gen.species.get(name)).filter((s): s is Specie => !!s && BY_ID.has(s.num) && BY_ID.get(s.num)!.gen <= upTo);
+    // The game's own: Pikachu becomes Alolan Raichu in Alola, Raichu anywhere else (evolutions.ts).
+    const all = (specie?.evos ?? []).map((name) => gen.species.get(name)).filter((s): s is Specie => !!s && BY_ID.has(s.num) && BY_ID.get(s.num)!.gen <= upTo);
+    const evos = specie ? gameEvolutions(game, specie, all) : all;
     if (evos.length) {
       mon.evos = evos.map((s) => formFor(s) ?? String(s.num));
       for (const s of evos) queue.push({ species: s.num, form: formFor(s) });
@@ -263,6 +266,7 @@ export function buildView(game: NuzGame): GameView {
   const teamFormat = OWN_BATTLES.has(game.id) ? undefined : TEAM_FORMAT[game.gen];
   const areas = [...game.steps.flatMap((s) => (s.type === "area" ? [s.area] : [])), ...game.extra];
   const mons = collectMons(
+    game.id,
     generation(DEX_GEN[game.id] ?? game.gen),
     game.gen,
     !!teamFormat,

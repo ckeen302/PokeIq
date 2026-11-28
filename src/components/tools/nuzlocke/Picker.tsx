@@ -4,7 +4,7 @@ import { memo, useCallback, useMemo, useState } from "react";
 import { Check, ExternalLink, Search, SkipForward, Sparkles, TriangleAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { counts, dupeOf, isFree, type Run } from "@/lib/nuzlocke/run";
-import { groupByMethod, levelSpan, methodLabel, postStats, sameButLevels, storyStats, type EncounterStat } from "@/lib/nuzlocke/group";
+import { groupByMethod, levelSpan, methodLabel, postStats, saidLines, sameButLevels, storyStats, type EncounterStat } from "@/lib/nuzlocke/group";
 import { allAreas, inVersion, type GameView } from "@/lib/nuzlocke/view";
 import type { EncounterKind } from "@/lib/nuzlocke/model";
 import type { Act } from "./act";
@@ -13,20 +13,15 @@ import { methodIcon } from "./icons";
 
 const fold = (s: string) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-/** Each of some lines' condition and odds: one of the data's own ("1F 69%") or a summary's ("Main Area · 1–20%"). */
-function oddsTexts(t: NuzT, stats: readonly EncounterStat[]): string[] {
-  return [
-    ...new Set(
-      stats
-        .map((s) => {
-          const rate = s.rate === undefined ? null : s.rateMin !== undefined ? t("picker.rates", { min: s.rateMin, max: s.rate }) : t("picker.rate", { n: s.rate });
-          // A line summed up from several reads "condition · range"; one of the data's own, "1F 69%".
-          return [s.condition, rate].filter(Boolean).join(s.when || s.rateMin !== undefined ? " · " : " ");
-        })
-        .filter(Boolean)
-    ),
-  ];
+/** A line's condition and odds: one of the data's own ("1F 69%") or a summary's ("Main Area · 1–20%"). */
+function oddsText(t: NuzT, s: EncounterStat): string {
+  const rate = s.rate === undefined ? null : s.rateMin !== undefined ? t("picker.rates", { min: s.rateMin, max: s.rate }) : t("picker.rate", { n: s.rate });
+  // A line summed up from several reads "condition · range"; one of the data's own, "1F 69%".
+  return [s.condition, rate].filter(Boolean).join(s.when || s.rateMin !== undefined ? " · " : " ");
 }
+
+/** Each of some lines' condition and odds, the ones that share a part as one ("B1F: Day 35% / Morning, Night 40%"). */
+const oddsTexts = (t: NuzT, stats: readonly EncounterStat[]): string[] => saidLines(stats, (s) => oddsText(t, s));
 
 function levelText(t: NuzT, stats: readonly EncounterStat[]): string | null {
   const span = levelSpan(stats);

@@ -42,8 +42,10 @@ export interface ViewEncounter extends Omit<NuzEncounter, "species" | "form" | "
   when?: string[];
   /** The lowest of their rates, when they differ (`rate` is then the highest). */
   rateMin?: number;
-  /** Met only after the story ("After the Hall of Fame"): shown apart from (under) the story's lines. */
+  /** A line kept apart: met only after the story ("After the Hall of Fame") or an alpha ("Alpha"); shown under the others. */
   post?: string;
+  /** What a Pokémon's few plain lines all say, said once before them. */
+  shared?: string;
 }
 
 export interface ViewArea {

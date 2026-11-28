@@ -16,8 +16,13 @@ export interface CompactEncounter extends NuzEncounter {
   when?: string[];
   /** The lowest of the lines' rates, when they differ (`rate` is then the highest). */
   rateMin?: number;
-  /** Met only after the story ("After the Hall of Fame"): kept apart from the story's lines, never summed up with them. */
+  /**
+   * A line kept apart from the main ones, never summed up with them: met only after the story ("After the Hall of
+   * Fame"), or an alpha ("Alpha"), far above its kind's levels.
+   */
   post?: string;
+  /** What a Pokémon's few plain lines all say, said once before them ("South, towards Solaceon Town"). */
+  shared?: string;
 }
 
 /** Sword & Shield's weather, as the data words it; a line without one, in an area that has weather, is in normal weather. */
@@ -91,10 +96,12 @@ function say(list: readonly string[], method: string): string {
 }
 
 /**
- * Conditions that put a line after the story, and how the screens head such a line. Story-time and post-game lines are
- * never summed up together: a player mid-run reading "Lv 7–60" would think a level 60 could turn up.
+ * Conditions that put a line apart, and how the screens head it: after the story (story-time and post-game lines are
+ * never summed up together: a player mid-run reading "Lv 7–60" would think a level 60 could turn up), or an alpha
+ * (Legends: Arceus's Silcoon is Lv 5–9, its alpha Lv 24).
  */
 const POST: [RegExp, string][] = [
+  [/^Alpha$/i, "Alpha"],
   [/^Enter the Hall of Fame$/, "After the Hall of Fame"],
   [/^Acquired National Pokédex$/, "After the National Pokédex"],
   [/^Elite four defeated$/i, "After the Elite Four"],
@@ -184,7 +191,18 @@ export function compactEncounters(all: readonly NuzEncounter[], versions: readon
     const tag = (e: CompactEncounter): CompactEncounter => (post ? { ...e, post } : e);
     const methodWeathers = weathers.get(lines[0].method) ?? null;
     if (!methodWeathers && lines.length <= KEEP) {
-      for (const e of lines) out.push(tag(e.condition ? { ...e, condition: say(parts(e.condition), e.method) } : e));
+      // What some of them say is said once, before theirs: "B1F: Day 35% / Morning, Night 40%".
+      const shared = sharedParts(lines);
+      for (const e of lines) {
+        const lead = shared.filter((p) => parts(e.condition).includes(p));
+        const groupOf = lead.length && lines.filter((x) => lead.every((p) => parts(x.condition).includes(p))).length > 1 ? lead : [];
+        const own = parts(e.condition).filter((p) => !groupOf.includes(p));
+        const entry: CompactEncounter = { ...e };
+        if (own.length) entry.condition = say(own, e.method);
+        else delete entry.condition;
+        if (groupOf.length) entry.shared = say(groupOf, e.method);
+        out.push(tag(entry));
+      }
       continue;
     }
     // Summed up version by version (a run is in one), then shared where the versions agree: in a run, a Pokémon shows
@@ -241,7 +259,7 @@ function merge(lines: NuzEncounter[], methodWeathers: Set<string> | null, day: r
   // gives each place its own chip, said once: "Area 2 / Main Area" and "Area 2" are "Area 2" and "Main Area".
   const common = each[0].filter((x) => each.every((p) => p.includes(x)));
   const own = each.map((p) => p.filter((x) => !common.includes(x)));
-  let rest = [...new Set(own.flatMap((p) => (p.length === 1 && / \/ /.test(p[0]) && !/[()]/.test(p[0]) ? p[0].split(" / ").map((x) => say([x], lines[0].method)) : [say(p, lines[0].method)])).filter(Boolean))];
+  let rest = chipsOf(own, lines[0].method);
   // What they all begin with is said once: "After visiting Solaceon Ruins…, at the dam" and "…, in the pond" are "After
   // visiting Solaceon Ruins…" with "at the dam" and "in the pond".
   const lead = rest.length > 1 && !rest.some((x) => x.includes("; ")) ? sharedLead(rest) : "";
@@ -270,4 +288,57 @@ function sharedLead(all: readonly string[]): string {
   let lead = all[0];
   for (const x of all) while (lead && !x.startsWith(`${lead}, `)) lead = lead.includes(", ") ? lead.slice(0, lead.lastIndexOf(", ")) : "";
   return lead.length >= 12 ? lead : "";
+}
+
+/**
+ * The parts a few plain lines repeat, to say once before theirs: the ones all of them have, else one that two of three
+ * have ("B1F" of "1F 50%", "B1F; Day 35%", "B1F; Morning, Night 40%"). Never when a line would be left with nothing of
+ * its own to say (no other part, no rate): "Inside" and "Inside; After Groudon" are two lines, not one.
+ */
+function sharedParts(lines: readonly NuzEncounter[]): string[] {
+  if (lines.length < 2) return [];
+  const all = parts(lines[0].condition).filter((p) => lines.every((e) => parts(e.condition).includes(p)));
+  const pick = (group: readonly NuzEncounter[], lead: readonly string[]) =>
+    group.length > 1 && lead.length && group.every((e) => e.rate !== undefined || parts(e.condition).some((p) => !lead.includes(p))) ? [...lead] : [];
+  if (all.length) return pick(lines, all);
+  const counts = new Map<string, number>();
+  for (const e of lines) for (const p of new Set(parts(e.condition))) counts.set(p, (counts.get(p) ?? 0) + 1);
+  const part = [...counts].find(([, n]) => n > 1)?.[0];
+  if (!part) return [];
+  const group = lines.filter((e) => parts(e.condition).includes(part));
+  return pick(group, parts(group[0].condition).filter((p) => group.every((e) => parts(e.condition).includes(p))));
+}
+
+/**
+ * The chips of what only some lines say, each said once: a line that's only "in one of these places" gives each place
+ * its own chip ("Area 2 / Main Area" and "Area 2" are "Area 2" and "Main Area"); lines that are every pairing of a few
+ * things (Mountainside or Outside, and a common or rare Headbutt tree) give each thing its own; and a part several lines
+ * repeat is said once, with what goes with it ("Great Marsh Daily Chance: 2 in 32: Area 1 / Area 2 / Area 3 / Area 4").
+ */
+function chipsOf(own: readonly string[][], method: string): string[] {
+  const lists = [...new Map(own.filter((p) => p.length).map((p) => [p.join("; "), p])).values()];
+  const one = (x: string) => say([x], method);
+  if (lists.every((p) => p.length === 1)) return [...new Set(lists.flatMap((p) => (/ \/ /.test(p[0]) && !/[()]/.test(p[0]) ? p[0].split(" / ") : [p[0]]).map(one)))];
+  // Every pairing there is: each part on its own.
+  const k = lists[0].length;
+  if (lists.length > 1 && lists.every((p) => p.length === k)) {
+    const at = Array.from({ length: k }, (_, i) => new Set(lists.map((p) => p[i])));
+    if (at.reduce((n, values) => n * values.size, 1) === lists.length && at.every((values) => values.size > 1)) return [...new Set(at.flatMap((values) => [...values].map(one)))];
+  }
+  // A part several lines repeat, with what goes with it on each (where the first of them was).
+  const chips: (string | string[])[] = [...lists];
+  for (;;) {
+    const left = chips.filter((c): c is string[] => Array.isArray(c) && c.length > 1);
+    const counts = new Map<string, number>();
+    for (const p of left) for (const x of p) counts.set(x, (counts.get(x) ?? 0) + 1);
+    const part = [...counts].sort((a, b) => b[1] - a[1])[0];
+    if (!part || part[1] < 2) break;
+    const group = left.filter((p) => p.includes(part[0]));
+    const key = group[0].filter((x) => group.every((p) => p.includes(x)));
+    if (group.some((p) => p.length === key.length)) break;
+    const said = `${say(key, method)}: ${[...new Set(group.map((p) => say(p.filter((x) => !key.includes(x)), method)))].join(" / ")}`;
+    chips.splice(chips.indexOf(group[0]), 1, said);
+    for (const p of group.slice(1)) chips.splice(chips.indexOf(p), 1);
+  }
+  return [...new Set(chips.map((c) => (typeof c === "string" ? c : say(c, method))).filter(Boolean))];
 }

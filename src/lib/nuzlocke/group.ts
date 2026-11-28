@@ -15,8 +15,10 @@ export interface EncounterStat {
   /** The lowest rate, when the lines summed up differ (`rate` is the highest). */
   rateMin?: number;
   levels?: [number, number];
-  /** A post-game line ("After the Hall of Fame"), shown under the story's. */
+  /** A line kept apart ("After the Hall of Fame", "Alpha"), shown under the others. */
   post?: string;
+  /** What this Pokémon's few plain lines all say, said once before them. */
+  shared?: string;
 }
 
 export interface EncounterRow {
@@ -94,6 +96,7 @@ function collect(encounters: readonly ViewEncounter[]): MethodGroup[] {
     if (e.rateMin !== undefined) stat.rateMin = e.rateMin;
     if (e.levels) stat.levels = e.levels;
     if (e.post) stat.post = e.post;
+    if (e.shared) stat.shared = e.shared;
     row.stats.push(stat);
   }
   return [...groups.values()].map((g) => g.group);
@@ -113,7 +116,7 @@ export function levelSpan(stats: readonly EncounterStat[]): [number, number] | n
 /** A line's places, weathers and odds, each once and in any order ("Area 2 / Area 3" is "Area 2" and "Area 3"). */
 function said(s: EncounterStat): string {
   const rate = s.rate === undefined ? "" : `${s.rateMin ?? s.rate}–${s.rate}%`;
-  const words = [...(s.condition?.split(/; | \/ /) ?? []), ...(s.when ?? []).flatMap((w) => w.split(" / ")), rate];
+  const words = [...[s.shared, s.condition].flatMap((c) => c?.split(/; | \/ /) ?? []), ...(s.when ?? []).flatMap((w) => w.split(" / ")), rate];
   return [...new Set(words)].sort().join("|");
 }
 
@@ -127,4 +130,27 @@ export function sameButLevels(post: readonly EncounterStat[], story: readonly En
   const a = keys(post);
   const b = keys(story);
   return story.length > 0 && a.size === b.size && [...a].every((x) => b.has(x));
+}
+
+/**
+ * Some lines' texts (each from `text`), the ones that share a part said as one, the part once: "B1F: Day 35% / Morning,
+ * Night 40%" (compact.ts gives such lines their `shared`).
+ */
+export function saidLines(stats: readonly EncounterStat[], text: (s: EncounterStat) => string): string[] {
+  const out: (string | { lead: string; own: string[] })[] = [];
+  const groups = new Map<string, { lead: string; own: string[] }>();
+  for (const s of stats) {
+    const own = text(s);
+    if (!s.shared) {
+      if (own) out.push(own);
+      continue;
+    }
+    let g = groups.get(s.shared);
+    if (!g) {
+      groups.set(s.shared, (g = { lead: s.shared, own: [] }));
+      out.push(g);
+    }
+    if (own && !g.own.includes(own)) g.own.push(own);
+  }
+  return [...new Set(out.map((x) => (typeof x === "string" ? x : x.own.length ? `${x.lead}: ${x.own.join(" / ")}` : x.lead)))];
 }

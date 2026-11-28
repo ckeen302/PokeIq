@@ -14,7 +14,7 @@ import page from "@/messages/nuzlocke-page";
 import nuz from "@/messages/nuzlocke";
 import tools from "@/messages/tools";
 import { toolJsonLd } from "@/lib/tier-list/seo";
-import { groupByMethod, levelSpan, methodLabel, postStats, sameButLevels, storyStats, type EncounterRow, type EncounterStat } from "@/lib/nuzlocke/group";
+import { groupByMethod, levelSpan, methodLabel, postStats, saidLines, sameButLevels, storyStats, type EncounterRow, type EncounterStat } from "@/lib/nuzlocke/group";
 import { capFor, inVersion, type GameSummary, type GameView, type ViewArea, type ViewBoss } from "@/lib/nuzlocke/view";
 import { versionColor } from "@/lib/nuzlocke/versions";
 import { cn } from "@/lib/utils";
@@ -52,11 +52,11 @@ function levelText(t: PageT, stats: readonly EncounterStat[]): string | null {
  */
 function linesText(t: PageT, view: GameView, stats: readonly EncounterStat[], versionTags: boolean): string {
   const text = (some: readonly EncounterStat[]) => {
-    const lines = some.map((s) => {
+    const lines = saidLines(some, (s) => {
       const rate = s.rate === undefined ? null : s.rateMin !== undefined ? t("game.rates", { min: s.rateMin, max: s.rate }) : t("game.rate", { n: s.rate });
       return [s.condition, ...(s.when ?? []), rate].filter(Boolean).join(s.when || s.rateMin !== undefined ? " · " : " ");
     });
-    return [...new Set(lines.filter(Boolean)), levelText(t, some)].filter(Boolean).join(" · ");
+    return [...lines, levelText(t, some)].filter(Boolean).join(" · ");
   };
   if (!versionTags) return text(stats);
   const all = view.versions.map((v) => v.id);
