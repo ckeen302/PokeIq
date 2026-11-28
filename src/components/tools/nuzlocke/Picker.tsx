@@ -52,8 +52,8 @@ export function postText(t: NuzT, stats: readonly EncounterStat[]): string[] {
 
 /** How many of a Pokémon's conditions show before "+3 more" (all of them once it's chosen). */
 const WHEN_SHOWN = 3;
-/** A line longer than this (a note on where it spawns) shows in two lines until the row is chosen. */
-const NOTE_SHOWN = 80;
+/** A part of a line longer than this is a note (Bulbapedia's on where it spawns): two lines of it show until the row is chosen. */
+const NOTE = 60;
 
 /**
  * One Pokémon in the picker. Memoised: a big area (Sword & Shield's Wild Area) lists a hundred or more, and choosing one
@@ -81,6 +81,10 @@ const PickRow = memo(function PickRow({
   const when = useMemo(() => [...new Set(story.flatMap((s) => s.when ?? []))], [story]);
   const shown = on ? when : when.slice(0, WHEN_SHOWN);
   const text = statText(t, story);
+  // A long note in two lines, its levels under it, all of it once the row is chosen; any other line in full.
+  const odds = oddsTexts(t, story).join(" · ");
+  const level = levelText(t, story);
+  const clamp = !on && odds.split(" · ").some((part) => part.length > NOTE);
   const post = postText(t, stats);
   return (
     <li className="nz-pick">
@@ -105,8 +109,9 @@ const PickRow = memo(function PickRow({
               <TypeChip key={ty} t={t} type={ty} size="sm" />
             ))}
           </span>
-          {/* A long note (Bulbapedia's on where a Pokémon spawns) in two lines, all of it once the row is chosen. */}
-          {text && <span className={cn("mt-0.5 block text-[12.5px] text-muted-foreground [font-variant-numeric:tabular-nums] [overflow-wrap:anywhere]", !on && text.length > NOTE_SHOWN && "line-clamp-2")}>{text}</span>}
+          {text && !clamp && <span className="mt-0.5 block text-[12.5px] text-muted-foreground [font-variant-numeric:tabular-nums] [overflow-wrap:anywhere]">{text}</span>}
+          {clamp && <span className="mt-0.5 line-clamp-2 text-[12.5px] text-muted-foreground [overflow-wrap:anywhere]">{odds}</span>}
+          {clamp && level && <span className="block text-[12.5px] text-muted-foreground [font-variant-numeric:tabular-nums]">{level}</span>}
           {when.length > 0 && (
             <span className="mt-1 flex flex-wrap gap-1" data-testid="nz-when">
               {shown.map((w) => (
