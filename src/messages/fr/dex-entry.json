@@ -29,8 +29,7 @@
   },
   "cta": {
     "title": "Tu connais bien {name} ?",
-    "body": "Ancre-le avec des cartes mémoire, puis prouve-le dans un quiz.",
-    "study": "Cartes de la Gén. {n}",
+    "body": "Prouve-le dans un quiz.",
     "quiz": "Quiz de la Gén. {n}"
   },
   "no": "N° {n}",

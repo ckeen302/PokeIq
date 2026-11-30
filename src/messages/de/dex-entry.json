@@ -29,8 +29,7 @@
   },
   "cta": {
     "title": "Kennst du {name} schon?",
-    "body": "Festige es mit Karteikarten und beweise es im Quiz.",
-    "study": "Karteikarten Gen. {n}",
+    "body": "Beweise es im Quiz.",
     "quiz": "Quiz Gen. {n}"
   },
   "no": "Nr. {n}",

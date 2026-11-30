@@ -2062,17 +2062,6 @@ await page.getByText("Flamethrower").first().click();
 await page.waitForTimeout(600);
 await page.screenshot({ path: `${OUT}/pokedex-entry.png` });
 
-step("study mode");
-await gotoSettled(page, `${BASE}/pokedex/study?gen=1`);
-await page.getByRole("button", { name: "Start studying" }).click();
-for (let i = 0; i < 3; i++) {
-  await page.keyboard.press(" ");
-  await page.waitForTimeout(400);
-  await page.getByRole("button", { name: /Knew it/ }).click();
-  await page.waitForTimeout(400);
-}
-await page.screenshot({ path: `${OUT}/study.png` });
-
 await dexMenuStep();
 await dexSectionSteps();
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import Link from "@/components/ui/Link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { track } from "@vercel/analytics";
@@ -100,9 +100,10 @@ export interface EndScore {
 
 /**
  * GeoGuessr's score: the label, the number counting up, "of 25,000 points", and the bar filling in step with a
- * marker riding it. On a computer the number sits over the marker (kept on screen), as GeoGuessr's does.
+ * marker riding it. Centred over the bar, not the marker: following the marker left the whole block off-centre
+ * whenever the score wasn't near the midpoint, which read as a layout bug rather than a feature.
  */
-function ScoreBlock({ score, reduced, follow }: { score: EndScore; reduced: boolean; follow: boolean }) {
+function ScoreBlock({ score, reduced }: { score: EndScore; reduced: boolean }) {
   const t = useT(geoNs);
   const fmt = (n: number) => formatNumber(n, t.locale);
   const e = useCountUp(END_COUNT_MS, reduced);
@@ -110,30 +111,10 @@ function ScoreBlock({ score, reduced, follow }: { score: EndScore; reduced: bool
   const shown = Math.round(value * e);
   const share = max ? Math.min(1, (value * e) / max) : 0;
   const barRef = useRef<HTMLDivElement>(null);
-  const headRef = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState({ bar: 0, head: 0, room: 0 });
-  useLayoutEffect(() => {
-    const bar = barRef.current;
-    const head = headRef.current;
-    if (!head) return;
-    const measure = () => setSize({ bar: bar?.offsetWidth ?? 0, head: head.offsetWidth, room: window.innerWidth });
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(head);
-    if (bar) ro.observe(bar);
-    window.addEventListener("resize", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-  // Over the marker, but never off the screen (the column is centred in it).
-  const reach = Math.max(0, (size.room - size.head) / 2 - 16);
-  const shift = follow && max && size.bar ? Math.max(-reach, Math.min(reach, (share - 0.5) * size.bar)) : 0;
 
   return (
     <div className="flex w-full flex-col items-center" data-testid="geo-end-score">
-      <div ref={headRef} className="flex flex-col items-center text-center will-change-transform" style={{ transform: `translateX(${shift}px)` }}>
+      <div className="flex flex-col items-center text-center">
         <p className="font-display text-[clamp(0.8rem,2.2vh,1.05rem)] font-bold uppercase italic leading-none tracking-[0.08em] text-[#c8bfff]">{score.label}</p>
         <p
           className="mt-[0.4vh] font-display text-[clamp(3rem,11.5vh,7rem)] font-bold italic leading-[0.95] tabular-nums text-[#ffd23c] [text-shadow:0_0.05em_0_#b45a00,0_0.09em_0_#120f24,0_0.12em_0.4em_rgb(0_0_0/0.55)]"
@@ -422,7 +403,7 @@ export function EndScreen({
             data-testid="geo-end-panel"
           >
             <div className="mx-auto flex min-h-full w-full max-w-[46rem] flex-col items-center justify-center gap-[clamp(0.45rem,1.6vh,1.1rem)] px-4 py-2">
-              <ScoreBlock score={score} reduced={reduced} follow={!phone} />
+              <ScoreBlock score={score} reduced={reduced} />
               <RowClock.Provider value={clock}>{children}</RowClock.Provider>
             </div>
           </motion.div>

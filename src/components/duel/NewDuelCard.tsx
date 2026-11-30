@@ -97,7 +97,7 @@ export function NewDuelCard({
 
   return (
     <Card className="overflow-hidden border-primary/40">
-      <form className="grid md:grid-cols-[1fr_auto]" onSubmit={create}>
+      <form className="grid grid-cols-1 md:grid-cols-[1fr_auto]" onSubmit={create}>
         <CardContent className="space-y-2 p-6 max-md:p-5">
           <p className="hud-label flex items-center gap-1.5 text-primary">
             <Swords className="h-3.5 w-3.5" aria-hidden /> {t("card.eyebrow")}

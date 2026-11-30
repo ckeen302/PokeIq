@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- thumbnails are pre-sized static files (public/art/160) */
 import { memo, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import Link from "@/components/ui/Link";
-import { ArrowDown, ArrowDownWideNarrow, ArrowUp, ArrowUpDown, ArrowUpNarrowWide, BookOpenCheck, Check, ChevronDown, LayoutGrid, Rows3, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowDown, ArrowDownWideNarrow, ArrowUp, ArrowUpDown, ArrowUpNarrowWide, Check, ChevronDown, LayoutGrid, Rows3, Search, SlidersHorizontal, X } from "lucide-react";
 import { TYPES, capitalize } from "@/lib/pokemon/type-matrix";
 import { typeColor } from "@/lib/pokemon/type-colors";
 import { boardArtUrl } from "@/lib/pokemon/art";
@@ -290,15 +290,6 @@ export function PokedexExplorer({ rows, local }: { rows: DexRow[]; local?: DexLi
           <div className={cn("order-last max-md:w-full md:order-none lg:justify-start", filtersOpen ? "flex" : "hidden md:flex")}>
             <ViewPicker view={view} onChange={chooseView} />
           </div>
-          {/* Phones: Study mode sits in the toolbar instead of floating over the cards. */}
-          <Link
-            href="/pokedex/study"
-            className="flex h-11 w-11 items-center justify-center rounded-md border border-primary/60 bg-primary/10 text-primary md:hidden"
-            aria-label={t("studyMode")}
-            title={t("studyMode")}
-          >
-            <BookOpenCheck className="h-5 w-5" />
-          </Link>
         </div>
 
         <div id="dex-filters" className={cn("space-y-3", !filtersOpen && "hidden md:block")}>
@@ -378,13 +369,6 @@ export function PokedexExplorer({ rows, local }: { rows: DexRow[]; local?: DexLi
       )}
       <div ref={sentinelRef} aria-hidden className="h-4" />
       <CrawlLinks links={crawlLinks} />
-
-      <Link
-        href="/pokedex/study"
-        className="fixed bottom-24 right-4 z-40 flex items-center gap-2 max-md:hidden rounded-md bg-primary px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-primary-foreground shadow-[0_4px_0_hsl(var(--primary-shadow)),0_10px_30px_-8px_hsl(var(--primary)/0.6)] transition active:translate-y-[2px] lg:bottom-8"
-      >
-        <BookOpenCheck className="h-5 w-5" /> {t("studyMode")}
-      </Link>
     </div>
   );
 }

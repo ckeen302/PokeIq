@@ -4,7 +4,7 @@ import { TYPE_COLORS, typeTextColor } from "@/lib/pokemon/type-colors";
 import { ogT } from "@/lib/og/i18n";
 import { ogNames } from "@/lib/og/names";
 
-/** Share card for the Pokédex and study mode. */
+/** Share card for the Pokédex. */
 
 export const alt = "The PokéIQ Pokédex: every Pokémon, Kanto to Paldea";
 export const size = OG_SIZE;

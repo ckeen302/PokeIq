@@ -29,8 +29,7 @@
   },
   "cta": {
     "title": "Conosci bene {name}?",
-    "body": "Fissalo con le schede, poi dimostralo in un quiz.",
-    "study": "Schede della Gen. {n}",
+    "body": "Dimostralo in un quiz.",
     "quiz": "Quiz della Gen. {n}"
   },
   "no": "N. {n}",

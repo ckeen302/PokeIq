@@ -32,13 +32,19 @@ export function Popover({
       if (wrapper && !wrapper.contains(e.target as Node)) onClose();
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      // Stopped so a dialog or modal the popover sits inside doesn't also close on the same Escape.
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        onClose();
+      }
     };
     document.addEventListener("pointerdown", onDown);
-    window.addEventListener("keydown", onKey);
+    // Capture phase, so this runs (and can stop the event) before a dialog or modal the popover sits inside
+    // gets its own bubble-phase Escape listener on document, which would otherwise also close that.
+    window.addEventListener("keydown", onKey, true);
     return () => {
       document.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", onKey, true);
     };
   }, [open, onClose]);
   if (!open) return null;

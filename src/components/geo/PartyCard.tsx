@@ -63,7 +63,7 @@ export function PartyCard({ region }: { region: GeoRegionInfo }) {
 
   return (
     <Card className="overflow-hidden border-primary/40" data-testid="geo-party-new">
-      <div className="grid md:grid-cols-[1fr_auto]">
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto]">
         <CardContent className="space-y-3 p-6">
           <p className="hud-label flex items-center gap-1.5 text-primary">
             <Users className="h-3.5 w-3.5" aria-hidden /> {t("party.label", { max: PARTY_MAX_PLAYERS })}

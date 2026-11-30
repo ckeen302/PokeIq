@@ -7,7 +7,7 @@
   "nothing": "Noch fällt nichts auf – spiel einfach weiter.",
   "answered": "({n} beantwortet)",
   "gen": "Gen. {gen} ({region})",
-  "genCta": "Gen. {gen} mit Lernkarten üben",
+  "genCta": "Gen. {gen} wiederholen",
   "type": "Pokémon vom Typ {type}",
   "typeCta": "Typ {type} ansehen",
   "modeCta": "{mode} üben",

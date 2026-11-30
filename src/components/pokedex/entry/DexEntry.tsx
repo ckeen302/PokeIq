@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "@/components/ui/Link";
 import { LazyMotion, m } from "framer-motion";
-import { BookOpenCheck, Gamepad2 } from "lucide-react";
+import { Gamepad2 } from "lucide-react";
 import type { DexEntryData, DexForm } from "@/lib/pokemon/dex-types";
 import { TYPES, defensiveProfile, effectiveness, type PokemonType } from "@/lib/pokemon/type-matrix";
 import { typeColor } from "@/lib/pokemon/type-colors";
@@ -163,10 +163,7 @@ function DexEntryBody({ data, sprites }: { data: DexEntryData; sprites?: React.R
         <h2 className="font-display text-2xl font-bold uppercase">{t("cta.title", { name: p.name })}</h2>
         <p className="mt-1 max-w-lg text-muted-foreground">{t("cta.body")}</p>
         <div className="mt-5 flex flex-wrap gap-2">
-          <Link href={`/pokedex/study?gen=${p.gen}`} className={buttonVariants()}>
-            <BookOpenCheck className="h-4 w-4" /> {t("cta.study", { n: p.gen })}
-          </Link>
-          <Link href={`/quiz/gen-${p.gen}-pokemon-quiz`} className={buttonVariants({ variant: "outline" })}>
+          <Link href={`/quiz/gen-${p.gen}-pokemon-quiz`} className={buttonVariants()}>
             <Gamepad2 className="h-4 w-4" /> {t("cta.quiz", { n: p.gen })}
           </Link>
         </div>

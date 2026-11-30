@@ -146,7 +146,6 @@ export const NAMESPACES = [
   "pokeball-maker-page",
   "pokedex-explorer",
   "pokedex-pages",
-  "pokedex-study",
   "pokedle",
   "pokedle-board",
   "pokedle-duel",

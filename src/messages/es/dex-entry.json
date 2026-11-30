@@ -29,8 +29,7 @@
   },
   "cta": {
     "title": "¿Ya te sabes a {name}?",
-    "body": "Fíjalo con fichas y demuéstralo en un quiz.",
-    "study": "Fichas de la Gen. {n}",
+    "body": "Demuéstralo en un quiz.",
     "quiz": "Quiz de la Gen. {n}"
   },
   "no": "N.º {n}",

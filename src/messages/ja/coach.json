@@ -7,7 +7,7 @@
   "nothing": "まだ目立つ傾向はありません。プレイを続けましょう。",
   "answered": "（{n}問）",
   "gen": "第{gen}世代（{region}）",
-  "genCta": "第{gen}世代の単語カードで勉強",
+  "genCta": "第{gen}世代を復習",
   "type": "{type}タイプのポケモン",
   "typeCta": "{type}タイプを見る",
   "modeCta": "{mode}を練習",

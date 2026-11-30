@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "@/components/ui/Link";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Check, Clock, Flame, Globe2, Loader2, Shapes, MapPin as MapPinIcon, Swords, X, Map as MapIcon } from "lucide-react";
+import { Check, Clock, Flame, Globe2, Loader2, Search, Shapes, MapPin as MapPinIcon, Swords, Users, X, Map as MapIcon } from "lucide-react";
 import { GEO_FILTER_MIN_PLACES, GEO_MAX_ROUND_SCORE, GEO_ROUNDS, WORLD_REGION, isGeoRounds, type GeoRounds, geoBoardKey, geoDailyRegion, geoMapRank, type GeoChallenge, type GeoGuessResponse, type GeoKind, type GeoRegionInfo, type GeoRoundPublic, type GeoStartResponse } from "@/lib/geo-types";
 import { dailyNumber } from "@/lib/daily";
 import { useToday } from "@/lib/use-today";
@@ -25,6 +25,7 @@ import { GeoHowToLoader, HowToHelpButton } from "./GeoHowToButton";
 import { HubSection } from "./HubParts";
 import { GeoYou } from "./GeoYou";
 import { HubTop } from "./HubTop";
+import { SetupModal } from "./SetupModal";
 import { geoPlayStreak, geoPlayedOn } from "@/lib/progress";
 import { GEO_REGION_STREAK_KEY } from "@/lib/geo-streak-types";
 import { AchievementToasts, useGeoProgress, type MyGeoProgress } from "./GeoAchievements";
@@ -90,6 +91,7 @@ import { formatNumber } from "@/i18n/format";
 import geoNs from "@/messages/geo";
 import geoSolo from "@/messages/geo-solo";
 import geoNamesNs from "@/messages/geo-names";
+import huntNs from "@/messages/hunt";
 import { useGeoNames, type GeoLocal } from "@/lib/geo-i18n-client";
 
 type Phase = "setup" | "loading" | "guessing" | "submitting" | "revealed" | "results" | "error";
@@ -407,6 +409,7 @@ function GeoGameInner({
 }: GeoGameProps & { mine: MyGeoProgress | null; onGameOver: () => void; fresh: string[]; onSeen: (id: string) => void; onEnding: (on: boolean) => void }) {
   const t = useT(geoSolo);
   const g = useT(geoNs);
+  const h = useT(huntNs);
   const names = useGeoNames();
   const gn = useT(geoNamesNs);
   const fmt = (n: number) => formatNumber(n, t.locale);
@@ -749,42 +752,34 @@ function GeoGameInner({
     window.history.replaceState(null, "", url);
   }
 
-  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  /** The hub's Solo tile: opens the solo game's setup in place (and goes down to it), or folds it away again. */
+  /** The hub's Classic tile: opens the solo game's setup as a modal over the hub, or closes it again. */
   function toSolo() {
     if (soloOpen) return setSoloOpen(false);
     closeSetups();
     setSoloOpen(true);
-    window.setTimeout(() => scrollTo("solo"), 50);
   }
-  /** The Pokémon Hunt tile (or /pokeguessr#hunt, where shared hunts link): opens the hunt's setup in place, as Classic's tile opens its own, or folds it away. */
+  /** The Pokémon Hunt tile (or /pokeguessr#hunt, where shared hunts link): opens the hunt's setup as a modal, as Classic's tile opens its own, or closes it. */
   const [huntOpen, setHuntOpen] = useState(false);
   /** A hunt is being played over the page: the hub steps aside (inert) as it does under a game. */
   const [huntActive, setHuntActive] = useState(false);
   useEffect(() => {
-    if (window.location.hash !== "#hunt") return;
-    setHuntOpen(true);
-    window.setTimeout(() => document.getElementById("hunt")?.scrollIntoView({ block: "start" }), 300);
+    if (window.location.hash === "#hunt") setHuntOpen(true);
   }, []);
   function toHunt() {
     if (huntOpen) return setHuntOpen(false);
     closeSetups();
     setHuntOpen(true);
-    window.setTimeout(() => scrollTo("hunt"), 80);
   }
-  /** The Party tile (or /pokeguessr#party): opens the party form, so the hub's other forms are the only ones on the page until then. */
+  /** The Party tile (or /pokeguessr#party): opens the party setup as a modal, so only one mode's setup is ever on screen. */
   const [partyOpen, setPartyOpen] = useState(false);
   useEffect(() => {
-    if (window.location.hash !== "#party") return;
-    setPartyOpen(true);
-    window.setTimeout(() => document.getElementById("party")?.scrollIntoView({ block: "start" }), 300);
+    if (window.location.hash === "#party") setPartyOpen(true);
   }, []);
   function openParty() {
     closeSetups();
     setPartyOpen(true);
-    window.setTimeout(() => scrollTo("party"), 50);
   }
-  /** The Duels and Ranked cards (or /pokeguessr#duels, #ranked): open the duel panel on that queue, hidden until then. */
+  /** The Duels and Ranked cards (or /pokeguessr#duels, #ranked): open the duel setup as a modal, on that queue. */
   const [duelsOpen, setDuelsOpen] = useState(false);
   useEffect(() => {
     if (/^#(duels|ranked)$/.test(window.location.hash)) setDuelsOpen(true);
@@ -793,7 +788,6 @@ function GeoGameInner({
     closeSetups();
     setDuelQueue(queue);
     setDuelsOpen(true);
-    window.setTimeout(() => scrollTo("duels"), 50);
   }
 
   /** Only one mode's setup is open at a time: opening one folds away whichever was open before. */
@@ -1302,13 +1296,12 @@ function GeoGameInner({
           </Card>
         )}
 
-        {/* ---- The solo game's setup (Classic, above, opens it) ---- */}
-        {soloOpen && (
-          <Card id="solo" className="scroll-mt-24" data-testid="geo-solo">
-            <CardContent className="space-y-4 p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="font-display text-xl font-bold uppercase">{t("hub.solo.heading")}</h3>
-                <Link href="/atlas" className="tap flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground">
+        {/* ---- The solo game's setup (Classic, above, opens it), as a modal in the hub's own face ---- */}
+        {soloOpen && !covered && (
+          <SetupModal open={soloOpen} onClose={() => setSoloOpen(false)} title={t("hub.solo.title")} icon={<MapPinIcon className="h-5 w-5" aria-hidden />} testId="geo-solo">
+            <div className="space-y-4">
+              <div className="flex justify-end">
+                <Link href="/atlas" className="tap flex items-center gap-1.5 rounded-md border border-white/15 px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider text-white/80 transition-colors hover:border-white/40 hover:text-white [.light_&]:border-[#d4c9ff] [.light_&]:text-[#4a3bb0] [.light_&]:hover:border-[#4a3bb0]">
                   <MapIcon className="h-4 w-4" aria-hidden />{` ${t("hub.atlas")}`}
                 </Link>
               </div>
@@ -1404,32 +1397,37 @@ function GeoGameInner({
                   warm={warmProps({ kind: "streak" })}
                 />
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </SetupModal>
         )}
 
-        {/* ---- Pokémon Hunt's setup (its tile, above, opens it); a hunt itself plays over the page ---- */}
-        {huntOpen && <HuntGame inline maps={allRegions.filter((r) => HUNT_MAP_IDS.has(r.id))} onActive={setHuntActive} />}
+        {/* ---- Pokémon Hunt's setup (its tile, above, opens it) as a modal; a hunt itself plays over the page, in its own portal ---- */}
+        {huntOpen && (
+          <SetupModal open={huntOpen && !huntActive && !covered} onClose={() => setHuntOpen(false)} title={h("tile.title")} icon={<Search className="h-5 w-5" aria-hidden />} testId="hunt">
+            <HuntGame inline maps={allRegions.filter((r) => HUNT_MAP_IDS.has(r.id))} onActive={setHuntActive} />
+          </SetupModal>
+        )}
 
-        {/* ---- Multiplayer: the panels the landing's Duels, Ranked and Party cards open (their own cards are up top) ---- */}
-        <section id="multiplayer" className="scroll-mt-24 space-y-4" data-testid="geo-hub-multiplayer">
-          {duelsOpen && <div id="duels" className="scroll-mt-24">
-            {/* Duels play an era when the map has enough of it (hand-picked games are practice), else every game. Its code loads as it nears the screen. */}
-            <WhenNear minHeight={420} eager={duelQueue === "ranked"}>
-            <DuelCard
-              region={shownRegion}
-              places={places}
-              era={filter.era && filterPlaces(region, { era: filter.era, families: [] }) >= GEO_FILTER_MIN_PLACES ? filter.era : undefined}
-              queue={duelQueue}
-              onQueue={setDuelQueue}
-            />
-            </WhenNear>
-          </div>}
+        {/* ---- Multiplayer: the panels the landing's Duels, Ranked and Party cards open, as modals (their own cards are up top) ---- */}
+        <section id="multiplayer" data-testid="geo-hub-multiplayer">
+          {duelsOpen && (
+            <SetupModal open={duelsOpen && !covered} onClose={() => setDuelsOpen(false)} title={duelQueue === "ranked" ? t("hub.multi.ranked") : t("hub.multi.duels")} icon={<Swords className="h-5 w-5" aria-hidden />} testId="duels">
+              {/* Duels play an era when the map has enough of it (hand-picked games are practice), else every game. Its code loads as it nears the screen. */}
+              <WhenNear minHeight={420} eager>
+                <DuelCard
+                  region={shownRegion}
+                  places={places}
+                  era={filter.era && filterPlaces(region, { era: filter.era, families: [] }) >= GEO_FILTER_MIN_PLACES ? filter.era : undefined}
+                  queue={duelQueue}
+                  onQueue={setDuelQueue}
+                />
+              </WhenNear>
+            </SetupModal>
+          )}
           {partyOpen && (
-            <div id="party" className="scroll-mt-24 space-y-3">
-              <h3 className="font-display text-xl font-bold uppercase">{t("hub.multi.party")}</h3>
+            <SetupModal open={partyOpen && !covered} onClose={() => setPartyOpen(false)} title={t("hub.multi.party")} icon={<Users className="h-5 w-5" aria-hidden />} testId="party">
               <PartyCard region={shownRegion} />
-            </div>
+            </SetupModal>
           )}
         </section>
 

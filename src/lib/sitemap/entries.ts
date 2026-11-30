@@ -64,7 +64,6 @@ export async function englishSitemap(): Promise<MetadataRoute.Sitemap> {
     ...TEMPLATES.map((t) => ({ url: `${SITE_URL}/tools/tier-list/${t.slug}`, changeFrequency: "monthly" as const, priority: t.group === "custom" ? 0.4 : 0.7 })),
     { url: `${SITE_URL}/quiz`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/pokedex`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/pokedex/study`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/pokedex/moves`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/pokedex/abilities`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/pokedex/items`, changeFrequency: "monthly", priority: 0.7 },

@@ -145,9 +145,10 @@
     @apply border-t border-foreground/[0.08] bg-background/90 backdrop-blur-xl;
   }
 
-  /* Small all-caps HUD label, e.g. "Q 03/10", "No.0025". */
+  /* Small all-caps HUD label, e.g. "Q 03/10", "No.0025". 12px floor (axe flags anything smaller as too
+     easy to miss at this weight), full muted-foreground ink, never a dimmer opacity variant of it. */
   .hud-label {
-    @apply font-pixel text-[10px] uppercase leading-none tracking-[0.12em] text-muted-foreground;
+    @apply font-pixel text-xs uppercase leading-none tracking-[0.12em] text-muted-foreground;
   }
 
   /* Panel with targeting-bracket corners. */

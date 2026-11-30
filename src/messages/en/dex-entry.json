@@ -29,8 +29,7 @@
   },
   "cta": {
     "title": "Think you've got {name} down?",
-    "body": "Lock it in with flashcards, then prove it in a quiz.",
-    "study": "Study Gen {n} flashcards",
+    "body": "Prove it in a quiz.",
     "quiz": "Gen {n} quiz"
   },
   "no": "No.{n}",

@@ -301,6 +301,10 @@ export function BattleHome() {
     await open(mode, { copyLink: mode === "pvp" });
   }
 
+  // No name yet: PvP matchmaking needs one, but the computer doesn't. Lead with the action that's actually
+  // ready to press, rather than a greyed-out Battle! waiting on a field nobody's filled in.
+  const primaryIsCpu = !custom && !trainer && format !== "factory";
+
   const problem = error ?? finder.error;
   const waited = searching ? now - (finder.since ?? now) : 0;
   const quiet = searching && waited >= QUEUE_FALLBACK_MS;
@@ -317,10 +321,12 @@ export function BattleHome() {
             {t("title")}<span className="text-primary [text-shadow:0_0_30px_hsl(var(--primary)/0.45)]">{t("accent")}</span>
           </h1>
         </div>
-        <div className="flex gap-2" data-testid="live-counts">
-          <Counter value={counts?.online} label={t("online")} tone="success" locale={t.locale} />
-          <Counter value={counts?.battles} label={t("battles")} tone="primary" locale={t.locale} />
-        </div>
+        {(!!counts?.online || !!counts?.battles) && (
+          <div className="flex gap-2" data-testid="live-counts">
+            {!!counts?.online && <Counter value={counts.online} label={t("online")} tone="success" locale={t.locale} />}
+            {!!counts?.battles && <Counter value={counts.battles} label={t("battles")} tone="primary" locale={t.locale} />}
+          </div>
+        )}
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -449,19 +455,23 @@ export function BattleHome() {
                 <Button size="lg" className="h-16 w-full text-xl" disabled={!ready || !!busy} onClick={() => void open("pvp")} data-testid="battle-invite">
                   {busy === "invite" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Link2 className="h-5 w-5" aria-hidden />} {t("invite")}
                 </Button>
+              ) : primaryIsCpu ? (
+                <Button size="lg" className="h-16 w-full text-2xl tracking-[0.15em]" disabled={!teamReady || !!busy} onClick={() => void open("cpu")} data-testid="battle-button">
+                  {busy === "cpu" ? <Loader2 className="h-6 w-6 animate-spin" aria-hidden /> : <Bot className="h-6 w-6" aria-hidden />} {t("vsCpu")}
+                </Button>
               ) : (
                 <Button size="lg" className="h-16 w-full text-2xl tracking-[0.15em]" disabled={!ready || !!busy} onClick={() => void battle()} data-testid="battle-button">
                   <Swords className="h-6 w-6" aria-hidden /> {t("battle")}
                 </Button>
               )}
-              {!searching && !ready && (
+              {!searching && !ready && (!!trainer || !teamReady) && (
                 <p className="text-center text-xs text-muted-foreground" data-testid="battle-why-disabled">
                   {!trainer ? t("whyName") : needsTeam && !team ? t("whyTeam") : t("whyRules")}
                 </p>
               )}
               {!searching && (
-                <div className="grid grid-cols-2 gap-2">
-                  {format === "factory" ? (
+                <div className={cn("grid gap-2", primaryIsCpu ? "grid-cols-1" : "grid-cols-2")}>
+                  {primaryIsCpu ? null : format === "factory" ? (
                     <Link href="/battle/factory" className="flex items-center justify-center gap-1.5 rounded-md border bg-background px-2 py-2 text-xs font-semibold hover:border-screen/60">
                       <Bot className="h-3.5 w-3.5" aria-hidden /> {t("vsCpu")}
                     </Link>

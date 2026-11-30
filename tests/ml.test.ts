@@ -16,7 +16,7 @@ describe("weak-spot coach", () => {
     });
     expect(weak.map((w) => w.tag)).toEqual(["gen:5", "type:ghost"]);
     expect(strong[0].tag).toBe("gen:1");
-    expect(weak[0].href).toBe("/pokedex/study?gen=5");
+    expect(weak[0].href).toBe("/pokedex?gen=5");
   });
 
   it("ignores tiny samples and shrinks toward the mean", () => {

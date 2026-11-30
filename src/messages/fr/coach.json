@@ -7,7 +7,7 @@
   "nothing": "Rien ne ressort encore : continue à jouer.",
   "answered": "({n} réponses)",
   "gen": "Gén. {gen} ({region})",
-  "genCta": "Révise la gén. {gen} avec des fiches",
+  "genCta": "Révise la gén. {gen}",
   "type": "Pokémon de type {type}",
   "typeCta": "Voir le type {type}",
   "modeCta": "S'entraîner : {mode}",

@@ -248,7 +248,6 @@
  "/pokedex/sizes/compare": "page dynamic",
  "/pokedex/sizes/compare/og": "route dynamic",
  "/pokedex/sizes/opengraph-image": "route static",
- "/pokedex/study": "page static",
  "/pokedex/tcg": "page dynamic",
  "/pokedex/tcg/[setId]": "page ssg:fallback",
  "/pokedex/tcg/[setId]/opengraph-image": "route dynamic",

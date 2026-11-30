@@ -7,8 +7,8 @@ import type { ModuleId } from "@/engines/types";
  * (generation, type, game mode, stat). Accuracy is estimated with a
  * Beta(α, β) prior centred on the player's overall accuracy, so three lucky
  * answers don't make a "strength" — small samples shrink toward the mean
- * (empirical-Bayes smoothing). Each insight links to the study tool that
- * targets it.
+ * (empirical-Bayes smoothing). Each insight links to the practice or
+ * reference page that targets it.
  */
 
 export interface Insight {
@@ -30,7 +30,7 @@ const MIN_ANSWERS = 5;
 function describeTag(tag: string): { kind: string; value: string; label: string; href: string; cta: string } | null {
   const [kind, value] = tag.split(":");
   if (kind === "gen") {
-    return { kind, value, label: `Gen ${value} (${GENERATION_REGIONS[Number(value)]})`, href: `/pokedex/study?gen=${value}`, cta: `Study Gen ${value} flashcards` };
+    return { kind, value, label: `Gen ${value} (${GENERATION_REGIONS[Number(value)]})`, href: `/pokedex?gen=${value}`, cta: `Review Gen ${value}` };
   }
   if (kind === "type") {
     const name = value.charAt(0).toUpperCase() + value.slice(1);

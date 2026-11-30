@@ -859,6 +859,42 @@ const Dock = ({ ref, sp, design, parts, sel, locked, panel, onPart, onPanel, onR
   );
 };
 
+/**
+ * Edge fades for a horizontally scrolling row, shown only on the side that still has more to scroll to (checked on
+ * mount, on resize and on every scroll). The parts row is the one that's cut off on a phone with no other hint.
+ */
+function HScrollFade({ wrapClassName, className, children }: { wrapClassName?: string; className?: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ left: false, right: false });
+  const update = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const left = el.scrollLeft > 4;
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+    // Bails when nothing changed, so running this after every render (to catch the chips loading in) can't loop.
+    setEdges((e) => (e.left === left && e.right === right ? e : { left, right }));
+  }, []);
+  useLayoutEffect(() => {
+    update();
+  });
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [update]);
+  return (
+    <div className={cn("relative min-w-0", wrapClassName)}>
+      <div ref={ref} onScroll={update} className={className}>
+        {children}
+      </div>
+      <div aria-hidden className={cn("pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-background to-transparent transition-opacity", edges.left ? "opacity-100" : "opacity-0")} />
+      <div aria-hidden className={cn("pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-background to-transparent transition-opacity", edges.right ? "opacity-100" : "opacity-0")} />
+    </div>
+  );
+}
+
 function PhoneControls({ sp, design, parts, sel, locked, onPart, onPanel, onRandomise, onShare, t }: DockProps & { onPanel: (p: Panel) => void }) {
   return (
     <div className="space-y-3" data-testid="sm-phone-controls">
@@ -872,11 +908,13 @@ function PhoneControls({ sp, design, parts, sel, locked, onPart, onPanel, onRand
           <Ellipsis className="h-5 w-5" aria-hidden />
         </button>
       </div>
-      <div className="sm-noscroll -mx-4 flex gap-2 overflow-x-auto px-4" role="group" aria-label={t("dock.parts")}>
-        {sp && design
-          ? parts.map(({ p, i }) => <PartChip key={i} phone sp={sp} design={design} i={i} name={p.l ?? p.n} on={sel === i} locked={locked.has(i)} onClick={() => onPart(i)} />)
-          : Array.from({ length: 4 }, (_, i) => <span key={i} className="h-11 w-24 shrink-0 animate-pulse rounded-full bg-foreground/[0.04]" aria-hidden />)}
-      </div>
+      <HScrollFade wrapClassName="-mx-4" className="sm-noscroll flex gap-2 overflow-x-auto px-4">
+        <div role="group" aria-label={t("dock.parts")} className="flex gap-2">
+          {sp && design
+            ? parts.map(({ p, i }) => <PartChip key={i} phone sp={sp} design={design} i={i} name={p.l ?? p.n} on={sel === i} locked={locked.has(i)} onClick={() => onPart(i)} />)
+            : Array.from({ length: 4 }, (_, i) => <span key={i} className="h-11 w-24 shrink-0 animate-pulse rounded-full bg-foreground/[0.04]" aria-hidden />)}
+        </div>
+      </HScrollFade>
       <div className="grid grid-cols-2 gap-3 pt-1">
         <button type="button" onClick={onRandomise} className="flex h-12 items-center justify-center gap-2 rounded-full border border-foreground/[0.1] text-[15px] font-medium text-foreground/85 transition-colors active:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-testid="sm-randomise">
           <Dices className="h-[18px] w-[18px]" aria-hidden /> {t("dock.randomise")}

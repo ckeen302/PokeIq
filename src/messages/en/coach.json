@@ -7,7 +7,7 @@
   "nothing": "Nothing stands out yet — keep playing.",
   "answered": "({n} answered)",
   "gen": "Gen {gen} ({region})",
-  "genCta": "Study Gen {gen} flashcards",
+  "genCta": "Review Gen {gen}",
   "type": "{type}-type Pokémon",
   "typeCta": "Browse {type} types",
   "modeCta": "Practice {mode}",

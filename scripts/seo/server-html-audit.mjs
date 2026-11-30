@@ -109,7 +109,6 @@ export const ROUTES = [
     links: ["/pokemon/bulbasaur", "/pokemon/mewtwo", "/pokemon/pecharunt"],
     minLinks: { prefix: "/pokemon/", n: 1025 },
   },
-  { label: "pokedex study", path: "/pokedex/study", text: ["Pokédex"] },
 
   // Moves, abilities, items, places (lists and entries, long names)
   { label: "moves list", path: "/pokedex/moves", links: ["/pokedex/moves/thunderbolt", "/pokedex/moves/zippy-zap"], minLinks: { prefix: "/pokedex/moves/", n: 900 } },
