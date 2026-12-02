@@ -6,10 +6,11 @@ import { getLocale, serverT } from "@/i18n/server";
 import pages from "@/messages/pokedex-pages";
 import { typeNames } from "@/lib/pokemon/dex-local";
 
+// By day the coloured cells keep their fills, but white labels on those pale-over-lavender fills fall well short of 4.5:1, so the label goes dark (text only).
 const CELL: Record<string, string> = {
-  "2": "bg-orange-500/80 text-white",
-  "0.5": "bg-emerald-600/60 text-white",
-  "0": "bg-sky-500/60 text-white",
+  "2": "bg-orange-500/80 text-white [.light_&]:text-[#1b1733]",
+  "0.5": "bg-emerald-600/60 text-white [.light_&]:text-[#1b1733]",
+  "0": "bg-sky-500/60 text-white [.light_&]:text-[#1b1733]",
   "1": "bg-muted/30 text-transparent",
 };
 const LABEL: Record<string, string> = { "2": "2", "0.5": "½", "0": "0", "1": "·" };
