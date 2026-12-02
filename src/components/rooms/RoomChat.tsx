@@ -186,7 +186,7 @@ export function RoomChat({ room, rules }: { room: string; rules?: React.ReactNod
   if (state === "off") return <p className="rounded-lg border border-dashed p-6 text-center text-muted-foreground">{t("soon")}</p>;
 
   return (
-    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
       <div className="hud flex flex-col rounded-lg border bg-card" data-testid="room-chat">
         <div className="flex items-center gap-2 border-b px-3 py-2 text-xs text-muted-foreground">
           {slow > 0 && (
@@ -203,7 +203,7 @@ export function RoomChat({ room, rules }: { room: string; rules?: React.ReactNod
           <p className="flex-1 px-3 py-8 text-center text-sm text-muted-foreground">{t("off")}</p>
         ) : (
           <>
-            <div ref={list} className="min-h-[12rem] max-h-[min(26rem,65svh)] space-y-1 overflow-y-auto px-3 py-2 text-sm" aria-live="polite" data-testid="room-messages">
+            <div ref={list} className="min-h-[12rem] max-h-[min(26rem,65svh)] space-y-1 overflow-y-auto px-3 py-2 text-sm lg:max-h-none lg:min-h-[520px] lg:flex-1" aria-live="polite" data-testid="room-messages">
               {state === "loading" && <Loader2 className="mx-auto h-5 w-5 animate-spin text-muted-foreground" aria-hidden />}
               {state === "ready" && shown.length === 0 && <p className="py-6 text-center text-xs text-muted-foreground">{t("empty")}</p>}
               {shown.map((m) => (
