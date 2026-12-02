@@ -35,6 +35,7 @@ export function HuntSetup({
   board,
   error,
   className,
+  flat,
 }: {
   id?: string;
   /** The world, then the regions a hunt can be played on. */
@@ -54,6 +55,8 @@ export function HuntSetup({
   board: HuntBoardState;
   error?: string | null;
   className?: string;
+  /** Inside a modal: no card of its own (the modal's face is the card). */
+  flat?: boolean;
 }) {
   const t = useT(huntNs);
   const names = useGeoNames();
@@ -65,12 +68,16 @@ export function HuntSetup({
   const radio = (on: boolean, tone: "screen" | "success" = "screen") =>
     cn(
       "flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-      on ? (tone === "success" ? "border-success bg-success/15 text-foreground" : "border-screen bg-screen/15 text-foreground") : "bg-card text-muted-foreground enabled:hover:border-screen/50 enabled:hover:text-foreground"
+      on
+        ? tone === "success"
+          ? "border-success bg-success/15 text-foreground [.light_&]:text-[#1d1552]"
+          : "border-screen bg-screen/15 text-foreground [.light_&]:border-[#4a3bb0] [.light_&]:bg-[#4a3bb0]/10 [.light_&]:text-[#1d1552]"
+        : "bg-card text-muted-foreground enabled:hover:border-screen/50 enabled:hover:text-foreground [.light_&]:border-[#d4c9ff] [.light_&]:bg-white [.light_&]:text-[#4a3bb0]"
     );
 
   return (
-    <Card id={id} className={cn("scroll-mt-24", className)} data-testid="hunt-setup">
-      <CardContent className="space-y-5 p-5 sm:p-6">
+    <Card id={id} className={cn("scroll-mt-24", flat && "border-0 bg-transparent shadow-none ring-0", className)} data-testid="hunt-setup">
+      <CardContent className={cn("space-y-5", flat ? "p-0" : "p-5 sm:p-6")}>
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
           <div className="min-w-0">
             <h3 className="flex items-center gap-2 font-display text-xl font-bold uppercase">

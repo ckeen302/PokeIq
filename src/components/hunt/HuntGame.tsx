@@ -333,6 +333,7 @@ export function HuntGame({ maps, inline = false, onActive }: {
   // ---- render ---------------------------------------------------------------------------
   const setup = (
     <HuntSetup
+      flat={inline}
       maps={setupMaps}
       map={map}
       onMap={chooseMap}
