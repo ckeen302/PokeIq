@@ -3,6 +3,10 @@
 import { Check } from "lucide-react";
 import type { GeoRegionInfo } from "@/lib/geo-types";
 import { WORLD_REGION } from "@/lib/geo-types";
+
+/** The World tile is the site's 3D globe: the night one in dark mode, the day one in light mode (scripts/build-map-tiles.sh). */
+const WORLD_GLOBE_TILE = "/geo/classic-tiles/world.webp";
+const WORLD_GLOBE_TILE_LIGHT = "/geo/classic-tiles/world-light.webp";
 import { cn } from "@/lib/utils";
 import { useGeoNames } from "@/lib/geo-i18n-client";
 import { WORLD_MAP as WORLD_MAP_SRC, WORLD_THUMB } from "./GeoMap";
@@ -56,7 +60,11 @@ export function MapTiles({
             )}
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- a static picture of the tile */}
-            <img src={pictures?.[r.id] ?? (r.id === WORLD_REGION ? tileImage(r.map.src) : (r.preview ?? tileImage(r.map.src)))} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={pictures?.[r.id] ?? (r.id === WORLD_REGION ? tileImage(r.map.src) : (r.preview ?? tileImage(r.map.src)))} alt="" loading="lazy" decoding="async" className={cn("absolute inset-0 h-full w-full object-cover", pictures?.[r.id] === WORLD_GLOBE_TILE && "[.light_&]:hidden")} />
+            {pictures?.[r.id] === WORLD_GLOBE_TILE && (
+              // eslint-disable-next-line @next/next/no-img-element -- the globe by day, for light mode
+              <img src={WORLD_GLOBE_TILE_LIGHT} alt="" loading="lazy" decoding="async" className="absolute inset-0 hidden h-full w-full object-cover [.light_&]:block" />
+            )}
             <span className={cn("absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t to-transparent px-2.5 pb-2 text-left", r.id === WORLD_REGION ? "from-[#0b0a18]/55 pt-4" : "from-[#0b0a18]/90 via-[#0b0a18]/50 pt-6")}>
               <span className="min-w-0 truncate font-display text-sm font-bold uppercase text-white [text-shadow:0_1px_0_rgb(0_0_0/0.5)]">{names.map(r)}</span>
               {on && (

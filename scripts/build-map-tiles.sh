@@ -82,12 +82,12 @@ for row in "${CLASSIC_TILES[@]}"; do
   fi
 done
 
-# The whole world map, trimmed to its land, scaled to 80% of the tile width and centred,
-# so the sea margin is equal on every side and no land touches an edge.
-convert "$WORLD_SRC" -fuzz 15% -trim +repage -resize "$((W * 80 / 100))x$((H * 72 / 100))" \
-  -background "$SEA" -gravity center -extent "${W}x${H}" +repage \
-  -quality 86 "$CLASSIC/world.webp"
-echo "wrote $CLASSIC/world.webp (whole world map, contained)"
+# The World tile is the site's 3D globe (the hub's still of it), centred: night in dark mode, day in light mode.
+convert -size "${W}x${H}" radial-gradient:'#2a2160'-'#0d0b1f' \( "$ROOT/public/geo/hub-globe.webp" -resize 372x372 \) \
+  -gravity center -geometry +0-4 -composite -quality 88 "$CLASSIC/world.webp"
+convert -size "${W}x${H}" radial-gradient:'#ffffff'-'#e4ddfb' \( "$ROOT/public/geo/hub-globe-day.webp" -resize 372x372 \) \
+  -gravity center -geometry +0-4 -composite -quality 88 "$CLASSIC/world-light.webp"
+echo "wrote $CLASSIC/world.webp and world-light.webp (the 3D globe)"
 
 for row in "${HUNT_TILES[@]}"; do
   IFS='|' read -r region id <<<"$row"
