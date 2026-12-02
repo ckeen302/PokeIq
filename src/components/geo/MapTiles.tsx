@@ -57,7 +57,7 @@ export function MapTiles({
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- a static picture of the tile */}
             <img src={pictures?.[r.id] ?? (r.id === WORLD_REGION ? tileImage(r.map.src) : (r.preview ?? tileImage(r.map.src)))} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-            <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-[#0b0a18]/90 via-[#0b0a18]/50 to-transparent px-2.5 pb-2 pt-6 text-left">
+            <span className={cn("absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t to-transparent px-2.5 pb-2 text-left", r.id === WORLD_REGION ? "from-[#0b0a18]/55 pt-4" : "from-[#0b0a18]/90 via-[#0b0a18]/50 pt-6")}>
               <span className="min-w-0 truncate font-display text-sm font-bold uppercase text-white [text-shadow:0_1px_0_rgb(0_0_0/0.5)]">{names.map(r)}</span>
               {on && (
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#c9c0ff] text-[#1d1552]">

@@ -82,8 +82,10 @@ for row in "${CLASSIC_TILES[@]}"; do
   fi
 done
 
-# The whole world map, fitted inside the tile (the rest is the sea).
-convert "$WORLD_SRC" -resize "${W}x${H}" -background "$SEA" -gravity center -extent "${W}x${H}" +repage \
+# The whole world map, trimmed to its land, scaled to 80% of the tile width and centred,
+# so the sea margin is equal on every side and no land touches an edge.
+convert "$WORLD_SRC" -fuzz 15% -trim +repage -resize "$((W * 80 / 100))x$((H * 72 / 100))" \
+  -background "$SEA" -gravity center -extent "${W}x${H}" +repage \
   -quality 86 "$CLASSIC/world.webp"
 echo "wrote $CLASSIC/world.webp (whole world map, contained)"
 
