@@ -37,7 +37,7 @@ function readList(key: string): string[] {
 
 const time = (at: number) => new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
-export function RoomChat({ room }: { room: string }) {
+export function RoomChat({ room, rules }: { room: string; rules?: React.ReactNode }) {
   const t = useT(roomChat);
   const account = useAccount();
   const me = account.user?.username ?? null;
@@ -186,8 +186,8 @@ export function RoomChat({ room }: { room: string }) {
   if (state === "off") return <p className="rounded-lg border border-dashed p-6 text-center text-muted-foreground">{t("soon")}</p>;
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_14rem]">
-      <div className="hud flex min-h-[28rem] flex-col rounded-lg border bg-card" data-testid="room-chat">
+    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
+      <div className="hud flex flex-col rounded-lg border bg-card" data-testid="room-chat">
         <div className="flex items-center gap-2 border-b px-3 py-2 text-xs text-muted-foreground">
           {slow > 0 && (
             <span className="flex items-center gap-1 text-warning" data-testid="slow-mode">
@@ -203,14 +203,14 @@ export function RoomChat({ room }: { room: string }) {
           <p className="flex-1 px-3 py-8 text-center text-sm text-muted-foreground">{t("off")}</p>
         ) : (
           <>
-            <div ref={list} className="h-[26rem] flex-1 space-y-1 overflow-y-auto px-3 py-2 text-sm" aria-live="polite" data-testid="room-messages">
+            <div ref={list} className="min-h-[12rem] max-h-[min(26rem,65svh)] space-y-1 overflow-y-auto px-3 py-2 text-sm" aria-live="polite" data-testid="room-messages">
               {state === "loading" && <Loader2 className="mx-auto h-5 w-5 animate-spin text-muted-foreground" aria-hidden />}
               {state === "ready" && shown.length === 0 && <p className="py-6 text-center text-xs text-muted-foreground">{t("empty")}</p>}
               {shown.map((m) => (
-                <div key={m.id} className="group flex items-baseline gap-1.5 break-words" data-testid="room-line">
-                  <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">{time(m.at)}</span>
-                  <Avatar avatar={m.avatar} size={20} className="self-center" />
-                  <p className="min-w-0 flex-1">
+                <div key={m.id} className="group flex items-start gap-2 break-words" data-testid="room-line">
+                  <span className="w-[3.75rem] shrink-0 pt-0.5 text-[11px] tabular-nums text-muted-foreground">{time(m.at)}</span>
+                  <Avatar avatar={m.avatar} size={20} className="mt-0.5 shrink-0" />
+                  <p className="min-w-0 flex-1 leading-relaxed">
                     <Link href={`/u/${m.name}`} className={cn("font-semibold hover:underline", m.name === me ? "text-primary" : "text-screen")}>
                       {m.name}
                     </Link>
@@ -218,15 +218,15 @@ export function RoomChat({ room }: { room: string }) {
                     <span data-testid="room-text">{m.text}</span>
                   </p>
                   {me && m.name !== me && (
-                    <span className="flex shrink-0 gap-1 opacity-0 focus-within:opacity-100 group-hover:opacity-100">
-                      <button type="button" className="text-muted-foreground hover:text-foreground" onClick={() => toggleMute(m.name)} title={t("mute", { name: m.name })} aria-label={t("mute", { name: m.name })}>
-                        <VolumeX className="h-3 w-3" aria-hidden />
+                    <span className="flex shrink-0 items-center gap-0.5 opacity-100 focus-within:opacity-100 md:opacity-0 md:group-hover:opacity-100">
+                      <button type="button" className="inline-flex h-7 w-7 items-center justify-center text-muted-foreground hover:text-foreground" onClick={() => toggleMute(m.name)} title={t("mute", { name: m.name })} aria-label={t("mute", { name: m.name })}>
+                        <VolumeX className="h-3.5 w-3.5" aria-hidden />
                       </button>
                       {reported.has(m.id) ? (
-                        <span className="text-[10px] text-muted-foreground">{t("reported")}</span>
+                        <span className="px-1 text-[10px] text-muted-foreground">{t("reported")}</span>
                       ) : (
-                        <button type="button" className="text-muted-foreground hover:text-destructive" onClick={() => void report(m)} title={t("reportTitle")} aria-label={t("reportLabel", { name: m.name })} data-testid="room-report">
-                          <Flag className="h-3 w-3" aria-hidden />
+                        <button type="button" className="inline-flex h-7 w-7 items-center justify-center text-muted-foreground hover:text-destructive" onClick={() => void report(m)} title={t("reportTitle")} aria-label={t("reportLabel", { name: m.name })} data-testid="room-report">
+                          <Flag className="h-3.5 w-3.5" aria-hidden />
                         </button>
                       )}
                     </span>
@@ -256,9 +256,9 @@ export function RoomChat({ room }: { room: string }) {
                   placeholder={t("placeholder")}
                   aria-label={t("label")}
                   autoComplete="off"
-                  className="h-9 min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="h-10 min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
-                <Button type="submit" size="sm" className="h-9" disabled={sending || !draft.trim()} aria-label={t("send")}>
+                <Button type="submit" size="sm" className="h-10 w-10 px-0" disabled={sending || !draft.trim()} aria-label={t("send")}>
                   {sending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
                 </Button>
               </form>
@@ -271,11 +271,13 @@ export function RoomChat({ room }: { room: string }) {
           </>
         )}
       </div>
-      <aside className="hud space-y-2 rounded-lg border bg-card p-3 text-sm">
+      <aside className="space-y-3 text-sm max-lg:order-first">
+        {rules}
+        <section className="hud space-y-2 rounded-lg border bg-card p-3">
         <p className="hud-label flex items-center gap-1.5">
           <Users className="h-3.5 w-3.5" aria-hidden /> {t("here", { n: here.length })}
         </p>
-        <ul className="max-h-80 space-y-1 overflow-y-auto" data-testid="room-users">
+        <ul className="max-h-80 space-y-1 overflow-y-auto max-lg:flex max-lg:max-h-none max-lg:flex-wrap max-lg:gap-x-4 max-lg:gap-y-1 max-lg:space-y-0" data-testid="room-users">
           {here.map((u) => (
             <li key={u} className="flex items-center gap-1">
               <Link href={`/u/${u}`} className="min-w-0 flex-1 truncate hover:underline">
@@ -290,6 +292,7 @@ export function RoomChat({ room }: { room: string }) {
           ))}
         </ul>
         {muted.length > 0 && <p className="text-xs text-muted-foreground">{t("muted", { names: muted.join(", ") })}</p>}
+        </section>
       </aside>
     </div>
   );

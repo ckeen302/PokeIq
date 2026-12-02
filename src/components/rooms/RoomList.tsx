@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "@/components/ui/Link";
 import { MessagesSquare, Users } from "lucide-react";
+import { useState } from "react";
 import { useVisiblePoll } from "@/lib/use-visible-poll";
 import { ROOMS } from "@/lib/rooms";
 import { cn } from "@/lib/utils";
@@ -31,19 +31,21 @@ export function RoomList() {
             <Link
               href={`/rooms/${r.id}`}
               className={cn(
-                "hud flex h-full gap-3 rounded-lg border bg-card hover:border-primary/60",
-                main ? "items-center border-primary/40 p-5 sm:p-7" : "p-4",
+                "hud flex h-full items-start gap-4 rounded-lg border bg-card hover:border-primary/60",
+                main ? "border-primary/40 p-5 sm:p-6" : "p-4",
               )}
             >
-              <MessagesSquare className={cn("shrink-0 text-primary", main ? "h-8 w-8 sm:h-10 sm:w-10" : "h-5 w-5")} aria-hidden />
+              <span className={cn("screen icon-well flex shrink-0 items-center justify-center rounded-md text-screen", main ? "h-14 w-14 sm:h-16 sm:w-16" : "h-11 w-11")}>
+                <MessagesSquare className={cn(main ? "h-7 w-7 sm:h-8 sm:w-8" : "h-5 w-5")} aria-hidden />
+              </span>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center justify-between gap-2">
-                  <span className={cn("font-display font-bold uppercase", main ? "text-2xl sm:text-3xl" : "text-lg")}>{t(`names.${r.id}` as never)}</span>
-                  <span className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground">
+                <span className="flex items-start justify-between gap-3">
+                  <span className={cn("font-display font-bold uppercase leading-tight", main ? "text-2xl sm:text-3xl" : "text-lg")}>{t(`names.${r.id}` as never)}</span>
+                  <span className="flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-xs tabular-nums text-muted-foreground">
                     <Users className="h-3 w-3" aria-hidden /> {counts[r.id] ?? 0}
                   </span>
                 </span>
-                <span className={cn("block text-muted-foreground", main ? "mt-1 text-base" : "text-sm")}>{t(`descriptions.${r.id}` as never)}</span>
+                <span className={cn("mt-1 block text-muted-foreground", main ? "text-base" : "text-sm")}>{t(`descriptions.${r.id}` as never)}</span>
               </span>
             </Link>
           </li>
