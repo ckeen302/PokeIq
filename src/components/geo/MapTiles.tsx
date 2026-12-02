@@ -22,7 +22,7 @@ export function MapTiles({
   tilePrefix,
   testId,
   isDisabled,
-  pokemonArt,
+  pictures,
 }: {
   maps: GeoRegionInfo[];
   value: string;
@@ -32,8 +32,8 @@ export function MapTiles({
   tilePrefix: string;
   testId?: string;
   isDisabled?: (id: string) => boolean;
-  /** Pictures a tile shows instead of its region's: each map id's Pokémon (national dex number), from the 256px art. */
-  pokemonArt?: Record<string, number>;
+  /** Pictures a tile shows instead of its region's preview: each map id's picture file. */
+  pictures?: Record<string, string>;
 }) {
   const names = useGeoNames();
   return (
@@ -55,13 +55,8 @@ export function MapTiles({
               on ? "ring-[#c9c0ff] shadow-[0_0_0_3px_rgb(201_192_255/0.25)] [.light_&]:ring-[#4a3bb0] [.light_&]:shadow-[0_0_0_3px_rgb(74_59_176/0.2)]" : "opacity-80 ring-white/10 hover:opacity-100 hover:ring-white/30 [.light_&]:ring-[#d4c9ff]",
             )}
           >
-            {pokemonArt?.[r.id] !== undefined ? (
-              // eslint-disable-next-line @next/next/no-img-element -- the site's own 256px art
-              <img src={`/sizes/art/256/${pokemonArt[r.id]}.webp`} alt="" loading="lazy" decoding="async" className="absolute inset-x-0 top-0 h-[78%] w-full object-contain p-2 drop-shadow-[0_3px_5px_rgb(0_0_0/0.35)]" />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element -- CDN-cached preview
-              <img src={r.id === WORLD_REGION ? tileImage(r.map.src) : (r.preview ?? tileImage(r.map.src))} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-            )}
+            {/* eslint-disable-next-line @next/next/no-img-element -- a static picture of the tile */}
+            <img src={pictures?.[r.id] ?? (r.id === WORLD_REGION ? tileImage(r.map.src) : (r.preview ?? tileImage(r.map.src)))} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
             <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-[#0b0a18]/90 via-[#0b0a18]/50 to-transparent px-2.5 pb-2 pt-6 text-left">
               <span className="min-w-0 truncate font-display text-sm font-bold uppercase text-white [text-shadow:0_1px_0_rgb(0_0_0/0.5)]">{names.map(r)}</span>
               {on && (

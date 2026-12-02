@@ -16,19 +16,10 @@ import { HuntBoardLine, type HuntBoardState } from "./HuntBoard";
 /** What the setup's action starts: today's Daily, or a free hunt on the picked map and difficulty. */
 export type HuntPlay = "daily" | "free";
 
-/** Each Hunt map's tile shows one Pokémon of its region (its national dex number), not the region's picture. */
-const HUNT_TILE_ART: Record<string, number> = {
-  world: 151,
-  kanto: 25,
-  johto: 249,
-  hoenn: 384,
-  sinnoh: 483,
-  unova: 646,
-  kalos: 700,
-  alola: 784,
-  galar: 888,
-  paldea: 1007,
-};
+/** Each Hunt map's tile is a real in-game scene of that region, with its Pokémon standing in it (scripts/build-hunt-tiles.sh). */
+const HUNT_TILE_PICTURES: Record<string, string> = Object.fromEntries(
+  ["world", "kanto", "johto", "hoenn", "sinnoh", "unova", "kalos", "alola", "galar", "paldea"].map((id) => [id, `/geo/hunt-tiles/${id}.webp`]),
+);
 
 /** The map a free hunt is played on: the picked one, or the world on Hard (which is always the world). */
 export function huntPicked(maps: GeoRegionInfo[], map: string, difficulty: HuntDifficulty): GeoRegionInfo {
@@ -163,7 +154,7 @@ export function HuntSetup({
               tilePrefix="hunt-map"
               testId="hunt-map-picker"
               isDisabled={(m) => hard && m !== WORLD_REGION}
-              pokemonArt={HUNT_TILE_ART}
+              pictures={HUNT_TILE_PICTURES}
             />
             {hard && <p className="text-sm text-[#d9d2ff]/80 [.light_&]:text-[#5a4fa0]">{t("setup.hardWorld")}</p>}
           </SetupSection>
