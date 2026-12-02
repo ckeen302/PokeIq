@@ -1,0 +1,78 @@
+"use client";
+
+import { Check } from "lucide-react";
+import type { GeoRegionInfo } from "@/lib/geo-types";
+import { WORLD_REGION } from "@/lib/geo-types";
+import { cn } from "@/lib/utils";
+import { useGeoNames } from "@/lib/geo-i18n-client";
+import { WORLD_MAP as WORLD_MAP_SRC, WORLD_THUMB } from "./GeoMap";
+
+/** A map's picture on its tile: the world's thumbnail, else the region's preview (or its map). */
+const tileImage = (src: string) => (src === WORLD_MAP_SRC ? WORLD_THUMB : src);
+
+/**
+ * A map picker as region picture tiles: the name on each, a check on the picked one. Classic's solo setup and
+ * Pokémon Hunt's setup both use it. `isDisabled` greys out a tile that can't be picked right now.
+ */
+export function MapTiles({
+  maps,
+  value,
+  onChange,
+  label,
+  tilePrefix,
+  testId,
+  isDisabled,
+  pokemonArt,
+}: {
+  maps: GeoRegionInfo[];
+  value: string;
+  onChange: (id: string) => void;
+  label: string;
+  /** Each tile's test id is `${tilePrefix}-${map id}`. */
+  tilePrefix: string;
+  testId?: string;
+  isDisabled?: (id: string) => boolean;
+  /** Pictures a tile shows instead of its region's: each map id's Pokémon (national dex number), from the 256px art. */
+  pokemonArt?: Record<string, number>;
+}) {
+  const names = useGeoNames();
+  return (
+    <div role="radiogroup" aria-label={label} className="grid grid-cols-2 gap-2.5 sm:grid-cols-4" data-testid={testId}>
+      {maps.map((r) => {
+        const on = r.id === value;
+        return (
+          <button
+            key={r.id}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            disabled={isDisabled?.(r.id)}
+            onClick={() => onChange(r.id)}
+            data-testid={`${tilePrefix}-${r.id}`}
+            data-map={r.id}
+            className={cn(
+              "group relative aspect-[16/10] overflow-hidden rounded-xl bg-[#165c97] ring-2 transition-[box-shadow,transform,opacity] focus-visible:outline-none focus-visible:ring-[#c9c0ff] disabled:cursor-not-allowed disabled:opacity-40 [.light_&]:focus-visible:ring-[#4a3bb0]",
+              on ? "ring-[#c9c0ff] shadow-[0_0_0_3px_rgb(201_192_255/0.25)] [.light_&]:ring-[#4a3bb0] [.light_&]:shadow-[0_0_0_3px_rgb(74_59_176/0.2)]" : "opacity-80 ring-white/10 hover:opacity-100 hover:ring-white/30 [.light_&]:ring-[#d4c9ff]",
+            )}
+          >
+            {pokemonArt?.[r.id] !== undefined ? (
+              // eslint-disable-next-line @next/next/no-img-element -- the site's own 256px art
+              <img src={`/sizes/art/256/${pokemonArt[r.id]}.webp`} alt="" loading="lazy" decoding="async" className="absolute inset-x-0 top-0 h-[78%] w-full object-contain p-2 drop-shadow-[0_3px_5px_rgb(0_0_0/0.35)]" />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element -- CDN-cached preview
+              <img src={r.id === WORLD_REGION ? tileImage(r.map.src) : (r.preview ?? tileImage(r.map.src))} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+            )}
+            <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-[#0b0a18]/90 via-[#0b0a18]/50 to-transparent px-2.5 pb-2 pt-6 text-left">
+              <span className="min-w-0 truncate font-display text-sm font-bold uppercase text-white [text-shadow:0_1px_0_rgb(0_0_0/0.5)]">{names.map(r)}</span>
+              {on && (
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#c9c0ff] text-[#1d1552]">
+                  <Check className="h-3.5 w-3.5" aria-hidden />
+                </span>
+              )}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}

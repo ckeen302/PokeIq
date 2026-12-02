@@ -17,7 +17,8 @@ import type { GeoDifficulty } from "@/lib/geo-difficulty";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { mapReady } from "@/components/atlas/atlas-engine";
-import { GeoMap, LINE_DRAW_MS, WORLD_MAP as WORLD_MAP_SRC, WORLD_THUMB, mapAspect, type MapPin } from "./GeoMap";
+import { GeoMap, LINE_DRAW_MS, WORLD_MAP as WORLD_MAP_SRC, mapAspect, type MapPin } from "./GeoMap";
+import { MapTiles } from "./MapTiles";
 import { useAccount } from "@/lib/account";
 import { avatarSrc } from "@/lib/avatar";
 import { GlobePreview } from "@/components/globe/GlobePreview";
@@ -27,7 +28,6 @@ import { GeoYou } from "./GeoYou";
 import { HubTop } from "./HubTop";
 import { PrimaryAction, Segmented, SetupModal, SetupSection } from "./SetupModal";
 import classicEmblem from "@/assets/guessr/emblems/classic.webp";
-import huntEmblem from "@/assets/guessr/emblems/hunt.webp";
 import duelsEmblem from "@/assets/guessr/emblems/duels.webp";
 import partyEmblem from "@/assets/guessr/emblems/party.webp";
 import { geoPlayStreak, geoPlayedOn } from "@/lib/progress";
@@ -96,7 +96,6 @@ import { formatNumber } from "@/i18n/format";
 import geoNs from "@/messages/geo";
 import geoSolo from "@/messages/geo-solo";
 import geoNamesNs from "@/messages/geo-names";
-import huntNs from "@/messages/hunt";
 import { useGeoNames, type GeoLocal } from "@/lib/geo-i18n-client";
 
 type Phase = "setup" | "loading" | "guessing" | "submitting" | "revealed" | "results" | "error";
@@ -387,7 +386,6 @@ export interface GeoGameProps {
 }
 
 /** A tile or card picture is a few hundred pixels across: the world map's small copy stands in for the 5,850 px original. */
-const tileImage = (src: string) => (src === WORLD_MAP_SRC ? WORLD_THUMB : src);
 
 export function GeoGame(props: GeoGameProps) {
   // The player's achievements and mastery (the hub's You section), read again after each game: the end screen shows what it earned.
@@ -414,7 +412,6 @@ function GeoGameInner({
 }: GeoGameProps & { mine: MyGeoProgress | null; onGameOver: () => void; fresh: string[]; onSeen: (id: string) => void; onEnding: (on: boolean) => void }) {
   const t = useT(geoSolo);
   const g = useT(geoNs);
-  const h = useT(huntNs);
   const names = useGeoNames();
   const gn = useT(geoNamesNs);
   const fmt = (n: number) => formatNumber(n, t.locale);
@@ -1335,34 +1332,7 @@ function GeoGameInner({
                   </Link>
                 }
               >
-                {maps.length > 1 && (
-                  <div role="radiogroup" aria-label={t("hub.solo.map")} className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                    {maps.map((r) => {
-                      const on = r.id === region.id;
-                      return (
-                        <button
-                          key={r.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={on}
-                          onClick={() => chooseRegion(r.id)}
-                          data-testid={`geo-map-${r.id}`}
-                          className={cn(
-                            "group relative aspect-[16/10] overflow-hidden rounded-xl bg-[#165c97] ring-2 transition-[box-shadow,transform,opacity] focus-visible:outline-none focus-visible:ring-[#c9c0ff] [.light_&]:focus-visible:ring-[#4a3bb0]",
-                            on ? "ring-[#c9c0ff] shadow-[0_0_0_3px_rgb(201_192_255/0.25)] [.light_&]:ring-[#4a3bb0] [.light_&]:shadow-[0_0_0_3px_rgb(74_59_176/0.2)]" : "opacity-80 ring-white/10 hover:opacity-100 hover:ring-white/30 [.light_&]:ring-[#d4c9ff]",
-                          )}
-                        >
-                          {/* eslint-disable-next-line @next/next/no-img-element -- CDN-cached preview */}
-                          <img src={r.id === WORLD_REGION ? tileImage(r.map.src) : (r.preview ?? tileImage(r.map.src))} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-                          <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-[#0b0a18]/90 via-[#0b0a18]/50 to-transparent px-2.5 pb-2 pt-6 text-left">
-                            <span className="min-w-0 truncate font-display text-sm font-bold uppercase text-white [text-shadow:0_1px_0_rgb(0_0_0/0.5)]">{names.map(r)}</span>
-                            {on && <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#c9c0ff] text-[#1d1552]"><Check className="h-3.5 w-3.5" aria-hidden /></span>}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
+                {maps.length > 1 && <MapTiles maps={maps} value={region.id} onChange={chooseRegion} label={t("hub.solo.map")} tilePrefix="geo-map" />}
                 {themed.length > 0 && (
                   <div className="space-y-2 pt-1">
                     <p className="text-xs font-semibold text-[#d9d2ff]/75 [.light_&]:text-[#6b5fb5]">{t("hub.solo.themed")}</p>
@@ -1424,12 +1394,8 @@ function GeoGameInner({
           </SetupModal>
         )}
 
-        {/* ---- Pokémon Hunt's setup (its tile, above, opens it) as a modal; a hunt itself plays over the page, in its own portal ---- */}
-        {huntOpen && (
-          <SetupModal open={huntOpen && !huntActive && !covered} onClose={() => setHuntOpen(false)} title={h("tile.title")} emblem={huntEmblem} testId="hunt">
-            <HuntGame inline maps={allRegions.filter((r) => HUNT_MAP_IDS.has(r.id))} onActive={setHuntActive} />
-          </SetupModal>
-        )}
+        {/* ---- Pokémon Hunt's setup (its tile, above, opens it) as a modal, which HuntGame draws; a hunt itself plays over the page, in its own portal ---- */}
+        {huntOpen && <HuntGame inline open={!huntActive && !covered} onClose={() => setHuntOpen(false)} maps={allRegions.filter((r) => HUNT_MAP_IDS.has(r.id))} onActive={setHuntActive} />}
 
         {/* ---- Multiplayer: the panels the landing's Duels, Ranked and Party cards open, as modals (their own cards are up top) ---- */}
         <section id="multiplayer" data-testid="geo-hub-multiplayer">

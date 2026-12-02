@@ -1,25 +1,84 @@
 "use client";
 
-import { CalendarDays, Crosshair, Globe2, Loader2, Play } from "lucide-react";
+import { CalendarDays, Crosshair, Loader2 } from "lucide-react";
 import { WORLD_REGION, type GeoRegionInfo } from "@/lib/geo-types";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { CARD } from "@/components/geo/HubTop";
+import { MapTiles } from "@/components/geo/MapTiles";
+import { PrimaryAction, Segmented, SetupSection } from "@/components/geo/SetupModal";
 import { useT } from "@/i18n/client";
 import { formatNumber } from "@/i18n/format";
 import huntNs from "@/messages/hunt";
 import { useGeoNames } from "@/lib/geo-i18n-client";
 import { HUNT_DIFFICULTIES, type HuntDifficulty } from "@/lib/hunt/types";
-import { HuntBoardList, type HuntBoardState } from "./HuntBoard";
+import { HuntBoardLine, type HuntBoardState } from "./HuntBoard";
 
-/** What the setup's Play starts: today's Daily, or a free hunt on the picked map and difficulty. */
+/** What the setup's action starts: today's Daily, or a free hunt on the picked map and difficulty. */
 export type HuntPlay = "daily" | "free";
 
+/** Each Hunt map's tile shows one Pokémon of its region (its national dex number), not the region's picture. */
+const HUNT_TILE_ART: Record<string, number> = {
+  world: 151,
+  kanto: 25,
+  johto: 249,
+  hoenn: 384,
+  sinnoh: 483,
+  unova: 646,
+  kalos: 700,
+  alola: 784,
+  galar: 888,
+  paldea: 1007,
+};
+
+/** The map a free hunt is played on: the picked one, or the world on Hard (which is always the world). */
+export function huntPicked(maps: GeoRegionInfo[], map: string, difficulty: HuntDifficulty): GeoRegionInfo {
+  const hard = difficulty === "hard";
+  return maps.find((m) => m.id === (hard ? WORLD_REGION : map)) ?? maps[0];
+}
+
 /**
- * Pokémon Hunt's setup, opened in place on PokéGuessr's landing by the Pokémon Hunt tile (as Classic's
- * tile opens the solo setup), and shown on /pokeguessr/hunt for old and shared links. The Daily Hunt
- * with today's board beside it; then a free hunt: the map (the world or a region), the difficulty, and
- * Play. Hard is always the world map.
+ * The setup's one action, a full-width button: in the modal it is the pinned footer (as Classic's Start is);
+ * on the page it sits at the foot of the card.
+ */
+export function HuntPlayAction({
+  mode,
+  daily,
+  picked,
+  busy,
+  onPlay,
+}: {
+  mode: HuntPlay;
+  /** Today's Daily Hunt: its number, and the score once it's been played here. */
+  daily: { n: number; score?: number } | null;
+  picked: GeoRegionInfo;
+  /** A hunt is starting: its button spins and the others wait. */
+  busy?: HuntPlay | null;
+  onPlay: (what: HuntPlay) => void;
+}) {
+  const t = useT(huntNs);
+  const names = useGeoNames();
+  if (mode === "daily") {
+    const played = daily?.score !== undefined;
+    return (
+      <PrimaryAction onClick={() => onPlay("daily")} disabled={!daily || !!busy} testId="hunt-play-daily">
+        {busy === "daily" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <CalendarDays className="h-5 w-5" aria-hidden />}
+        {played ? t("setup.daily.again") : t("setup.daily.play")}
+      </PrimaryAction>
+    );
+  }
+  return (
+    <PrimaryAction onClick={() => onPlay("free")} disabled={!!busy} testId="hunt-play">
+      {busy === "free" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Crosshair className="h-5 w-5" aria-hidden />}
+      {picked.id === WORLD_REGION ? t("setup.play") : t("setup.playOn", { map: names.map(picked) })}
+    </PrimaryAction>
+  );
+}
+
+/**
+ * Pokémon Hunt's setup: a segmented choice between today's Daily Hunt and a free hunt. The Daily shows its card
+ * with today's board in one line under it; a free hunt picks the map (the same tiles as Classic) and the
+ * difficulty (Classic's segmented control). The action is HuntPlayAction, in the modal's footer or, on the page
+ * (`flat` off), at the foot of the card. Classic's palette, so it sits in the same purple face.
  */
 export function HuntSetup({
   id = "hunt",
@@ -28,13 +87,14 @@ export function HuntSetup({
   onMap,
   difficulty,
   onDifficulty,
+  mode,
+  onMode,
   onPlay,
   busy,
   daily,
   best,
   board,
   error,
-  className,
   flat,
 }: {
   id?: string;
@@ -45,8 +105,9 @@ export function HuntSetup({
   onMap: (id: string) => void;
   difficulty: HuntDifficulty;
   onDifficulty: (d: HuntDifficulty) => void;
+  mode: HuntPlay;
+  onMode: (m: HuntPlay) => void;
   onPlay: (what: HuntPlay) => void;
-  /** A hunt is starting: its button spins and the others wait. */
   busy?: HuntPlay | null;
   /** Today's Daily Hunt: its number, and the score once it's been played here. */
   daily: { n: number; score?: number } | null;
@@ -54,110 +115,104 @@ export function HuntSetup({
   best?: number;
   board: HuntBoardState;
   error?: string | null;
-  className?: string;
-  /** Inside a modal: no card of its own (the modal's face is the card). */
+  /** Inside a modal: the modal's face is the card, and its footer holds the action (so neither is drawn here). */
   flat?: boolean;
 }) {
   const t = useT(huntNs);
-  const names = useGeoNames();
   const fmt = (n: number) => formatNumber(n, t.locale);
   const hard = difficulty === "hard";
-  const picked = maps.find((m) => m.id === (hard ? WORLD_REGION : map)) ?? maps[0];
-  const spin = (what: HuntPlay, icon: React.ReactNode) => (busy === what ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : icon);
+  const picked = huntPicked(maps, map, difficulty);
   const played = daily?.score !== undefined;
-  const radio = (on: boolean, tone: "screen" | "success" = "screen") =>
-    cn(
-      "flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-      on
-        ? tone === "success"
-          ? "border-success bg-success/15 text-foreground [.light_&]:text-[#1d1552]"
-          : "border-screen bg-screen/15 text-foreground [.light_&]:border-[#4a3bb0] [.light_&]:bg-[#4a3bb0]/10 [.light_&]:text-[#1d1552]"
-        : "bg-card text-muted-foreground enabled:hover:border-screen/50 enabled:hover:text-foreground [.light_&]:border-[#d4c9ff] [.light_&]:bg-white [.light_&]:text-[#4a3bb0]"
-    );
 
-  return (
-    <Card id={id} className={cn("scroll-mt-24", flat && "border-0 bg-transparent shadow-none ring-0", className)} data-testid="hunt-setup">
-      <CardContent className={cn("space-y-5", flat ? "p-0" : "p-5 sm:p-6")}>
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-          <div className="min-w-0">
-            <h3 className="flex items-center gap-2 font-display text-xl font-bold uppercase">
-              <Crosshair className="h-5 w-5 shrink-0 text-primary" aria-hidden />
-              {t("setup.heading")}
-            </h3>
-            <p className="mt-1 text-sm text-muted-foreground">{t("setup.tagline")}</p>
+  const body = (
+    <div className="space-y-7">
+      {error && (
+        <p role="alert" className="text-sm text-[#ffb3c6] [.light_&]:text-[#b0235a]" data-testid="hunt-setup-error">
+          {error}
+        </p>
+      )}
+
+      <Segmented<HuntPlay>
+        label={t("setup.heading")}
+        value={mode}
+        onChange={onMode}
+        testId="hunt-mode"
+        columns={2}
+        options={[
+          { value: "daily", label: <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4" aria-hidden />{t("setup.daily.title")}</span> },
+          { value: "free", label: <span className="flex items-center gap-1.5"><Crosshair className="h-4 w-4" aria-hidden />{t("setup.free")}</span> },
+        ]}
+      />
+
+      {mode === "daily" ? (
+        <section className="space-y-3" data-testid="hunt-daily">
+          <div className="rounded-xl bg-white/[0.06] p-4 ring-1 ring-inset ring-white/15 [.light_&]:bg-white [.light_&]:ring-[#d4c9ff]" data-testid="hunt-daily-card">
+            <p className="text-xs font-semibold text-[#ffd27a] [.light_&]:text-[#8a5a00]">{daily ? t("setup.daily.label", { n: daily.n }) : t("setup.daily.title")}</p>
+            <p className="mt-1 text-base leading-snug text-white [.light_&]:text-[#1d1552]">{played ? t("setup.daily.scored", { score: fmt(daily!.score!) }) : t("setup.daily.blurb")}</p>
           </div>
+          {board.status === "ready" && <HuntBoardLine rows={board.rows} />}
+        </section>
+      ) : (
+        <div className="space-y-7" data-testid="hunt-free">
+          <SetupSection label={t("setup.map")}>
+            <MapTiles
+              maps={maps}
+              value={picked.id}
+              onChange={onMap}
+              label={t("setup.map")}
+              tilePrefix="hunt-map"
+              testId="hunt-map-picker"
+              isDisabled={(m) => hard && m !== WORLD_REGION}
+              pokemonArt={HUNT_TILE_ART}
+            />
+            {hard && <p className="text-sm text-[#d9d2ff]/80 [.light_&]:text-[#5a4fa0]">{t("setup.hardWorld")}</p>}
+          </SetupSection>
+
+          <SetupSection label={t("setup.difficulty")}>
+            <Segmented<HuntDifficulty>
+              label={t("setup.difficulty")}
+              value={difficulty}
+              onChange={onDifficulty}
+              testId="hunt-difficulty"
+              columns={3}
+              options={HUNT_DIFFICULTIES.map((d) => ({ value: d, label: t(`setup.level.${d}`) }))}
+            />
+            <p className="text-sm text-[#d9d2ff]/80 [.light_&]:text-[#5a4fa0]" data-testid="hunt-difficulty-blurb">
+              {t(`setup.blurb.${difficulty}`)}
+            </p>
+            {best !== undefined && <p className="text-xs font-semibold text-[#ffd27a] [.light_&]:text-[#8a5a00]">{t("setup.best", { score: fmt(best) })}</p>}
+          </SetupSection>
         </div>
+      )}
 
-        {error && (
-          <p role="alert" className="text-sm text-destructive" data-testid="hunt-setup-error">
-            {error}
-          </p>
-        )}
+      <p className="text-sm leading-relaxed text-[#d9d2ff]/80 [.light_&]:text-[#5a4fa0]" data-testid="hunt-how">
+        {t("setup.how")}
+      </p>
+    </div>
+  );
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
-          {/* The Daily Hunt, and today's board when there is one. */}
-          <section className="flex min-w-0 flex-col gap-3 rounded-lg border border-warning/40 bg-warning/[0.06] p-4" data-testid="hunt-daily-card" aria-labelledby={`${id}-daily`}>
-            <div>
-              <p className="hud-label flex items-center gap-1.5 text-warning">
-                <CalendarDays className="h-3.5 w-3.5" aria-hidden />
-                {daily ? t("setup.daily.label", { n: daily.n }) : t("setup.daily.title")}
-              </p>
-              <h4 id={`${id}-daily`} className="mt-1 font-display text-lg font-bold uppercase">
-                {t("setup.daily.title")}
-              </h4>
-              <p className="mt-0.5 text-sm text-muted-foreground">{played ? t("setup.daily.scored", { score: fmt(daily!.score!) }) : t("setup.daily.blurb")}</p>
-            </div>
-            <Button variant={played ? "outline" : "default"} className="w-full" disabled={!daily || !!busy} onClick={() => onPlay("daily")} data-testid="hunt-play-daily">
-              {spin("daily", <CalendarDays className="h-4 w-4" aria-hidden />)}
-              {played ? t("setup.daily.again") : t("setup.daily.play")}
-            </Button>
-            {board.status === "ready" && <HuntBoardList rows={board.rows} className="border-t border-warning/25 pt-3" />}
-          </section>
+  if (flat) {
+    return (
+      <div id={id} data-testid="hunt-setup">
+        {body}
+      </div>
+    );
+  }
 
-          {/* A free hunt: the map, the difficulty, Play. */}
-          <section className="flex min-w-0 flex-col gap-4 rounded-lg border p-4" aria-labelledby={`${id}-free`} data-testid="hunt-free">
-            <h4 id={`${id}-free`} className="sr-only">
-              {t("setup.free")}
-            </h4>
-            <div className="space-y-1.5">
-              <p className="hud-label">{t("setup.map")}</p>
-              <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t("setup.map")} data-testid="hunt-map-picker">
-                {maps.map((m) => (
-                  <button key={m.id} type="button" role="radio" aria-checked={m.id === picked.id} disabled={hard && m.id !== WORLD_REGION} onClick={() => onMap(m.id)} className={radio(m.id === picked.id)} data-map={m.id}>
-                    {m.id === WORLD_REGION && <Globe2 className="h-3.5 w-3.5" aria-hidden />}
-                    {names.map(m)}
-                  </button>
-                ))}
-              </div>
-              {hard && <p className="text-xs text-muted-foreground">{t("setup.hardWorld")}</p>}
-            </div>
-
-            <div className="space-y-1.5">
-              <p className="hud-label">{t("setup.difficulty")}</p>
-              <div className="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label={t("setup.difficulty")} data-testid="hunt-difficulty">
-                {HUNT_DIFFICULTIES.map((d) => (
-                  <button key={d} type="button" role="radio" aria-checked={d === difficulty} onClick={() => onDifficulty(d)} className={cn(radio(d === difficulty, "success"), "justify-center py-2 text-[13px]")} data-difficulty={d}>
-                    {t(`setup.level.${d}`)}
-                  </button>
-                ))}
-              </div>
-              <p className="text-sm text-muted-foreground" data-testid="hunt-difficulty-blurb">
-                {t(`setup.blurb.${difficulty}`)}
-              </p>
-            </div>
-
-            <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-              {best !== undefined ? <p className="font-display text-sm font-semibold text-muted-foreground">{t("setup.best", { score: fmt(best) })}</p> : <span />}
-              <Button variant="success" size="lg" className="max-sm:w-full" disabled={!!busy} onClick={() => onPlay("free")} data-testid="hunt-play">
-                {spin("free", <Play className="h-4 w-4 fill-current" aria-hidden />)}
-                {picked.id === WORLD_REGION ? t("setup.play") : t("setup.playOn", { map: names.map(picked) })}
-              </Button>
-            </div>
-          </section>
-        </div>
-
-        <p className="text-xs text-muted-foreground">{t("setup.how")}</p>
-      </CardContent>
-    </Card>
+  // On the page (/pokeguessr/hunt): the same setup in a card of Classic's face, the action at its foot.
+  return (
+    <section id={id} className={cn(CARD, "scroll-mt-24 p-5 sm:p-6")} data-testid="hunt-setup">
+      <div className="mb-6 space-y-1">
+        <h3 className="flex items-center gap-2 font-display text-xl font-bold uppercase italic text-white [.light_&]:text-[#1d1552]">
+          <Crosshair className="h-5 w-5 shrink-0 text-[#ff6fa8]" aria-hidden />
+          {t("setup.heading")}
+        </h3>
+        <p className="text-sm text-[#d9d2ff]/85 [.light_&]:text-[#5a4fa0]">{t("setup.tagline")}</p>
+      </div>
+      {body}
+      <div className="mt-7">
+        <HuntPlayAction mode={mode} daily={daily} picked={picked} busy={busy} onPlay={onPlay} />
+      </div>
+    </section>
   );
 }

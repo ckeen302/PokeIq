@@ -37,6 +37,21 @@ export function useHuntBoard(date: string | null): HuntBoardState & { reload: ()
   return { ...state, reload };
 }
 
+/** The Daily Hunt setup's board, in one line: today's top three, or the empty note. Draws nothing until the board is ready. */
+export function HuntBoardLine({ rows, className }: { rows: HuntBoardRow[]; className?: string }) {
+  const t = useT(huntNs);
+  const fmt = (n: number) => formatNumber(n, t.locale);
+  return (
+    <p className={cn("flex min-w-0 items-center gap-1.5 text-sm", className)} data-testid="hunt-board-line">
+      <Trophy className="h-4 w-4 shrink-0 text-[#ffd27a] [.light_&]:text-[#8a5a00]" aria-hidden />
+      <span className="shrink-0 font-semibold text-[#ffd27a] [.light_&]:text-[#8a5a00]">{t("board.title")}</span>
+      <span className="min-w-0 truncate text-[#d9d2ff]/85 [.light_&]:text-[#5a4fa0]">
+        {rows.length ? rows.slice(0, 3).map((r) => t("board.row", { rank: r.rank, name: r.name, score: fmt(r.score) })).join("  ·  ") : t("board.empty")}
+      </span>
+    </p>
+  );
+}
+
 /** The board's rows: rank, name, score. `tone`: the setup's card (the site's theme) or the end screen (navy). */
 export function HuntBoardList({ rows, tone = "page", limit = 5, className }: { rows: HuntBoardRow[]; tone?: "page" | "game"; limit?: number; className?: string }) {
   const t = useT(huntNs);

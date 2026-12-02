@@ -11,7 +11,7 @@
       "label": "Daily Hunt #{n} · World",
       "title": "Daily Hunt",
       "blurb": "Today's Pokémon on the world map, the same for everyone.",
-      "play": "Play today's",
+      "play": "Play today's hunt",
       "scored": "You scored {score} today.",
       "again": "Play again (practice)"
     },

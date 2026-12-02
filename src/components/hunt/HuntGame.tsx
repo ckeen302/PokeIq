@@ -25,7 +25,9 @@ import {
   type HuntRoundPublic,
   type HuntStartResponse,
 } from "@/lib/hunt/types";
-import { HuntSetup, type HuntPlay } from "./HuntSetup";
+import { HuntPlayAction, HuntSetup, huntPicked, type HuntPlay } from "./HuntSetup";
+import { SetupModal } from "@/components/geo/SetupModal";
+import huntEmblem from "@/assets/guessr/emblems/hunt.webp";
 import { HuntRound } from "./HuntRound";
 import { HuntReveal, type HuntRevealPin, type HuntRevealSpot } from "./HuntReveal";
 import { HuntResults, type HuntResultRound } from "./HuntResults";
@@ -111,11 +113,15 @@ function revealView(reveal: HuntRevealData, region: (name: string) => string): {
   return { spots, pin: p && p.spot !== null ? { pin: p.pin, spot: p.spot, squares: p.squares, score: p.score } : null };
 }
 
-export function HuntGame({ maps, inline = false, onActive }: {
+export function HuntGame({ maps, inline = false, open = true, onClose, onActive }: {
   /** The world map and the nine region maps. */
   maps: GeoRegionInfo[];
-  /** On PokéGuessr's landing: the setup is a section of the page, opened by the Pokémon Hunt tile. */
+  /** On PokéGuessr's landing: the setup is a modal (opened by the Pokémon Hunt tile), and the hunt plays over the page. */
   inline?: boolean;
+  /** Inline: whether the setup modal is shown (it steps aside while a hunt is on). */
+  open?: boolean;
+  /** Inline: the modal's close button, Escape and backdrop. */
+  onClose?: () => void;
   /** A hunt has started (true) or ended (false): the page under it can step aside. */
   onActive?: (on: boolean) => void;
 }) {
@@ -143,6 +149,8 @@ export function HuntGame({ maps, inline = false, onActive }: {
   const [confirmExit, setConfirmExit] = useState(false);
   const [map, setMap] = useState<string>(WORLD_REGION);
   const [difficulty, setDifficulty] = useState<HuntDifficulty>("normal");
+  /** The setup's choice: today's Daily Hunt, or a free hunt. */
+  const [mode, setMode] = useState<HuntPlay>("daily");
   const [today, setToday] = useState<string | null>(null);
   const [daily, setDaily] = useState<DailyRecord | null>(null);
   const [best, setBest] = useState<Record<string, number>>({});
@@ -331,21 +339,38 @@ export function HuntGame({ maps, inline = false, onActive }: {
   };
 
   // ---- render ---------------------------------------------------------------------------
-  const setup = (
-    <HuntSetup
-      flat={inline}
-      maps={setupMaps}
-      map={map}
-      onMap={chooseMap}
-      difficulty={difficulty}
-      onDifficulty={chooseDifficulty}
-      onPlay={(what) => void start(what)}
-      busy={busy}
-      daily={today ? { n: dailyNumberOf(today), ...(daily ? { score: daily.score } : {}) } : null}
-      best={best[bestKey("classic", difficulty === "hard" ? WORLD_REGION : map, difficulty)]}
-      board={board}
-      error={phase === "setup" ? error : null}
-    />
+  const picked = huntPicked(setupMaps, map, difficulty);
+  const dailyInfo = today ? { n: dailyNumberOf(today), ...(daily ? { score: daily.score } : {}) } : null;
+  const setupProps = {
+    maps: setupMaps,
+    map,
+    onMap: chooseMap,
+    difficulty,
+    onDifficulty: chooseDifficulty,
+    mode,
+    onMode: setMode,
+    onPlay: (what: HuntPlay) => void start(what),
+    busy,
+    daily: dailyInfo,
+    best: best[bestKey("classic", difficulty === "hard" ? WORLD_REGION : map, difficulty)],
+    board,
+    error: phase === "setup" ? error : null,
+  };
+  const setup = inline ? (
+    <SetupModal
+      open={open}
+      onClose={() => onClose?.()}
+      title={t("tile.title")}
+      blurb={t("setup.tagline")}
+      emblem={huntEmblem}
+      testId="hunt"
+      wide
+      footer={<HuntPlayAction mode={mode} daily={dailyInfo} picked={picked} busy={busy} onPlay={(what) => void start(what)} />}
+    >
+      <HuntSetup flat {...setupProps} />
+    </SetupModal>
+  ) : (
+    <HuntSetup {...setupProps} />
   );
 
   let screen: React.ReactNode = null;
