@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "@/components/ui/Link";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Check, Clock, Flame, Globe2, Loader2, Search, Shapes, MapPin as MapPinIcon, Swords, Users, X, Map as MapIcon } from "lucide-react";
+import { Check, Clock, Flame, Loader2, Shapes, MapPin as MapPinIcon, Swords, X, Map as MapIcon } from "lucide-react";
 import { GEO_FILTER_MIN_PLACES, GEO_MAX_ROUND_SCORE, GEO_ROUNDS, WORLD_REGION, isGeoRounds, type GeoRounds, geoBoardKey, geoDailyRegion, geoMapRank, type GeoChallenge, type GeoGuessResponse, type GeoKind, type GeoRegionInfo, type GeoRoundPublic, type GeoStartResponse } from "@/lib/geo-types";
 import { dailyNumber } from "@/lib/daily";
 import { useToday } from "@/lib/use-today";
@@ -25,7 +25,11 @@ import { GeoHowToLoader, HowToHelpButton } from "./GeoHowToButton";
 import { HubSection } from "./HubParts";
 import { GeoYou } from "./GeoYou";
 import { HubTop } from "./HubTop";
-import { SetupModal } from "./SetupModal";
+import { PrimaryAction, Segmented, SetupModal, SetupSection } from "./SetupModal";
+import classicEmblem from "@/assets/guessr/emblems/classic.webp";
+import huntEmblem from "@/assets/guessr/emblems/hunt.webp";
+import duelsEmblem from "@/assets/guessr/emblems/duels.webp";
+import partyEmblem from "@/assets/guessr/emblems/party.webp";
 import { geoPlayStreak, geoPlayedOn } from "@/lib/progress";
 import { GEO_REGION_STREAK_KEY } from "@/lib/geo-streak-types";
 import { AchievementToasts, useGeoProgress, type MyGeoProgress } from "./GeoAchievements";
@@ -45,6 +49,7 @@ const HUNT_MAP_IDS = new Set<string>([WORLD_REGION, ...HUNT_MAP_REGIONS]);
  */
 // The duel and ranked card sits below the fold: rendered on the server as before, its code loads alongside.
 const PartyCard = dynamic(() => import("./PartyCard").then((m) => m.PartyCard), { loading: () => null });
+const PartyRoomLobby = dynamic(() => import("./PartyRoomLobby").then((m) => m.PartyRoomLobby), { loading: () => null });
 const DuelCard = dynamic(() => import("./DuelCard").then((m) => m.DuelCard), { loading: () => null });
 const loadResults = () => import("./GeoResults");
 const loadSummary = () => import("./GeoSummary");
@@ -468,6 +473,12 @@ function GeoGameInner({
   const [duelQueue, setDuelQueue] = useState<DuelQueue>("casual");
   /** The solo game's setup (maps, games, rounds, difficulty): folded away under "Set up a game" until asked for. */
   const [soloOpen, setSoloOpen] = useState(false);
+  /** The solo setup's format: a five-round game, or a streak. */
+  const [format, setFormat] = useState<"game" | "streak">("game");
+  /** The party room whose lobby the Party modal shows (created or joined in it); null: the setup. */
+  const [partyRoom, setPartyRoom] = useState<string | null>(null);
+  /** A team duel's room (a party room), whose lobby the Duels modal shows once it is created. */
+  const [teamRoom, setTeamRoom] = useState<string | null>(null);
   const chosenMode = difficulty === "normal" ? undefined : difficulty;
 
   const region = byId(regionId) ?? regions[0];
@@ -1298,104 +1309,116 @@ function GeoGameInner({
 
         {/* ---- The solo game's setup (Classic, above, opens it), as a modal in the hub's own face ---- */}
         {soloOpen && !covered && (
-          <SetupModal open={soloOpen} onClose={() => setSoloOpen(false)} title={t("hub.solo.title")} icon={<MapPinIcon className="h-5 w-5" aria-hidden />} testId="geo-solo">
-            <div className="space-y-4">
-              <div className="flex justify-end">
-                <Link href="/atlas" className="tap flex items-center gap-1.5 rounded-md border border-white/15 px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider text-white/80 transition-colors hover:border-white/40 hover:text-white [.light_&]:border-[#d4c9ff] [.light_&]:text-[#4a3bb0] [.light_&]:hover:border-[#4a3bb0]">
-                  <MapIcon className="h-4 w-4" aria-hidden />{` ${t("hub.atlas")}`}
-                </Link>
+          <SetupModal
+            open={soloOpen}
+            onClose={() => setSoloOpen(false)}
+            title={t("hub.solo.title")}
+            blurb={t("hub.solo.blurb")}
+            emblem={classicEmblem}
+            testId="geo-solo"
+            wide
+            footer={
+              <PrimaryAction onClick={() => void start({ kind: format })} disabled={loading || !filterOk} testId="geo-solo-start" {...warmProps({ kind: format })}>
+                {loading ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <MapPinIcon className="h-5 w-5" aria-hidden />}
+                {format === "game" ? t("hub.mode.game", { n: playRounds }) : t("hub.mode.streak")}
+              </PrimaryAction>
+            }
+          >
+            <div className="space-y-7">
+              {/* Map: the region picture tiles; the themed maps and the atlas sit under them. */}
+              <SetupSection
+                label={t("hub.solo.map")}
+                hint={
+                  <Link href="/atlas" className="tap inline-flex items-center gap-1.5 font-semibold text-[#c9c0ff] underline-offset-4 hover:underline [.light_&]:text-[#4a3bb0]">
+                    <MapIcon className="h-3.5 w-3.5" aria-hidden />
+                    {t("hub.atlas")}
+                  </Link>
+                }
+              >
+                {maps.length > 1 && (
+                  <div role="radiogroup" aria-label={t("hub.solo.map")} className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                    {maps.map((r) => {
+                      const on = r.id === region.id;
+                      return (
+                        <button
+                          key={r.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={on}
+                          onClick={() => chooseRegion(r.id)}
+                          data-testid={`geo-map-${r.id}`}
+                          className={cn(
+                            "group relative aspect-[16/10] overflow-hidden rounded-xl bg-[#165c97] ring-2 transition-[box-shadow,transform,opacity] focus-visible:outline-none focus-visible:ring-[#c9c0ff] [.light_&]:focus-visible:ring-[#4a3bb0]",
+                            on ? "ring-[#c9c0ff] shadow-[0_0_0_3px_rgb(201_192_255/0.25)] [.light_&]:ring-[#4a3bb0] [.light_&]:shadow-[0_0_0_3px_rgb(74_59_176/0.2)]" : "opacity-80 ring-white/10 hover:opacity-100 hover:ring-white/30 [.light_&]:ring-[#d4c9ff]",
+                          )}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element -- CDN-cached preview */}
+                          <img src={r.id === WORLD_REGION ? tileImage(r.map.src) : (r.preview ?? tileImage(r.map.src))} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                          <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-[#0b0a18]/90 via-[#0b0a18]/50 to-transparent px-2.5 pb-2 pt-6 text-left">
+                            <span className="min-w-0 truncate font-display text-sm font-bold uppercase text-white [text-shadow:0_1px_0_rgb(0_0_0/0.5)]">{names.map(r)}</span>
+                            {on && <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#c9c0ff] text-[#1d1552]"><Check className="h-3.5 w-3.5" aria-hidden /></span>}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+                {themed.length > 0 && (
+                  <div className="space-y-2 pt-1">
+                    <p className="text-xs font-semibold text-[#d9d2ff]/75 [.light_&]:text-[#6b5fb5]">{t("hub.solo.themed")}</p>
+                    <Segmented<string>
+                      label={t("hub.solo.themedMap")}
+                      value={region.id}
+                      onChange={chooseRegion}
+                      testId="geo-themed"
+                      options={themed.map((r) => ({ value: r.id, label: <span className="flex items-center gap-1.5"><Shapes className="h-3.5 w-3.5" aria-hidden />{names.map(r)}</span> }))}
+                    />
+                    {theme && (
+                      <p className="text-sm text-[#d9d2ff]/80 [.light_&]:text-[#5a4fa0]" data-testid="geo-theme-blurb">
+                        {t.locale === "en" ? theme.blurb : gn(`themes.${theme.id}.blurb`)} {t("hub.solo.themeMore")}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </SetupSection>
+
+              {/* Format: a five-round game, or a streak that goes until a guess is missed. */}
+              <div className="space-y-2.5">
+                <Segmented<"game" | "streak">
+                  label={t("hub.solo.blurb")}
+                  value={format}
+                  onChange={setFormat}
+                  testId="geo-format"
+                  columns={2}
+                  options={[
+                    { value: "game", label: <span className="flex items-center gap-1.5"><MapPinIcon className="h-4 w-4" aria-hidden />{t("hub.mode.game", { n: playRounds })}</span> },
+                    { value: "streak", label: <span className="flex items-center gap-1.5"><Flame className="h-4 w-4" aria-hidden />{t("hub.mode.streak")}</span> },
+                  ]}
+                />
+                <p className="text-sm text-[#d9d2ff]/80 [.light_&]:text-[#5a4fa0]">{format === "game" ? (isWorld ? t("hub.mode.gameWorld", { n: playRounds, max: fmt(maxTotal(playRounds)) }) : t("hub.mode.gameBlurb", { n: playRounds, max: fmt(maxTotal(playRounds)) })) : isWorld ? t("hub.mode.streakWorld") : t("hub.mode.streakBlurb")}</p>
+                {(bestGame || bestStreak) && (
+                  <p className="text-xs font-semibold text-[#ffd27a] [.light_&]:text-[#8a5a00]">{format === "game" && bestGame ? t("hub.best", { score: fmt(bestGame) }) : format === "streak" && bestStreak ? t("hub.bestRow", { n: bestStreak }) : null}</p>
+                )}
               </div>
 
-              {maps.length > 1 && (
-                <div className="flex flex-wrap gap-1.5 max-md:-mx-5 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-5 max-md:pb-1 max-md:[scrollbar-width:none] max-md:[&>*]:shrink-0" role="radiogroup" aria-label={t("hub.solo.map")}>
-                  {maps.map((r) => (
-                    <button
-                      key={r.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={r.id === region.id}
-                      onClick={() => chooseRegion(r.id)}
-                      className={cn(
-                        "flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors",
-                        r.id === region.id ? "border-screen bg-screen/15 text-foreground" : "bg-card text-muted-foreground hover:border-screen/50 hover:text-foreground"
-                      )}
-                    >
-                      {r.id === WORLD_REGION && <Globe2 className="h-3.5 w-3.5" aria-hidden />}
-                      {names.map(r)}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {themed.length > 0 && (
-                <div className="space-y-1.5">
-                  <p className="hud-label">{t("hub.solo.themed")}</p>
-                  <div className="flex flex-wrap gap-1.5 max-md:-mx-5 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-5 max-md:pb-1 max-md:[scrollbar-width:none] max-md:[&>*]:shrink-0" role="radiogroup" aria-label={t("hub.solo.themedMap")}>
-                    {themed.map((r) => (
-                      <button
-                        key={r.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={r.id === region.id}
-                        onClick={() => chooseRegion(r.id)}
-                        className={cn(
-                          "flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors",
-                          r.id === region.id ? "border-screen bg-screen/15 text-foreground" : "bg-card text-muted-foreground hover:border-screen/50 hover:text-foreground"
-                        )}
-                      >
-                        <Shapes className="h-3.5 w-3.5" aria-hidden />
-                        {names.map(r)}
-                      </button>
-                    ))}
-                  </div>
-                  {theme && (
-                    <p className="text-sm text-muted-foreground" data-testid="geo-theme-blurb">
-                      {t.locale === "en" ? theme.blurb : gn(`themes.${theme.id}.blurb`)} {t("hub.solo.themeMore")}
-                    </p>
-                  )}
-                </div>
-              )}
-
-              <GameFilter region={region} filter={filter} onChange={chooseFilter} />
-
-              <GeoSettingsButton value={settings} onChange={chooseSettings} />
-
-              {(filter.families.length > 0 || filter.era) && (
-                <p className="text-sm text-muted-foreground">
-                  {filter.families.length ? t("hub.solo.picked") : t("hub.solo.eraBoards", { era: names.era(filter.era!) })}
-                </p>
-              )}
-
-              <div className="grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-x-8 lg:grid-cols-[auto_auto_1fr]">
+              {/* Rules: how long, how many, how hard. */}
+              <div className="grid gap-x-6 gap-y-7 sm:grid-cols-2">
                 <RoundsPicker value={playRounds} onChange={setRounds} max={places} label={t("hub.solo.rounds")} />
                 <TimerPicker value={settings.timer} onChange={(timer) => chooseSettings({ ...settings, timer })} />
-                <div className="sm:col-span-2 lg:col-span-1">
+                <div className="sm:col-span-2">
                   <DifficultyPicker value={difficulty} onChange={setDifficulty} />
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <ModeCard
-                  preview={region.preview ?? tileImage(region.map.src)}
-                  icon={<MapPinIcon className="h-5 w-5" aria-hidden />}
-                  title={t("hub.mode.game", { n: playRounds })}
-                  blurb={isWorld ? t("hub.mode.gameWorld", { n: playRounds, max: fmt(maxTotal(playRounds)) }) : t("hub.mode.gameBlurb", { n: playRounds, max: fmt(maxTotal(playRounds)) })}
-                  stat={bestGame ? t("hub.best", { score: fmt(bestGame) }) : null}
-                  disabled={loading || !filterOk}
-                  onClick={() => void start({ kind: "game" })}
-                  warm={warmProps({ kind: "game" })}
-                />
-                <ModeCard
-                  preview={tileImage(region.map.src)}
-                  whole
-                  icon={<Flame className="h-5 w-5" aria-hidden />}
-                  title={t("hub.mode.streak")}
-                  blurb={isWorld ? t("hub.mode.streakWorld") : t("hub.mode.streakBlurb")}
-                  stat={bestStreak ? t("hub.bestRow", { n: bestStreak }) : null}
-                  disabled={loading || !filterOk}
-                  onClick={() => void start({ kind: "streak" })}
-                  warm={warmProps({ kind: "streak" })}
-                />
+              {/* Games and options: which games the map draws from, and the zoom and music settings. */}
+              <div className="space-y-3">
+                <GameFilter region={region} filter={filter} onChange={chooseFilter} />
+                {(filter.families.length > 0 || filter.era) && (
+                  <p className="text-sm text-[#d9d2ff]/80 [.light_&]:text-[#5a4fa0]">{filter.families.length ? t("hub.solo.picked") : t("hub.solo.eraBoards", { era: names.era(filter.era!) })}</p>
+                )}
+                <div>
+                  <GeoSettingsButton value={settings} onChange={chooseSettings} />
+                </div>
               </div>
             </div>
           </SetupModal>
@@ -1403,7 +1426,7 @@ function GeoGameInner({
 
         {/* ---- Pokémon Hunt's setup (its tile, above, opens it) as a modal; a hunt itself plays over the page, in its own portal ---- */}
         {huntOpen && (
-          <SetupModal open={huntOpen && !huntActive && !covered} onClose={() => setHuntOpen(false)} title={h("tile.title")} icon={<Search className="h-5 w-5" aria-hidden />} testId="hunt">
+          <SetupModal open={huntOpen && !huntActive && !covered} onClose={() => setHuntOpen(false)} title={h("tile.title")} emblem={huntEmblem} testId="hunt">
             <HuntGame inline maps={allRegions.filter((r) => HUNT_MAP_IDS.has(r.id))} onActive={setHuntActive} />
           </SetupModal>
         )}
@@ -1411,22 +1434,53 @@ function GeoGameInner({
         {/* ---- Multiplayer: the panels the landing's Duels, Ranked and Party cards open, as modals (their own cards are up top) ---- */}
         <section id="multiplayer" data-testid="geo-hub-multiplayer">
           {duelsOpen && (
-            <SetupModal open={duelsOpen && !covered} onClose={() => setDuelsOpen(false)} title={duelQueue === "ranked" ? t("hub.multi.ranked") : t("hub.multi.duels")} icon={<Swords className="h-5 w-5" aria-hidden />} testId="duels">
-              {/* Duels play an era when the map has enough of it (hand-picked games are practice), else every game. Its code loads as it nears the screen. */}
-              <WhenNear minHeight={420} eager>
-                <DuelCard
-                  region={shownRegion}
-                  places={places}
-                  era={filter.era && filterPlaces(region, { era: filter.era, families: [] }) >= GEO_FILTER_MIN_PLACES ? filter.era : undefined}
-                  queue={duelQueue}
-                  onQueue={setDuelQueue}
-                />
-              </WhenNear>
+            <SetupModal
+              open={duelsOpen && !covered}
+              onClose={() => {
+                setDuelsOpen(false);
+                setTeamRoom(null);
+              }} title={duelQueue === "ranked" ? t("hub.multi.ranked") : t("hub.multi.duels")}
+              blurb={duelQueue === "ranked" ? t("hub.multi.rankedBlurb") : t("hub.multi.duelsBlurb")}
+              emblem={duelsEmblem}
+              testId="duels"
+              wide
+            >
+              {teamRoom ? (
+                <PartyRoomLobby code={teamRoom} regions={regions} onLeave={() => setTeamRoom(null)} />
+              ) : (
+                /* Duels play an era when the map has enough of it (hand-picked games are practice), else every game. Its code loads as it nears the screen. */
+                <WhenNear minHeight={420} eager>
+                  <DuelCard
+                    region={shownRegion}
+                    places={places}
+                    era={filter.era && filterPlaces(region, { era: filter.era, families: [] }) >= GEO_FILTER_MIN_PLACES ? filter.era : undefined}
+                    queue={duelQueue}
+                    onQueue={setDuelQueue}
+                    flat
+                    onTeamRoom={setTeamRoom}
+                  />
+                </WhenNear>
+              )}
             </SetupModal>
           )}
           {partyOpen && (
-            <SetupModal open={partyOpen && !covered} onClose={() => setPartyOpen(false)} title={t("hub.multi.party")} icon={<Users className="h-5 w-5" aria-hidden />} testId="party">
-              <PartyCard region={shownRegion} />
+            <SetupModal
+              open={partyOpen && !covered}
+              onClose={() => {
+                setPartyOpen(false);
+                setPartyRoom(null);
+              }}
+              title={t("hub.multi.party")}
+              blurb={partyRoom ? undefined : t("hub.multi.partyBlurb")}
+              emblem={partyEmblem}
+              testId="party"
+              wide={!!partyRoom}
+            >
+              {partyRoom ? (
+                <PartyRoomLobby code={partyRoom} regions={regions} onLeave={() => setPartyRoom(null)} />
+              ) : (
+                <PartyCard region={shownRegion} onRoom={setPartyRoom} />
+              )}
             </SetupModal>
           )}
         </section>
@@ -1772,66 +1826,6 @@ function WhenNear({ children, minHeight, eager = false }: { children: React.Reac
     <div ref={ref} style={show ? undefined : { minHeight }}>
       {show ? children : null}
     </div>
-  );
-}
-
-function ModeCard({
-  preview,
-  whole,
-  icon,
-  title,
-  blurb,
-  stat,
-  disabled,
-  onClick,
-  warm,
-}: {
-  preview: string;
-  /** The picture is a map: show all of it instead of cropping it to the frame. */
-  whole?: boolean;
-  icon: React.ReactNode;
-  title: string;
-  blurb: string;
-  stat: string | null;
-  disabled: boolean;
-  onClick: () => void;
-  /** Hover / focus handlers that get the game ready ahead of the click. */
-  warm?: { onPointerEnter: () => void; onFocus: () => void };
-}) {
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onClick}
-      {...warm}
-      className="menu-item group flex flex-col gap-3 overflow-hidden rounded-lg border bg-card p-4 text-left transition-colors hover:border-screen/60 max-md:flex-row max-md:items-center max-md:p-3"
-    >
-      {whole ? (
-        // A map: all of it, whatever its shape; the frame around it is the maps' own sea colour.
-        <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#165c97] opacity-85 transition-opacity group-hover:opacity-100 max-md:w-28 max-md:shrink-0" data-testid="mode-card-map">
-          {/* eslint-disable-next-line @next/next/no-img-element -- CDN-cached preview */}
-          <img src={preview} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain" />
-        </span>
-      ) : (
-        // eslint-disable-next-line @next/next/no-img-element -- CDN-cached preview
-        <img
-          src={preview}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="aspect-[16/10] w-full rounded-sm bg-shade/30 object-cover opacity-85 transition-opacity group-hover:opacity-100 max-md:w-28 max-md:shrink-0"
-        />
-      )}
-      {/* A phone lists the modes as rows (picture, then the words), so both fit on screen. */}
-      <span className="flex min-w-0 flex-col gap-1 md:contents">
-        <span className="flex items-center gap-2 text-screen">
-          {icon}
-          <span className="font-display text-2xl font-bold uppercase text-foreground max-md:text-lg max-md:leading-tight">{title}</span>
-        </span>
-        <span className="text-sm text-muted-foreground max-md:line-clamp-2 max-md:text-xs">{blurb}</span>
-        {stat && <span className="hud-label text-warning">{stat}</span>}
-      </span>
-    </button>
   );
 }
 

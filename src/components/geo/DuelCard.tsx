@@ -37,6 +37,8 @@ export function DuelCard({
   queue: shownQueue,
   onQueue,
   heading,
+  flat,
+  onTeamRoom,
 }: {
   region: GeoRegionInfo;
   era?: GeoEra;
@@ -45,6 +47,10 @@ export function DuelCard({
   queue?: Queue;
   onQueue?: (q: Queue) => void;
   heading?: string;
+  /** Inside a modal: no card of its own, and no title (the modal has one). */
+  flat?: boolean;
+  /** A team duel is a party room: its code goes here, and the modal shows the room's lobby. */
+  onTeamRoom?: (code: string) => void;
 }) {
   const t = useT(cards);
   const [ownQueue, setOwnQueue] = useState<Queue>("casual");
@@ -97,14 +103,16 @@ export function DuelCard({
   );
   return (
     <div id="ranked" className="scroll-mt-24 space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="font-display text-xl font-bold uppercase">{heading ?? t("duel.heading")}</h3>
+      <div className={cn("flex flex-wrap items-center gap-3", flat ? "justify-start" : "justify-between")}>
+        {!flat && <h3 className="font-display text-xl font-bold uppercase">{heading ?? t("duel.heading")}</h3>}
         {toggle}
       </div>
       {queue === "ranked" ? (
         <GeoRankedCard />
       ) : (
         <NewDuelCard
+          flat={flat}
+          onCreated={team ? onTeamRoom : undefined}
           endpoint={team ? "/api/geo/party" : "/api/geo/duel"}
           body={team ? { region: region.id, mode: "team" } : { region: region.id, ...(era ? { era } : {}), mode, ...(race ? { rounds: raceRounds } : {}), ...(turbo ? { turbo: true } : {}) }}
           // Quick matching pairs HP battles only.

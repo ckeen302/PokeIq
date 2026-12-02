@@ -7,6 +7,7 @@ import { GEO_ROUND_OPTIONS, type GeoRounds } from "@/lib/geo-types";
 import { GEO_TIMERS, timerLabel, type GeoPlaySettings, type GeoTimer } from "@/lib/geo-settings";
 import { GEO_DIFFICULTIES, type GeoDifficulty } from "@/lib/geo-difficulty";
 import { cn } from "@/lib/utils";
+import { Segmented, SetupSection } from "./SetupModal";
 import { useT } from "@/i18n/client";
 import geoSolo from "@/messages/geo-solo";
 import geoNamesNs from "@/messages/geo-names";
@@ -120,7 +121,7 @@ function SettingToggle({ label, description, checked, onChange, testId }: { labe
   );
 }
 
-/** Game length: a small segmented control (3 / 5 / 10 rounds), in the style of the round-timer row. */
+/** Game length: 3 / 5 / 10 rounds, a segmented control. */
 export function RoundsPicker({
   value,
   onChange,
@@ -138,95 +139,61 @@ export function RoundsPicker({
   const t = useT(geoSolo);
   const label = given ?? t("settings.rounds");
   return (
-    <div className="space-y-1.5">
-      <p className="hud-label">{label}</p>
-      <div className="flex gap-1.5" role="radiogroup" aria-label={label}>
-        {GEO_ROUND_OPTIONS.map((n) => (
-          <button
-            key={n}
-            type="button"
-            role="radio"
-            aria-checked={value === n}
-            disabled={n > max}
-            onClick={() => onChange(n)}
-            data-testid={`${testId}-${n}`}
-            className={cn(
-              "min-w-12 rounded-md border px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-40",
-              value === n ? "border-screen bg-screen/15 text-foreground" : "bg-card text-muted-foreground hover:border-screen/50 hover:text-foreground"
-            )}
-          >
-            {n}
-          </button>
-        ))}
-      </div>
-    </div>
+    <SetupSection label={label}>
+      <Segmented<GeoRounds>
+        label={label}
+        value={value}
+        onChange={onChange}
+        testId={testId}
+        columns={3}
+        options={GEO_ROUND_OPTIONS.map((n) => ({ value: n, label: String(n), disabled: n > max }))}
+      />
+    </SetupSection>
   );
 }
 
 /**
- * The round timer for a practice game: Off, 1:00, 1:30 (GeoGuessr's, the
- * default) or 3:00. The Daily and the Weekly always play 1:30.
+ * The round timer for a practice game: Off, 1:00, 1:30 (GeoGuessr's, the default) or 3:00. The Daily and the
+ * Weekly always play 1:30.
  */
 export function TimerPicker({ value, onChange }: { value: GeoTimer; onChange: (next: GeoTimer) => void }) {
   const t = useT(geoSolo);
   return (
-    <div className="space-y-1.5">
-      <p className="hud-label">{t("settings.timer")}</p>
-      <div className="flex gap-1.5" role="radiogroup" aria-label={t("settings.timer")}>
-        {GEO_TIMERS.map((s) => (
-          <button
-            key={s}
-            type="button"
-            role="radio"
-            aria-checked={value === s}
-            onClick={() => onChange(s)}
-            data-testid={`geo-timer-${s}`}
-            className={cn(
-              "min-w-12 rounded-md border px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider tabular-nums transition-colors",
-              value === s ? "border-screen bg-screen/15 text-foreground" : "bg-card text-muted-foreground hover:border-screen/50 hover:text-foreground"
-            )}
-          >
-            {s ? timerLabel(s) : t("settings.off")}
-          </button>
-        ))}
-      </div>
-      <p className="max-w-xs text-xs text-muted-foreground" data-testid="geo-timer-blurb">{t("settings.timerBlurb")}</p>
-    </div>
+    <SetupSection label={t("settings.timer")} className="min-w-0">
+      <Segmented<GeoTimer>
+        label={t("settings.timer")}
+        value={value}
+        onChange={onChange}
+        testId="geo-timer"
+        columns={4}
+        options={GEO_TIMERS.map((s) => ({ value: s, label: s ? timerLabel(s) : t("settings.off") }))}
+      />
+      <p className="text-xs leading-relaxed text-[#d9d2ff]/75 [.light_&]:text-[#6b5fb5]" data-testid="geo-timer-blurb">{t("settings.timerBlurb")}</p>
+    </SetupSection>
   );
 }
 
 /**
- * Easy / Normal / Hard: which screenshots a free-play game leans to (the
- * audit's ratings, moved by players' scores). Easy and Hard are practice.
+ * Easy / Normal / Hard: which screenshots a free-play game leans to (the audit's ratings, moved by players'
+ * scores). Easy and Hard are practice.
  */
 export function DifficultyPicker({ value, onChange }: { value: GeoDifficulty; onChange: (next: GeoDifficulty) => void }) {
   const t = useT(geoSolo);
   const n = useT(geoNamesNs);
   return (
-    <div className="space-y-1.5">
-      <p className="hud-label">{t("settings.difficulty")}</p>
-      <div className="flex gap-1.5" role="radiogroup" aria-label={t("settings.difficulty")}>
-        {GEO_DIFFICULTIES.map((d) => (
-          <button
-            key={d}
-            type="button"
-            role="radio"
-            aria-checked={value === d}
-            onClick={() => onChange(d)}
-            data-testid={`geo-difficulty-${d}`}
-            className={cn(
-              "min-w-16 rounded-md border px-3 py-1.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors",
-              value === d ? "border-screen bg-screen/15 text-foreground" : "bg-card text-muted-foreground hover:border-screen/50 hover:text-foreground"
-            )}
-          >
-            {n(`difficulty.${d}.name`)}
-          </button>
-        ))}
-      </div>
-      <p className="text-xs text-muted-foreground" data-testid="geo-difficulty-blurb">
+    <SetupSection label={t("settings.difficulty")}>
+      <Segmented<GeoDifficulty>
+        label={t("settings.difficulty")}
+        value={value}
+        onChange={onChange}
+        testId="geo-difficulty"
+        columns={3}
+        options={GEO_DIFFICULTIES.map((d) => ({ value: d, label: n(`difficulty.${d}.name`) }))}
+      />
+      <p className="text-xs leading-relaxed text-[#d9d2ff]/75 [.light_&]:text-[#6b5fb5]" data-testid="geo-difficulty-blurb">
         {n(`difficulty.${value}.blurb`)}
         {value !== "normal" ? ` ${t("settings.practice")}` : ""}
       </p>
-    </div>
+    </SetupSection>
   );
 }

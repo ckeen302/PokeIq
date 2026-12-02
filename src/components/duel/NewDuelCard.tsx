@@ -36,6 +36,8 @@ function useTicker(on: boolean): number {
  * needed.
  */
 export function NewDuelCard({
+  flat,
+  onCreated,
   endpoint = "/api/duel",
   body,
   href,
@@ -57,6 +59,10 @@ export function NewDuelCard({
   children?: React.ReactNode;
   /** More of the explanation, behind the same "How it works" toggle. */
   info?: React.ReactNode;
+  /** Inside a modal: no card of its own. */
+  flat?: boolean;
+  /** When given, a new room is handed here instead of opening its page (the modal shows its lobby). */
+  onCreated?: (code: string) => void;
 }) {
   const t = useT(duel);
   const router = useRouter();
@@ -88,7 +94,8 @@ export function NewDuelCard({
       if (!res.ok || !data.code || !data.token) throw new Error(data.error ?? t("errors.request", { status: res.status }));
       saveSeat(data.code, data.token);
       if (!progress?.name) setTrainerName(name);
-      router.push(href(data.code));
+      if (onCreated) onCreated(data.code);
+      else router.push(href(data.code));
     } catch (err) {
       setError(err instanceof Error ? err.message : t("card.failed"));
       setBusy(false);
@@ -96,7 +103,7 @@ export function NewDuelCard({
   }
 
   return (
-    <Card className="overflow-hidden border-primary/40">
+    <Card className={flat ? "overflow-visible border-0 bg-transparent shadow-none" : "overflow-hidden border-primary/40"}>
       <form className="grid grid-cols-1 md:grid-cols-[1fr_auto]" onSubmit={create}>
         <CardContent className="space-y-2 p-6 max-md:p-5">
           <p className="hud-label flex items-center gap-1.5 text-primary">
