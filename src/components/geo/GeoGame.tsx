@@ -40,6 +40,10 @@ import { HUNT_MAP_REGIONS } from "@/lib/hunt/types";
 
 /** Pokémon Hunt's setup and game, opened in place by its tile: its code loads once it's asked for. */
 const HuntGame = dynamic(() => import("@/components/hunt/HuntGame").then((m) => m.HuntGame), { ssr: false, loading: () => null });
+/** Classic's map tiles: the player's house in each region's starting town (scripts/build-map-tiles.sh), and the whole world. */
+const CLASSIC_TILE_PICTURES: Record<string, string> = Object.fromEntries(
+  ["world", "kanto", "johto", "hoenn", "sinnoh", "unova", "kalos", "alola", "galar", "paldea"].map((id) => [id, `/geo/classic-tiles/${id}.webp`]),
+);
 /** The maps a hunt is played on: the world and the nine regions. */
 const HUNT_MAP_IDS = new Set<string>([WORLD_REGION, ...HUNT_MAP_REGIONS]);
 
@@ -1332,7 +1336,7 @@ function GeoGameInner({
                   </Link>
                 }
               >
-                {maps.length > 1 && <MapTiles maps={maps} value={region.id} onChange={chooseRegion} label={t("hub.solo.map")} tilePrefix="geo-map" />}
+                {maps.length > 1 && <MapTiles maps={maps} value={region.id} onChange={chooseRegion} label={t("hub.solo.map")} tilePrefix="geo-map" pictures={CLASSIC_TILE_PICTURES} />}
                 {themed.length > 0 && (
                   <div className="space-y-2 pt-1">
                     <p className="text-xs font-semibold text-[#d9d2ff]/75 [.light_&]:text-[#6b5fb5]">{t("hub.solo.themed")}</p>

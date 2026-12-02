@@ -16,10 +16,14 @@ import { HuntBoardLine, type HuntBoardState } from "./HuntBoard";
 /** What the setup's action starts: today's Daily, or a free hunt on the picked map and difficulty. */
 export type HuntPlay = "daily" | "free";
 
-/** Each Hunt map's tile is a real in-game scene of that region, with its Pokémon standing in it (scripts/build-hunt-tiles.sh). */
-const HUNT_TILE_PICTURES: Record<string, string> = Object.fromEntries(
-  ["world", "kanto", "johto", "hoenn", "sinnoh", "unova", "kalos", "alola", "galar", "paldea"].map((id) => [id, `/geo/hunt-tiles/${id}.webp`]),
-);
+/**
+ * Each Hunt map's tile: tall grass on that region's first route (scripts/build-map-tiles.sh). The World tile is
+ * the Classic set's, one map for both modes.
+ */
+const HUNT_TILE_PICTURES: Record<string, string> = {
+  world: "/geo/classic-tiles/world.webp",
+  ...Object.fromEntries(["kanto", "johto", "hoenn", "sinnoh", "unova", "kalos", "alola", "galar", "paldea"].map((id) => [id, `/geo/hunt-tiles/${id}.webp`])),
+};
 
 /** The map a free hunt is played on: the picked one, or the world on Hard (which is always the world). */
 export function huntPicked(maps: GeoRegionInfo[], map: string, difficulty: HuntDifficulty): GeoRegionInfo {
