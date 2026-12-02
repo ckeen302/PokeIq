@@ -83,11 +83,21 @@ for row in "${CLASSIC_TILES[@]}"; do
 done
 
 # The World tile is the site's 3D globe (the hub's still of it), centred: night in dark mode, day in light mode.
-# The day still's sphere is about 3% smaller and the night one sits a few pixels up-left, so both are evened out here.
-convert -size "${W}x${H}" radial-gradient:'#2a2160'-'#0d0b1f' \( "$ROOT/public/geo/hub-globe.webp" -resize 372x372 \) \
-  -gravity center -geometry +5-1 -composite -quality 88 "$CLASSIC/world.webp"
-convert -size "${W}x${H}" radial-gradient:'#ffffff'-'#e4ddfb' \( "$ROOT/public/geo/hub-globe-day.webp" -resize 384x384 \) \
+# Both stills come from the same camera (their continents line up at 100%), but the night one also draws a bright
+# atmosphere ring outside the planet, which made it look about 15% bigger. That ring is cut back to the planet's own
+# edge (the day still's sphere: radius 350 around 440,439 of 880) and a soft glow put behind it instead.
+GLOBE_TMP="$(mktemp -d)"
+convert -size 880x880 xc:black -fill white -draw "circle 440,439 440,89" -blur 0x1.2 "$GLOBE_TMP/disc.png"
+convert "$ROOT/public/geo/hub-globe.webp" \( +clone -alpha extract "$GLOBE_TMP/disc.png" -compose multiply -composite \) \
+  -alpha off -compose copy_opacity -composite "$GLOBE_TMP/night-disc.png"
+convert -size 880x880 xc:none -fill '#8a6cf0' -draw "circle 440,439 440,79" -channel A -evaluate multiply 0.45 +channel \
+  -blur 0x22 "$GLOBE_TMP/night-disc.png" -compose over -composite "$GLOBE_TMP/night-globe.png"
+convert -size "${W}x${H}" radial-gradient:'#2a2160'-'#0d0b1f' \( "$GLOBE_TMP/night-globe.png" -resize 372x372 \) \
+  -gravity center -geometry +0-4 -compose over -composite -quality 88 "$CLASSIC/world.webp"
+# The light background is a mid lavender so the white day globe's edge shows as clearly as the night one's.
+convert -size "${W}x${H}" radial-gradient:'#d9cff8'-'#b9aaec' \( "$ROOT/public/geo/hub-globe-day.webp" -resize 372x372 \) \
   -gravity center -geometry +0-4 -composite -quality 88 "$CLASSIC/world-light.webp"
+rm -rf "$GLOBE_TMP"
 echo "wrote $CLASSIC/world.webp and world-light.webp (the 3D globe)"
 
 for row in "${HUNT_TILES[@]}"; do
