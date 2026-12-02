@@ -41,7 +41,7 @@ export function MapTiles({
 }) {
   const names = useGeoNames();
   return (
-    <div role="radiogroup" aria-label={label} className="grid grid-cols-2 gap-2.5 sm:grid-cols-4" data-testid={testId}>
+    <div role="radiogroup" aria-label={label} className="-mx-4 flex snap-x snap-mandatory gap-2.5 overflow-x-auto scroll-px-4 px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-4 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden" data-testid={testId}>
       {maps.map((r) => {
         const on = r.id === value;
         return (
@@ -55,7 +55,7 @@ export function MapTiles({
             data-testid={`${tilePrefix}-${r.id}`}
             data-map={r.id}
             className={cn(
-              "group relative aspect-[16/10] overflow-hidden rounded-xl bg-[#165c97] ring-2 transition-[box-shadow,transform,opacity] focus-visible:outline-none focus-visible:ring-[#c9c0ff] disabled:cursor-not-allowed disabled:opacity-40 [.light_&]:focus-visible:ring-[#4a3bb0]",
+              "group relative aspect-[16/10] w-[42%] shrink-0 snap-start overflow-hidden rounded-xl sm:w-auto bg-[#165c97] ring-2 transition-[box-shadow,transform,opacity] focus-visible:outline-none focus-visible:ring-[#c9c0ff] disabled:cursor-not-allowed disabled:opacity-40 [.light_&]:focus-visible:ring-[#4a3bb0]",
               on ? "ring-[#c9c0ff] shadow-[0_0_0_3px_rgb(201_192_255/0.25)] [.light_&]:ring-[#4a3bb0] [.light_&]:shadow-[0_0_0_3px_rgb(74_59_176/0.2)]" : "opacity-80 ring-white/10 hover:opacity-100 hover:ring-white/30 [.light_&]:ring-[#d4c9ff]",
             )}
           >
