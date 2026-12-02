@@ -83,9 +83,10 @@ for row in "${CLASSIC_TILES[@]}"; do
 done
 
 # The World tile is the site's 3D globe (the hub's still of it), centred: night in dark mode, day in light mode.
+# The day still's sphere is about 3% smaller and the night one sits a few pixels up-left, so both are evened out here.
 convert -size "${W}x${H}" radial-gradient:'#2a2160'-'#0d0b1f' \( "$ROOT/public/geo/hub-globe.webp" -resize 372x372 \) \
-  -gravity center -geometry +0-4 -composite -quality 88 "$CLASSIC/world.webp"
-convert -size "${W}x${H}" radial-gradient:'#ffffff'-'#e4ddfb' \( "$ROOT/public/geo/hub-globe-day.webp" -resize 372x372 \) \
+  -gravity center -geometry +5-1 -composite -quality 88 "$CLASSIC/world.webp"
+convert -size "${W}x${H}" radial-gradient:'#ffffff'-'#e4ddfb' \( "$ROOT/public/geo/hub-globe-day.webp" -resize 384x384 \) \
   -gravity center -geometry +0-4 -composite -quality 88 "$CLASSIC/world-light.webp"
 echo "wrote $CLASSIC/world.webp and world-light.webp (the 3D globe)"
 
