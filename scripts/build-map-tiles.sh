@@ -20,20 +20,19 @@ STORE="https://vowzddxxxhxcmibhplgl.supabase.co/storage/v1/object/public/geo"
 SEA="#155994"   # the world map's sea (its corner pixel)
 W=640 H=400
 
-# region | screenshot id. The player's house in the starting town (Kanto: Pallet Town, Johto: New Bark Town,
-# Hoenn: Littleroot Town, Sinnoh: Twinleaf Town, Unova: Nuvema Town, Kalos: Vaniville Town, Alola: Iki Town,
-# Galar: Postwick, Paldea: Cabo Poco). Notes: Twinleaf and Iki show the town (no house-only shot exists in
-# the data); Vaniville's shot is the house with the player out front, not confirmed against the game.
+# region | screenshot id | where to frame it (centre x, centre y, zoom) | the player at their own front door,
+# Galar's framing. A region with no such shot uses its Atlas map picture instead (empty id): there is no
+# house-door shot of the player for Johto, Hoenn, Sinnoh, Unova or Alola in the screenshot data.
 CLASSIC_TILES=(
-  "kanto|p2PHHoqDHx-p"
-  "johto|ji-4uQNEt3Ju"
-  "hoenn|DsVcfX10lDxp"
-  "sinnoh|WP16EnbyNyth"
-  "unova|rUvGRYjSgfxa"
-  "kalos|7tPeOOjUagqn"
-  "alola|N0WfeZVzThqT"
-  "galar|MLtPmLe6wsgp"
-  "paldea|tIJ0Gc1GS6dl"
+  "kanto|p2PHHoqDHx-p|0.48|0.52|1.10"
+  "johto||||"
+  "hoenn||||"
+  "sinnoh||||"
+  "unova||||"
+  "kalos|7tPeOOjUagqn|0.50|0.45|1.10"
+  "alola||||"
+  "galar|MLtPmLe6wsgp|0.50|0.50|1.00"
+  "paldea|J6VGtjIQWp3Y|0.64|0.66|1.30"
 )
 
 # region | screenshot id: tall grass on the region's first route. Notes: Hoenn's Route 101 is a top-down view
@@ -63,9 +62,24 @@ tile() {
 }
 
 for row in "${CLASSIC_TILES[@]}"; do
-  IFS='|' read -r region id <<<"$row"
-  tile "$id" "$CLASSIC/$region.webp"
-  echo "wrote $CLASSIC/$region.webp (house shot $id)"
+  IFS='|' read -r region id cx cy zoom <<<"$row"
+  if [ -n "$id" ]; then
+    src="$TMP/$region.src.webp"
+    curl -sfL --max-time 60 -o "$src" "$STORE/$id.webp"
+    read -r w h <<<"$(identify -format '%w %h' "$src[0]")"
+    # The crop: 16:10, `zoom` times tighter than the whole picture, centred on (cx, cy) and kept in the picture.
+    geom=$(awk -v w="$w" -v h="$h" -v cx="$cx" -v cy="$cy" -v z="$zoom" 'BEGIN {
+      cw = w / z; ch = cw * 10 / 16; if (ch > h) { ch = h; cw = h * 16 / 10 }
+      x = cx * w - cw / 2; y = cy * h - ch / 2
+      if (x < 0) x = 0; if (x > w - cw) x = w - cw; if (y < 0) y = 0; if (y > h - ch) y = h - ch
+      printf "%dx%d+%d+%d", cw, ch, x, y }')
+    convert "$src[0]" -crop "$geom" +repage -resize "${W}x${H}!" -quality 86 "$CLASSIC/$region.webp"
+    echo "wrote $CLASSIC/$region.webp (house shot $id, framed $cx,$cy zoom $zoom)"
+  else
+    convert "$ROOT/public/geo/maps/$region.webp" -resize "${W}x${H}^" -gravity center -extent "${W}x${H}" +repage \
+      -quality 86 "$CLASSIC/$region.webp"
+    echo "wrote $CLASSIC/$region.webp (no player-at-door shot: Atlas map picture)"
+  fi
 done
 
 # The whole world map, fitted inside the tile (the rest is the sea).
