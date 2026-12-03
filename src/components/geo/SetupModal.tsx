@@ -134,7 +134,7 @@ export function SetupSection({ label, hint, children, className }: { label: stri
 
 /**
  * A row of mutually exclusive choices (a segmented control). Each option is at least 44px tall, shows its state with
- * a fill and an outline (not colour alone), and wraps on a phone instead of scrolling sideways.
+ * a fill and an outline (not colour alone), and wraps on a phone unless `scroll` asks for one sliding row.
  */
 export function Segmented<T extends string | number>({
   label,
@@ -143,6 +143,7 @@ export function Segmented<T extends string | number>({
   onChange,
   testId,
   columns,
+  scroll,
 }: {
   label: string;
   value: T;
@@ -151,13 +152,15 @@ export function Segmented<T extends string | number>({
   testId?: string;
   /** Equal-width columns (for three or four short options); otherwise options size to their text. */
   columns?: 2 | 3 | 4;
+  /** On a phone, one row that slides sideways (like the map tiles) instead of wrapping; wraps from sm up. */
+  scroll?: boolean;
 }) {
   return (
     <div
       role="radiogroup"
       aria-label={label}
       className={cn(
-        columns ? "grid gap-2" : "flex flex-wrap gap-2",
+        columns ? "grid gap-2" : scroll ? "-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden" : "flex flex-wrap gap-2",
         columns === 2 && "grid-cols-2",
         columns === 3 && "grid-cols-3",
         columns === 4 && "grid-cols-2 sm:grid-cols-4",
@@ -175,7 +178,7 @@ export function Segmented<T extends string | number>({
             onClick={() => onChange(o.value)}
             data-testid={o.testId ?? (testId ? `${testId}-${o.value}` : undefined)}
             className={cn(
-              "flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-4 font-display text-sm font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9c0ff] disabled:cursor-not-allowed disabled:opacity-40 [.light_&]:focus-visible:ring-[#4a3bb0]",
+              "flex min-h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-4 font-display text-sm font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9c0ff] disabled:cursor-not-allowed disabled:opacity-40 [.light_&]:focus-visible:ring-[#4a3bb0]",
               on
                 ? "bg-[#c9c0ff] text-[#1d1552] shadow-[inset_0_-2px_0_rgb(40_30_120/0.25)] [.light_&]:bg-[#4a3bb0] [.light_&]:text-white [.light_&]:shadow-none"
                 : "bg-white/[0.06] text-[#d9d2ff] ring-1 ring-inset ring-white/15 hover:bg-white/12 hover:text-white [.light_&]:bg-white [.light_&]:text-[#4a3bb0] [.light_&]:ring-[#d4c9ff] [.light_&]:hover:bg-[#f3efff]",

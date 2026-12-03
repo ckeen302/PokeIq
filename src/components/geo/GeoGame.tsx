@@ -1345,6 +1345,7 @@ function GeoGameInner({
                       value={region.id}
                       onChange={chooseRegion}
                       testId="geo-themed"
+                      scroll
                       options={themed.map((r) => ({ value: r.id, label: <span className="flex items-center gap-1.5"><Shapes className="h-3.5 w-3.5" aria-hidden />{names.map(r)}</span> }))}
                     />
                     {theme && (
