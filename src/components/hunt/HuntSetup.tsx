@@ -17,6 +17,12 @@ import { HuntBoardLine, type HuntBoardState } from "./HuntBoard";
 export type HuntPlay = "daily" | "free";
 
 /**
+ * Whether the setup offers today's Daily Hunt. It doesn't for now: the Daily has its own card on the hub (Classic's),
+ * so the Hunt pop-up is the free hunt alone. Flip this to bring the Daily/Free choice and the Daily's card back.
+ */
+const HUNT_HAS_DAILY = false;
+
+/**
  * Each Hunt map's tile: tall grass on that region's first route (scripts/build-map-tiles.sh). The World tile is
  * the Classic set's, one map for both modes.
  */
@@ -118,6 +124,7 @@ export function HuntSetup({
   const hard = difficulty === "hard";
   const picked = huntPicked(maps, map, difficulty);
   const played = daily?.score !== undefined;
+  const shown: HuntPlay = HUNT_HAS_DAILY ? mode : "free";
 
   const body = (
     <div className="space-y-7">
@@ -127,19 +134,21 @@ export function HuntSetup({
         </p>
       )}
 
-      <Segmented<HuntPlay>
-        label={t("setup.heading")}
-        value={mode}
-        onChange={onMode}
-        testId="hunt-mode"
-        columns={2}
-        options={[
-          { value: "daily", label: <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4" aria-hidden />{t("setup.daily.title")}</span> },
-          { value: "free", label: <span className="flex items-center gap-1.5"><Crosshair className="h-4 w-4" aria-hidden />{t("setup.free")}</span> },
-        ]}
-      />
+      {HUNT_HAS_DAILY && (
+        <Segmented<HuntPlay>
+          label={t("setup.heading")}
+          value={mode}
+          onChange={onMode}
+          testId="hunt-mode"
+          columns={2}
+          options={[
+            { value: "daily", label: <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4" aria-hidden />{t("setup.daily.title")}</span> },
+            { value: "free", label: <span className="flex items-center gap-1.5"><Crosshair className="h-4 w-4" aria-hidden />{t("setup.free")}</span> },
+          ]}
+        />
+      )}
 
-      {mode === "daily" ? (
+      {shown === "daily" ? (
         <section className="space-y-3" data-testid="hunt-daily">
           <div className="rounded-xl bg-white/[0.06] p-4 ring-1 ring-inset ring-white/15 [.light_&]:bg-white [.light_&]:ring-[#d4c9ff]" data-testid="hunt-daily-card">
             <p className="text-xs font-semibold text-[#ffd27a] [.light_&]:text-[#8a5a00]">{daily ? t("setup.daily.label", { n: daily.n }) : t("setup.daily.title")}</p>
@@ -206,7 +215,7 @@ export function HuntSetup({
       </div>
       {body}
       <div className="mt-7">
-        <HuntPlayAction mode={mode} daily={daily} picked={picked} busy={busy} onPlay={onPlay} />
+        <HuntPlayAction mode={shown} daily={daily} picked={picked} busy={busy} onPlay={onPlay} />
       </div>
     </section>
   );

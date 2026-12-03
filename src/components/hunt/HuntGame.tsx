@@ -150,7 +150,7 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
   const [map, setMap] = useState<string>(WORLD_REGION);
   const [difficulty, setDifficulty] = useState<HuntDifficulty>("normal");
   /** The setup's choice: today's Daily Hunt, or a free hunt. */
-  const [mode, setMode] = useState<HuntPlay>("daily");
+  const [mode, setMode] = useState<HuntPlay>("free");
   const [today, setToday] = useState<string | null>(null);
   const [daily, setDaily] = useState<DailyRecord | null>(null);
   const [best, setBest] = useState<Record<string, number>>({});
