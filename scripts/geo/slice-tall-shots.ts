@@ -3,7 +3,7 @@
  * A tall shot is shown whole over a blurred copy of itself, so it never fills a wide screen. This cuts each into 2 or 3
  * full-width 16:10 windows, spread evenly down the picture, so every piece fills the screen like any other shot.
  *
- *   npx tsx scripts/geo/slice-tall-shots.ts [--ids a,b,c] [--limit N] [--out DIR] [--exclude FILE]
+ *   npx tsx scripts/geo/slice-tall-shots.ts [--ids a,b,c] [--limit N] [--out DIR] [--exclude FILE] [--min-width PX]
  *
  * A piece that is nearly the same picture as another piece of the same shot (a repeating strip) is dropped. No number
  * tells a bland piece (open water, blank floor) from a plain-but-good one across the games' art styles (tried: grey-level
@@ -27,6 +27,8 @@ const arg = (name: string) => {
 const OUT = path.resolve(arg("--out") ?? ".data/slice-tall-shots");
 const ids = arg("--ids")?.split(",");
 const limit = Number(arg("--limit") ?? Infinity);
+/** A piece cut from a picture narrower than this is left out: stretched over a widescreen it would be a blur. */
+const MIN_WIDTH = Number(arg("--min-width") ?? 600);
 const exclude = new Set<string>(arg("--exclude") ? JSON.parse(readFileSync(arg("--exclude")!, "utf8")) : []);
 /** Each piece's shape: 16:10, the shape of a desktop game frame. */
 const ASPECT = 1.6;
@@ -71,7 +73,7 @@ async function main() {
     for (const [k, crop] of windows(v[0], v[1]).entries()) {
       const sig = await signature(file, crop);
       const twin = kept.find((o) => gap(o.sig, sig) < SAME_PICTURE);
-      const why = exclude.has(`${id}_${k}`) ? "excluded by eye" : twin ? `same picture as piece ${twin.k}` : undefined;
+      const why = exclude.has(`${id}_${k}`) ? "excluded by eye" : crop.width < MIN_WIDTH ? `too small (${crop.width} px wide)` : twin ? `same picture as piece ${twin.k}` : undefined;
       if (!why) kept.push({ k, sig });
       report.push({ from: id, piece: k, kept: !why, ...(why ? { why } : {}) });
       await sharp(file).extract(crop).webp({ quality: 88 }).toFile(path.join(OUT, why ? "dropped" : "preview", `${id}_${k}.webp`));
