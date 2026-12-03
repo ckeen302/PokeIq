@@ -4,7 +4,7 @@
 #
 #   public/geo/classic-tiles/<region>.webp: a real in-game screenshot of the player's house in that region's
 #     starting town (the best shot of the town where no house shot exists; see the notes below).
-#   public/geo/hunt-tiles/<region>.webp: a real in-game screenshot of tall grass on that region's first route.
+#   Pokémon Hunt's tiles (public/geo/hunt-tiles) are built by scripts/build-hunt-tiles.sh instead.
 #   public/geo/classic-tiles/world.webp: the whole world map, contained (not cropped) on the map's sea colour.
 #     Both modes use this one World tile.
 #
@@ -14,7 +14,6 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CLASSIC="$ROOT/public/geo/classic-tiles"
-HUNT="$ROOT/public/geo/hunt-tiles"
 WORLD_SRC="$ROOT/public/geo/maps/world.webp"
 STORE="https://vowzddxxxhxcmibhplgl.supabase.co/storage/v1/object/public/geo"
 SEA="#155994"   # the world map's sea (its corner pixel)
@@ -35,24 +34,9 @@ CLASSIC_TILES=(
   "paldea|J6VGtjIQWp3Y|0.64|0.66|1.30"
 )
 
-# region | screenshot id: tall grass on the region's first route. Notes: Hoenn's Route 101 is a top-down view
-# (the only shot there); Kalos's Route 1 has no grass shot, so Route 4 is used; Kalos Route 4 shares its
-# shot id with Unova's Route 4 in the data.
-HUNT_TILES=(
-  "kanto|Tq_pSiRzsg7Y"
-  "johto|wx-tj5Itf8RA"
-  "hoenn|2RQ0wj3QuLVB"
-  "sinnoh|N8npb1qlN28Q"
-  "unova|hEMFtDsPqb6s"
-  "kalos|WwFzy4A9Xy3V"
-  "alola|t-P2cG7iyIkA"
-  "galar|rh8CVfhQN7Dj"
-  "paldea|J34_daI7gHBJ"
-)
-
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-mkdir -p "$CLASSIC" "$HUNT"
+mkdir -p "$CLASSIC"
 
 # A screenshot, cropped to the tile's shape (16:10) around its centre.
 tile() {
@@ -99,9 +83,3 @@ convert -size "${W}x${H}" radial-gradient:'#d9cff8'-'#b9aaec' \( "$ROOT/public/g
   -gravity center -geometry +0-4 -composite -quality 88 "$CLASSIC/world-light.webp"
 rm -rf "$GLOBE_TMP"
 echo "wrote $CLASSIC/world.webp and world-light.webp (the 3D globe)"
-
-for row in "${HUNT_TILES[@]}"; do
-  IFS='|' read -r region id <<<"$row"
-  tile "$id" "$HUNT/$region.webp"
-  echo "wrote $HUNT/$region.webp (grass shot $id)"
-done
