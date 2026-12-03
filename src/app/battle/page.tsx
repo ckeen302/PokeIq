@@ -6,6 +6,7 @@ import { GameInfo } from "@/components/seo/GameInfo";
 import { HudHeading } from "@/components/game/HudHeading";
 import { BATTLE_FORMATS, BATTLE_FORMAT_IDS } from "@/lib/battle/formats";
 import { BattleHome } from "@/components/battle/BattleHome";
+import { FormatsPicker } from "@/components/battle/FormatsPicker";
 import { ClientMessages } from "@/i18n/ClientMessages";
 import { serverT } from "@/i18n/server";
 import pagesNs from "@/messages/battle-pages";
@@ -129,20 +130,15 @@ export default function BattlePage() {
 
       <section className="space-y-5 max-md:hidden">
         <HudHeading index={3} title={t("hub.formats")} aside={t("hub.formatsAside")} />
-        <div className="grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {BATTLE_FORMAT_IDS.map((id) => {
-            const f = BATTLE_FORMATS[id];
-            return (
-              <div key={id} className="space-y-1 bg-card p-4">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-display font-bold uppercase tracking-wide">{f.name}</span>
-                  <span className="hud-label text-screen">{t(`hub.gameType.${f.gameType}`)}</span>
-                </div>
-                <p className="text-xs text-muted-foreground">{t(`hub.formatBlurb.${id}`)}</p>
-              </div>
-            );
-          })}
-        </div>
+        <FormatsPicker
+          label={t("hub.formats")}
+          formats={BATTLE_FORMAT_IDS.map((id) => ({
+            id,
+            name: BATTLE_FORMATS[id].name,
+            type: t(`hub.gameType.${BATTLE_FORMATS[id].gameType}`),
+            blurb: t(`hub.formatBlurb.${id}`),
+          }))}
+        />
       </section>
       <GameInfo
         path="/battle"
