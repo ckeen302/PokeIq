@@ -24,14 +24,13 @@ W=640 H=400
 #   Sinnoh  Brilliant Diamond/Shining Pearl, Route 201   Unova  Black 2/White 2, Route 1
 #   Kalos   X/Y, Route 1                           Alola  Sun/Moon, Route 1
 #   Galar   Sword/Shield, Route 1                  Paldea Scarlet/Violet, South Province (Area One), its first area
-# Kanto (Let's Go, Route 1), Unova (Black/White, Route 1), Kalos (X/Y, Route 1) and Alola (Sun/Moon, Route 1) are NOT built here: they were cropped
+# Kanto (Let's Go, Route 1), Unova (Black/White, Route 1), Kalos (X/Y, Route 1), Alola (Sun/Moon, Route 1) and Galar (Sword/Shield, Route 1) are NOT built here: they were cropped
 # by hand from the first-patch-of-grass screenshots supplied for the purpose (the player from behind at the game's first
 # grass patch), so re-running this script leaves them as they are.
 HUNT_TILES=(
   "johto|cDrsAzo7LPFh|0.46|0.58|2.0"
   "hoenn|rvveEBLU5nbM|0.50|0.55|1.5"
   "sinnoh|ddvj2tddHPWJ|0.50|0.52|1.5"
-  "galar|rh8CVfhQN7Dj|0.52|0.55|1.6"
   "paldea|Xg32yKAAHnxj|0.60|0.58|1.5"
 )
 
