@@ -440,6 +440,8 @@ function WorldRise({
               pose={mood.pose}
               onPaint={mood.onPaint}
               facing="front"
+              // A game covers the hub: hold one frame instead of drawing behind it (the globe pauses the same way).
+              still={covered}
               label={
                 a?.trainer
                   ? tc("trainerOf", { name: account.user!.username })
