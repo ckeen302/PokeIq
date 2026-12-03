@@ -4,7 +4,6 @@ import { CalendarDays, Crosshair, Loader2 } from "lucide-react";
 import { WORLD_REGION, type GeoRegionInfo } from "@/lib/geo-types";
 import { cn } from "@/lib/utils";
 import { CARD } from "@/components/geo/HubTop";
-import { MapTiles } from "@/components/geo/MapTiles";
 import { PrimaryAction, Segmented, SetupSection } from "@/components/geo/SetupModal";
 import { useT } from "@/i18n/client";
 import { formatNumber } from "@/i18n/format";
@@ -21,15 +20,6 @@ export type HuntPlay = "daily" | "free";
  * so the Hunt pop-up is the free hunt alone. Flip this to bring the Daily/Free choice and the Daily's card back.
  */
 const HUNT_HAS_DAILY = false;
-
-/**
- * Each Hunt map's tile: tall grass on that region's first route (scripts/build-map-tiles.sh). The World tile is
- * the Classic set's, one map for both modes.
- */
-const HUNT_TILE_PICTURES: Record<string, string> = {
-  world: "/geo/classic-tiles/world.webp",
-  ...Object.fromEntries(["kanto", "johto", "hoenn", "sinnoh", "unova", "kalos", "alola", "galar", "paldea"].map((id) => [id, `/geo/hunt-tiles/${id}.webp`])),
-};
 
 /** The map a free hunt is played on: the picked one, or the world on Hard (which is always the world). */
 export function huntPicked(maps: GeoRegionInfo[], map: string, difficulty: HuntDifficulty): GeoRegionInfo {
@@ -120,6 +110,7 @@ export function HuntSetup({
   flat?: boolean;
 }) {
   const t = useT(huntNs);
+  const names = useGeoNames();
   const fmt = (n: number) => formatNumber(n, t.locale);
   const hard = difficulty === "hard";
   const picked = huntPicked(maps, map, difficulty);
@@ -159,15 +150,13 @@ export function HuntSetup({
       ) : (
         <div className="space-y-7" data-testid="hunt-free">
           <SetupSection label={t("setup.map")}>
-            <MapTiles
-              maps={maps}
+            <Segmented<string>
+              label={t("setup.map")}
               value={picked.id}
               onChange={onMap}
-              label={t("setup.map")}
-              tilePrefix="hunt-map"
-              testId="hunt-map-picker"
-              isDisabled={(m) => hard && m !== WORLD_REGION}
-              pictures={HUNT_TILE_PICTURES}
+              testId="hunt-map"
+              scroll
+              options={maps.map((m) => ({ value: m.id, label: names.map(m), disabled: hard && m.id !== WORLD_REGION }))}
             />
             {hard && <p className="text-sm text-[#d9d2ff]/80 [.light_&]:text-[#5a4fa0]">{t("setup.hardWorld")}</p>}
           </SetupSection>

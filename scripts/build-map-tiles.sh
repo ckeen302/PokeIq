@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
-# Regenerates the map tile pictures for PokéGuessr's Classic setup and Pokémon Hunt's setup, all at Classic's
+# Regenerates the map tile pictures for PokéGuessr's Classic setup, all at Classic's
 # tile shape (16:10). Nothing is added to a picture (no Pokémon, people or text); the name sits bottom-left.
 #
 #   public/geo/classic-tiles/<region>.webp: a real in-game screenshot of the player's house in that region's
 #     starting town (the best shot of the town where no house shot exists; see the notes below).
-#   Pokémon Hunt's tiles (public/geo/hunt-tiles) are built by scripts/build-hunt-tiles.sh instead.
-#   public/geo/classic-tiles/world.webp: the whole world map, contained (not cropped) on the map's sea colour.
-#     Both modes use this one World tile.
+#   public/geo/classic-tiles/world.webp: the 3D globe (night and day), centred. Pokémon Hunt has no tile pictures.
 #
 # The screenshots are PokéGuessr's (the store /api/geo/shot reads). Needs ImageMagick (convert) and curl.
 # Usage: scripts/build-map-tiles.sh
