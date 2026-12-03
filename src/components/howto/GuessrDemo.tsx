@@ -521,7 +521,6 @@ function Reveal({ reduced }: { reduced: boolean }) {
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-white/70">
                   <span>{names.region("Paldea")}</span>
                   <span className="rounded-sm border border-white/30 px-1.5 py-0.5 text-[11px] text-white">{t("demo.game", { game: names.game("Scarlet / Violet") })}</span>
-                  <span className="inline-flex items-center gap-1 underline underline-offset-2">{t("demo.atlas")}</span>
                 </p>
               </div>
             </div>

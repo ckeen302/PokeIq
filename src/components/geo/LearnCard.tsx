@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "@/components/ui/Link";
-import { BookOpen, Map as MapIcon } from "lucide-react";
 import type { GeoAnswer } from "@/lib/geo-types";
 import type { GeoLearn } from "@/lib/geo-learn-types";
-import { atlasSearchHref, placeLabel } from "@/lib/geo-names";
+import { placeLabel } from "@/lib/geo-names";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/client";
 import geoNs from "@/messages/geo";
@@ -30,10 +28,10 @@ function learnOf(answer: Pick<GeoAnswer, "name" | "region" | "parent">): Promise
 
 /**
  * The learn card under a round's result: the place (name, region and the
- * game the screenshot is from, with the screenshot as its artwork), one
- * verified fact from the Pokédex's place data when there is one, and links to
- * it on the World Atlas and in the Pokédex. Rendered only once the round is
- * graded, so nothing here can leak an answer.
+ * game the screenshot is from, with the screenshot as its artwork). No links
+ * out (the Atlas, the Pokédex) and no fact: mid-game they only send players
+ * off the game. Rendered only once the round is graded, so nothing here can
+ * leak an answer.
  */
 export function LearnCard({ answer, shot, map, className, learn: given }: { answer: GeoAnswer; shot?: string; map?: { name: string }; className?: string; /** The fact, when it came with the guess's answer (no request then). */ learn?: GeoLearn | null }) {
   const t = useT(geoNs);
@@ -53,8 +51,7 @@ export function LearnCard({ answer, shot, map, className, learn: given }: { answ
   }, [answer, given]);
   const place = en ? placeLabel(answer, map) : names.placeLabel(answer, map);
   const game = en ? `Pokémon ${answer.game}` : gn("game", { game: names.game(answer.game) });
-  // One line each, in every language: a long name or game tag truncates (its whole text in the tooltip). On a phone the
-  // links can drop to a second line, each one whole; on a small computer screen (md, below lg) they're their icons alone.
+  // One line each, in every language: a long name or game tag truncates (its whole text in the tooltip).
   return (
     <div className={cn("flex min-w-0 max-w-full items-start gap-3", className)} data-testid="geo-learn-card">
       {shot && (
@@ -73,23 +70,7 @@ export function LearnCard({ answer, shot, map, className, learn: given }: { answ
           <span className="min-w-0 max-w-full truncate rounded-sm border border-white/30 px-1.5 py-0.5 text-[11px] text-white" data-testid="geo-answer-game" title={game}>
             {game}
           </span>
-          <Link href={atlasSearchHref(answer)} target="_blank" className="inline-flex shrink-0 items-center gap-1 underline underline-offset-2 hover:text-white" data-testid="geo-atlas-link" title={t("learn.atlas")}>
-            <MapIcon className="h-3 w-3" aria-hidden />
-            <span className="md:max-lg:sr-only">{t("learn.atlas")}</span>
-          </Link>
-          {learn?.href && (
-            <Link href={learn.href} target="_blank" className="inline-flex shrink-0 items-center gap-1 underline underline-offset-2 hover:text-white" data-testid="geo-learn-link" title={t("learn.dex")}>
-              <BookOpen className="h-3 w-3" aria-hidden />
-              <span className="md:max-lg:sr-only">{t("learn.dex")}</span>
-            </Link>
-          )}
         </p>
-        {/* The fact is written in English (the place data's): other languages show the name and game alone. */}
-        {learn?.fact && en && (
-          <p className="mt-1 line-clamp-2 max-w-md text-xs leading-snug text-[#c8bfff] md:line-clamp-none" data-testid="geo-learn-fact">
-            {learn.fact}
-          </p>
-        )}
       </div>
     </div>
   );
