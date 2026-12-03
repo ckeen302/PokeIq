@@ -455,12 +455,13 @@ export function MapDock({
 }
 
 /**
- * A round result's bottom bar (solo, the Daily, the Weekly, Region Streak), its three columns from md up: the verdict, as wide
- * as its one-line text up to a cap; Next, as wide as its one-line label; the place takes what's left, and its long parts
- * (the name, the game tag) truncate there. Stacked on a phone.
+ * A round result's bottom bar (solo, the Daily, the Weekly, Region Streak), its three columns from md up, laid out
+ * symmetrically: the verdict against the left edge, Next against the right edge (two equal columns), and the place
+ * centered between them on the page's own center, as wide as its content up to a cap, its long parts (the name, the
+ * game tag) truncating there. Stacked and centered on a phone.
  */
 export const RESULT_BAR_GRID =
-  "mx-auto grid max-w-6xl items-center gap-3 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 sm:gap-6 sm:px-6 md:grid-cols-[minmax(0,auto)_minmax(0,1fr)_auto] md:gap-4 lg:gap-6";
+  "mx-auto grid max-w-6xl items-center gap-3 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 sm:gap-6 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-4 md:[&>:nth-child(2)]:max-w-[30rem] md:[&>:last-child]:justify-self-end lg:gap-6 lg:[&>:nth-child(2)]:max-w-[34rem]";
 /** The result bar's verdict column. */
 export const RESULT_BAR_VERDICT = "min-w-0 text-center md:max-w-[21rem] md:text-left lg:max-w-[24rem]";
 
