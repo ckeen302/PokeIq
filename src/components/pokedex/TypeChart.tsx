@@ -6,10 +6,11 @@ import { getLocale, serverT } from "@/i18n/server";
 import pages from "@/messages/pokedex-pages";
 import { typeNames } from "@/lib/pokemon/dex-local";
 
+// By day the coloured cells keep their fills, but white labels on those pale-over-lavender fills fall well short of 4.5:1, so the label goes dark (text only).
 const CELL: Record<string, string> = {
-  "2": "bg-orange-500/80 text-white",
-  "0.5": "bg-emerald-600/60 text-white",
-  "0": "bg-sky-500/60 text-white",
+  "2": "bg-orange-500/80 text-white [.light_&]:text-[#1b1733]",
+  "0.5": "bg-emerald-600/60 text-white [.light_&]:text-[#1b1733]",
+  "0": "bg-sky-500/60 text-white [.light_&]:text-[#1b1733]",
   "1": "bg-muted/30 text-transparent",
 };
 const LABEL: Record<string, string> = { "2": "2", "0.5": "½", "0": "0", "1": "·" };
@@ -34,9 +35,17 @@ export function TypeChart() {
         ))}
         <span className="text-muted-foreground">{t("chart.legend")}</span>
       </div>
-      <div className="hud overflow-x-auto rounded-lg border bg-card p-3" data-testid="type-chart">
-        <table className="mx-auto border-separate border-spacing-0.5 text-center">
+      {/* By night a dark card; by day a soft lavender panel (not a white card). On a phone the 18 columns keep a legible width, so the panel scrolls inside itself. */}
+      <div className="hud overflow-x-auto rounded-lg border bg-card p-3 [.light_&]:bg-[hsl(252_60%_96%)] [.light_&]:shadow-[inset_0_0_0_1px_rgb(90_70_210/0.12)]" data-testid="type-chart">
+        {/* Desktop: the table fills the card; the attacking-type column is fixed, the 18 defending columns share the rest. Phone: fixed 24px columns, so the labels fit and the table scrolls inside the panel. */}
+        <table className="mx-auto w-full table-fixed border-separate border-spacing-0.5 text-center max-md:w-max max-md:table-auto">
           <caption className="sr-only">{t("chart.caption")}</caption>
+          <colgroup>
+            <col className="w-14" />
+            {TYPES.map((d) => (
+              <col key={d} />
+            ))}
+          </colgroup>
           <thead>
             <tr>
               <td className="p-0" />
@@ -45,7 +54,7 @@ export function TypeChart() {
                   <Link
                     href={`/pokedex/types/${d}`}
                     aria-label={t("type.name", { type: name(d) })}
-                    className="mx-auto flex h-6 w-8 items-center justify-center rounded-[3px] text-[9px] font-bold uppercase"
+                    className="flex h-6 w-full items-center justify-center rounded-[3px] text-[9px] font-bold uppercase max-md:w-6"
                     style={{ background: typeColor(d), color: typeTextColor(d) }}
                   >
                     {short(d)}
@@ -73,7 +82,7 @@ export function TypeChart() {
                       key={d}
                       data-testid={`tc-${a}-${d}`}
                       title={t("chart.cell", { a: name(a), d: name(d), word: t(`chart.${WORD[m]}`) })}
-                      className={cn("h-8 w-8 rounded-[3px] text-xs font-bold", CELL[m])}
+                      className={cn("h-8 rounded-[3px] text-xs font-bold max-md:w-6", CELL[m])}
                     >
                       {LABEL[m]}
                     </td>
