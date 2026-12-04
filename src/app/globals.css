@@ -22,7 +22,7 @@
     --card: 247 34% 9%;
     --card-foreground: 248 40% 97%;
     --primary: 340 86% 60%;
-    --primary-fill: 340 86% 60%; /* solid button fills: the brand pink, kept as is on dark (bold button text meets the large-text contrast level) */
+    --primary-fill: 340 84% 48%; /* solid button fills: a deeper pink than --primary so white button text passes 4.5:1 (4.7:1) */
     --primary-foreground: 0 0% 100%;
     --primary-shadow: 338 72% 32%;
     --secondary: 248 28% 15%;

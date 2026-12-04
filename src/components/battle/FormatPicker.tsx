@@ -284,7 +284,7 @@ export function RulesDrawer({ format, selected, onClose, onPick }: { format: Cat
             type="button"
             onClick={onPick}
             disabled={selected}
-            className="h-10 w-full rounded-md bg-primary font-display text-sm font-bold uppercase tracking-wider text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
+            className="h-10 w-full rounded-md bg-primary font-display text-sm font-bold uppercase tracking-wider text-primary-foreground hover:brightness-110 disabled:opacity-60"
             data-testid="rules-drawer-pick"
           >
             {selected ? t("picker.selected") : t("picker.pickThis")}

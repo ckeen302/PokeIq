@@ -4,6 +4,7 @@ import { CATEGORIES, categoryOf } from "@/lib/connections/categories";
 import { factsOf, type Facts } from "@/lib/connections/facts";
 import { generatePuzzle, herringsOf, playGuesses, validatePuzzle, type Puzzle } from "@/lib/connections/generator";
 import { CONN_LAUNCH_DATE, connNumber, isCurrentConnDate, isPlayableConnDate } from "@/lib/connections/types";
+import { dailyNumber } from "@/lib/daily";
 import { checkGuesses, dailyConnPuzzle, practiceConnPuzzle, puzzleView } from "@/lib/server/connections";
 import { clearMemoryConnResults, memoryConnStore, recordConnResult } from "@/lib/server/connections-results";
 import { connectionsShareText, decodeShare, describeShare, encodeShare, type ConnectionsShareResult } from "@/lib/share";
@@ -206,7 +207,8 @@ describe("daily calendar and stats", () => {
   beforeEach(() => clearMemoryConnResults());
 
   it("numbers dailies from launch and accepts only playable dates", () => {
-    expect(connNumber(CONN_LAUNCH_DATE)).toBe(1);
+    expect(connNumber(CONN_LAUNCH_DATE)).toBe(dailyNumber(CONN_LAUNCH_DATE));
+    expect(connNumber("2026-12-04")).toBe(dailyNumber("2026-12-04"));
     const now = Date.parse("2026-11-01T12:00:00Z");
     expect(isPlayableConnDate("2026-10-30", now)).toBe(true);
     expect(isPlayableConnDate("2026-10-21", now)).toBe(false);

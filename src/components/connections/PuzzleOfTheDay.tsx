@@ -99,7 +99,7 @@ export function PuzzleOfTheDay() {
           </div>
           <Link
             href={customPath(p.id)}
-            className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:brightness-110"
           >
             {t("potd.play")}
           </Link>

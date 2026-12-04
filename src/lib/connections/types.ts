@@ -4,6 +4,8 @@
  * only (src/lib/server/connections.ts).
  */
 
+import { dailyNumber } from "@/lib/daily";
+
 /** Wrong guesses allowed: the fourth one ends the game. */
 export const CONN_MAX_MISTAKES = 4;
 export const CONN_GROUPS = 4;
@@ -16,7 +18,7 @@ export const isConnSize = (n: unknown): n is ConnSize => n === 4 || n === 5;
 /** A board of n×n has n groups of n, and n mistakes are allowed: the last one ends the game. */
 export const connMaxMistakes = (size: ConnSize) => size;
 
-/** The first daily: #1. */
+/** The first Connections and Pikadoku daily (its number is #6: numbers count from the site launch, see connNumber). */
 export const CONN_LAUNCH_DATE = "2026-10-22";
 const DAY_MS = 86_400_000;
 const utcMidnight = (date: string) => Date.parse(`${date}T00:00:00Z`);
@@ -29,8 +31,9 @@ function isRealDate(date: unknown): date is string {
 }
 
 /** The daily's number: #1 on launch day. */
+/** The number shown on a daily: counted from the site's first daily (LAUNCH_DATE), like Pokédle and the Daily Challenge, so every game shows the same number on the same day. */
 export function connNumber(date: string): number {
-  return Math.round((utcMidnight(date) - utcMidnight(CONN_LAUNCH_DATE)) / DAY_MS) + 1;
+  return dailyNumber(date);
 }
 
 /** Any daily from launch to today, wherever the player is (the archive's too). */

@@ -1,10 +1,10 @@
 {
   "links": {
     "home": "Home",
-    "wordle": "Wordle",
+    "wordle": "Pokédle",
     "connections": "Connections",
-    "sudoku": "Sudoku",
-    "guessr": "Guessr",
+    "sudoku": "Pikadoku",
+    "guessr": "PokéGuessr",
     "battle": "Battle",
     "quizzes": "Quizzes",
     "pokedex": "Pokédex",

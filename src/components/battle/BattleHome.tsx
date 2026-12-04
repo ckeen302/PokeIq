@@ -433,7 +433,7 @@ export function BattleHome() {
                       )}
                       <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 md:grid-cols-1">
                         {format === "factory" ? (
-                          <Link href="/battle/factory" onClick={finder.cancel} className="flex items-center justify-center gap-1.5 rounded-md bg-primary px-2 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90" data-testid="queue-fallback-cpu">
+                          <Link href="/battle/factory" onClick={finder.cancel} className="flex items-center justify-center gap-1.5 rounded-md bg-primary px-2 py-2 text-xs font-semibold text-primary-foreground hover:brightness-110" data-testid="queue-fallback-cpu">
                             <Bot className="h-3.5 w-3.5" aria-hidden /> {t("battleCpu")}
                           </Link>
                         ) : (

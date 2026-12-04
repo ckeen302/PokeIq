@@ -151,7 +151,7 @@ export function DexTabsMenu({ active }: { active: DexTabId }) {
         onKeyDown={onButtonKey}
         className="relative flex w-full items-center justify-center rounded-md border border-transparent bg-primary px-16 py-3 font-display text-lg font-bold uppercase tracking-[0.14em] text-primary-foreground transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none sm:text-xl"
       >
-        <span className="absolute left-5 font-pixel text-[10px] font-normal tracking-[0.12em] text-primary-foreground/75 max-md:left-4">{t("section")}</span>
+        <span className="absolute left-5 font-pixel text-[10px] font-normal tracking-[0.12em] text-primary-foreground max-md:left-4">{t("section")}</span>
         {t(`tabs.${current.id}`)}
         <span className="absolute inset-y-0 right-0 flex w-14 items-center justify-center border-l border-primary-foreground/[0.28]" aria-hidden>
           <ChevronDown className={cn("h-[18px] w-[18px] transition-transform duration-200 motion-reduce:transition-none", open && "rotate-180")} strokeWidth={2.6} />
