@@ -19,7 +19,7 @@
   "shiny": {
     "prompt": "Which one is the real shiny {name}?",
     "hard": "The fakes are very close this time. Look at the details.",
-    "explanation": "That is {name}'s real shiny colouring."
+    "explanation": "That is {name}'s real shiny coloring."
   },
   "dex": {
     "entryPrompt": "Which Pokémon does this Pokédex entry describe?",

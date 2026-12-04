@@ -4,12 +4,12 @@
   "loading": "Loading the 3D stage…",
   "badLink": "That design link didn't open, so here's a fresh start.",
   "noWebgl": "This browser can't draw the 3D ball (it needs WebGL 2), so here's a flat preview. Every option and the share link still work.",
-  "credit": "Pokémon and Poké Ball names are trademarks of Nintendo, Creatures and GAME FREAK. A fan-made tool, not affiliated with them. Colours are matched by eye and every design is our own recreation.",
+  "credit": "Pokémon and Poké Ball names are trademarks of Nintendo, Creatures and GAME FREAK. A fan-made tool, not affiliated with them. Colors are matched by eye and every design is our own recreation.",
   "stage": "Your Poké Ball in 3D. Drag to turn it.",
   "tabs": {
     "label": "Design tools",
     "start": "Start",
-    "colours": "Colours",
+    "colours": "Colors",
     "patterns": "Patterns",
     "finish": "Finish",
     "shape": "Shape",
@@ -21,13 +21,13 @@
   "actions": {
     "open": "Open",
     "catch": "Catch",
-    "randomise": "Randomise",
+    "randomise": "Randomize",
     "share": "Share",
     "undo": "Undo",
     "redo": "Redo",
     "close": "Close",
     "play": "Play",
-    "keys": "Space randomises, O opens, C catches, ⌘Z undoes"
+    "keys": "Space randomizes, O opens, C catches, ⌘Z undoes"
   },
   "parts": {
     "top": "Top",
@@ -43,9 +43,9 @@
     "types": "Type themes",
     "other": "Or start from",
     "blank": "Blank ball",
-    "random": "Randomise",
+    "random": "Randomize",
     "match": "Match a Pokémon",
-    "matchHint": "Its colours, its types, and it inside.",
+    "matchHint": "Its colors, its types, and it inside.",
     "pickTitle": "Match a Pokémon",
     "matching": "Matching {name}…",
     "matchFailed": "That Pokémon didn't load. Try again."
@@ -112,19 +112,19 @@
   },
   "colour": {
     "hue": "Hue",
-    "tone": "Lightness and colourfulness",
-    "toneValue": "Lightness {l}%, colourfulness {c}%",
-    "swatches": "Suggested colours",
+    "tone": "Lightness and colorfulness",
+    "toneValue": "Lightness {l}%, colorfulness {c}%",
+    "swatches": "Suggested colors",
     "use": "Use {hex}",
-    "hex": "Hex colour",
-    "dialog": "{part} colour"
+    "hex": "Hex color",
+    "dialog": "{part} color"
   },
   "patterns": {
     "half": "Half",
     "top": "Top half",
     "bottom": "Bottom half",
-    "colours": "Colours",
-    "colourN": "Colour {n}",
+    "colours": "Colors",
+    "colourN": "Color {n}",
     "scale": "Size",
     "rotation": "Turn",
     "both": "Use on both halves",
@@ -203,7 +203,7 @@
     "chars": "Letters and numbers",
     "size": "Size",
     "rotation": "Turn",
-    "colour": "Colour",
+    "colour": "Color",
     "placed": "On the ball",
     "remove": "Remove this sticker",
     "clear": "Remove all",
@@ -236,7 +236,7 @@
       "confetti": "Confetti",
       "smoke": "Smoke"
     },
-    "colours": "Colours",
+    "colours": "Colors",
     "hint": "It bursts out when the ball opens."
   },
   "inside": {
@@ -275,7 +275,7 @@
     "glb": "3D model",
     "glbHint": "GLB, for 3D apps",
     "stl": "3D print",
-    "stlHint": "STL in millimetres: both halves, a joining ring and the button",
+    "stlHint": "STL in millimeters: both halves, a joining ring and the button",
     "working": "Making it…",
     "progress": "Making your video: {pct}%",
     "cancel": "Cancel",

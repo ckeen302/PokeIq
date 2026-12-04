@@ -417,7 +417,7 @@ const RAW: VideoGame[] = [
     platforms: ["Game Boy Advance"],
     developer: "Game Freak",
     region: "Hoenn",
-    summary: "The enhanced version of Ruby and Sapphire: both Team Magma and Team Aqua are in the story, and Rayquaza takes centre stage.",
+    summary: "The enhanced version of Ruby and Sapphire: both Team Magma and Team Aqua are in the story, and Rayquaza takes center stage.",
     cover: one("emerald", "Pokémon Emerald box art"),
     series: "core",
     map: "hoenn",

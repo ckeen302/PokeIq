@@ -14,7 +14,7 @@ describe("English", () => {
     const { LevelLegend, MistakeDots, GuessHistory } = await import("@/components/connections/parts");
     const { KeyHints, StreakFlame } = await import("@/components/connections/results");
     const legend = strip(renderToStaticMarkup(createElement(LevelLegend, { size: 4, symbols: false })));
-    expect(legend).toContain('aria-label="Group colours, easiest to trickiest: Yellow, Green, Blue, Purple"');
+    expect(legend).toContain('aria-label="Group colors, easiest to trickiest: Yellow, Green, Blue, Purple"');
     expect(legend).toContain(">Easiest</span>");
     expect(strip(renderToStaticMarkup(createElement(MistakeDots, { left: 1, max: 4 })))).toContain('aria-label="1 of 4 mistakes left">Last chance:');
     expect(strip(renderToStaticMarkup(createElement(GuessHistory, { rows: [[0, 0, 1, 0]], symbols: false })))).toContain('aria-label="Guess 1: Yellow, Yellow, Green, Yellow"');

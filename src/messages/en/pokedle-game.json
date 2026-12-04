@@ -39,7 +39,7 @@
     "assist": "Pokédex assist",
     "hard": "Hard mode",
     "hardBlurb": "Every guess must fit the gen and type clues so far. Your share gets a *.",
-    "colourBlind": "Colour-blind colours",
+    "colourBlind": "Color-blind colors",
     "colourBlindBlurb": "Orange and blue in place of green and yellow.",
     "practice": "Practice puzzle"
   },
@@ -111,11 +111,11 @@
     "hintList": "Hints are never automatic. After your first guess you can tap to use one: {list}. Each one used is marked on your result and your share.",
     "hintGenus": "category",
     "hintSilhouette": "silhouette",
-    "dex": "<b>The Pokédex</b> beside the board is your notebook. Like Wordle's keyboard, it greys out every Pokémon your generation and type clues rule out. Tap a Pokémon to cross it off, or switch to <i>Fill in</i> to put it in the guess box.",
+    "dex": "<b>The Pokédex</b> beside the board is your notebook. Like Wordle's keyboard, it grays out every Pokémon your generation and type clues rule out. Tap a Pokémon to cross it off, or switch to <i>Fill in</i> to put it in the guess box.",
     "dexSetting": "<b>The Pokédex</b> setting (Off, Notebook, Field Guide or Full; set it before your first guess; it stays for the game) is how much the Pokédex helps. Less help, more points:",
     "dexLevel": "{emoji} <b>{label}</b> {m}: {blurb}",
     "dexAfter": "Your result and share show the level. Duels give both trainers the same one.",
-    "hard": "<b>Hard mode</b> (set it before your first guess): every guess must fit the generation and type clues so far, so no greyed-out Pokémon. Your share gets a *.",
+    "hard": "<b>Hard mode</b> (set it before your first guess): every guess must fit the generation and type clues so far, so no grayed-out Pokémon. Your share gets a *.",
     "streaks": "<b>Streaks:</b> finish the daily, won or lost, to keep your 🔥 play streak. Every {every} days in a row earn a 🧊 freeze (up to {max}) that covers a missed day by itself.",
     "archive": "<b>The archive</b> has every past Classic daily. Archive and practice games never count toward streaks or stats.",
     "keys": "Keys: <k>/</k> jumps to the guess box, <k>↑</k> <k>↓</k> and <k>Enter</k> pick, <k>Esc</k> clears."
@@ -169,7 +169,7 @@
   "duelCard": {
     "heading": "Head to head · Pokédle",
     "blurb": "The same mystery Pokémon for both of you, {rounds} rounds of {minutes} minutes.",
-    "info1": "Fewer guesses and a quicker solve score more; hints cost points. You see your opponent's colours as they guess.",
+    "info1": "Fewer guesses and a quicker solve score more; hints cost points. You see your opponent's colors as they guess.",
     "info2": "Send a friend the link, and pick the format, generations and settings in the lobby. Or find an opponent: matched duels use every generation and pair you with someone on the same format and Pokédex.",
     "format": "Duel format",
     "assist": "Pokédex assist for duels"

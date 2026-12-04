@@ -16,7 +16,7 @@
   "assistNote": "{label}: {blurb} The trainer who made the duel picks it; you both get the same.",
   "rules": {
     "rounds": "Rounds",
-    "roundsText": "Three rounds, the same mystery Pokémon for both of you, with {guesses} guesses and {clues} clues ({format}), and {time} a round. You see your opponent's colours as they guess, never their Pokémon.",
+    "roundsText": "Three rounds, the same mystery Pokémon for both of you, with {guesses} guesses and {clues} clues ({format}), and {time} a round. You see your opponent's colors as they guess, never their Pokémon.",
     "seconds60": "60 seconds",
     "minutes": "{n} minutes",
     "points": "Points",

@@ -8,7 +8,7 @@
   "type": {
     "label": "{type} type",
     "rule": "Every one is {type} type (alone or with another type).",
-    "lureColour": "its Pokédex colour is {colour}, but it's {types}, not {type}",
+    "lureColour": "its Pokédex color is {colour}, but it's {types}, not {type}",
     "lureKin": "its relative {kin} is {type} type, but {name} is {types}"
   },
   "pure": {
@@ -130,10 +130,10 @@
     "lure": "{why}: close, but not quite"
   },
   "colour": {
-    "label": "Pokédex colour: {Colour}",
-    "rule": "The Pokédex files every one of them under the colour {colour}.",
-    "why": "Pokédex colour {colour}",
-    "lure": "its Pokédex colour is {colour}"
+    "label": "Pokédex color: {Colour}",
+    "rule": "The Pokédex files every one of them under the color {colour}.",
+    "why": "Pokédex color {colour}",
+    "lure": "its Pokédex color is {colour}"
   },
   "form": {
     "label": "Has {region} form",
@@ -203,8 +203,8 @@
   },
   "wordplay": {
     "hiddenIn": "“{word}” in {name}",
-    "colourLabel": "Hides a colour in its name",
-    "colourRule": "Every name has a colour tucked inside it: {words}.",
+    "colourLabel": "Hides a color in its name",
+    "colourRule": "Every name has a color tucked inside it: {words}.",
     "bodyLabel": "Hides a body part in its name",
     "bodyRule": "Every name has a body part tucked inside it: an arm, a toe, an ear, a fin...",
     "wordLabel": "Starts with an everyday word",

@@ -261,8 +261,8 @@
   "redo": "Redo",
   "whatWill": "What will {name} do?",
   "nameMove": "{name}'s move",
-  "shift": "Shift to the centre",
-  "shiftTitle": "Move to the centre spot (the Pokémon there moves to this edge): from the centre every foe is in reach",
+  "shift": "Shift to the center",
+  "shiftTitle": "Move to the center spot (the Pokémon there moves to this edge): from the center every foe is in reach",
   "maybeTrapped": "{name} might be trapped, so a switch can't be cancelled.",
   "trapped": "Can't switch: trapped",
   "switch": "Switch",
@@ -298,7 +298,7 @@
     "self": "Self",
     "outOfReach": "· out of reach",
     "nobody": "Nobody is in reach from here, so this move will fail.",
-    "nobodyShift": " Go back to shift to the centre, where every foe is in reach."
+    "nobodyShift": " Go back to shift to the center, where every foe is in reach."
   },
   "versus": {
     "loading": "Loading",

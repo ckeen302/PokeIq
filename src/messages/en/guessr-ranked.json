@@ -61,7 +61,7 @@
     "how1": "Head to head on the world map. Climb from Poké Ball to Beast Ball against trainers near your Elo.",
     "how2": "The same places for you both, {hp} HP each: every round, the lower score loses the difference. Always the world map, every game. Leaving counts as a loss.",
     "how3": "Everyone starts at {start} Elo, rated as Pokémon Showdown rates battles: Poké Ball and Great Ball show your division only; from Ultra Ball up the number shows too. Ratings above {drift} drift down a little on days you don't play.",
-    "how4": "You're matched with trainers near your Elo, further apart the longer you wait. If nobody turns up in {wait}, you can battle a Gym Leader instead: a clearly labelled computer opponent that plays at your division, rated at half the usual swing.",
+    "how4": "You're matched with trainers near your Elo, further apart the longer you wait. If nobody turns up in {wait}, you can battle a Gym Leader instead: a clearly labeled computer opponent that plays at your division, rated at half the usual swing.",
     "waitSeconds": "{n} seconds",
     "waitWhile": "a while",
     "how5": "Ranked runs in eight-week seasons. Your highest division in a season earns its rewards (a season badge, and cosmetics for every division up to it) when the season ends. Then every rating resets halfway toward {start}, down one division at most, so the climb starts again close to where you finished.",

@@ -61,7 +61,7 @@
     "replay": "Take-off {kmh} km/h · {deg}° · {mark}",
     "none": "No legal jump",
     "glide": "No gliding: it's a jump, so the same physics as everyone",
-    "com": "{name}'s centre of mass starts {m} m up",
+    "com": "{name}'s center of mass starts {m} m up",
     "hook": "Which Pokémon jumps the furthest? 🦘",
     "line": "Speed {spe} · Attack {atk} · {kg}"
   },
@@ -80,7 +80,7 @@
     "atAttempt": "At attempt {n}",
     "brushed": "Brushed it off",
     "knocked": "Knocked it down",
-    "replay": "Take-off {v} m/s up · centre of mass peaks {m} m",
+    "replay": "Take-off {v} m/s up · center of mass peaks {m} m",
     "none": "No clearance",
     "hook": "Which Pokémon jumps the highest? ⬆️"
   },
@@ -281,7 +281,7 @@
     "ceremony": "Medal ceremony",
     "swimming": "Swimming",
     "fastest": "WHO SWIMS FASTEST?",
-    "aquatics": "AQUATICS CENTRE",
+    "aquatics": "AQUATICS CENTER",
     "results": "Results"
   }
 }

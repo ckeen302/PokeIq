@@ -88,9 +88,9 @@
     "terrain": { "none": "None", "electric": "Electric Terrain", "grassy": "Grassy Terrain", "psychic": "Psychic Terrain", "misty": "Misty Terrain" },
     "time": { "day": "Day", "dusk": "Dusk", "night": "Night" },
     "camera": { "director": "Director", "free": "Free", "boss": "Follow the boss", "top": "Top-down" },
-    "ev": { "random": "Random battles (85 EVs, 31 IVs)", "offence": "Max offence", "bulk": "Max bulk" },
-    "evShort": { "random": "85 each", "offence": "Max offence", "bulk": "Max bulk" },
-    "itemGroup": { "Damage": "Damage", "Type boosts": "Type boosts", "Defence": "Defence", "Recovery": "Recovery", "Speed and accuracy": "Speed and accuracy", "Stat boosts": "Stat boosts" }
+    "ev": { "random": "Random battles (85 EVs, 31 IVs)", "offence": "Max offense", "bulk": "Max bulk" },
+    "evShort": { "random": "85 each", "offence": "Max offense", "bulk": "Max bulk" },
+    "itemGroup": { "Damage": "Damage", "Type boosts": "Type boosts", "Defence": "Defense", "Recovery": "Recovery", "Speed and accuracy": "Speed and accuracy", "Stat boosts": "Stat boosts" }
   },
   "picker": {
     "pick": "Pick a Pokémon",

@@ -104,7 +104,7 @@ export function AuthForm({ next = "/trainer" }: { next?: string }) {
                 setError(null);
               }}
               className={cn(
-                "rounded-sm px-2 py-2 font-display text-xs font-semibold uppercase tracking-wide transition-colors",
+                "whitespace-nowrap rounded-sm px-2 py-2 font-display text-sm font-semibold uppercase tracking-wide transition-colors",
                 mode === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
               )}
             >

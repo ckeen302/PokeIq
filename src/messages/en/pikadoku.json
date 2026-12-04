@@ -221,7 +221,7 @@
     "rules": {
       "both": "Every box needs a Pokémon that fits <b>both</b> its row and its column. Each Pokémon can be used once.",
       "pp": "You get <b>{pp} guesses (PP)</b>, and a wrong guess uses one too. Correct answers lock in.",
-      "score": "Your <b>rarity score</b> starts at 900 (100 for every empty box). Each pick counts the share of players who chose it in that box, so rarer picks pull it down. <b>Lower is better.</b> Your share card colours each box: 🟪 under 1%, 🟦 under 10%, 🟩 under 25%, 🟨 25% or more.",
+      "score": "Your <b>rarity score</b> starts at 900 (100 for every empty box). Each pick counts the share of players who chose it in that box, so rarer picks pull it down. <b>Lower is better.</b> Your share card colors each box: 🟪 under 1%, 🟦 under 10%, 🟩 under 25%, 🟨 25% or more.",
       "filled": "<b>Filled</b> counts your boxes. Tap <b>Rarity</b> to see the day's board.",
       "info": "Tap the <b>i</b> on any category to see exactly what counts. When the game ends you see <b>every valid answer</b> for every box, and why each miss didn't fit.",
       "master": "Every grid is checked to be solvable. Some days a hand-made <b>Master Puzzle</b> replaces the Daily Puzzle."

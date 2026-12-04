@@ -15,7 +15,7 @@
     "mistakes": "Mistakes",
     "mistakesText": "Each mistake adds {s} seconds to your time, so a quick but sloppy solve can still lose. {size} mistakes and you're out.",
     "winning": "Winning",
-    "winningText": "The lower time (penalties included) wins. If you're both out, or {min} minutes pass, more groups found wins, then fewer mistakes. You see your opponent's groups as colours only."
+    "winningText": "The lower time (penalties included) wins. If you're both out, or {min} minutes pass, more groups found wins, then fewer mistakes. You see your opponent's groups as colors only."
   },
   "visitor": {
     "draw": "It ended in a draw.",

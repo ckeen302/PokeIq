@@ -2,7 +2,7 @@
 
 import { dailyNumber, LAUNCH_DATE, previousDate } from "@/lib/daily";
 import { DLE_FREEZE_EVERY, DLE_MAX_FREEZES, type DleResultLike, type DleStats } from "@/lib/dle-stats";
-import { DLE_COLUMNS, DLE_GUESS_COST, DLE_HINT_COST, DLE_HINT_EMOJI, DLE_HINT_KINDS, DLE_MAX_GUESSES, DLE_MIN_SOLVE_POINTS, dleBasePoints } from "@/lib/dle-types";
+import { DLE_COLUMNS, DLE_GUESS_COST, DLE_HINT_COST, DLE_HINT_KINDS, DLE_MAX_GUESSES, DLE_MIN_SOLVE_POINTS, dleBasePoints } from "@/lib/dle-types";
 import { DLE_COLUMN_BONUS, DLE_MAX_BONUS, DLE_STRICT_BONUS, dailyRules, rulesBonus } from "@/lib/dle-format";
 import { Board } from "./parts";
 import { DLE_EXAMPLE_MONS, exampleRow } from "./examples";
@@ -87,7 +87,7 @@ export function HowToSheet({ onClose, onNever }: { onClose: () => void; onNever?
             stats: Math.round(rulesBonus(dailyRules("squirdle")) * 100),
           })}
         </p>
-        <p>{t("howto.hintList", { list: DLE_HINT_KINDS.map((h) => `${DLE_HINT_EMOJI[h]} ${hintWord[h]} −${DLE_HINT_COST[h]}`).join(", ") })}</p>
+        <p>{t("howto.hintList", { list: DLE_HINT_KINDS.map((h) => `${hintWord[h]} −${DLE_HINT_COST[h]}`).join(", ") })}</p>
       </div>
       <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
         <li>{t.rich("howto.dex", { b: BF, i: (c) => <i>{c}</i> })}</li>

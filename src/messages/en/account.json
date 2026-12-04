@@ -1,8 +1,8 @@
 {
   "tabs": {
     "login": "Sign in",
-    "register": "Create account",
-    "recover": "Forgot password"
+    "register": "Sign up",
+    "recover": "Reset"
   },
   "resetTitle": "Password reset",
   "welcome": "Welcome, {name}!",

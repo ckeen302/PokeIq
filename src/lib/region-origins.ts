@@ -12,5 +12,5 @@ export const REGION_ORIGINS: Record<string, string> = {
   Kalos: "Based on northern France. Lumiose City and its Prism Tower stand in for Paris and the Eiffel Tower.",
   Alola: "Based on Hawaii: four main islands plus a man-made one, with island trials in place of Gyms.",
   Galar: "Based on Great Britain, mostly England, with the Scottish Highlands in the snowy north and Wyndon standing in for London.",
-  Paldea: "Based on the Iberian Peninsula: Spain and Portugal. Mesagoza and its academy sit at the centre, like Madrid.",
+  Paldea: "Based on the Iberian Peninsula: Spain and Portugal. Mesagoza and its academy sit at the center, like Madrid.",
 };

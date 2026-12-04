@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { track } from "@vercel/analytics";
-import { BarChart3, CalendarDays, CircleHelp, Dices, Lightbulb, RefreshCw, Settings, Timer, X } from "lucide-react";
+import { BarChart3, BookOpen, CalendarDays, CircleHelp, Dices, Lightbulb, RefreshCw, Settings, Timer, UserRound, X } from "lucide-react";
 import { dailyNumber } from "@/lib/daily";
 import { dleBlock, getProgress, saveDle, useProgress } from "@/lib/progress";
 import { useToday } from "@/lib/use-today";
@@ -13,7 +13,7 @@ import { play } from "@/lib/sound";
 import { buildPokedleShare, pokedleShareResult, shareUrl } from "@/lib/share";
 import { dleStats } from "@/lib/dle-stats";
 import { archiveRecords, getArchiveRecord, getDlePrefs, saveArchiveRecord, setDlePrefs, useApplyDlePrefs, useDlePrefs } from "@/lib/dle-local";
-import { DLE_COLUMNS, DLE_HINT_COST, DLE_HINT_EMOJI, DLE_HINT_KINDS, DLE_SQUIRDLE_FROM, dleScore, type DleHint, type DleResponse } from "@/lib/dle-types";
+import { DLE_COLUMNS, DLE_HINT_COST, DLE_HINT_KINDS, DLE_SQUIRDLE_FROM, dleScore, type DleHint, type DleResponse } from "@/lib/dle-types";
 import { DLE_TIMER_MS, dailyRules, dleRules, rulesBonus, type DleDailyFormat, type DleRules, type DleSettings } from "@/lib/dle-format";
 import { dexTag, localBonusText, localMultiplier, localRulesTags, type DleLabels } from "@/lib/dle-i18n";
 import { formatNumber } from "@/i18n/format";
@@ -633,8 +633,8 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
                     h === "silhouette" && state?.hints.silhouetteUrl ? (
                       <img key={h} src={state.hints.silhouetteUrl} alt={t("hints.silhouette")} className="spotlight h-12 w-12 rounded-md object-contain p-0.5" />
                     ) : h === "genus" && state?.hints.genus ? (
-                      <span key={h} className="rounded-full border border-screen/40 bg-screen/[0.06] px-3 py-1 text-xs font-semibold">
-                        {DLE_HINT_EMOJI[h]} {genus}
+                      <span key={h} className="inline-flex items-center gap-1.5 rounded-md border border-screen/40 bg-screen/[0.06] px-3 py-1 text-xs font-semibold">
+                        <HintIcon hint={h} /> {genus}
                       </span>
                     ) : null
                   ) : (
@@ -644,9 +644,9 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
                       onClick={() => takeHint(h)}
                       disabled={loading || guesses.length === 0 || over}
                       title={guesses.length === 0 ? t("hints.locked") : undefined}
-                      className="rounded-full border border-foreground/15 bg-card px-3 py-1 text-xs font-semibold text-muted-foreground transition-colors max-sm:min-h-10 max-sm:px-4 hover:border-screen/50 hover:text-foreground disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-foreground/15 bg-card px-3 py-1 text-xs font-semibold text-muted-foreground transition-colors max-sm:min-h-10 max-sm:px-4 hover:border-screen/50 hover:text-foreground disabled:opacity-50"
                     >
-                      {DLE_HINT_EMOJI[h]} {bt(`hint.${h}`)} <span className="tabular-nums text-destructive">−{DLE_HINT_COST[h]}</span>
+                      <HintIcon hint={h} /> {bt(`hint.${h}`)} <span className="tabular-nums text-destructive">−{DLE_HINT_COST[h]}</span>
                     </button>
                   )
                 )}
@@ -692,7 +692,7 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
                   </div>
                   {hints.length > 0 && (
                     <div className="text-xs text-muted-foreground">
-                      {t("result.hintsUsed", { list: hints.map((h) => `${DLE_HINT_EMOJI[h]} ${bt(`hint.${h}`)} −${DLE_HINT_COST[h]}`).join(", ") })}
+                      {t("result.hintsUsed", { list: hints.map((h) => `${bt(`hint.${h}`)} −${DLE_HINT_COST[h]}`).join(", ") })}
                     </div>
                   )}
                 </div>
@@ -823,4 +823,10 @@ function SettingToggle({ label, description, checked, onChange, disabled }: { la
       </button>
     </label>
   );
+}
+
+/** The hint's line icon, like the site's other icons (the share text keeps its emoji). */
+function HintIcon({ hint }: { hint: DleHint }) {
+  const Icon = hint === "genus" ? BookOpen : UserRound;
+  return <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />;
 }

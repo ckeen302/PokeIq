@@ -70,7 +70,7 @@ export const EYE_COLORS = [
   { id: "ice", name: "Ice", hex: "#6aa4c8" },
   { id: "teal", name: "Teal", hex: "#1f9a94" },
   { id: "green", name: "Green", hex: "#3f8a45" },
-  { id: "grey", name: "Grey", hex: "#5d6573" },
+  { id: "grey", name: "Gray", hex: "#5d6573" },
   { id: "violet", name: "Violet", hex: "#7046b0" },
   { id: "red", name: "Red", hex: "#b52f36" },
 ] as const satisfies readonly Swatch[];
@@ -162,7 +162,7 @@ export const COLORS = [
   { id: "pink", name: "Pink", hex: "#ef6fa7" },
   { id: "rose", name: "Rose", hex: "#eea3a6" },
   { id: "white", name: "White", hex: "#f3f3ef" },
-  { id: "grey", name: "Grey", hex: "#8b919b" },
+  { id: "grey", name: "Gray", hex: "#8b919b" },
   { id: "charcoal", name: "Charcoal", hex: "#363940" },
   { id: "black", name: "Black", hex: "#1d1e22" },
   { id: "brown", name: "Brown", hex: "#8a5a3b" },

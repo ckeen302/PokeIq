@@ -40,7 +40,7 @@ export interface DleAssistInfo {
  */
 export const DLE_ASSIST_INFO: Record<DleAssist, DleAssistInfo> = {
   off: { label: "Off", blurb: "No Pokédex: every clue is yours to work out.", multiplier: 1.25, emoji: "🧠" },
-  notebook: { label: "Notebook", blurb: "Greys out what the gen and type clues rule out; you cross off the rest.", multiplier: 1, emoji: "📓" },
+  notebook: { label: "Notebook", blurb: "Grays out what the gen and type clues rule out; you cross off the rest.", multiplier: 1, emoji: "📓" },
   field: { label: "Field Guide", blurb: "Also shows each Pokémon's stage and color, and filters by them.", multiplier: 0.85, emoji: "🔎" },
   full: { label: "Full Pokédex", blurb: "Also filters by height and weight; click a clue to add it as a filter.", multiplier: 0.7, emoji: "📚" },
 };

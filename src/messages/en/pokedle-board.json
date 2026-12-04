@@ -14,7 +14,7 @@
     "type2": "Secondary type (None if it has one). Yellow: the answer has this type as its first type.",
     "height": "Height. Close: within 25% (or 0.1 m).",
     "weight": "Weight. Close: within 25% (or 0.1 kg).",
-    "color": "The Pokédex colour. Match or no match.",
+    "color": "The Pokédex color. Match or no match.",
     "stage": "Evolution stage: Baby, then 1 to 3. Close: one stage away (a Baby is never close)."
   },
   "helpStrict": {
@@ -23,7 +23,7 @@
     "type2": "Secondary type (None if it has one). Yellow: the answer has this type as its first type.",
     "height": "Height. ▲ / ▼ only, no close state.",
     "weight": "Weight. ▲ / ▼ only, no close state.",
-    "color": "The Pokédex colour. Match or no match.",
+    "color": "The Pokédex color. Match or no match.",
     "stage": "Evolution stage: Baby, then 1 to 3. ▲ / ▼ only, no close state."
   },
   "status": {
@@ -101,7 +101,7 @@
   },
   "assist": {
     "off": { "label": "Off", "blurb": "No Pokédex: every clue is yours to work out." },
-    "notebook": { "label": "Notebook", "blurb": "Greys out what the gen and type clues rule out; you cross off the rest." },
+    "notebook": { "label": "Notebook", "blurb": "Grays out what the gen and type clues rule out; you cross off the rest." },
     "field": { "label": "Field Guide", "blurb": "Also shows each Pokémon's stage and color, and filters by them." },
     "full": { "label": "Full Pokédex", "blurb": "Also filters by height and weight; click a clue to add it as a filter." }
   },
@@ -187,9 +187,9 @@
     "generation": "Generation {n}",
     "left": "{n} left in play",
     "how": "How the Pokédex works",
-    "howNotebook": "Greyed out: ruled out by your generation and type clues. Height, weight, color and stage are yours to work out: cross off what they rule out.",
-    "howField": "Greyed out: ruled out by your generation and type clues. Filter by stage and color; height and weight are yours to work out.",
-    "howFull": "Greyed out: ruled out by your generation and type clues. Filter by any attribute, or click a clue on the board to add it as a filter.",
+    "howNotebook": "Grayed out: ruled out by your generation and type clues. Height, weight, color and stage are yours to work out: cross off what they rule out.",
+    "howField": "Grayed out: ruled out by your generation and type clues. Filter by stage and color; height and weight are yours to work out.",
+    "howFull": "Grayed out: ruled out by your generation and type clues. Filter by any attribute, or click a clue on the board to add it as a filter.",
     "guessed": "guessed",
     "crossed": "crossed off",
     "out": "ruled out by the clues",

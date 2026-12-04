@@ -2,8 +2,8 @@
   "common": "The numbers that turn stats into strength, speed and spring are ours, anchored so a 70 kg athlete with base 100 lands an elite human mark; every constant and its source is in the open in lib/games/constants.ts.",
   "formula": "The formula",
   "inputs": "Inputs:",
-  "modelled": "Modelled",
-  "not": "Not modelled",
+  "modelled": "Modeled",
+  "not": "Not modeled",
   "aquatic": "This field's aquatic factors",
   "swiftSwim": " · Swift Swim in rain: Speed ×2",
   "parts": {
@@ -38,14 +38,14 @@
     },
     "inputs": "Speed, Attack, HP, weight, length, types, egg groups, Swift Swim and body shape.",
     "modelled": { "0": "A 50 m pool, eight lanes", "1": "Big bodies reach further at the start and the turn" },
-    "not": { "0": "Strokes other than freestyle", "1": "Drafting off a neighbour" }
+    "not": { "0": "Strokes other than freestyle", "1": "Drafting off a neighbor" }
   },
   "long-jump": {
     "formula": {
       "0": "Run-up: the Pokémon Race's sprint model over {runUp} m, × {boardKeep} at the board (jumpers lose about 5% planting).",
       "1": "Take-off: vertical speed {v} m/s × √(Attack/100) × (kg/70)^(−1/6) for bodies over 70 kg (heavy bodies get less spring per kg; lighter ones get no extra, Borelli's law).",
-      "2": "Flight: a projectile from the centre of mass at take-off ({comTakeoff} × height) to touchdown ({comLanding} × height), plus a take-off and a landing distance of {share} × height each.",
-      "3": "The board: the toe lands behind the line by a seeded amount (more scatter the faster and bigger you are); over it is a foul, about one jump in ten. Measured from the line, to the centimetre below."
+      "2": "Flight: a projectile from the center of mass at take-off ({comTakeoff} × height) to touchdown ({comLanding} × height), plus a take-off and a landing distance of {share} × height each.",
+      "3": "The board: the toe lands behind the line by a seeded amount (more scatter the faster and bigger you are); over it is a foul, about one jump in ten. Measured from the line, to the centimeter below."
     },
     "inputs": "Speed, Attack, HP (stamina), weight, height and body shape.",
     "modelled": { "0": "The run-up's acceleration", "1": "Projectile flight under g = 9.81", "2": "Fouls and the distance lost behind the board", "3": "Three attempts, best counts, ties on the second best", "4": "Fliers and Levitate jump too: gliding isn't allowed, so the same physics" },
@@ -53,13 +53,13 @@
   },
   "high-jump": {
     "formula": {
-      "0": "Clearance = centre of mass at take-off ({com} × height) + rise v²/2g + technique.",
+      "0": "Clearance = center of mass at take-off ({com} × height) + rise v²/2g + technique.",
       "1": "v = {v} m/s × √(Attack/100) × (kg/70)^(−1/6) over 70 kg.",
-      "2": "Technique: a Fosbury flop for bipeds (+{bonus} m: the bar can pass above the centre of mass); four legs or a serpent's body {penalty} m.",
+      "2": "Technique: a Fosbury flop for bipeds (+{bonus} m: the bar can pass above the center of mass); four legs or a serpent's body {penalty} m.",
       "3": "The bar rises 5 cm at a time, then 3 cm when three or fewer are left; three failures in a row and you're out; ties by countback (failures at the last height, then in all), a jump-off for first."
     },
     "inputs": "Attack, weight, height and body shape.",
-    "modelled": { "0": "Tall Pokémon start high: their centre of mass is already metres up", "1": "Each attempt's day-to-day form", "2": "World Athletics' high jump rules and countback" },
+    "modelled": { "0": "Tall Pokémon start high: their center of mass is already meters up", "1": "Each attempt's day-to-day form", "2": "World Athletics' high jump rules and countback" },
     "not": { "0": "The approach's curve and speed (they don't change the result here)" }
   },
   "shot-put": {
@@ -69,7 +69,7 @@
       "2": "Released at {angle}° from {share} × height (at most {releaseCap} m), with air drag on a {diameter} cm sphere.",
       "3": "No arms (body shape): a head or tail flick at {noArms}% of the speed."
     },
-    "inputs": "Attack, Defence (through the lift), weight, height and body shape.",
+    "inputs": "Attack, Defense (through the lift), weight, height and body shape.",
     "modelled": { "0": "Projectile with drag, integrated in 1/600 s steps", "1": "Too weak to lift the shot: no mark", "2": "Three throws, best counts" },
     "not": { "0": "Spin vs glide technique", "1": "Fouls in the circle" }
   },
@@ -85,22 +85,22 @@
   },
   "weightlifting": {
     "formula": {
-      "0": "Best lift = {ref} kg × (kg/70)^(2/3) × (Attack/100) × (Defence/100)^{defExp}: muscle force grows with mass^(2/3), the allometric rule behind the Sinclair coefficients.",
+      "0": "Best lift = {ref} kg × (kg/70)^(2/3) × (Attack/100) × (Defense/100)^{defExp}: muscle force grows with mass^(2/3), the allometric rule behind the Sinclair coefficients.",
       "1": "Three attempts in the IWF's rising-bar order: open at {opening}%, then about {second}%, then {third}%; a miss repeats the weight.",
       "2": "Each lift succeeds with a chance that falls quickly above the day's best (a logistic {width}% wide).",
-      "3": "Real plates in 1 kg steps (IWF colours) on a 20 kg bar with 2.5 kg collars; lighter bars for light lifts."
+      "3": "Real plates in 1 kg steps (IWF colors) on a 20 kg bar with 2.5 kg collars; lighter bars for light lifts."
     },
-    "inputs": "Attack, Defence and weight.",
+    "inputs": "Attack, Defense and weight.",
     "modelled": { "0": "A heavy Pokémon is strong but not proportionally stronger", "1": "Pound for pound (lift ÷ bodyweight) as its own award" },
     "not": { "0": "The snatch", "1": "Technique faults" }
   },
   "wrestling": {
     "formula": {
-      "0": "Push = {push} N × kg^(2/3) × Attack/100; brace = {brace} N × kg^(2/3) × Defence/100 + {friction} × its weight in friction.",
+      "0": "Push = {push} N × kg^(2/3) × Attack/100; brace = {brace} N × kg^(2/3) × Defense/100 + {friction} × its weight in friction.",
       "1": "The bout: both charge (momentum from Speed and mass), lock up, and whoever's push beats the other's brace drives the pair back; seeded surges swing it; stamina comes from HP.",
       "2": "Out of the ring (a sumo dohyō, {ring} m across, or bigger for a giant) loses; after {maxTime} s, the one pushed further back does."
     },
-    "inputs": "Attack, Defence, Speed, HP and weight.",
+    "inputs": "Attack, Defense, Speed, HP and weight.",
     "modelled": { "0": "A knockout bracket seeded by push + brace", "1": "A bronze bout" },
     "not": { "0": "Moves, throws or battle damage (that's Mass Battle): pure strength and mass" }
   },

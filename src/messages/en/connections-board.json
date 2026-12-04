@@ -22,7 +22,7 @@
     "ariaRevealed": "{level} group (revealed): {label}: {members}"
   },
   "legend": {
-    "aria": "Group colours, easiest to trickiest: {levels}",
+    "aria": "Group colors, easiest to trickiest: {levels}",
     "easiest": "Easiest",
     "trickiest": "Trickiest"
   },

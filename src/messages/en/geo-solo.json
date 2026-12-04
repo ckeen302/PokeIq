@@ -3,7 +3,7 @@
     "spotOn": "Spot on!",
     "close": "So close!",
     "notBad": "Not bad!",
-    "near": "In the neighbourhood.",
+    "near": "In the neighborhood.",
     "wayOff": "Way off…"
   },
   "errors": {
@@ -53,7 +53,7 @@
       "title": "Daily game",
       "scored": "You scored {score} today.",
       "blurb": "Today's places, the same for everyone.",
-      "play": "Play today's",
+      "play": "Play today's game",
       "resume": "Resume Daily {num}",
       "streak": "{n}-day streak",
       "started": "Today's Daily was already started in this browser or on your account. It's one game a day."

@@ -90,7 +90,7 @@
     "dailyNumber": "Daily Zoom Reveal #{n}",
     "dailyLine": "One Pokémon, the same close-up for everyone. No clock.",
     "nextIn": "Next one in",
-    "playToday": "Play today's"
+    "playToday": "Play today's puzzle"
   },
   "grid": {
     "label": "{n} of {total} correct: {list}",

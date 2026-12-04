@@ -5,7 +5,7 @@
     "lead": "{count} Pokémon in {minutes} minutes. The same category for everyone, with its own board.",
     "loading": "Loading today's category…",
     "seeBoard": "See today's board",
-    "play": "Play today's",
+    "play": "Play today's category",
     "you": "You: {named}/{total} in {time}"
   },
   "race": {
