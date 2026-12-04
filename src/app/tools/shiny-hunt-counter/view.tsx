@@ -61,7 +61,7 @@ function HowItWorks() {
   const steps = [1, 2, 3, 4] as const;
   return (
     <section className="mt-16 max-w-5xl max-sm:mt-12" aria-labelledby="sh-how">
-      <h2 id="sh-how" className="font-display text-2xl font-semibold tracking-tight">{t("howto.title")}</h2>
+      <h2 id="sh-how" className="font-display uppercase text-2xl font-bold tracking-tight">{t("howto.title")}</h2>
       <ol className="mt-6 grid gap-x-10 gap-y-7 md:grid-cols-2">
         {steps.map((s) => (
           <li key={s} className="flex gap-4">
@@ -100,7 +100,7 @@ function SharedCard({ h }: { h: SharedHunt }) {
         <img src={artUrl(h.species, 400, true)} alt={c("counter.shinyAlt", { name: pokemon })} width={160} height={160} className="h-40 w-40 shrink-0 object-contain drop-shadow-[0_14px_18px_hsl(var(--shade)/0.35)] max-sm:h-32 max-sm:w-32" />
         <div className="min-w-0 flex-1">
           <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[hsl(var(--warning))]">{h.found ? t("shared.found") : t("shared.hunting")}</p>
-          <h2 className="mt-1 font-display text-[30px] font-bold leading-tight tracking-tight sm:text-[36px]">{h.found ? t("shared.headlineFound", { pokemon }) : t("shared.headlineHunting", { pokemon })}</h2>
+          <h2 className="mt-1 font-display uppercase text-[30px] font-bold leading-tight tracking-tight sm:text-[36px]">{h.found ? t("shared.headlineFound", { pokemon }) : t("shared.headlineHunting", { pokemon })}</h2>
           <p className="mt-1 text-[15px] text-muted-foreground">
             {c(`games.${h.game}`)} · {c(`methods.${h.method}`)}
           </p>
@@ -140,7 +140,7 @@ export function ShinyCounterView({ raw }: { raw: string | undefined }) {
     <div className="mx-auto max-w-6xl" data-testid="shiny-counter-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <header className="space-y-2 pt-2 max-sm:pt-0">
-        <h1 className="font-display text-5xl font-bold tracking-tight max-sm:text-[34px] max-sm:leading-tight">{t("title")}</h1>
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
         <p className="max-w-4xl text-[17px] text-muted-foreground max-sm:hidden">{t("subtitle")}</p>
       </header>
       {shared && <SharedCard h={shared} />}

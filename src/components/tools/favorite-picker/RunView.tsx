@@ -75,7 +75,7 @@ export function RunView(p: Props) {
     <section className="rounded-[28px] border border-foreground/[0.08] bg-card p-6 shadow-[0_20px_60px_-40px_hsl(var(--shade)/0.6)] max-sm:rounded-[22px] max-sm:p-4" data-testid="fp-run" data-phase={v.phase}>
       {p.title && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-[22px] font-semibold tracking-tight max-sm:text-[19px]">{p.title}</h2>
+          <h2 className="font-display uppercase text-[22px] font-bold tracking-tight max-sm:text-[19px]">{p.title}</h2>
           {p.back && (
             <PillButton onClick={p.back.onClick} testId="fp-run-back">
               {p.back.label}

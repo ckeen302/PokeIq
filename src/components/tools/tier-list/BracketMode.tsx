@@ -75,7 +75,7 @@ function Setup(p: Props) {
   const tooFew = p.poolSize < 2;
   return (
     <div className="mx-auto max-w-3xl space-y-6" data-testid="bracket-setup">
-      <h2 className="font-display text-2xl font-semibold tracking-tight">{t("bracket.setup")}</h2>
+      <h2 className="font-display uppercase text-2xl font-bold tracking-tight">{t("bracket.setup")}</h2>
       <Field label={t("bracket.size")}>
         <div>
           <Segmented wrap label={t("bracket.size")} value={p.bracket.size > p.poolSize ? 0 : p.bracket.size} onChange={(v) => p.onSetup({ size: v })} options={sizes} />
@@ -208,7 +208,7 @@ function Champion(p: Props & { res: ReturnType<typeof resolveBracket>; onView():
         <div className="tlm-glow absolute inset-[6%] rounded-full bg-[radial-gradient(closest-side,rgb(246_201_74/0.45),transparent)]" aria-hidden />
         <img src={src} alt={champ.n} draggable={false} className={cn("tlm-pop relative h-full w-full object-contain drop-shadow-[0_24px_40px_rgb(0_0_0/0.35)]", isPixelUrl(src) && "[image-rendering:pixelated]")} />
       </div>
-      <h2 className="font-display text-4xl font-bold tracking-tight max-sm:text-3xl" data-testid="bracket-champion-name">{champ.n}</h2>
+      <h2 className="font-display uppercase text-4xl font-bold tracking-tight max-sm:text-3xl" data-testid="bracket-champion-name">{champ.n}</h2>
       {runner && (
         <p className="-mt-3 text-sm text-muted-foreground">
           {t("bracket.runnerUp")}: {runner.n}

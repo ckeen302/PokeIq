@@ -44,7 +44,7 @@ export default function TrainersPage() {
   const en = names.locale === "en";
 
   return (
-    <div className="mx-auto max-w-7xl space-y-4">
+    <div className="mx-auto max-w-6xl space-y-4">
       <ListHeader kicker={t("list.kicker")} title={serverT(dexRef)("title")} accent={serverT(dexRef)("accent")} blurb={t("list.blurb")} />
       <DexTabs active="trainers" />
       <ClientMessages namespaces={[explorerNs]}>

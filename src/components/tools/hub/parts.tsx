@@ -1,15 +1,15 @@
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** The hub's heading: the "free" line with its light, then the big italic title. */
+/** The hub's heading: the "free" line with its light, then the title in the site's page-title style. */
 export function HubHeading({ title, free, className, children }: { title: string; free: string; className?: string; children?: React.ReactNode }) {
   return (
     <header className={cn("flex flex-wrap items-end justify-between gap-x-6 gap-y-3", className)}>
       <div className="space-y-2.5 max-sm:space-y-2">
-        <p className="flex items-center gap-2 font-display text-[11px] uppercase leading-none tracking-[0.3em] text-success">
-          <span className="led h-1.5 w-1.5 animate-blink motion-reduce:animate-none" aria-hidden /> {free}
+        <p className="hud-label flex items-center gap-2 text-screen">
+          <span className="led h-1.5 w-1.5 animate-blink text-success motion-reduce:animate-none" aria-hidden /> {free}
         </p>
-        <h1 className="pr-2 font-display text-5xl font-bold uppercase italic leading-[0.9] tracking-tight [text-shadow:0_0_30px_hsl(var(--screen)/0.35)] sm:text-6xl lg:text-7xl">{title}</h1>
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{title}</h1>
       </div>
       {children}
     </header>

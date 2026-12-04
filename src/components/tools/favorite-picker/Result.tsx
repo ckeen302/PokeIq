@@ -56,7 +56,7 @@ export function Result(p: Props) {
           <div className="relative mx-auto mt-2 aspect-square w-full max-w-[360px] max-sm:max-w-[260px]">
             <MonArt mon={fav.m} art={p.art} shiny={fav.s.shiny} eager className="tlm-pop absolute inset-0 h-full w-full drop-shadow-[0_24px_30px_rgb(0_0_0/0.35)]" />
           </div>
-          <h2 id="fp-fav-name" className="relative font-display text-[40px] font-bold leading-tight tracking-tight max-sm:text-[30px]" data-testid="fp-favorite">
+          <h2 id="fp-fav-name" className="relative font-display uppercase text-[40px] font-bold leading-tight tracking-tight max-sm:text-[30px]" data-testid="fp-favorite">
             {fav.m.n}
           </h2>
           <div className="relative mt-2 flex justify-center gap-1.5">
@@ -81,7 +81,7 @@ export function Result(p: Props) {
         </section>
 
         <section className="min-w-0 rounded-[28px] border border-foreground/[0.08] bg-card p-6 max-sm:rounded-[22px] max-sm:px-2.5 max-sm:py-4" aria-labelledby="fp-top-title">
-          <h2 id="fp-top-title" className="font-display text-[22px] font-semibold tracking-tight max-sm:px-1.5">
+          <h2 id="fp-top-title" className="font-display uppercase text-[22px] font-bold tracking-tight max-sm:px-1.5">
             {t("result.topN", { n: slots.length })}
           </h2>
           <ol className="mt-3 space-y-1" data-testid="fp-top">

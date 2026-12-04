@@ -54,7 +54,7 @@ export default async function RoomPage({ params }: PageProps) {
         </nav>
       </div>
       <div className="space-y-2">
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight">{name}</h1>
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{name}</h1>
         <p className="text-muted-foreground">{r(`descriptions.${room.id}` as never)}</p>
         <div className="flex flex-wrap gap-2 pt-1" data-testid="room-links">
           {room.links.map((l, i) => (

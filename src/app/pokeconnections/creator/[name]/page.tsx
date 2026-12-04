@@ -50,8 +50,8 @@ export default async function CreatorPage({ params }: { params: Promise<{ name: 
     <div className="mx-auto max-w-3xl space-y-6">
     <BackButton href="/pokeconnections/community" label={t("backCommunity")} />
       <div className="space-y-1">
-        <p className="hud-label">{t("creator.eyebrow")}</p>
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight" data-testid="creator-name">
+        <p className="hud-label text-screen">{t("creator.eyebrow")}</p>
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl" data-testid="creator-name">
           {page.name}
         </h1>
         <p className="text-sm text-muted-foreground" data-testid="creator-totals">

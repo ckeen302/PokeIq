@@ -711,7 +711,7 @@ export function Connections({ customId, initial }: { customId?: string; initial?
             <p className="hud-label text-screen" data-testid="conn-title">
               {title}
             </p>
-            <h1 className="font-display text-2xl font-bold uppercase tracking-tight sm:text-4xl">PokéConnections</h1>
+            <h1 className="font-display text-2xl font-bold uppercase tracking-tight min-[360px]:text-3xl sm:text-5xl">PokéConnections</h1>
             <p className="hidden text-sm text-muted-foreground sm:block">
               {t(size === 5 ? "tagline5" : "tagline4")}
             </p>
@@ -751,11 +751,12 @@ export function Connections({ customId, initial }: { customId?: string; initial?
               <button type="button" className={iconButton} onClick={() => setSheet("stats")} aria-label={t("tools.stats")} title={t("tools.stats")} disabled={!stats}>
                 <BarChart3 className="h-5 w-5" />
               </button>
-              <a href="#duel" title={t("tools.duelTitle")} className={cn("tap", iconButton, "flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider")}>
-                <Swords className="h-[1.125rem] w-[1.125rem]" aria-hidden /> {t("tools.duel")}
+              {/* Icon-only like the other tools (and Pokédle's and Pikadoku's): the name is in the tooltip and read aloud. */}
+              <a href="#duel" title={t("tools.duelTitle")} aria-label={t("tools.duel")} className={cn("tap", iconButton)}>
+                <Swords className="h-5 w-5" aria-hidden />
               </a>
-              <Anchor href="/pokeconnections/create" title={t("tools.createTitle")} data-testid="conn-create-link" className={cn("tap", iconButton, "flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider")}>
-                <PencilLine className="h-[1.125rem] w-[1.125rem]" aria-hidden /> {t("tools.create")}
+              <Anchor href="/pokeconnections/create" title={t("tools.createTitle")} aria-label={t("tools.create")} data-testid="conn-create-link" className={cn("tap", iconButton)}>
+                <PencilLine className="h-5 w-5" aria-hidden />
               </Anchor>
             <div className="relative flex items-center">
               <button

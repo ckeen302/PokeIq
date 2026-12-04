@@ -38,7 +38,7 @@ export default function PlacesPage() {
     return { slug: p.slug, name, region: p.region, type: p.type, ...(p.parent ? { parent: names.place(p.parent) } : {}), ...(aliases.length ? { aliases } : {}) };
   });
   return (
-    <div className="mx-auto max-w-7xl space-y-4">
+    <div className="mx-auto max-w-6xl space-y-4">
       <ListHeader kicker={t("list.kicker")} title={ref("title")} accent={ref("accent")} blurb={t("list.blurb")} />
       <DexTabs active="places" />
       <ClientMessages namespaces={[dexLists]}>

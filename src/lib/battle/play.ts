@@ -119,7 +119,7 @@ export const PLAY_FORMAT_INFO: Record<PlayFormatId, PlayFormatInfo> = {
   gen9triples: {
     name: "[Gen 9] Triples",
     short: "Triples",
-    blurb: `Three Pokémon out a side; single-target moves reach only adjacent Pokémon, and an edge Pokémon can shift to the centre. ${BRING}`,
+    blurb: `Three Pokémon out a side; single-target moves reach only adjacent Pokémon, and an edge Pokémon can shift to the center. ${BRING}`,
     gameType: "triples",
     random: false,
   },

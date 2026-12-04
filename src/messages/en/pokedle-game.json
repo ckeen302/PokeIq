@@ -1,4 +1,5 @@
 {
+  "tagline": "Eight guesses. Every one shows type, generation, size and color clues.",
   "errors": {
     "request": "Request failed",
     "generic": "Something went wrong"

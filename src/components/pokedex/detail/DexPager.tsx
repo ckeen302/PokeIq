@@ -17,7 +17,8 @@ export interface PagerWords {
 /** The row's own words in English; a server page in another language passes its own (the "dex-pager" messages). */
 const ENGLISH: PagerWords = { nav: "Previous and next", prev: "Previous: ", next: "Next: " };
 
-export function DexPager({ prev, next, center = { href: "/pokedex", label: "Pok√©dex" }, words = ENGLISH }: Pager & { center?: PagerLink; words?: PagerWords }) {
+/** Previous / next, with an optional link in the middle (left out where a Back button above already goes there). */
+export function DexPager({ prev, next, center, words = ENGLISH }: Pager & { center?: PagerLink; words?: PagerWords }) {
   return (
     <nav aria-label={words.nav} data-testid="dex-pager" className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 text-sm text-muted-foreground">
       {prev ? (
@@ -29,9 +30,13 @@ export function DexPager({ prev, next, center = { href: "/pokedex", label: "Pok√
       ) : (
         <span />
       )}
-      <Link href={center.href} className="text-center hover:text-foreground max-sm:flex max-sm:min-h-10 max-sm:items-center">
-        {center.label}
-      </Link>
+      {center ? (
+        <Link href={center.href} className="text-center hover:text-foreground max-sm:flex max-sm:min-h-10 max-sm:items-center">
+          {center.label}
+        </Link>
+      ) : (
+        <span />
+      )}
       {next ? (
         <Link href={next.href} rel="next" data-testid="dex-next" className="flex min-w-0 items-center gap-1 justify-self-end text-right hover:text-foreground max-sm:min-h-10">
           <span className="sr-only">{words.next}</span>

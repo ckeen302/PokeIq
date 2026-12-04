@@ -25,8 +25,8 @@ export default function RoomsPage() {
     <div className="mx-auto max-w-4xl space-y-6">
     <BackButton href="/" />
       <div className="space-y-2">
-        <p className="hud-label max-md:hidden">{t("list.label")}</p>
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight">
+        <p className="hud-label max-md:hidden text-screen">{t("list.label")}</p>
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">
           {t.rich("list.heading", { hl })}
         </h1>
         <p className="max-w-2xl text-muted-foreground">{t("list.intro")}</p>

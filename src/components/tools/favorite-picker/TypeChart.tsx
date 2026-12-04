@@ -47,7 +47,7 @@ export function TypeChart(p: Props) {
     <section className="rounded-[28px] border border-foreground/[0.08] bg-card p-6 shadow-[0_20px_60px_-40px_hsl(var(--shade)/0.6)] max-sm:rounded-[22px] max-sm:p-4" data-testid="fp-chart" aria-labelledby="fp-chart-title">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 id="fp-chart-title" className="font-display text-[26px] font-semibold tracking-tight max-sm:text-[22px]">
+          <h2 id="fp-chart-title" className="font-display uppercase text-[26px] font-bold tracking-tight max-sm:text-[22px]">
             {t("chart.title")}
           </h2>
           {!p.readOnly && <p className="mt-1 text-[15px] text-muted-foreground">{t("chart.hint")}</p>}

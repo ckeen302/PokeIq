@@ -52,7 +52,7 @@ function HowItWorks() {
   const n = { keep: KEEP, max: BRACKET_MAX };
   return (
     <section className="mx-auto mt-16 max-w-5xl max-sm:mt-12" aria-labelledby="fp-how">
-      <h2 id="fp-how" className="font-display text-2xl font-semibold tracking-tight">{t("howto.title")}</h2>
+      <h2 id="fp-how" className="font-display uppercase text-2xl font-bold tracking-tight">{t("howto.title")}</h2>
       <ol className="mt-6 grid gap-x-10 gap-y-7 md:grid-cols-2">
         {steps.map((s) => (
           <li key={s} className="flex gap-4">
@@ -87,7 +87,7 @@ export function FavoritePickerView({ raw }: { raw: string | undefined }) {
     <div className="mx-auto max-w-5xl" data-testid="favorite-picker-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <header className="space-y-2 pt-2 max-sm:pt-0">
-        <h1 className="font-display text-5xl font-bold tracking-tight max-sm:text-[34px] max-sm:leading-tight">{t("title")}</h1>
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
         <p className="max-w-2xl text-[17px] text-muted-foreground max-sm:text-[15px]">{t("subtitle")}</p>
       </header>
       <ClientMessages namespaces={[picker]}>

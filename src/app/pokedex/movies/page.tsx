@@ -50,7 +50,7 @@ function MoviesView({ movies, locale }: { movies: Movie[]; locale: Locale }) {
   }));
 
   return (
-    <div className="mx-auto max-w-7xl space-y-4">
+    <div className="mx-auto max-w-6xl space-y-4">
       <ListHeader kicker={t("header.kicker")} title={t("header.title")} accent={t("header.accent")} blurb={t("header.blurb")} />
       <DexTabs active="movies" />
       <ClientMessages namespaces={[dexMoviesList]}>

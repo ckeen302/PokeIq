@@ -675,7 +675,7 @@ export default function BallMaker({ initial, linkBroken }: { initial: Design | n
       {gl === "none" && <FlatBall design={design} t={t} />}
       {!phone && (
         <header className="pointer-events-none absolute left-9 top-8 z-10">
-          <h1 className="font-display text-[26px] font-semibold leading-tight tracking-tight">{t("title")}</h1>
+          <h1 className="font-display text-[26px] font-bold uppercase leading-tight tracking-tight">{t("title")}</h1>
           <p className="mt-1 text-[15px] text-muted-foreground">{t("subtitle")}</p>
         </header>
       )}
@@ -721,7 +721,7 @@ export default function BallMaker({ initial, linkBroken }: { initial: Design | n
       {phone ? (
         <div className="space-y-4">
           <header className="px-1">
-            <h1 className="font-display text-[22px] font-semibold leading-tight tracking-tight">{t("title")}</h1>
+            <h1 className="font-display text-[22px] font-bold uppercase leading-tight tracking-tight">{t("title")}</h1>
             <p className="mt-0.5 text-sm text-muted-foreground">{t("subtitle")}</p>
           </header>
           {/* While a panel is open the stage sticks under the header, on a backing so nothing shows round its corners. */}

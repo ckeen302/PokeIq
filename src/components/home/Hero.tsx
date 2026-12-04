@@ -70,8 +70,8 @@ export function Hero() {
       </div>
 
       <div className="absolute inset-x-4 bottom-4 z-[1] flex flex-col gap-[11px] sm:relative sm:inset-auto sm:max-w-[470px] sm:gap-3.5 sm:px-[52px]">
-        <p className="flex items-center gap-2 font-display text-[11px] uppercase leading-none tracking-[0.3em] text-success">
-          <span className="led h-1.5 w-1.5 animate-blink motion-reduce:animate-none" aria-hidden /> {t("free")}
+        <p className="hud-label flex items-center gap-2 text-screen">
+          <span className="led h-1.5 w-1.5 animate-blink text-success motion-reduce:animate-none" aria-hidden /> {t("free")}
         </p>
         <h2 className="font-display text-[38px] font-bold uppercase leading-[0.95] tracking-[-0.01em] text-white [text-shadow:0_4px_24px_rgb(0_0_0/0.6)] sm:text-[56px] [.light_&]:text-[#1b1530] [.light_&]:[text-shadow:none]">
           Poké<span className="text-primary">IQ</span>

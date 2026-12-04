@@ -25,7 +25,7 @@ export default function TypesPage() {
   const names = locale === "en" ? null : typeNames(locale);
   const name = (type: string) => names?.[type] ?? capitalize(type);
   return (
-    <div className="mx-auto max-w-7xl space-y-4">
+    <div className="mx-auto max-w-6xl space-y-4">
       <ListHeader kicker={t("types.kicker")} title={t("titleStart")} accent={t("titleAccent")} blurb={t("types.blurb")} />
       <DexTabs active="types" />
       <TypeChart />

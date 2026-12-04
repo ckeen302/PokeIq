@@ -141,7 +141,7 @@ export function Modal({ title, onClose, children, wide, testId, closeLabel }: { 
         )}
       >
         <div className="flex items-center justify-between gap-3 px-6 pb-2 pt-5 max-sm:px-5">
-          <h2 className="font-display text-xl font-semibold tracking-tight">{title}</h2>
+          <h2 className="font-display uppercase text-xl font-bold tracking-tight">{title}</h2>
           <IconButton label={closeLabel} onClick={() => close.current()} className="-mr-2">
             <X className="h-5 w-5" aria-hidden />
           </IconButton>

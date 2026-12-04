@@ -92,9 +92,9 @@ export function battleRecordCard({ title, children }: { title: string; children:
     <Card>
       <CardContent className="space-y-4 p-5">
         <div className="flex items-center justify-between gap-2">
-          <p className="hud-label flex items-center gap-1.5 text-primary">
-            <Swords className="h-3.5 w-3.5" aria-hidden /> {title}
-          </p>
+          <h2 className="flex items-center gap-2 font-display text-lg font-bold uppercase leading-none">
+            <Swords className="h-4 w-4 text-primary" aria-hidden /> {title}
+          </h2>
           <Link href="/battle/ladder" className="hud-label hover:text-foreground">
             {t("ladder")}
           </Link>

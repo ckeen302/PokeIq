@@ -26,7 +26,7 @@ export default function ItemsPage() {
   const english = getLocale() === "en";
   const items = english ? ITEMS.map((i) => ({ slug: i.slug, name: i.name, category: i.category })) : [];
   return (
-    <div className="mx-auto max-w-7xl space-y-4">
+    <div className="mx-auto max-w-6xl space-y-4">
       <ListHeader
         kicker={t("items.kicker")}
         title={t("title")}

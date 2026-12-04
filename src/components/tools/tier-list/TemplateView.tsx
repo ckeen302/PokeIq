@@ -55,7 +55,7 @@ export function TemplateView({ slug, raw }: { slug: string; raw: string | null }
       <ClientMessages namespaces={[tierList]}>
         <TierListShell key={tpl.slug} template={tpl.slug} shared={raw} version={ROSTER_JSON_VERSION} {...(locale !== "en" && { local: tierListLocal(locale) })} />
         <section className="mx-auto mt-16 max-w-5xl max-sm:mt-12" aria-labelledby="tl-more">
-          <h2 id="tl-more" className="mb-5 font-display text-2xl font-semibold tracking-tight">{t("pick.heading")}</h2>
+          <h2 id="tl-more" className="mb-5 font-display uppercase text-2xl font-bold tracking-tight">{t("pick.heading")}</h2>
           <TemplateGrid current={tpl.slug} />
         </section>
       </ClientMessages>

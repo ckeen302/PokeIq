@@ -187,7 +187,7 @@ export function Counter({ hunt, names, prefs, visit, onChange, onFound, onShare,
       {setupOpen && (
         <section id="sh-setup-panel" className="sh-open mb-5 rounded-[26px] border border-foreground/[0.08] bg-card p-5 shadow-[0_20px_50px_-36px_hsl(var(--shade)/0.9)] sm:p-6" aria-labelledby="sh-setup-title">
           <div className="mb-5 flex items-center justify-between gap-3">
-            <h2 id="sh-setup-title" className="font-display text-[20px] font-bold tracking-tight">{t("counter.settings")}</h2>
+            <h2 id="sh-setup-title" className="font-display uppercase text-[20px] font-bold tracking-tight">{t("counter.settings")}</h2>
             <button type="button" onClick={onCloseSetup} className="inline-flex h-10 items-center rounded-full bg-foreground px-5 text-[14px] font-bold text-background transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-testid="sh-setup-done">
               {t("setup.done")}
             </button>

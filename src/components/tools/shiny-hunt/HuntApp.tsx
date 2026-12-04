@@ -317,7 +317,7 @@ function Start({ names, onPick }: { names: Names; onPick(id: number): void }) {
         </span>
         <div>
           <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[hsl(var(--warning))]">{t("start.eyebrow")}</p>
-          <h2 className="mt-1 font-display text-[26px] font-semibold leading-tight tracking-tight sm:text-[30px]">{t("start.title")}</h2>
+          <h2 className="mt-1 font-display uppercase text-[26px] font-bold leading-tight tracking-tight sm:text-[30px]">{t("start.title")}</h2>
           <p className="mt-1 text-[15px] text-muted-foreground">{t("start.subtitle")}</p>
         </div>
       </div>

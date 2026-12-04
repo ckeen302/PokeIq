@@ -1,7 +1,6 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
-import Link from "@/components/ui/Link";
+import { BackButtonClient } from "@/components/ui/BackButtonClient";
 import type { GeoRegionInfo } from "@/lib/geo-types";
 import { useT } from "@/i18n/client";
 import huntNs from "@/messages/hunt";
@@ -13,10 +12,7 @@ export function HuntPage({ maps }: { maps: GeoRegionInfo[] }) {
   return (
     <div className="mx-auto max-w-6xl space-y-6" data-testid="hunt-page">
       <div className="space-y-2">
-        <Link href="/pokeguessr#hunt" className="tap inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground" data-testid="hunt-back">
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-          {t("setup.back")}
-        </Link>
+        <BackButtonClient href="/pokeguessr#hunt" label={t("setup.back")} className="mb-1" />
         <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("name")}</h1>
       </div>
       <HuntGame maps={maps} />

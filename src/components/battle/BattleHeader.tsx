@@ -1,15 +1,12 @@
-import Link from "@/components/ui/Link";
-import { ChevronRight } from "lucide-react";
 import { BackButton } from "@/components/ui/BackButton";
 import { serverT } from "@/i18n/server";
 import pagesNs from "@/messages/battle-room-pages";
 
 /**
- * Title block for the Battle pages: "Battle › Team Builder" crumb, title, blurb.
+ * Title block for the Battle pages: Back, the "Battle" label, title, blurb (the label is the site's usual one above a title, not a breadcrumb: Back already goes up).
  * `compact` (the damage calculator): a smaller title and blurb, so the tool starts higher on the screen.
  */
 export function BattleHeader({
-  crumb,
   title,
   accent,
   back = "/battle",
@@ -17,7 +14,8 @@ export function BattleHeader({
   children,
 }: {
   back?: string;
-  crumb: string;
+  /** No longer shown (the "Battle" label replaced the crumb); kept so callers need not change. */
+  crumb?: string;
   title: string;
   accent: string;
   compact?: boolean;
@@ -27,13 +25,7 @@ export function BattleHeader({
   return (
     <div className={compact ? "space-y-1.5" : "space-y-2"}>
       <BackButton href={back} className="mb-1" />
-      <nav aria-label={t("header.breadcrumb")} className="hud-label flex items-center gap-1.5">
-        <Link href="/battle" className="tap text-screen hover:text-foreground max-sm:-my-3 max-sm:py-3">
-          {t("header.battle")}
-        </Link>
-        <ChevronRight className="h-3 w-3" aria-hidden />
-        <span>{crumb}</span>
-      </nav>
+      <p className="hud-label max-md:hidden text-screen">{t("header.battle")}</p>
       <h1 className={compact ? "font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl" : "font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl"}>
         {/* No space of our own: each language's title ends with one where its words part ("Battle " + "Lab"), and not
             where they join ("Kampf" + "labor", "バトル" + "ラボ"), like the Pokédex's ListHeader. */}

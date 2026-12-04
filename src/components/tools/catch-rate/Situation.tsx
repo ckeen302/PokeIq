@@ -253,7 +253,7 @@ export function SituationSheet({ r, inputs, set, kind, setKind, open, onClose }:
             <div className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-foreground/15 lg:hidden" aria-hidden />
             <div className="flex shrink-0 items-start gap-3 px-4 pb-2 pt-3 lg:px-5 lg:pt-4">
               <div className="min-w-0 flex-1">
-                <h2 id="cr-situation-title" className="font-display text-[20px] font-bold tracking-tight">
+                <h2 id="cr-situation-title" className="font-display uppercase text-[20px] font-bold tracking-tight">
                   {t("situation.label")}
                 </h2>
                 <p className="text-[12.5px] text-muted-foreground">{t("situation.hint")}</p>

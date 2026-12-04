@@ -26,7 +26,7 @@ export default function MovesPage() {
   const english = getLocale() === "en";
   const items = english ? MOVES.map((m) => ({ slug: m.slug, name: m.name, type: m.type, cls: m.cls, power: m.power, accuracy: m.accuracy, pp: m.pp })) : [];
   return (
-    <div className="mx-auto max-w-7xl space-y-4">
+    <div className="mx-auto max-w-6xl space-y-4">
       <ListHeader
         kicker={t("moves.kicker")}
         title={t("title")}

@@ -81,7 +81,7 @@ function PlayPill({ info, status, className, t }: { info: DailyInfo; status: Dai
   }
   return (
     <span
-      className={cn("inline-flex h-9 items-center rounded-full px-4 text-sm font-semibold text-black", className)}
+      className={cn("inline-flex h-9 items-center rounded-md px-4 font-display text-xs font-bold uppercase tracking-wider text-black", className)}
       style={{ background: `hsl(${info.accent})`, boxShadow: `inset 0 1px 0 rgb(255 255 255 / 0.35), 0 4px 14px -4px hsl(${info.accent} / 0.6)` }}
     >
       {status.state === "progress" ? t("today.continue") : t("today.play")}
@@ -98,7 +98,7 @@ function DailyRow({ info, status, t }: { info: DailyInfo; status: DailyStatus; t
         <Icon className="relative z-[3] h-5 w-5" aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-base font-semibold leading-tight">{t(`games.${info.id}.name`)}</span>
+        <span className="block truncate font-display text-base font-bold uppercase leading-tight tracking-wide">{t(`games.${info.id}.name`)}</span>
         <span className={cn("mt-0.5 line-clamp-2 text-sm", done ? "text-success" : status.state === "progress" ? "text-warning" : "text-muted-foreground")}>{subline(info, status, t)}</span>
       </span>
       <PlayPill info={info} status={status} className="shrink-0" t={t} />

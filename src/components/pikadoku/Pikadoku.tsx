@@ -613,7 +613,7 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
               {ttt ? t("ttt") : heading}
             </p>
             {/* A touch larger on phones (same line height): the title, painted with the HTML, outranks the nav logo as the page's largest paint. */}
-            <h1 className="font-display text-3xl font-bold uppercase tracking-tight min-[360px]:text-[2rem]/9 sm:text-4xl">Pikadoku</h1>
+            <h1 className="font-display text-3xl font-bold uppercase tracking-tight min-[360px]:text-[2rem]/9 sm:text-5xl">Pikadoku</h1>
             <p className="hidden text-sm text-muted-foreground sm:block">{t("subtitle")}</p>
           </div>
           <div className="flex justify-center">

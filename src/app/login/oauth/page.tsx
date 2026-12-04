@@ -17,7 +17,7 @@ export default function OAuthSignupPage() {
     <div className="space-y-6">
       <div className="space-y-2 text-center">
         <p className="hud-label text-screen">{t("oauth.label")}</p>
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight">{t("oauth.heading")}</h1>
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("oauth.heading")}</h1>
       </div>
       <ClientMessages namespaces={[account, email]}>
         <OAuthSignup />

@@ -40,7 +40,7 @@ function HowItWorks() {
   const steps = [1, 2, 3, 4] as const;
   return (
     <section className="mx-auto mt-16 max-w-5xl max-sm:mt-12" aria-labelledby="pbm-how">
-      <h2 id="pbm-how" className="font-display text-2xl font-semibold tracking-tight">{t("howto.title")}</h2>
+      <h2 id="pbm-how" className="font-display uppercase text-2xl font-bold tracking-tight">{t("howto.title")}</h2>
       <ol className="mt-6 grid gap-x-10 gap-y-7 md:grid-cols-2">
         {steps.map((n) => (
           <li key={n} className="flex gap-4">

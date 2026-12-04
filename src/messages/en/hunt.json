@@ -32,7 +32,7 @@
     "play": "Play",
     "playOn": "Play on {map}",
     "best": "Best: {score}",
-    "back": "PokéGuessr"
+    "back": "Back to PokéGuessr"
   },
   "board": {
     "title": "Today's best hunters",

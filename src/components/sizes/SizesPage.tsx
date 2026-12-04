@@ -73,13 +73,14 @@ export function SizesPage({ preset = DEFAULT_PRESET, focus: focusEn, vs: vsEn, c
             <FocusHeader item={focus} all={SIZE_ITEMS} t={t} tl={tl} />
           ) : preset.id === DEFAULT_PRESET.id ? (
             <ListHeader
+              back={{ href: "/pokedex" }}
               kicker={t("main.kicker")}
               title={t("main.title")}
               accent={t("main.accent")}
               blurb={t("main.blurb")}
             />
           ) : (
-            <ListHeader kicker={t("preset.kicker")} title={t("preset.title", { label: presetLabel(preset.id, tl) })} accent={t("preset.accent")} blurb={t(`blurbs.${preset.id as BlurbId}`)} />
+            <ListHeader back={{ href: "/pokedex" }} kicker={t("preset.kicker")} title={t("preset.title", { label: presetLabel(preset.id, tl) })} accent={t("preset.accent")} blurb={t(`blurbs.${preset.id as BlurbId}`)} />
           )}
           <nav aria-label={t("nav.lineups")} className="flex flex-wrap justify-center gap-2">
             {PRESETS.map((p) => (

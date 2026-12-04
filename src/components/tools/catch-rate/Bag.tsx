@@ -105,7 +105,7 @@ export function Bag({ r, inputs, ballNames, n, setN, throwing, onPick }: { r: Ra
   return (
     <section className="overflow-hidden rounded-[28px] border border-foreground/[0.08] bg-card shadow-[0_24px_60px_-40px_hsl(var(--shade)/0.7)] max-sm:rounded-[24px]" aria-labelledby="cr-ranked" data-testid="cr-bag">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-foreground/[0.07] bg-gradient-to-b from-foreground/[0.035] to-transparent px-4 py-3.5 sm:px-5">
-        <h2 id="cr-ranked" className="flex items-center gap-2 font-display text-[19px] font-bold tracking-tight">
+        <h2 id="cr-ranked" className="flex items-center gap-2 font-display uppercase text-[19px] font-bold tracking-tight">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-b from-[#ffb648] to-[#e8792b] text-white shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)]" aria-hidden>
             <Backpack className="h-[17px] w-[17px]" />
           </span>

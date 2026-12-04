@@ -52,6 +52,7 @@ export function TimelinePage({ focus }: { focus?: TimelineEntry }) {
               <FocusHeader entry={focus} />
             ) : (
               <ListHeader
+                back={{ href: "/pokedex" }}
                 kicker={t("kicker")}
                 title={t("titleLead")}
                 accent={t("titleAccent")}

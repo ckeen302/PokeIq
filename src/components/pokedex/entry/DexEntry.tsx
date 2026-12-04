@@ -88,7 +88,6 @@ function DexEntryBody({ data, sprites }: { data: DexEntryData; sprites?: React.R
       <DexPager
         prev={data.prev && { href: `/pokemon/${data.prev.slug}`, label: `#${data.prev.id} ${data.prev.name}` }}
         next={data.next && { href: `/pokemon/${data.next.slug}`, label: `#${data.next.id} ${data.next.name}` }}
-        center={{ href: "/pokedex", label: tp("pokedex") }}
         words={{ nav: tp("nav"), prev: tp("prev"), next: tp("next") }}
       />
 

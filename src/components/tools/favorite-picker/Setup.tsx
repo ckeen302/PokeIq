@@ -60,7 +60,7 @@ export function Setup({ mons, pool, onChange, onStart, lastFavorite, onShowLast 
     <section className="rounded-[28px] border border-foreground/[0.08] bg-card p-7 shadow-[0_20px_60px_-40px_hsl(var(--shade)/0.6)] max-sm:rounded-[22px] max-sm:p-5" data-testid="fp-setup">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-display text-[26px] font-semibold tracking-tight max-sm:text-[22px]">{t("setup.title")}</h2>
+          <h2 className="font-display uppercase text-[26px] font-bold tracking-tight max-sm:text-[22px]">{t("setup.title")}</h2>
           <p className="mt-1 text-[15px] text-muted-foreground">{t("setup.hint")}</p>
         </div>
         {lastFavorite && (

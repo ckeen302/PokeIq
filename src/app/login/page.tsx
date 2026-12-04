@@ -21,7 +21,7 @@ export default function LoginPage() {
       <BackButton href="/" />
       <div className="space-y-2 text-center">
         <p className="hud-label max-md:hidden text-screen">{t("login.label")}</p>
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight">{t("login.heading")}</h1>
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("login.heading")}</h1>
         <p className="text-sm text-muted-foreground">{t("login.intro")}</p>
       </div>
       <ClientMessages namespaces={[account, email]}>

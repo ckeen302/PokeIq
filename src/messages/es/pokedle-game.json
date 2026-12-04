@@ -1,4 +1,5 @@
 {
+  "tagline": "Ocho intentos. Cada uno da pistas de tipo, generación, tamaño y color.",
   "errors": {
     "request": "La solicitud ha fallado",
     "generic": "Algo ha salido mal"

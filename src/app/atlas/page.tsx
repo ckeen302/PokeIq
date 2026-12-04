@@ -27,7 +27,7 @@ export default function AtlasPage() {
   // Another language's page sends the official names of the atlas's places and regions (English sends none).
   const names = atlasNames();
   return (
-    <div className="space-y-4">
+    <div className="mx-auto max-w-6xl space-y-4">
       <BackButton href="/" />
       <ClientMessages namespaces={[atlasNs]}>
         <WorldAtlas src="/geo/maps/world.webp" regions={REGIONS} {...(names && { names })} />

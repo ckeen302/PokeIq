@@ -236,7 +236,7 @@ export function CreatePuzzle({ names }: { names?: readonly NameEntry[] } = {}) {
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="space-y-2 text-center">
         <p className="hud-label max-md:hidden text-screen">{t("eyebrow")}</p>
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight">{t("title")}</h1>
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("intro")}</p>
       </div>
 

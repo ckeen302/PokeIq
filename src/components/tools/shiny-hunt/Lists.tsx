@@ -25,7 +25,7 @@ export function HuntsView({ state, names, onNew, onAction }: { state: HuntsState
     <div className="space-y-8" data-testid="sh-hunts">
       <section>
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="font-display text-[22px] font-bold tracking-tight">{t("hunts.active")}</h2>
+          <h2 className="font-display uppercase text-[22px] font-bold tracking-tight">{t("hunts.active")}</h2>
           <button type="button" onClick={onNew} className="sh-count inline-flex h-11 items-center gap-2 rounded-full px-5 font-display text-[14px] font-bold uppercase italic tracking-wide" style={{ "--lip": "4px" } as React.CSSProperties} data-testid="sh-new-hunt">
             <Plus className="h-4 w-4" aria-hidden /> {t("hunts.new")}
           </button>
@@ -42,7 +42,7 @@ export function HuntsView({ state, names, onNew, onAction }: { state: HuntsState
       </section>
       {old.length > 0 && (
         <section>
-          <h2 className="mb-3 font-display text-[22px] font-bold tracking-tight">{t("hunts.archivedTitle")}</h2>
+          <h2 className="mb-3 font-display uppercase text-[22px] font-bold tracking-tight">{t("hunts.archivedTitle")}</h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
             {old.map((h) => (
               <HuntCard key={h.id} hunt={h} names={names} current={false} onAction={onAction} />
@@ -179,7 +179,7 @@ export function TrophiesView({ state, names, onOpen }: { state: HuntsState; name
           <Trophy className="h-5 w-5" strokeWidth={2.4} />
         </span>
         <div>
-          <h2 className="font-display text-[22px] font-bold leading-tight tracking-tight">{t("trophies.count", { n: list.length })}</h2>
+          <h2 className="font-display uppercase text-[22px] font-bold leading-tight tracking-tight">{t("trophies.count", { n: list.length })}</h2>
           <p className="sh-num text-[13.5px] text-muted-foreground">{t("trophies.total", { n: total })}</p>
         </div>
       </div>

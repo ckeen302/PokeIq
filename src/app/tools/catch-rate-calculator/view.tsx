@@ -86,7 +86,7 @@ function Explainer() {
   const card = "rounded-[24px] border border-foreground/[0.08] bg-card p-5 shadow-[0_20px_50px_-40px_hsl(var(--shade)/0.7)] sm:p-6";
   return (
     <section className="mx-auto mt-16 max-sm:mt-12" aria-labelledby="cr-how" data-testid="cr-explainer">
-      <h2 id="cr-how" className="font-display text-[28px] font-bold tracking-tight max-sm:text-[24px]">
+      <h2 id="cr-how" className="font-display uppercase text-[28px] font-bold tracking-tight max-sm:text-[24px]">
         {t("explain.title")}
       </h2>
       <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
@@ -145,7 +145,7 @@ export function CatchRateView({ query }: { query: Query | null }) {
     <div className="mx-auto max-w-6xl" data-testid="catch-rate-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <header className="space-y-1.5 pt-1 max-sm:pt-0">
-        <h1 className="font-display text-[44px] font-bold leading-[1.05] tracking-tight max-sm:text-[32px]">{t("title")}</h1>
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
         <p className="max-w-3xl text-[16px] text-muted-foreground max-sm:text-[14.5px]">{t("subtitle")}</p>
       </header>
       <ClientMessages namespaces={[calc]}>

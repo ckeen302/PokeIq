@@ -26,7 +26,7 @@ export default function AbilitiesPage() {
   const english = getLocale() === "en";
   const items = english ? ABILITIES.map((a) => ({ slug: a.slug, name: a.name, effect: a.effect, count: a.holders.length })) : [];
   return (
-    <div className="mx-auto max-w-7xl space-y-4">
+    <div className="mx-auto max-w-6xl space-y-4">
       <ListHeader
         kicker={t("abilities.kicker")}
         title={t("title")}

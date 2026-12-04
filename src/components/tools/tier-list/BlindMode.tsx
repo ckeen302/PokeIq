@@ -55,7 +55,7 @@ function Setup(p: Props & { onStart(): void }) {
         <div className="tlm-card-back absolute inset-0 flex items-center justify-center rounded-[24px] border border-white/15 font-display text-6xl font-bold text-white/80">?</div>
       </div>
       <div className="space-y-2">
-        <h2 className="font-display text-2xl font-semibold tracking-tight">{t("blind.setup")}</h2>
+        <h2 className="font-display uppercase text-2xl font-bold tracking-tight">{t("blind.setup")}</h2>
         <p className="text-[15px] text-muted-foreground">{t("blind.explain")}</p>
       </div>
       <div className="flex flex-wrap items-end justify-center gap-5 text-left">
@@ -190,7 +190,7 @@ function Result(p: Props) {
   return (
     <div className="mx-auto max-w-3xl space-y-6" data-testid="blind-result">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 className="font-display text-2xl font-semibold tracking-tight">{vs ? t("blind.compare") : t("blind.done")}</h2>
+        <h2 className="font-display uppercase text-2xl font-bold tracking-tight">{vs ? t("blind.compare") : t("blind.done")}</h2>
         {vs && <p className="text-sm text-muted-foreground" data-testid="blind-same">{t("blind.same", { n: same })}</p>}
       </div>
       <div className={cn("grid gap-4", vs && "grid-cols-2 max-sm:gap-2.5")} data-testid={vs ? "blind-compare" : undefined}>
@@ -241,7 +241,7 @@ function ChallengeIntro(p: Props) {
       <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/15 text-primary">
         <Swords className="h-7 w-7" aria-hidden />
       </div>
-      <h2 className="font-display text-3xl font-semibold tracking-tight">{p.blind.vs?.name ? t("blind.challengeFrom", { name: p.blind.vs.name }) : t("blind.challengeFromFriend")}</h2>
+      <h2 className="font-display uppercase text-3xl font-bold tracking-tight">{p.blind.vs?.name ? t("blind.challengeFrom", { name: p.blind.vs.name }) : t("blind.challengeFromFriend")}</h2>
       <p className="text-[15px] text-muted-foreground">{t("blind.challengeIntro")}</p>
       <PillButton primary onClick={p.onAccept} className="h-12 px-10 text-[15px]" testId="blind-accept">
         {t("blind.accept")}

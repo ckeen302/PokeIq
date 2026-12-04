@@ -21,8 +21,8 @@ export default function Feedback() {
     <div className="mx-auto max-w-xl space-y-6">
     <BackButton href="/" />
       <div className="space-y-2">
-        <p className="hud-label max-md:hidden">{t("feedbackPage.label")}</p>
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight">
+        <p className="hud-label max-md:hidden text-screen">{t("feedbackPage.label")}</p>
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">
           {t.rich("feedbackPage.heading", { em: (c) => <span className="text-primary">{c}</span> })}
         </h1>
         <p className="text-muted-foreground">{t("feedbackPage.intro")}</p>

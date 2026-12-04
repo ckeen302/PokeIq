@@ -25,14 +25,14 @@ export default function TierListHome() {
     <div className="mx-auto max-w-5xl pt-2 max-sm:pt-0" data-testid="tier-list-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(toolJsonLd({ name: t("title"), path: PATH, description: t("metaDescription"), ...(locale !== "en" && { locale, crumbs: { tools: serverT(tools)("hub.title"), maker: t("title") } }) })) }} />
       <header className="space-y-3">
-        <h1 className="font-display text-5xl font-bold tracking-tight max-sm:text-[34px] max-sm:leading-tight">{t("title")}</h1>
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
         <p className="max-w-2xl text-[17px] text-muted-foreground max-sm:text-[15px]">{t("subtitle")}</p>
         <ClientMessages namespaces={[tierList]}>
           <ContinueChip />
         </ClientMessages>
       </header>
       <section className="mt-10 max-sm:mt-7" aria-labelledby="tl-pick">
-        <h2 id="tl-pick" className="mb-5 font-display text-2xl font-semibold tracking-tight">{t("pick.heading")}</h2>
+        <h2 id="tl-pick" className="mb-5 font-display uppercase text-2xl font-bold tracking-tight">{t("pick.heading")}</h2>
         <ClientMessages namespaces={[tierList]}>
           {/* The Favorite Pokémon Picker is one more kind of list here (it has no card of its own on /tools). */}
           <TemplateGrid extra={[{ href: "/tools/favorite-pokemon-picker", label: serverT(pickerPage)("cardTitle"), face: 133, testId: "template-favorite-picker" }]} />

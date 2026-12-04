@@ -1,4 +1,5 @@
 {
+  "tagline": "Acht Versuche. Jeder zeigt Hinweise zu Typ, Generation, Größe und Farbe.",
   "errors": {
     "request": "Anfrage fehlgeschlagen",
     "generic": "Etwas ist schiefgelaufen"

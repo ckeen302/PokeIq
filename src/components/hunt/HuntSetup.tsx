@@ -195,13 +195,8 @@ export function HuntSetup({
   // On the page (/pokeguessr/hunt): the same setup in a card of Classic's face, the action at its foot.
   return (
     <section id={id} className={cn(CARD, "scroll-mt-24 p-5 sm:p-6")} data-testid="hunt-setup">
-      <div className="mb-6 space-y-1">
-        <h3 className="flex items-center gap-2 font-display text-xl font-bold uppercase italic text-white [.light_&]:text-[#1d1552]">
-          <Crosshair className="h-5 w-5 shrink-0 text-[#ff6fa8]" aria-hidden />
-          {t("setup.heading")}
-        </h3>
-        <p className="text-sm text-[#d9d2ff]/85 [.light_&]:text-[#5a4fa0]">{t("setup.tagline")}</p>
-      </div>
+      {/* No heading here: the page's own title already names the game. */}
+      <p className="mb-6 text-sm text-[#d9d2ff]/85 [.light_&]:text-[#5a4fa0]">{t("setup.tagline")}</p>
       {body}
       <div className="mt-7">
         <HuntPlayAction mode={shown} daily={daily} picked={picked} busy={busy} onPlay={onPlay} />

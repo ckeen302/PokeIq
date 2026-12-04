@@ -435,7 +435,7 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
       <div className="sm-glow pointer-events-none absolute left-1/2 top-1/2 h-[min(820px,120%)] w-[min(820px,120%)] -translate-x-1/2 -translate-y-1/2" style={{ ["--sm-glow" as string]: glowHsl, opacity: design?.bg === "glow" ? 1 : 0 }} aria-hidden />
       {!phone && (
         <header className="absolute left-9 top-8 z-10">
-          <h1 className="font-display text-[26px] font-semibold leading-tight tracking-tight">{t("maker.title")}</h1>
+          <h1 className="font-display text-[26px] font-bold uppercase leading-tight tracking-tight">{t("maker.title")}</h1>
           <p className="mt-1 text-[15px] text-muted-foreground">{t("maker.subtitle")}</p>
         </header>
       )}
@@ -613,7 +613,7 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
       {phone ? (
         <div className="space-y-4">
           <header className="px-1">
-            <h1 className="font-display text-[22px] font-semibold leading-tight tracking-tight">{t("maker.title")}</h1>
+            <h1 className="font-display text-[22px] font-bold uppercase leading-tight tracking-tight">{t("maker.title")}</h1>
             <p className="mt-0.5 text-sm text-muted-foreground">{t("maker.subtitle")}</p>
           </header>
           {stageEl}

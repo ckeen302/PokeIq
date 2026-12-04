@@ -136,13 +136,20 @@ export function SpeciesGrid({ list }: { list: SpeciesChip[] }) {
   );
 }
 
-export function ListHeader({ kicker, title, accent, blurb, back }: { kicker: string; title: string; accent: string; blurb: string; back?: { href: string; label: string } }) {
+/**
+ * A list page's title block. The Pokédex sections (Moves, Types...) pass no `back`: they are siblings of the Pokédex page,
+ * reached with its SECTION menu, so they get no Back button and their title sits exactly where the Pokédex page's does
+ * (switching sections doesn't make the page jump). Pages under another page pass `back`.
+ */
+export function ListHeader({ kicker, title, accent, blurb, back }: { kicker: string; title: string; accent: string; blurb: string; back?: { href: string; label?: string } }) {
   return (
     <div className="space-y-2 text-center">
-      <div className="text-left">
-        <BackButton href={back?.href ?? "/pokedex"} label={back?.label} />
-      </div>
-      <p className="hud-label text-screen">{kicker}</p>
+      {back && (
+        <div className="text-left">
+          <BackButton href={back.href} label={back.label} />
+        </div>
+      )}
+      <p className="hud-label max-md:hidden text-screen">{kicker}</p>
       <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">
         {title}
         <span className="text-primary">{accent}</span>

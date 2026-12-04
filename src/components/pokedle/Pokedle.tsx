@@ -473,7 +473,8 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
         <div className="space-y-4 text-center">
           <div className="space-y-2">
             <p className="hud-label text-screen">{title}</p>
-            <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">Pokédle</h1>
+            <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">Pokédle</h1>
+            <p className="hidden text-sm text-muted-foreground sm:block">{t("tagline")}</p>
           </div>
           <div className="flex justify-center">
             <div className="flex rounded-md border border-foreground/15 bg-card p-0.5" role="radiogroup" aria-label={t("formats.label")}>

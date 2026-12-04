@@ -32,7 +32,7 @@ function Skeleton() {
       </div>
       <section className="dark-scope sm-stage-skel relative h-[calc(100dvh-108px)] min-h-[640px] overflow-hidden rounded-[28px] border border-white/[0.06] max-lg:hidden">
         <header className="absolute left-9 top-8">
-          <h1 className="font-display text-[26px] font-semibold leading-tight tracking-tight">{t("maker.title")}</h1>
+          <h1 className="font-display text-[26px] font-bold uppercase leading-tight tracking-tight">{t("maker.title")}</h1>
           <p className="mt-1 text-[15px] text-muted-foreground">{t("maker.subtitle")}</p>
         </header>
         <Glow />
