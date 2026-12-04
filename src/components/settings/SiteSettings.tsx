@@ -67,7 +67,7 @@ export function Segmented<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className={cn("inline-flex shrink-0 rounded-full border border-foreground/10 bg-foreground/[0.04] p-0.5", size === "md" && "p-1")}
+      className={cn("inline-flex shrink-0 rounded-md border border-foreground/10 bg-foreground/[0.04] p-0.5", size === "md" && "p-1")}
       data-testid={testId}
     >
       {options.map((o) => {
@@ -81,9 +81,9 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.value)}
             data-value={o.value}
             className={cn(
-              "flex items-center gap-1.5 rounded-full font-display font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "flex items-center gap-1.5 rounded-sm font-display font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               size === "sm" ? "h-7 px-2.5 text-[11px]" : "h-9 px-4 text-xs",
-              on ? "bg-primary/15 text-primary shadow-[inset_0_0_0_1px_hsl(var(--primary)/0.35)]" : "text-muted-foreground hover:text-foreground"
+              on ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
             )}
           >
             <Icon className={size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"} aria-hidden />

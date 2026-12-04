@@ -178,7 +178,7 @@ export function Segmented<T extends string | number>({
             onClick={() => onChange(o.value)}
             data-testid={o.testId ?? (testId ? `${testId}-${o.value}` : undefined)}
             className={cn(
-              "flex min-h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-4 font-display text-sm font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9c0ff] disabled:cursor-not-allowed disabled:opacity-40 [.light_&]:focus-visible:ring-[#4a3bb0]",
+              "flex min-h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-4 font-display text-sm font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9c0ff] disabled:cursor-not-allowed disabled:opacity-40 [.light_&]:focus-visible:ring-[#4a3bb0]",
               on
                 ? "bg-[#c9c0ff] text-[#1d1552] shadow-[inset_0_-2px_0_rgb(40_30_120/0.25)] [.light_&]:bg-[#4a3bb0] [.light_&]:text-white [.light_&]:shadow-none"
                 : "bg-white/[0.06] text-[#d9d2ff] ring-1 ring-inset ring-white/15 hover:bg-white/12 hover:text-white [.light_&]:bg-white [.light_&]:text-[#4a3bb0] [.light_&]:ring-[#d4c9ff] [.light_&]:hover:bg-[#f3efff]",
