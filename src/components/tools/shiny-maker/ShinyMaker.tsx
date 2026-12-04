@@ -426,7 +426,7 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
       ref={stageRef}
       className={cn(
         "dark-scope sm-stage relative overflow-hidden border border-white/[0.06]",
-        phone ? "h-[min(440px,56svh)] min-h-[340px] rounded-[24px]" : "h-[calc(100dvh-108px)] min-h-[640px] rounded-[28px]",
+        phone ? "h-[min(440px,56svh)] min-h-[340px] rounded-lg" : "h-[calc(100dvh-108px)] min-h-[640px] rounded-lg",
         design?.bg === "none" && "sm-checker"
       )}
       data-testid="sm-stage"
@@ -682,7 +682,7 @@ function StageSkeleton({ error, onRetry, t }: { error: boolean; onRetry: () => v
       {error ? (
         <>
           <p className="max-w-xs text-center text-[14px] text-muted-foreground">{t("maker.loadError")}</p>
-          <button type="button" onClick={onRetry} className="h-10 rounded-full border border-white/15 px-5 text-[14px] transition-colors hover:bg-white/[0.06]">
+          <button type="button" onClick={onRetry} className="h-10 rounded-md border border-white/15 px-5 text-[14px] transition-colors hover:bg-white/[0.06]">
             {t("maker.retry")}
           </button>
         </>
@@ -744,7 +744,7 @@ function PartChip({ sp, design, i, name, on, locked, onClick, onHover, phone }: 
       onFocus={() => onHover?.(i)}
       onBlur={() => onHover?.(-1)}
       className={cn(
-        "flex h-11 shrink-0 items-center gap-2 rounded-full pl-3 pr-4 text-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70",
+        "flex h-11 shrink-0 items-center gap-2 rounded-md pl-3 pr-4 text-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70",
         phone && "border",
         on
           ? cn("text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]", phone ? "border-foreground/20 bg-foreground/[0.1]" : "bg-white/[0.1]")
@@ -793,7 +793,7 @@ const Dock = ({ ref, sp, design, parts, sel, locked, panel, onPart, onPanel, onR
       {popover && (
         <div
           key={sel}
-          className="sm-pop sm-enter absolute bottom-full mb-4 rounded-[24px] p-4 pr-5"
+          className="sm-pop sm-enter absolute bottom-full mb-4 rounded-lg p-4 pr-5"
           style={{ left, transform: "translateX(-50%)" }}
           role="dialog"
           aria-label={t("colour.dialog", { part: sp?.parts[sel]?.l ?? sp?.parts[sel]?.n ?? "" })}
@@ -808,7 +808,7 @@ const Dock = ({ ref, sp, design, parts, sel, locked, panel, onPart, onPanel, onR
         onClick={() => onPanel("picker")}
         aria-expanded={panel === "picker"}
         aria-label={sp ? t("dock.pokemon", { name: sp.name }) : t("picker.title")}
-        className="flex h-11 shrink-0 items-center gap-2.5 rounded-full pl-1 pr-3.5 transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+        className="flex h-11 shrink-0 items-center gap-2.5 rounded-md pl-1 pr-3.5 transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
         data-testid="sm-pokemon"
       >
         {sp ? <Avatar id={sp.id} /> : <span className="h-9 w-9 animate-pulse rounded-full bg-white/[0.06]" />}
@@ -842,7 +842,7 @@ const Dock = ({ ref, sp, design, parts, sel, locked, panel, onPart, onPanel, onR
         onClick={onRandomise}
         title={t("keys.hint")}
         aria-label={t("dock.randomise")}
-        className="flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] text-foreground/70 transition-colors hover:bg-white/[0.05] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 max-xl:px-3"
+        className="flex h-11 shrink-0 items-center gap-2 rounded-md px-4 text-[14px] text-foreground/70 transition-colors hover:bg-white/[0.05] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 max-xl:px-3"
         data-testid="sm-randomise"
       >
         <Dices className="h-[18px] w-[18px]" aria-hidden /> <span className="max-xl:hidden">{t("dock.randomise")}</span>
@@ -850,7 +850,7 @@ const Dock = ({ ref, sp, design, parts, sel, locked, panel, onPart, onPanel, onR
       <button
         type="button"
         onClick={onShare}
-        className="ml-1 flex h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-5 font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+        className="ml-1 flex h-11 shrink-0 items-center gap-2 rounded-md bg-primary px-5 font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         data-testid="sm-share"
       >
         <Share2 className="h-4 w-4" aria-hidden /> {t("dock.share")}
@@ -899,7 +899,7 @@ function PhoneControls({ sp, design, parts, sel, locked, onPart, onPanel, onRand
   return (
     <div className="space-y-3" data-testid="sm-phone-controls">
       <div className="flex items-center justify-between">
-        <button type="button" onClick={() => onPanel("picker")} className="flex h-11 items-center gap-2.5 rounded-full pr-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={sp ? t("dock.pokemon", { name: sp.name }) : t("picker.title")} data-testid="sm-pokemon">
+        <button type="button" onClick={() => onPanel("picker")} className="flex h-11 items-center gap-2.5 rounded-md pr-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={sp ? t("dock.pokemon", { name: sp.name }) : t("picker.title")} data-testid="sm-pokemon">
           {sp ? <Avatar id={sp.id} /> : <span className="h-9 w-9 animate-pulse rounded-full bg-foreground/[0.06]" />}
           <span className="text-[15px] font-medium">{sp?.name ?? " "}</span>
           <ChevronDown className="h-4 w-4 text-muted-foreground" aria-hidden />
@@ -916,10 +916,10 @@ function PhoneControls({ sp, design, parts, sel, locked, onPart, onPanel, onRand
         </div>
       </HScrollFade>
       <div className="grid grid-cols-2 gap-3 pt-1">
-        <button type="button" onClick={onRandomise} className="flex h-12 items-center justify-center gap-2 rounded-full border border-foreground/[0.1] text-[15px] font-medium text-foreground/85 transition-colors active:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-testid="sm-randomise">
+        <button type="button" onClick={onRandomise} className="flex h-12 items-center justify-center gap-2 rounded-md border border-foreground/[0.1] text-[15px] font-medium text-foreground/85 transition-colors active:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-testid="sm-randomise">
           <Dices className="h-[18px] w-[18px]" aria-hidden /> {t("dock.randomise")}
         </button>
-        <button type="button" onClick={onShare} className="flex h-12 items-center justify-center gap-2 rounded-full bg-primary font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80" data-testid="sm-share">
+        <button type="button" onClick={onShare} className="flex h-12 items-center justify-center gap-2 rounded-md bg-primary font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80" data-testid="sm-share">
           <Share2 className="h-4 w-4" aria-hidden /> {t("dock.share")}
         </button>
       </div>
@@ -935,7 +935,7 @@ function Drawer({ side, title, onClose, children, t, testId }: { side: "left" | 
   }, [side]);
   return (
     <div
-      className={cn("sm-pop sm-enter absolute bottom-[112px] top-6 z-30 flex w-[420px] flex-col rounded-[24px] p-5 pr-3", side === "left" ? "left-6" : "right-6")}
+      className={cn("sm-pop sm-enter absolute bottom-[112px] top-6 z-30 flex w-[420px] flex-col rounded-lg p-5 pr-3", side === "left" ? "left-6" : "right-6")}
       role="dialog"
       aria-label={title}
       data-testid={testId}

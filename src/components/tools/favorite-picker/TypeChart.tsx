@@ -44,7 +44,7 @@ export function TypeChart(p: Props) {
     p.onChange(next);
   };
   return (
-    <section className="rounded-[28px] border border-foreground/[0.08] bg-card p-6 shadow-[0_20px_60px_-40px_hsl(var(--shade)/0.6)] max-sm:rounded-[22px] max-sm:p-4" data-testid="fp-chart" aria-labelledby="fp-chart-title">
+    <section className="rounded-lg border border-foreground/[0.08] bg-card p-6 shadow-[0_20px_60px_-40px_hsl(var(--shade)/0.6)] max-sm:rounded-lg max-sm:p-4" data-testid="fp-chart" aria-labelledby="fp-chart-title">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 id="fp-chart-title" className="font-display uppercase text-[26px] font-bold tracking-tight max-sm:text-[22px]">
@@ -73,7 +73,7 @@ export function TypeChart(p: Props) {
           const m = s ? p.byKey.get(s.k) : undefined;
           const tn = typeName(t, ty);
           return (
-            <li key={ty} className="flex flex-col overflow-hidden rounded-2xl border border-foreground/[0.07] bg-foreground/[0.03]" data-testid={`fp-slot-${ty}`} data-filled={m ? m.k : ""}>
+            <li key={ty} className="flex flex-col overflow-hidden rounded-lg border border-foreground/[0.07] bg-foreground/[0.03]" data-testid={`fp-slot-${ty}`} data-filled={m ? m.k : ""}>
               <div className="flex h-8 items-center justify-center px-2 text-[13px] font-bold" style={{ background: typeColor(ty), color: typeTextColor(ty) }}>
                 <span className="truncate">{tn}</span>
               </div>
@@ -89,7 +89,7 @@ export function TypeChart(p: Props) {
                   {m ? (
                     <MonArt mon={m} art={p.art} shiny={s!.shiny} className="absolute inset-[6%] h-[88%] w-[88%] transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none" />
                   ) : (
-                    <span className="absolute inset-[14%] flex flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-foreground/[0.12] text-muted-foreground">
+                    <span className="absolute inset-[14%] flex flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-foreground/[0.12] text-muted-foreground">
                       <Plus className="h-5 w-5" aria-hidden />
                       <span className="text-[12px] font-semibold">{t("chart.choose")}</span>
                     </span>
@@ -111,7 +111,7 @@ export function TypeChart(p: Props) {
 
       {!p.readOnly && filled > 0 && (
         <div className="mt-5 flex justify-end">
-          <button type="button" onClick={() => setClearing(true)} className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm font-medium text-muted-foreground hover:text-foreground" data-testid="fp-chart-clear">
+          <button type="button" onClick={() => setClearing(true)} className="inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm font-medium text-muted-foreground hover:text-foreground" data-testid="fp-chart-clear">
             <Trash2 className="h-4 w-4" aria-hidden /> {t("chart.clearAll")}
           </button>
         </div>
@@ -181,7 +181,7 @@ function SlotDialog({ type, mons, current, art, onClose, onPick, onClear, onRun,
   return (
     <Modal title={t("chart.dialogTitle", { type: tn })} onClose={onClose} closeLabel={t("close")} wide testId="fp-slot-dialog">
       {onRun && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-primary/[0.08] px-4 py-3">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-primary/[0.08] px-4 py-3">
           <p className="text-[14px] text-muted-foreground">{t("chart.runHint", { type: tn })}</p>
           <PillButton primary onClick={onRun} testId="fp-slot-run">
             <Play className="h-4 w-4" aria-hidden /> {t("chart.runPicker")}
@@ -197,7 +197,7 @@ function SlotDialog({ type, mons, current, art, onClose, onPick, onClear, onRun,
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("chart.searchPlaceholder")}
-          className="h-12 w-full rounded-full border border-foreground/[0.1] bg-background pl-11 pr-11 text-[16px] outline-none focus:border-primary/60"
+          className="h-12 w-full rounded-md border border-foreground/[0.1] bg-background pl-11 pr-11 text-[16px] outline-none focus:border-primary/60"
           data-testid="fp-slot-search"
           inputMode="search"
           autoComplete="off"
@@ -216,7 +216,7 @@ function SlotDialog({ type, mons, current, art, onClose, onPick, onClear, onRun,
                 type="button"
                 onClick={() => onPick(m.k)}
                 aria-pressed={current?.k === m.k}
-                className={cn("flex w-full flex-col items-center rounded-2xl border p-1.5 pb-2 text-center transition-colors hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", current?.k === m.k ? "border-primary/60 bg-primary/[0.1]" : "border-transparent bg-foreground/[0.035]")}
+                className={cn("flex w-full flex-col items-center rounded-lg border p-1.5 pb-2 text-center transition-colors hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", current?.k === m.k ? "border-primary/60 bg-primary/[0.1]" : "border-transparent bg-foreground/[0.035]")}
                 data-testid="fp-slot-result"
               >
                 <span className="fp-slot-art relative block aspect-square w-full">

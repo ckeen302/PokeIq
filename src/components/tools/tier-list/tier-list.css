@@ -121,7 +121,7 @@ html.tlm-dragging .tlm-tile:hover { background: hsl(var(--foreground) / 0.045); 
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 28px;
+  border-radius: 8px;
 }
 .tlm-flip-back { transform: rotateY(180deg); }
 .tlm-card-back {

@@ -661,7 +661,7 @@ export default function BallMaker({ initial, linkBroken }: { initial: Design | n
   const stage = (
     <section
       ref={setStageEl}
-      className={cn("dark-scope sm-stage relative select-none overflow-hidden", phone ? "touch-pan-y" : "touch-none", " border border-white/[0.06]", phone ? (panel ? "h-[min(300px,36svh)] min-h-[220px] rounded-[24px] shadow-[0_18px_40px_-12px_rgb(0_0_0/0.8)]" : "h-[min(440px,56svh)] min-h-[340px] rounded-[24px]") : "h-[calc(100dvh-108px)] min-h-[640px] rounded-[28px]", panel === "stickers" && "cursor-crosshair")}
+      className={cn("dark-scope sm-stage relative select-none overflow-hidden", phone ? "touch-pan-y" : "touch-none", " border border-white/[0.06]", phone ? (panel ? "h-[min(300px,36svh)] min-h-[220px] rounded-lg shadow-[0_18px_40px_-12px_rgb(0_0_0/0.8)]" : "h-[min(440px,56svh)] min-h-[340px] rounded-lg") : "h-[calc(100dvh-108px)] min-h-[640px] rounded-lg", panel === "stickers" && "cursor-crosshair")}
       data-testid="pbm-stage"
       onPointerDown={onDown}
       onPointerMove={onMove}
@@ -679,11 +679,11 @@ export default function BallMaker({ initial, linkBroken }: { initial: Design | n
           <p className="mt-1 text-[15px] text-muted-foreground">{t("subtitle")}</p>
         </header>
       )}
-      <div className={cn("absolute z-10 flex items-center gap-1 rounded-full bg-black/25 p-1 backdrop-blur-md", phone ? "bottom-3 left-1/2 -translate-x-1/2" : "right-8 top-8")} onPointerDown={(e) => e.stopPropagation()}>
-        <button type="button" onClick={() => start("open")} className="flex h-10 items-center gap-2 rounded-full bg-white/[0.1] px-4 text-[14px] font-medium transition-colors hover:bg-white/[0.16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-open">
+      <div className={cn("absolute z-10 flex items-center gap-1 rounded-md bg-black/25 p-1 backdrop-blur-md", phone ? "bottom-3 left-1/2 -translate-x-1/2" : "right-8 top-8")} onPointerDown={(e) => e.stopPropagation()}>
+        <button type="button" onClick={() => start("open")} className="flex h-10 items-center gap-2 rounded-md bg-white/[0.1] px-4 text-[14px] font-medium transition-colors hover:bg-white/[0.16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-open">
           <Sparkles className="h-4 w-4" aria-hidden /> {t("actions.open")}
         </button>
-        <button type="button" onClick={() => start("catch")} className="flex h-10 items-center gap-2 rounded-full px-4 text-[14px] text-foreground/80 transition-colors hover:bg-white/[0.08] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-catch">
+        <button type="button" onClick={() => start("catch")} className="flex h-10 items-center gap-2 rounded-md px-4 text-[14px] text-foreground/80 transition-colors hover:bg-white/[0.08] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-catch">
           {t("actions.catch")}
         </button>
         {!phone && (
@@ -704,7 +704,7 @@ export default function BallMaker({ initial, linkBroken }: { initial: Design | n
         <div className="absolute inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-[hsl(248_34%_6%/0.92)]" role="status" onPointerDown={(e) => e.stopPropagation()}>
           <p className="text-[15px]">{t("export.progress", { pct: Math.round(busy.p * 100) })}</p>
           <div className="h-1.5 w-56 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-primary transition-[width]" style={{ width: `${busy.p * 100}%` }} /></div>
-          <button type="button" onClick={() => abortRef.current?.abort()} className="h-9 rounded-full border border-white/15 px-4 text-[13px] hover:bg-white/[0.06]">{t("export.cancel")}</button>
+          <button type="button" onClick={() => abortRef.current?.abort()} className="h-9 rounded-md border border-white/15 px-4 text-[13px] hover:bg-white/[0.06]">{t("export.cancel")}</button>
         </div>
       )}
       {!phone && panel && (
@@ -728,13 +728,13 @@ export default function BallMaker({ initial, linkBroken }: { initial: Design | n
           <div className={cn(panel && "sticky top-14 z-20 -mx-4 px-4 pb-1 pt-2")} style={panel ? { background: pageBg } : undefined}>{stage}</div>
           <div className="sm-noscroll -mx-4 flex gap-2 overflow-x-auto px-4" role="tablist" aria-label={t("tabs.label")} data-testid="pbm-tabs">
             {TABS.map((tab) => (
-              <button key={tab} type="button" role="tab" aria-selected={panel === tab} onClick={() => togglePanel(tab)} className={cn("flex h-11 shrink-0 items-center rounded-full border px-4 text-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70", panel === tab ? "border-foreground/20 bg-foreground/[0.08] text-foreground" : "border-border text-foreground/70")} data-testid={`pbm-tab-${tab}`}>
+              <button key={tab} type="button" role="tab" aria-selected={panel === tab} onClick={() => togglePanel(tab)} className={cn("flex h-11 shrink-0 items-center rounded-md border px-4 text-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70", panel === tab ? "border-foreground/20 bg-foreground/[0.08] text-foreground" : "border-border text-foreground/70")} data-testid={`pbm-tab-${tab}`}>
                 {t(`tabs.${tab}`)}
               </button>
             ))}
           </div>
           {panel && (
-            <section className="dark-scope sm-pop rounded-[24px] p-4" aria-label={panelTitle(panel)} data-testid={`pbm-drawer-${panel}`}>
+            <section className="dark-scope sm-pop rounded-lg p-4" aria-label={panelTitle(panel)} data-testid={`pbm-drawer-${panel}`}>
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-[15px] font-semibold">{panelTitle(panel)}</h2>
                 <button type="button" onClick={() => setPanel(null)} aria-label={t("actions.close")} className="-mr-1 flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground active:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
@@ -747,10 +747,10 @@ export default function BallMaker({ initial, linkBroken }: { initial: Design | n
           <div className="grid grid-cols-[auto_auto_1fr_1fr] gap-2">
             <IconButton label={t("actions.undo")} onClick={undo} disabled={!past.current.length} big testId="pbm-undo"><Undo2 className="h-5 w-5" aria-hidden /></IconButton>
             <IconButton label={t("actions.redo")} onClick={redo} disabled={!future.current.length} big testId="pbm-redo"><Redo2 className="h-5 w-5" aria-hidden /></IconButton>
-            <button type="button" onClick={randomise} className="flex h-12 items-center justify-center gap-2 rounded-full border border-border text-[15px] font-medium text-foreground/85 transition-colors active:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-randomise">
+            <button type="button" onClick={randomise} className="flex h-12 items-center justify-center gap-2 rounded-md border border-border text-[15px] font-medium text-foreground/85 transition-colors active:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-randomise">
               <Dices className="h-[18px] w-[18px]" aria-hidden /> {t("actions.randomise")}
             </button>
-            <button type="button" onClick={() => togglePanel("export")} className="flex h-12 items-center justify-center gap-2 rounded-full bg-primary font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80" data-testid="pbm-share">
+            <button type="button" onClick={() => togglePanel("export")} className="flex h-12 items-center justify-center gap-2 rounded-md bg-primary font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80" data-testid="pbm-share">
               <Share2 className="h-4 w-4" aria-hidden /> {t("actions.share")}
             </button>
           </div>
@@ -791,7 +791,7 @@ function Dock({ panel, onTab, onRandomise, onShare, shareOpen, t }: { panel: Pan
             role="tab"
             aria-selected={panel === tab}
             onClick={() => onTab(tab)}
-            className={cn("flex h-11 shrink-0 items-center rounded-full px-3.5 text-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 max-xl:px-2.5 max-xl:text-[13.5px]", panel === tab ? "bg-white/[0.1] text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]" : "text-foreground/70 hover:bg-white/[0.05] hover:text-foreground")}
+            className={cn("flex h-11 shrink-0 items-center rounded-md px-3.5 text-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 max-xl:px-2.5 max-xl:text-[13.5px]", panel === tab ? "bg-white/[0.1] text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]" : "text-foreground/70 hover:bg-white/[0.05] hover:text-foreground")}
             data-testid={`pbm-tab-${tab}`}
           >
             {t(`tabs.${tab}`)}
@@ -802,7 +802,7 @@ function Dock({ panel, onTab, onRandomise, onShare, shareOpen, t }: { panel: Pan
       <button type="button" onClick={onRandomise} title={t("actions.keys")} aria-label={t("actions.randomise")} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground/70 transition-colors hover:bg-white/[0.05] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-randomise">
         <Dices className="h-[18px] w-[18px]" aria-hidden />
       </button>
-      <button type="button" onClick={onShare} aria-expanded={shareOpen} className="ml-0.5 flex h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-5 font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-black" data-testid="pbm-share">
+      <button type="button" onClick={onShare} aria-expanded={shareOpen} className="ml-0.5 flex h-11 shrink-0 items-center gap-2 rounded-md bg-primary px-5 font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-black" data-testid="pbm-share">
         <Share2 className="h-4 w-4" aria-hidden /> {t("actions.share")}
       </button>
     </div>
@@ -812,7 +812,7 @@ function Dock({ panel, onTab, onRandomise, onShare, shareOpen, t }: { panel: Pan
 /** A desktop drawer inside the stage. */
 function Drawer({ side, title, onClose, children, t, testId }: { side: "left" | "right"; title: string; onClose: () => void; children: ReactNode; t: T; testId: string }) {
   return (
-    <div className={cn("sm-pop sm-enter absolute bottom-[112px] top-6 z-30 flex w-[420px] flex-col rounded-[24px] p-5 pr-3", side === "left" ? "left-6" : "right-6")} role="dialog" aria-label={title} data-testid={testId} onPointerDown={(e) => e.stopPropagation()}>
+    <div className={cn("sm-pop sm-enter absolute bottom-[112px] top-6 z-30 flex w-[420px] flex-col rounded-lg p-5 pr-3", side === "left" ? "left-6" : "right-6")} role="dialog" aria-label={title} data-testid={testId} onPointerDown={(e) => e.stopPropagation()}>
       <div className="mb-4 flex shrink-0 items-center justify-between pr-2">
         <h2 className="text-[15px] font-semibold">{title}</h2>
         <button type="button" onClick={onClose} aria-label={t("actions.close")} className="-mr-2 flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white/[0.07] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-drawer-close">
@@ -826,7 +826,7 @@ function Drawer({ side, title, onClose, children, t, testId }: { side: "left" | 
 
 function ExportMenu({ t, busy, gl, onCopy, downloads, onCancel }: { t: T; busy: null | { kind: string; p: number }; gl: boolean; onCopy: () => void; downloads: { png: (s: 1 | 2 | 4) => void; gif: () => void; video: () => void; glb: () => void; stl: () => void }; onCancel: () => void }) {
   const Row = ({ icon, title, hint, children, testId, onClick, disabled }: { icon: ReactNode; title: string; hint: string; children?: ReactNode; testId: string; onClick?: () => void; disabled?: boolean }) => (
-    <div className={cn("flex items-center gap-3 rounded-2xl px-3 py-2.5", onClick && !disabled && "cursor-pointer transition-colors hover:bg-white/[0.06]", disabled && "opacity-45")} onClick={disabled ? undefined : onClick} data-testid={testId}>
+    <div className={cn("flex items-center gap-3 rounded-lg px-3 py-2.5", onClick && !disabled && "cursor-pointer transition-colors hover:bg-white/[0.06]", disabled && "opacity-45")} onClick={disabled ? undefined : onClick} data-testid={testId}>
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.07] text-foreground/85">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="block text-[14px] font-medium">{title}</span>
@@ -835,10 +835,10 @@ function ExportMenu({ t, busy, gl, onCopy, downloads, onCancel }: { t: T; busy: 
       {children}
     </div>
   );
-  const pill = "h-9 rounded-full border border-white/[0.12] px-3 text-[13px] font-medium transition-colors hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:opacity-40";
+  const pill = "h-9 rounded-md border border-white/[0.12] px-3 text-[13px] font-medium transition-colors hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:opacity-40";
   return (
     <div className="space-y-1" data-testid="pbm-export">
-      <button type="button" onClick={onCopy} className="mb-3 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80" data-testid="pbm-copy">
+      <button type="button" onClick={onCopy} className="mb-3 flex h-12 w-full items-center justify-center gap-2 rounded-md bg-primary font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80" data-testid="pbm-copy">
         <Link2 className="h-4 w-4" aria-hidden /> {t("export.copy")}
       </button>
       <Row icon={<ImageIcon className="h-[18px] w-[18px]" aria-hidden />} title={t("export.png")} hint={t("export.pngHint")} testId="pbm-export-png" disabled={!gl}>

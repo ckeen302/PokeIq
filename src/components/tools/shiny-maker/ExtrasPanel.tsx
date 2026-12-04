@@ -23,7 +23,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export function Seg<T extends string>({ value, items, onChange, label, testId, disabled }: { value: T; items: { v: T; label: string; disabled?: boolean; title?: string }[]; onChange: (v: T) => void; label: string; testId?: string; disabled?: boolean }) {
   return (
-    <div className="inline-flex rounded-full border border-white/[0.08] bg-white/[0.04] p-1" role="radiogroup" aria-label={label} data-testid={testId}>
+    <div className="inline-flex rounded-md border border-white/[0.08] bg-white/[0.04] p-1" role="radiogroup" aria-label={label} data-testid={testId}>
       {items.map((it) => (
         <button
           key={it.v}
@@ -34,8 +34,8 @@ export function Seg<T extends string>({ value, items, onChange, label, testId, d
           title={it.title}
           onClick={() => onChange(it.v)}
           className={cn(
-            "h-8 rounded-full px-3.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:cursor-not-allowed disabled:opacity-40 max-lg:h-10",
-            it.v === value ? "bg-white/[0.11] text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]" : "text-muted-foreground hover:text-foreground"
+            "h-8 rounded-md px-3.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:cursor-not-allowed disabled:opacity-40 max-lg:h-10",
+            it.v === value ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
           )}
           data-value={it.v}
         >
@@ -55,7 +55,7 @@ function Chip({ on, onClick, children, testId, title }: { on?: boolean; onClick:
       title={title}
       data-testid={testId}
       className={cn(
-        "flex h-9 items-center gap-2 rounded-full border px-3.5 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 max-lg:h-10",
+        "flex h-9 items-center gap-2 rounded-md border px-3.5 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 max-lg:h-10",
         on ? "border-white/25 bg-white/[0.1] text-foreground" : "border-white/[0.07] text-foreground/75 hover:border-white/15 hover:text-foreground"
       )}
     >
@@ -73,7 +73,7 @@ function Toggle({ on, onChange, label, disabled, testId }: { on: boolean; onChan
       disabled={disabled}
       onClick={() => onChange(!on)}
       data-testid={testId}
-      className="flex h-9 items-center gap-2.5 rounded-full pr-1 text-[13.5px] text-foreground/85 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:opacity-40 max-lg:h-10"
+      className="flex h-9 items-center gap-2.5 rounded-md pr-1 text-[13.5px] text-foreground/85 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:opacity-40 max-lg:h-10"
     >
       <span className={cn("relative h-5 w-9 rounded-full transition-colors", on ? "bg-primary" : "bg-white/15")} aria-hidden>
         <span className={cn("absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform", on ? "translate-x-[18px]" : "translate-x-0.5")} />

@@ -50,12 +50,12 @@ export function Picker({ names, current, onPick, autoFocus = true, shiny = false
           enterKeyHint="go"
           autoComplete="off"
           spellCheck={false}
-          className="h-12 w-full rounded-full border border-foreground/[0.1] bg-background/60 pl-11 pr-4 text-[16px] outline-none transition-colors placeholder:text-muted-foreground/80 focus:border-primary/60 focus:ring-2 focus:ring-primary/20"
+          className="h-12 w-full rounded-md border border-foreground/[0.1] bg-background/60 pl-11 pr-4 text-[16px] outline-none transition-colors placeholder:text-muted-foreground/80 focus:border-primary/60 focus:ring-2 focus:ring-primary/20"
           data-testid="sh-picker-search"
         />
       </label>
       <ul className="-mx-1 grid min-h-0 flex-1 auto-rows-[92px] grid-cols-[repeat(auto-fill,minmax(82px,1fr))] content-start gap-1 overflow-y-auto overscroll-contain px-1 pb-1" role="listbox" aria-label={t("picker.title")}>
-        {!names.ready && Array.from({ length: 18 }, (_, i) => <li key={i} className="animate-pulse rounded-2xl bg-foreground/[0.04] motion-reduce:animate-none" aria-hidden />)}
+        {!names.ready && Array.from({ length: 18 }, (_, i) => <li key={i} className="animate-pulse rounded-lg bg-foreground/[0.04] motion-reduce:animate-none" aria-hidden />)}
         {names.ready && !shown.length && <li className="col-span-full py-10 text-center text-[15px] text-muted-foreground">{t("picker.none")}</li>}
         {shown.map((e) => (
           <li key={e.id} role="option" aria-selected={e.id === current} className="[contain-intrinsic-size:82px_92px] [content-visibility:auto]">
@@ -63,7 +63,7 @@ export function Picker({ names, current, onPick, autoFocus = true, shiny = false
               type="button"
               onClick={() => onPick(e.id)}
               className={cn(
-                "flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-[12px] leading-tight text-foreground/80 transition-colors hover:bg-foreground/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-[12px] leading-tight text-foreground/80 transition-colors hover:bg-foreground/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 e.id === current && "bg-primary/10 text-foreground ring-1 ring-primary/40"
               )}
               data-testid={`sh-pick-${e.id}`}

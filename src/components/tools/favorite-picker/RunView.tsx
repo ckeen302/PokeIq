@@ -72,7 +72,7 @@ export function RunView(p: Props) {
   }, [undo, canUndo]);
 
   return (
-    <section className="rounded-[28px] border border-foreground/[0.08] bg-card p-6 shadow-[0_20px_60px_-40px_hsl(var(--shade)/0.6)] max-sm:rounded-[22px] max-sm:p-4" data-testid="fp-run" data-phase={v.phase}>
+    <section className="rounded-lg border border-foreground/[0.08] bg-card p-6 shadow-[0_20px_60px_-40px_hsl(var(--shade)/0.6)] max-sm:rounded-lg max-sm:p-4" data-testid="fp-run" data-phase={v.phase}>
       {p.title && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display uppercase text-[22px] font-bold tracking-tight max-sm:text-[19px]">{p.title}</h2>
@@ -222,7 +222,7 @@ function Cull(p: Props & { view: CullView; t: PickerT }) {
               aria-label={t("cull.keep", { name: m.n })}
               onClick={() => toggle(j)}
               className={cn(
-                "fp-tile group relative flex min-w-0 flex-col items-center rounded-2xl border p-1.5 pb-2 text-center max-sm:px-0.5 transition-[background-color,border-color,box-shadow,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] motion-reduce:transition-none",
+                "fp-tile group relative flex min-w-0 flex-col items-center rounded-lg border p-1.5 pb-2 text-center max-sm:px-0.5 transition-[background-color,border-color,box-shadow,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] motion-reduce:transition-none",
                 on ? "border-primary/70 bg-primary/[0.12] shadow-[0_10px_30px_-14px_hsl(var(--primary)/0.8)]" : "border-transparent bg-foreground/[0.04] hover:bg-foreground/[0.08]",
                 !on && kept >= v.cap && "opacity-60"
               )}
@@ -296,7 +296,7 @@ function Duel(p: Props & { view: DuelView; t: PickerT }) {
             onClick={() => choose(side as 0 | 1)}
             aria-label={t("duel.choose", { name: m.n })}
             className={cn(
-              "tlm-duel-card tlm-rise group relative flex aspect-[4/5] flex-col items-center justify-end overflow-hidden rounded-[28px] border bg-foreground/[0.04] p-5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-sm:rounded-[20px] max-sm:p-3",
+              "tlm-duel-card tlm-rise group relative flex aspect-[4/5] flex-col items-center justify-end overflow-hidden rounded-lg border bg-foreground/[0.04] p-5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-sm:rounded-lg max-sm:p-3",
               chosen === side ? "border-primary bg-primary/[0.12] shadow-[0_20px_50px_-20px_hsl(var(--primary)/0.8)]" : "border-foreground/[0.08] hover:border-primary/60 hover:shadow-[0_20px_50px_-20px_hsl(var(--primary)/0.6)]",
               chosen !== null && chosen !== side && "opacity-40"
             )}

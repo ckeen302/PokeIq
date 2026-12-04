@@ -75,7 +75,7 @@ function ToggleTile({ tg }: { tg: Toggle }) {
       aria-checked={tg.on}
       onClick={() => tg.set(!tg.on)}
       className={cn(
-        "group relative flex min-h-[64px] w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left text-[13.5px] font-medium leading-snug transition-[background-color,border-color,transform] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "group relative flex min-h-[64px] w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left text-[13.5px] font-medium leading-snug transition-[background-color,border-color,transform] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         tg.on ? "border-transparent bg-primary/[0.12] text-foreground ring-2 ring-inset ring-primary/60" : "border-foreground/[0.09] bg-foreground/[0.025] text-foreground/85 hover:border-foreground/[0.18]"
       )}
       data-testid={tg.testId}
@@ -99,7 +99,7 @@ function StepTile({ icon: I, label, hint, value, min, max, onChange, down, up, t
   const clamp = (v: number) => Math.min(max, Math.max(min, v));
   const btn = "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-foreground/[0.07] text-foreground transition-colors hover:bg-foreground/[0.12] active:scale-95 disabled:opacity-35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   return (
-    <div className="flex min-h-[64px] items-center gap-3 rounded-2xl border border-foreground/[0.09] bg-foreground/[0.025] px-3 py-2">
+    <div className="flex min-h-[64px] items-center gap-3 rounded-lg border border-foreground/[0.09] bg-foreground/[0.025] px-3 py-2">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-foreground/[0.06] text-muted-foreground" aria-hidden>
         <I className="h-[18px] w-[18px]" />
       </span>
@@ -173,7 +173,7 @@ export function SituationButton({ r, inputs, set, kind, setKind, open, onOpen }:
       onClick={onOpen}
       aria-expanded={open}
       aria-controls="cr-situation"
-      className="group flex h-14 min-w-0 flex-1 items-center gap-3 rounded-2xl border border-foreground/[0.09] bg-card px-3 text-left shadow-[0_10px_30px_-24px_hsl(var(--shade)/0.8)] transition-colors hover:border-foreground/[0.2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex h-14 min-w-0 flex-1 items-center gap-3 rounded-lg border border-foreground/[0.09] bg-card px-3 text-left shadow-[0_10px_30px_-24px_hsl(var(--shade)/0.8)] transition-colors hover:border-foreground/[0.2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       data-testid="cr-situation-open"
     >
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/[0.12] text-primary max-[400px]:hidden" aria-hidden>
@@ -246,7 +246,7 @@ export function SituationSheet({ r, inputs, set, kind, setKind, open, onClose }:
             transition={{ type: "spring", stiffness: 420, damping: 38 }}
             className={cn(
               "fixed inset-x-0 bottom-0 z-[60] flex max-h-[86svh] flex-col rounded-t-[28px] border border-foreground/[0.1] bg-card shadow-[0_-24px_60px_-12px_rgb(0_0_0/0.5)] outline-none",
-              "lg:absolute lg:inset-x-3 lg:bottom-[76px] lg:z-30 lg:max-h-[min(500px,calc(100%-110px))] lg:rounded-[24px] lg:bg-card/[0.97] lg:backdrop-blur-xl"
+              "lg:absolute lg:inset-x-3 lg:bottom-[76px] lg:z-30 lg:max-h-[min(500px,calc(100%-110px))] lg:rounded-lg lg:bg-card/[0.97] lg:backdrop-blur-xl"
             )}
             data-testid="cr-situation"
           >
@@ -258,7 +258,7 @@ export function SituationSheet({ r, inputs, set, kind, setKind, open, onClose }:
                 </h2>
                 <p className="text-[12.5px] text-muted-foreground">{t("situation.hint")}</p>
               </div>
-              <button type="button" onClick={onClose} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary px-4 text-[14px] font-semibold text-primary-foreground transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card" data-testid="cr-situation-done">
+              <button type="button" onClick={onClose} className="inline-flex h-10 items-center gap-1.5 rounded-md bg-primary px-4 text-[14px] font-semibold text-primary-foreground transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card" data-testid="cr-situation-done">
                 <X className="h-4 w-4 sm:hidden" aria-hidden />
                 <span className="max-sm:sr-only">{t("situation.done")}</span>
               </button>
@@ -287,7 +287,7 @@ export function SituationSheet({ r, inputs, set, kind, setKind, open, onClose }:
                   <StepTile icon={BookOpen} label={t("trainer.dex")} hint={t("trainer.dexHint")} value={inputs.dex} min={0} max={MAX_DEX} onChange={(dex) => set({ dex })} down={t("trainer.dexDown")} up={t("trainer.dexUp")} testId="cr-dex" step={10} />
                   {g >= 8 && <StepTile icon={Medal} label={t("trainer.badges")} value={inputs.badges} min={0} max={8} onChange={(badges) => set({ badges })} down={t("trainer.badgesDown")} up={t("trainer.badgesUp")} testId="cr-badges" />}
                   {hasPower(g) && (
-                    <div className="flex min-h-[64px] flex-col justify-center gap-2 rounded-2xl border border-foreground/[0.09] bg-foreground/[0.025] px-3 py-2.5 sm:col-span-2">
+                    <div className="flex min-h-[64px] flex-col justify-center gap-2 rounded-lg border border-foreground/[0.09] bg-foreground/[0.025] px-3 py-2.5 sm:col-span-2">
                       <p className="flex items-center gap-2 text-[13.5px] font-medium" id="cr-power-label">
                         <Zap className="h-4 w-4 text-[hsl(var(--warning))]" aria-hidden />
                         {powerName}
@@ -300,7 +300,7 @@ export function SituationSheet({ r, inputs, set, kind, setKind, open, onClose }:
                             role="radio"
                             aria-checked={inputs.power === p}
                             onClick={() => set({ power: p })}
-                            className={cn("h-9 rounded-lg text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", inputs.power === p ? "bg-card text-foreground shadow-sm ring-1 ring-foreground/10" : "text-muted-foreground hover:text-foreground")}
+                            className={cn("h-9 rounded-lg text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", inputs.power === p ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}
                             data-testid={`cr-power-${p}`}
                           >
                             {p === 0 ? t("trainer.powerNone") : t("trainer.powerLv", { n: p })}

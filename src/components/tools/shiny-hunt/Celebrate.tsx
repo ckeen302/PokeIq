@@ -125,7 +125,7 @@ export function Celebrate({ hunt, names, sound, onClose, onShare, onTrophies, on
           {t(`games.${hunt.game}`)} · {t(`methods.${hunt.method}`)}
         </p>
 
-        <dl className="sh-rise mt-6 grid w-full grid-cols-2 overflow-hidden rounded-[22px] border border-white/[0.1] bg-white/[0.05] backdrop-blur sm:grid-cols-4" style={{ animationDelay: "260ms" }}>
+        <dl className="sh-rise mt-6 grid w-full grid-cols-2 overflow-hidden rounded-lg border border-white/[0.1] bg-white/[0.05] backdrop-blur sm:grid-cols-4" style={{ animationDelay: "260ms" }}>
           {stats.map((s, i) => (
             <div key={s.label} className={`px-3 py-3 ${i % 2 ? "border-l border-white/[0.08]" : ""} ${i > 1 ? "max-sm:border-t max-sm:border-white/[0.08]" : ""} ${i === 2 ? "sm:border-l sm:border-white/[0.08]" : ""}`}>
               <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-white/55">{s.label}</dt>
@@ -135,17 +135,17 @@ export function Celebrate({ hunt, names, sound, onClose, onShare, onTrophies, on
         </dl>
 
         <div className="sh-rise mt-6 grid w-full gap-2.5 sm:grid-cols-3" style={{ animationDelay: "320ms" }}>
-          <button type="button" onClick={onShare} data-autofocus className="sh-gold inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 font-display text-[15px] font-bold uppercase italic tracking-wide focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#f6c94a]/40" data-testid="sh-cel-share">
+          <button type="button" onClick={onShare} data-autofocus className="sh-gold inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 font-display text-[15px] font-bold uppercase italic tracking-wide focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#f6c94a]/40" data-testid="sh-cel-share">
             <Share2 className="h-4 w-4" aria-hidden /> {t("found.share")}
           </button>
-          <button type="button" onClick={onTrophies} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white/10 px-5 text-[15px] font-semibold text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="sh-cel-trophies">
+          <button type="button" onClick={onTrophies} className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-white/10 px-5 text-[15px] font-semibold text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="sh-cel-trophies">
             <Trophy className="h-4 w-4" aria-hidden /> {t("found.trophies")}
           </button>
-          <button type="button" onClick={onNew} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white/10 px-5 text-[15px] font-semibold text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="sh-cel-new">
+          <button type="button" onClick={onNew} className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-white/10 px-5 text-[15px] font-semibold text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="sh-cel-new">
             <Plus className="h-4 w-4" aria-hidden /> {t("found.newHunt")}
           </button>
         </div>
-        <button type="button" onClick={onUndo} className="mt-5 min-h-11 rounded-full px-4 text-[14px] text-white/55 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="sh-cel-undo">
+        <button type="button" onClick={onUndo} className="mt-5 min-h-11 rounded-md px-4 text-[14px] text-white/55 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="sh-cel-undo">
           {t("found.notIt")}
         </button>
       </div>

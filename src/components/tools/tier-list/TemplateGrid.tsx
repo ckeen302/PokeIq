@@ -35,7 +35,7 @@ export function TemplateGrid({ current, onPick, compact, extra = [] }: { current
                   <li key={x.href}>
                     <Link
                       href={x.href}
-                      className="group flex h-[64px] items-center gap-2 overflow-hidden rounded-2xl bg-foreground/[0.04] pl-1.5 pr-3 transition-colors hover:bg-foreground/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="group flex h-[64px] items-center gap-2 overflow-hidden rounded-lg bg-foreground/[0.04] pl-1.5 pr-3 transition-colors hover:bg-foreground/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       data-testid={x.testId}
                     >
                       <img src={`/sizes/art/256/${x.face}.webp`} alt="" width={52} height={52} loading="lazy" className="h-[52px] w-[52px] shrink-0 object-contain transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none" />
@@ -49,7 +49,7 @@ export function TemplateGrid({ current, onPick, compact, extra = [] }: { current
                     href={`/tools/tier-list/${tpl.slug}`}
                     onClick={onPick ? (e: React.MouseEvent) => (e.preventDefault(), onPick(tpl.slug)) : undefined}
                     className={cn(
-                      "group flex h-[64px] items-center gap-2 overflow-hidden rounded-2xl bg-foreground/[0.04] pl-1.5 pr-3 transition-colors hover:bg-foreground/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "group flex h-[64px] items-center gap-2 overflow-hidden rounded-lg bg-foreground/[0.04] pl-1.5 pr-3 transition-colors hover:bg-foreground/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       current === tpl.slug && "bg-primary/[0.12] ring-1 ring-primary/50"
                     )}
                     aria-current={current === tpl.slug ? "page" : undefined}

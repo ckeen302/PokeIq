@@ -95,7 +95,7 @@ function Setup(p: Props) {
       </Field>
       <Field label={t("bracket.entrants")}>
         {p.bracket.seeding === "manual" && <p className="-mt-1 text-sm text-muted-foreground">{t("bracket.manualHint")}</p>}
-        <div className="tlm-scroll max-h-[40vh] overflow-y-auto rounded-2xl bg-foreground/[0.03] p-2" data-scroll>
+        <div className="tlm-scroll max-h-[40vh] overflow-y-auto rounded-lg bg-foreground/[0.03] p-2" data-scroll>
           <div className="flex flex-wrap gap-1.5" data-drop="seeds" data-drop-kind="list" data-testid="bracket-entrants">
             {p.entrants.slice(0, 256).map((k, i) => {
               const m = p.byKey.get(k);
@@ -168,7 +168,7 @@ function Matchup(p: Props & { res: ReturnType<typeof resolveBracket>; onView(): 
               key={side}
               type="button"
               onClick={() => pick(side as 0 | 1)}
-              className="tlm-duel-card tlm-rise group relative flex aspect-[4/5] flex-col items-center justify-end overflow-hidden rounded-[28px] border border-foreground/[0.08] bg-foreground/[0.04] p-5 text-center hover:border-primary/60 hover:shadow-[0_20px_50px_-20px_hsl(var(--primary)/0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-sm:rounded-[20px] max-sm:p-3"
+              className="tlm-duel-card tlm-rise group relative flex aspect-[4/5] flex-col items-center justify-end overflow-hidden rounded-lg border border-foreground/[0.08] bg-foreground/[0.04] p-5 text-center hover:border-primary/60 hover:shadow-[0_20px_50px_-20px_hsl(var(--primary)/0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-sm:rounded-lg max-sm:p-3"
               aria-label={t("bracket.pickA", { name: m.n })}
               data-testid={side ? "bracket-pick-b" : "bracket-pick-a"}
               style={{ animationDelay: `${side * 60}ms` }}
@@ -336,7 +336,7 @@ function BracketView(p: Props & { onBack(): void }) {
       </div>
       <div
         ref={host}
-        className="relative min-h-0 flex-1 cursor-grab touch-none overflow-hidden rounded-[24px] border border-foreground/[0.07] bg-foreground/[0.02] active:cursor-grabbing"
+        className="relative min-h-0 flex-1 cursor-grab touch-none overflow-hidden rounded-lg border border-foreground/[0.07] bg-foreground/[0.02] active:cursor-grabbing"
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}

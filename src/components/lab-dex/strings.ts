@@ -15,7 +15,8 @@ import type { LabLocal } from "@/lib/lab-dex/types";
  * caption round the holo-table, which names the Pokémon on it, is in the page's language.)
  */
 
-export const GEN_NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"] as const;
+/** Generation numbers as the rest of the site writes them ("Gen 1"), not Roman numerals. */
+export const GEN_NUMERALS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 const STAT_KEYS = ["hp", "atk", "def", "spa", "spd", "spe"] as const;
 const REGION_KEYS = ["kanto", "johto", "hoenn", "sinnoh", "unova", "kalos", "alola", "galar", "paldea"] as const;
 const ROLE_KEYS: RoleKey[] = ["physicalSweeper", "specialSweeper", "wall", "physicalTank", "specialTank"];

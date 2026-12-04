@@ -103,7 +103,7 @@ export function Bag({ r, inputs, ballNames, n, setN, throwing, onPick }: { r: Ra
   const ninety = best.throwsFor(0.9);
   const same = r.budget?.ball === best.ball;
   return (
-    <section className="overflow-hidden rounded-[28px] border border-foreground/[0.08] bg-card shadow-[0_24px_60px_-40px_hsl(var(--shade)/0.7)] max-sm:rounded-[24px]" aria-labelledby="cr-ranked" data-testid="cr-bag">
+    <section className="overflow-hidden rounded-lg border border-foreground/[0.08] bg-card shadow-[0_24px_60px_-40px_hsl(var(--shade)/0.7)] max-sm:rounded-lg" aria-labelledby="cr-ranked" data-testid="cr-bag">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-foreground/[0.07] bg-gradient-to-b from-foreground/[0.035] to-transparent px-4 py-3.5 sm:px-5">
         <h2 id="cr-ranked" className="flex items-center gap-2 font-display uppercase text-[19px] font-bold tracking-tight">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-b from-[#ffb648] to-[#e8792b] text-white shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)]" aria-hidden>
@@ -115,7 +115,7 @@ export function Bag({ r, inputs, ballNames, n, setN, throwing, onPick }: { r: Ra
           <span className="text-[12px] text-muted-foreground" id="cr-within-label">
             {t("results.within")}
           </span>
-          <div role="radiogroup" aria-labelledby="cr-within-label" className="inline-flex rounded-full bg-foreground/[0.06] p-1">
+          <div role="radiogroup" aria-labelledby="cr-within-label" className="inline-flex rounded-md bg-foreground/[0.06] p-1">
             {WITHIN.map((w) => (
               <button
                 key={w}
@@ -123,7 +123,7 @@ export function Bag({ r, inputs, ballNames, n, setN, throwing, onPick }: { r: Ra
                 role="radio"
                 aria-checked={n === w}
                 onClick={() => setN(w)}
-                className={cn("h-8 min-w-[34px] rounded-full px-2 text-[13px] font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", n === w ? "bg-card text-foreground shadow-sm ring-1 ring-foreground/10" : "text-muted-foreground hover:text-foreground")}
+                className={cn("h-8 min-w-[34px] rounded-md px-2 text-[13px] font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", n === w ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}
                 data-testid={`cr-within-${w}`}
               >
                 {w}
@@ -150,7 +150,7 @@ export function Bag({ r, inputs, ballNames, n, setN, throwing, onPick }: { r: Ra
                     aria-pressed={held}
                     aria-label={label}
                     className={cn(
-                      "relative block w-full overflow-hidden rounded-[22px] p-4 text-left transition-transform active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "relative block w-full overflow-hidden rounded-lg p-4 text-left transition-transform active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       "bg-[linear-gradient(135deg,hsl(42_98%_60%/0.2),hsl(340_86%_60%/0.1)_55%,transparent)] ring-2 ring-inset",
                       held ? "ring-primary" : "ring-[hsl(var(--warning)/0.55)]"
                     )}
@@ -186,19 +186,19 @@ export function Bag({ r, inputs, ballNames, n, setN, throwing, onPick }: { r: Ra
                     </span>
                     <Bar p={b.chance} top={top} />
                     <span className="relative mt-3 grid grid-cols-3 gap-2">
-                      <span className="rounded-2xl bg-foreground/[0.05] px-3 py-2">
+                      <span className="rounded-lg bg-foreground/[0.05] px-3 py-2">
                         <span className="block text-[11px] leading-tight text-muted-foreground">{t("results.avg")}</span>
                         <span className="mt-0.5 block font-display text-[18px] font-bold tabular-nums" data-testid="cr-best-avg">
                           {best.chance >= 1 ? t("results.sure") : Number.isFinite(best.expected) ? t("results.avgValue", { n: throws(best.expected, locale) }) : t("results.never")}
                         </span>
                       </span>
-                      <span className="rounded-2xl bg-foreground/[0.05] px-3 py-2">
+                      <span className="rounded-lg bg-foreground/[0.05] px-3 py-2">
                         <span className="block text-[11px] leading-tight text-muted-foreground">{t("results.toNinety")}</span>
                         <span className="mt-0.5 block font-display text-[18px] font-bold tabular-nums" data-testid="cr-best-90">
                           {Number.isFinite(ninety) ? t("results.throwsN", { n: ninety }) : t("results.never")}
                         </span>
                       </span>
-                      <span className="rounded-2xl bg-foreground/[0.05] px-3 py-2">
+                      <span className="rounded-lg bg-foreground/[0.05] px-3 py-2">
                         <span className="block text-[11px] leading-tight text-muted-foreground">{t("results.withinCol", { n })}</span>
                         <span className="mt-0.5 block font-display text-[18px] font-bold tabular-nums">{pct(within, locale)}</span>
                       </span>
@@ -210,7 +210,7 @@ export function Bag({ r, inputs, ballNames, n, setN, throwing, onPick }: { r: Ra
                       </span>
                     )}
                     {r.budget && (
-                      <span className="relative mt-3 flex items-center gap-3 rounded-2xl border border-[hsl(var(--success)/0.3)] bg-[hsl(var(--success)/0.08)] px-3 py-2" data-testid="cr-budget" data-ball={r.budget.ball}>
+                      <span className="relative mt-3 flex items-center gap-3 rounded-lg border border-[hsl(var(--success)/0.3)] bg-[hsl(var(--success)/0.08)] px-3 py-2" data-testid="cr-budget" data-ball={r.budget.ball}>
                         <BallArt id={r.budget.ball} size={28} />
                         <span className="min-w-0 flex-1">
                           <span className="block text-[11px] font-bold uppercase tracking-wider text-[hsl(var(--success))]">{t("results.budget")}</span>
@@ -230,7 +230,7 @@ export function Bag({ r, inputs, ballNames, n, setN, throwing, onPick }: { r: Ra
                     aria-pressed={held}
                     aria-label={label}
                     className={cn(
-                      "group grid w-full grid-cols-[20px_46px_minmax(0,1fr)_auto] items-center gap-x-3 rounded-2xl px-2.5 py-2.5 text-left transition-[background-color,box-shadow,transform] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "group grid w-full grid-cols-[20px_46px_minmax(0,1fr)_auto] items-center gap-x-3 rounded-lg px-2.5 py-2.5 text-left transition-[background-color,box-shadow,transform] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       held ? "bg-primary/[0.09] ring-2 ring-inset ring-primary/70" : "hover:bg-foreground/[0.045]"
                     )}
                   >
@@ -272,7 +272,7 @@ export function Bag({ r, inputs, ballNames, n, setN, throwing, onPick }: { r: Ra
             type="button"
             onClick={() => onPick("master")}
             aria-pressed={throwing === "master"}
-            className={cn("flex w-full items-center gap-3 rounded-2xl p-2 text-left transition-colors hover:bg-foreground/[0.04] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", throwing === "master" && "bg-primary/[0.09] text-foreground ring-2 ring-inset ring-primary/70")}
+            className={cn("flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors hover:bg-foreground/[0.04] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", throwing === "master" && "bg-primary/[0.09] text-foreground ring-2 ring-inset ring-primary/70")}
             data-testid="cr-master"
           >
             <BallArt id="master" size={32} />

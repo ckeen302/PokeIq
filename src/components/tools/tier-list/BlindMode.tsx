@@ -50,9 +50,9 @@ function Setup(p: Props & { onStart(): void }) {
   return (
     <div className="mx-auto max-w-xl space-y-6 text-center" data-testid="blind-setup">
       <div className="relative mx-auto h-[220px] w-[170px]">
-        <div className="tlm-card-back absolute inset-0 rotate-[-8deg] rounded-[24px] border border-white/10 opacity-60" />
-        <div className="tlm-card-back absolute inset-0 rotate-[5deg] rounded-[24px] border border-white/10 opacity-80" />
-        <div className="tlm-card-back absolute inset-0 flex items-center justify-center rounded-[24px] border border-white/15 font-display text-6xl font-bold text-white/80">?</div>
+        <div className="tlm-card-back absolute inset-0 rotate-[-8deg] rounded-lg border border-white/10 opacity-60" />
+        <div className="tlm-card-back absolute inset-0 rotate-[5deg] rounded-lg border border-white/10 opacity-80" />
+        <div className="tlm-card-back absolute inset-0 flex items-center justify-center rounded-lg border border-white/15 font-display text-6xl font-bold text-white/80">?</div>
       </div>
       <div className="space-y-2">
         <h2 className="font-display uppercase text-2xl font-bold tracking-tight">{t("blind.setup")}</h2>
@@ -136,7 +136,7 @@ function Reveal(p: Props) {
                 disabled={!!m || !shown}
                 onClick={() => place(i)}
                 className={cn(
-                  "flex h-14 w-full items-center gap-3 rounded-2xl px-2 text-left transition-colors max-md:h-12",
+                  "flex h-14 w-full items-center gap-3 rounded-lg px-2 text-left transition-colors max-md:h-12",
                   m ? "bg-foreground/[0.05]" : "border border-dashed border-foreground/[0.14] hover:border-primary/70 hover:bg-primary/[0.06] disabled:hover:border-foreground/[0.14] disabled:hover:bg-transparent"
                 )}
                 aria-label={m ? t("blind.slotTaken", { n: i + 1, name: m.n }) : t("blind.slotFree", { n: i + 1 })}
@@ -168,7 +168,7 @@ function RunList({ title, keys, byKey, art, shiny, accent, other }: { title: str
           const s = m ? artUrl(m, art, shiny) : "";
           const same = other && k && other[i] === k;
           return (
-            <li key={i} className={cn("flex h-14 items-center gap-2.5 rounded-2xl bg-foreground/[0.04] px-2 max-sm:h-12 max-sm:gap-1.5", same && "ring-1 ring-success/60")}>
+            <li key={i} className={cn("flex h-14 items-center gap-2.5 rounded-lg bg-foreground/[0.04] px-2 max-sm:h-12 max-sm:gap-1.5", same && "ring-1 ring-success/60")}>
               <span className={cn("w-8 shrink-0 text-center font-display text-lg font-bold max-sm:w-6 max-sm:text-base", i < 3 ? "text-[hsl(var(--warning))]" : "text-muted-foreground")}>{i + 1}</span>
               {m && <img src={s} alt="" className={cn("h-11 w-11 shrink-0 object-contain max-sm:h-9 max-sm:w-9", isPixelUrl(s) && "[image-rendering:pixelated]")} draggable={false} />}
               <span className="truncate font-display text-[15px] font-semibold max-sm:text-[13px]">{m?.n}</span>
@@ -197,7 +197,7 @@ function Result(p: Props) {
         <RunList title={p.blind.name || t("blind.you")} keys={mine} byKey={p.byKey} art={p.art} shiny={p.shiny} accent="hsl(var(--primary))" other={vs ?? undefined} />
         {vs && <RunList title={p.blind.vs!.name || t("blind.friend")} keys={vs} byKey={p.byKey} art={p.art} shiny={p.shiny} accent="hsl(var(--screen))" other={mine} />}
       </div>
-      <div className="space-y-3 rounded-[24px] border border-foreground/[0.07] bg-foreground/[0.03] p-5">
+      <div className="space-y-3 rounded-lg border border-foreground/[0.07] bg-foreground/[0.03] p-5">
         <p className="flex items-center gap-2 font-display text-lg font-semibold">
           <Swords className="h-5 w-5 text-primary" aria-hidden /> {t("blind.challenge")}
         </p>

@@ -28,7 +28,7 @@ export function Segmented<T extends string | number>({
   wrap?: boolean;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className={cn("inline-flex rounded-full bg-foreground/[0.06] p-1", wrap && "max-sm:flex max-sm:flex-wrap max-sm:rounded-[22px]", className)} data-testid={testId}>
+    <div role="radiogroup" aria-label={label} className={cn("inline-flex rounded-md bg-foreground/[0.06] p-1", wrap && "max-sm:flex max-sm:flex-wrap max-sm:rounded-lg", className)} data-testid={testId}>
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -41,9 +41,9 @@ export function Segmented<T extends string | number>({
             onClick={() => onChange(o.value)}
             data-testid={o.testId}
             className={cn(
-              "flex-1 whitespace-nowrap rounded-full max-sm:min-w-fit font-semibold transition-[background-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-35 motion-reduce:transition-none",
+              "flex-1 whitespace-nowrap rounded-md max-sm:min-w-fit font-semibold transition-[background-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-35 motion-reduce:transition-none",
               size === "sm" ? "h-8 px-3 text-[13px] max-md:h-10" : "h-9 px-4 text-sm max-md:h-10",
-              on ? "bg-card text-foreground shadow-[0_1px_3px_hsl(var(--shade)/0.35),0_0_0_1px_hsl(var(--foreground)/0.06)]" : "text-muted-foreground hover:text-foreground"
+              on ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
             )}
           >
             {o.label}
@@ -83,7 +83,7 @@ export function PillButton({ children, onClick, primary, className, disabled, te
       disabled={disabled}
       data-testid={testId}
       className={cn(
-        "inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-[filter,background-color,transform] duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-px disabled:pointer-events-none disabled:opacity-40 max-md:h-11",
+        "inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 text-sm font-semibold transition-[filter,background-color,transform] duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-px disabled:pointer-events-none disabled:opacity-40 max-md:h-11",
         primary ? "bg-primary text-primary-foreground hover:brightness-110" : "bg-foreground/[0.07] text-foreground hover:bg-foreground/[0.11]",
         className
       )}
@@ -136,7 +136,7 @@ export function Modal({ title, onClose, children, wide, testId, closeLabel }: { 
         aria-modal="true"
         aria-label={title}
         className={cn(
-          "tlm-rise relative flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[28px] border border-foreground/[0.08] bg-card text-card-foreground shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)] sm:rounded-[28px]",
+          "tlm-rise relative flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[28px] border border-foreground/[0.08] bg-card text-card-foreground shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)] sm:rounded-lg",
           wide ? "sm:max-w-3xl" : "sm:max-w-md"
         )}
       >

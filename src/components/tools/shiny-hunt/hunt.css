@@ -299,7 +299,7 @@
 .sh-foil {
   position: relative;
   padding: 2px;
-  border-radius: 24px;
+  border-radius: 8px;
   background: conic-gradient(from var(--sh-angle, 0deg), #ffe27a, #ff8fc0, #9fd0ff, #b7ffcf, #ffe27a, #ffb36b, #d7a6ff, #ffe27a);
   box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.6);
   transition: transform 200ms ease, box-shadow 200ms ease;

@@ -28,7 +28,7 @@ export function Tooltip({ content, children, className }: { content: React.React
 export function InfoTip({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
   return (
     <Tooltip content={children} className={className}>
-      <button type="button" aria-label={label} className="rounded-full p-1 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <button type="button" aria-label={label} className="relative rounded-full p-1 text-muted-foreground before:absolute before:-inset-2.5 before:content-[''] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <Info className="h-4 w-4" aria-hidden />
       </button>
     </Tooltip>

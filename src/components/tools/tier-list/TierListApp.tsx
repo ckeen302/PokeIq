@@ -421,7 +421,7 @@ export default function TierListApp({ roster, template, shared }: AppProps) {
       </div>
 
       {viaLink && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-screen/[0.08] px-4 py-2.5 text-sm" data-testid="shared-banner">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-screen/[0.08] px-4 py-2.5 text-sm" data-testid="shared-banner">
           <span>{t("share.sharedBanner", { mode: modeNoun(t, s.mode, s.top.length) })}</span>
           {boot.hadSaved && (
             <button type="button" onClick={backToMine} className="font-semibold text-screen hover:underline">
@@ -460,7 +460,7 @@ export default function TierListApp({ roster, template, shared }: AppProps) {
                     data-testid="tile-size"
                   />
                 </label>
-                <button type="button" aria-pressed={names} onClick={() => setNames((v) => !v)} className={cn("flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium max-md:h-10 text-muted-foreground hover:text-foreground", names && "bg-foreground/[0.07] text-foreground")}>
+                <button type="button" aria-pressed={names} onClick={() => setNames((v) => !v)} className={cn("flex h-9 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium max-md:h-10 text-muted-foreground hover:text-foreground", names && "bg-foreground/[0.07] text-foreground")}>
                   <Type className="h-3.5 w-3.5" aria-hidden /> {t("bar.names")}
                 </button>
               </div>
@@ -555,7 +555,7 @@ export default function TierListApp({ roster, template, shared }: AppProps) {
         {showPool && (
           <aside
             className={cn(
-              "flex min-h-0 flex-col rounded-[24px] border border-foreground/[0.07] bg-card/60 p-3 lg:h-full",
+              "flex min-h-0 flex-col rounded-lg border border-foreground/[0.07] bg-card/60 p-3 lg:h-full",
               phone && "fixed inset-x-0 bottom-[var(--tabbar-h)] z-40 rounded-b-none border-x-0 border-b-0 bg-background/95 px-3 pb-2 pt-0 shadow-[0_-16px_40px_-12px_rgb(0_0_0/0.45)] backdrop-blur-md",
               phone && (poolOpen ? "h-[40svh]" : "h-auto")
             )}

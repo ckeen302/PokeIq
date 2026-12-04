@@ -106,7 +106,7 @@ export function ShareDialog({ hunt, names, onClose }: { hunt: Hunt; names: Names
   return (
     <Modal title={t("share.title")} onClose={onClose} closeLabel={t("share.close")} wide testId="sh-share-dialog">
       <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="relative flex min-h-[240px] items-center justify-center overflow-hidden rounded-2xl bg-foreground/[0.04] p-3">
+        <div className="relative flex min-h-[240px] items-center justify-center overflow-hidden rounded-lg bg-foreground/[0.04] p-3">
           <canvas ref={canvas} className={cn("max-h-[50vh] max-w-full rounded-xl shadow-lg", !ready && "opacity-0")} style={{ aspectRatio: `${CARD.w} / ${CARD.h}` }} data-testid="sh-share-preview" data-ready={ready ? "1" : "0"} />
           {!ready && !failed && <p className="absolute text-sm text-muted-foreground">{t("share.drawing")}</p>}
         </div>

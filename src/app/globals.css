@@ -107,6 +107,22 @@
   h3 {
     text-wrap: balance;
   }
+  /* Native dropdowns look like the site's own (Battle's format picker, the Pokédex's View menu): the same chevron, the
+     display font, room on the right for the arrow. Phones still get their native picker. Selects that draw their own
+     arrow carry appearance-none and are left alone. */
+  select:not(.appearance-none):not([multiple]):not([size]) {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4adcf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem 1rem;
+    padding-right: 2.25rem !important;
+    font-family: var(--font-display), var(--font-body), sans-serif;
+  }
+  :root.light select:not(.appearance-none):not([multiple]):not([size]) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b5378' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
   body {
     @apply bg-background font-sans text-foreground antialiased;
     /* Faint tactical grid + a lit top edge, fixed so it never jitters on scroll. */

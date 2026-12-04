@@ -127,7 +127,7 @@ export function ExportDialog({ input, onClose }: { input: ExportInput; onClose()
         <p className="py-6 text-center text-muted-foreground">{t("export.nothing")}</p>
       ) : (
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_260px]">
-          <div className="flex min-h-[220px] items-center justify-center overflow-hidden rounded-2xl bg-foreground/[0.04] p-3">
+          <div className="flex min-h-[220px] items-center justify-center overflow-hidden rounded-lg bg-foreground/[0.04] p-3">
             <canvas ref={preview} className={cn("max-h-[52vh] max-w-full rounded-lg shadow-lg", !pics && "opacity-0")} style={{ aspectRatio: kind === "bracket" ? undefined : `${ASPECTS[aspect].w} / ${ASPECTS[aspect].h}` }} data-testid="export-preview" />
             {!pics && <p className="absolute text-sm text-muted-foreground">{t("export.drawing")}</p>}
           </div>
@@ -209,7 +209,7 @@ function VideoPanel({ input }: { input: ExportInput }) {
   return (
     <Field label={t("export.video")}>
       <p className="-mt-1 text-sm text-muted-foreground">{t("export.videoHint")}</p>
-      <button type="button" onClick={() => setSound((v) => !v)} aria-pressed={sound} className="flex h-10 items-center gap-2 rounded-full px-1 text-sm font-medium text-muted-foreground hover:text-foreground" data-testid="export-sound">
+      <button type="button" onClick={() => setSound((v) => !v)} aria-pressed={sound} className="flex h-10 items-center gap-2 rounded-md px-1 text-sm font-medium text-muted-foreground hover:text-foreground" data-testid="export-sound">
         {sound ? <Volume2 className="h-4 w-4" aria-hidden /> : <VolumeX className="h-4 w-4" aria-hidden />} {t("export.sound")}
         <span className={cn("relative ml-1 h-5 w-9 rounded-full transition-colors", sound ? "bg-primary" : "bg-foreground/20")}>
           <span className={cn("absolute top-0.5 h-4 w-4 rounded-full bg-white transition-[left]", sound ? "left-[18px]" : "left-0.5")} />

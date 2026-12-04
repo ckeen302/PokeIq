@@ -56,7 +56,7 @@ export function TierBoard(p: Props) {
   return (
     <div className="space-y-1.5" data-testid="tier-board" role="list" aria-label={t("tier.board")}>
       {p.rows.map((r, i) => (
-        <div key={r.id} role="listitem" className="group flex min-h-0 overflow-hidden rounded-2xl bg-foreground/[0.035]" data-testid="tier-row" data-row={r.id}>
+        <div key={r.id} role="listitem" className="group flex min-h-0 overflow-hidden rounded-lg bg-foreground/[0.035]" data-testid="tier-row" data-row={r.id}>
           <button
             type="button"
             onClick={() => (p.placing ? p.onPlace(r.id) : setEditing(r.id))}
@@ -111,7 +111,7 @@ export function TierBoard(p: Props) {
       <button
         type="button"
         onClick={() => p.onAdd()}
-        className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-foreground/[0.12] text-sm font-medium text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
+        className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-dashed border-foreground/[0.12] text-sm font-medium text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
         data-testid="tier-add-row"
       >
         <Plus className="h-4 w-4" aria-hidden /> {t("tier.addRow")}

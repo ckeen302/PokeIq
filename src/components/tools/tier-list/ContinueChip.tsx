@@ -23,7 +23,7 @@ export function ContinueChip() {
   const tpl = getTemplate(slug);
   if (!tpl) return null;
   return (
-    <Link href={`/tools/tier-list/${tpl.slug}`} className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-[filter] hover:brightness-110" data-testid="tl-continue">
+    <Link href={`/tools/tier-list/${tpl.slug}`} className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground transition-[filter] hover:brightness-110" data-testid="tl-continue">
       {t("pick.continue", { name: templateName(t, tpl) })} <ArrowRight className="h-4 w-4" aria-hidden />
     </Link>
   );

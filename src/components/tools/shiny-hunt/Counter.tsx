@@ -149,7 +149,7 @@ export function Counter({ hunt, names, prefs, visit, onChange, onFound, onShare,
       data-count
       aria-label={t("counter.add", { n: hunt.step })}
       aria-keyshortcuts="Space Enter"
-      className={cn("sh-count flex flex-1 items-center justify-center gap-1.5 rounded-[26px] font-display font-bold italic", big ? "h-[100px] text-[46px]" : "h-[72px] text-[34px]")}
+      className={cn("sh-count flex flex-1 items-center justify-center gap-1.5 rounded-lg font-display font-bold italic", big ? "h-[100px] text-[46px]" : "h-[72px] text-[34px]")}
       data-testid={big ? "sh-add" : "sh-add-dock"}
     >
       {pulse > 0 && <span key={pulse} className="sh-ripple" aria-hidden />}
@@ -166,7 +166,7 @@ export function Counter({ hunt, names, prefs, visit, onChange, onFound, onShare,
       title={kind === "sub" ? `${t("counter.subtract", { n: hunt.step })} (−)` : `${t("counter.undo")} (Z)`}
       aria-keyshortcuts={kind === "sub" ? "-" : "Z"}
       className={cn(
-        "sh-side flex shrink-0 items-center justify-center rounded-[22px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40",
+        "sh-side flex shrink-0 items-center justify-center rounded-lg text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40",
         big ? "h-[100px] w-[84px]" : "h-[72px] w-[60px]"
       )}
       data-testid={`sh-${kind}${big ? "" : "-dock"}`}
@@ -185,10 +185,10 @@ export function Counter({ hunt, names, prefs, visit, onChange, onFound, onShare,
   return (
     <div data-testid="sh-counter" data-count={n}>
       {setupOpen && (
-        <section id="sh-setup-panel" className="sh-open mb-5 rounded-[26px] border border-foreground/[0.08] bg-card p-5 shadow-[0_20px_50px_-36px_hsl(var(--shade)/0.9)] sm:p-6" aria-labelledby="sh-setup-title">
+        <section id="sh-setup-panel" className="sh-open mb-5 rounded-lg border border-foreground/[0.08] bg-card p-5 shadow-[0_20px_50px_-36px_hsl(var(--shade)/0.9)] sm:p-6" aria-labelledby="sh-setup-title">
           <div className="mb-5 flex items-center justify-between gap-3">
             <h2 id="sh-setup-title" className="font-display uppercase text-[20px] font-bold tracking-tight">{t("counter.settings")}</h2>
-            <button type="button" onClick={onCloseSetup} className="inline-flex h-10 items-center rounded-full bg-foreground px-5 text-[14px] font-bold text-background transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-testid="sh-setup-done">
+            <button type="button" onClick={onCloseSetup} className="inline-flex h-10 items-center rounded-md bg-foreground px-5 text-[14px] font-bold text-background transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-testid="sh-setup-done">
               {t("setup.done")}
             </button>
           </div>
@@ -204,12 +204,12 @@ export function Counter({ hunt, names, prefs, visit, onChange, onFound, onShare,
           chance={chance}
           pulse={pulse}
           alt={t("counter.shinyAlt", { name })}
-          className="flex flex-col justify-center rounded-[30px] px-4 pb-3 pt-[50px] sm:pb-5 sm:pt-[54px] lg:min-h-[560px] lg:pb-6 lg:pt-[72px]"
+          className="flex flex-col justify-center rounded-lg px-4 pb-3 pt-[50px] sm:pb-5 sm:pt-[54px] lg:min-h-[560px] lg:pb-6 lg:pt-[72px]"
           figureClassName="w-[min(50vw,196px)] sm:w-[340px] lg:w-[min(410px,86%)]"
           testId="sh-stage"
         >
           <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-2 p-3 lg:p-4">
-            <button type="button" onClick={onChangeTarget} className="group flex min-w-0 items-center gap-2.5 rounded-2xl px-2 py-1.5 text-left transition-colors hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" title={t("counter.change")} data-testid="sh-change-target">
+            <button type="button" onClick={onChangeTarget} className="group flex min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" title={t("counter.change")} data-testid="sh-change-target">
               <span className="min-w-0">
                 <span className="flex items-center gap-2">
                   <span className="truncate font-display text-[22px] font-bold leading-tight tracking-tight text-white [text-shadow:0_2px_10px_rgb(0_0_0/0.5)] lg:text-[26px]" data-testid="sh-target-name">{hunt.name || name}</span>
@@ -227,18 +227,18 @@ export function Counter({ hunt, names, prefs, visit, onChange, onFound, onShare,
             </button>
           </div>
           <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-2 p-3 lg:p-4">
-            <span className="sh-num inline-flex h-10 items-center gap-1.5 rounded-full bg-black/35 px-3.5 text-[14px] font-bold text-[#ffd75e] ring-1 ring-[#ffd75e]/35 backdrop-blur" title={t("setup.yourOdds")} data-testid="sh-odds">
+            <span className="sh-num inline-flex h-10 items-center gap-1.5 rounded-md bg-black/35 px-3.5 text-[14px] font-bold text-[#ffd75e] ring-1 ring-[#ffd75e]/35 backdrop-blur" title={t("setup.yourOdds")} data-testid="sh-odds">
               <Sparkles className="h-4 w-4" aria-hidden />
               {odds}
             </span>
-            <button type="button" onClick={onFound} className="sh-gold inline-flex h-11 items-center gap-2 rounded-full px-5 font-display text-[15px] font-bold uppercase italic tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80" data-testid="sh-found">
+            <button type="button" onClick={onFound} className="sh-gold inline-flex h-11 items-center gap-2 rounded-md px-5 font-display text-[15px] font-bold uppercase italic tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80" data-testid="sh-found">
               <Sparkles className="h-[18px] w-[18px]" aria-hidden /> {t("counter.foundIt")}
             </button>
           </div>
         </ShinyStage>
 
         {/* The count, its stats, and (on a wide screen) the keys. */}
-        <section className="flex min-w-0 flex-col justify-center lg:rounded-[30px] lg:border lg:border-foreground/[0.08] lg:bg-card lg:px-8 lg:py-6 lg:shadow-[0_24px_60px_-40px_hsl(var(--shade)/0.9)]" aria-label={t("counter.target")}>
+        <section className="flex min-w-0 flex-col justify-center lg:rounded-lg lg:border lg:border-foreground/[0.08] lg:bg-card lg:px-8 lg:py-6 lg:shadow-[0_24px_60px_-40px_hsl(var(--shade)/0.9)]" aria-label={t("counter.target")}>
           <div className="flex flex-col items-center">
             <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
               {t("counter.encounters", { n })}
@@ -248,7 +248,7 @@ export function Counter({ hunt, names, prefs, visit, onChange, onFound, onShare,
               {editing ? (
                 <EditCount value={n} onDone={(v) => { if (v !== null) onChange(setCount(hunt, v)); setEditing(false); }} />
               ) : (
-                <button type="button" onClick={() => setEditing(true)} className="group relative rounded-3xl px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" title={t("counter.edit")} data-testid="sh-count">
+                <button type="button" onClick={() => setEditing(true)} className="group relative rounded-lg px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" title={t("counter.edit")} data-testid="sh-count">
                   <span className="sr-only">{t("counter.edit")}: </span>
                   <span className={cn("sh-num relative block overflow-hidden font-display font-bold leading-[1.08] tracking-[-0.03em]", size)} aria-hidden>
                     <AnimatePresence initial={false} mode="popLayout">
@@ -285,7 +285,7 @@ export function Counter({ hunt, names, prefs, visit, onChange, onFound, onShare,
           </div>
 
           {/* The stats: one tight strip. */}
-          <dl className="mt-4 grid grid-cols-4 divide-x divide-foreground/[0.08] rounded-[20px] border border-foreground/[0.08] bg-foreground/[0.025] py-3 lg:mt-5" data-testid="sh-stats">
+          <dl className="mt-4 grid grid-cols-4 divide-x divide-foreground/[0.08] rounded-lg border border-foreground/[0.08] bg-foreground/[0.025] py-3 lg:mt-5" data-testid="sh-stats">
             <Stat label={t("stats.chance")} hint={t("stats.chanceHint")} value={fmt(chance, { style: "percent", maximumFractionDigits: chance > 0 && chance < 0.001 ? 2 : 1 })} bar={chance} testId="sh-stat-chance" />
             <Stat label={t("stats.multiple")} hint={t("stats.multipleHint")} value={t("stats.multipleValue", { x: fmt(mult, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) })} bar={Math.min(1, mult / 3)} warm={mult >= 1} testId="sh-stat-multiple" />
             <Stat label={t("stats.perHour")} hint={t("stats.perHourHint")} value={rate === null ? t("stats.none") : fmt(Math.round(rate))} testId="sh-stat-rate" />
@@ -300,7 +300,7 @@ export function Counter({ hunt, names, prefs, visit, onChange, onFound, onShare,
                   onClick={() => onChange(timerOn ? pause(hunt) : resume(hunt))}
                   aria-label={timerOn ? t("stats.pause") : t("stats.resume")}
                   title={timerOn ? t("stats.pause") : t("stats.resume")}
-                  className="sh-tap -my-1 inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-[11.5px] font-semibold text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-sm:h-9"
+                  className="sh-tap -my-1 inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[11.5px] font-semibold text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-sm:h-9"
                   data-testid="sh-timer"
                   data-running={timerOn ? "1" : "0"}
                 >
@@ -423,14 +423,14 @@ function EditCount({ value, onDone }: { value: number; onDone(v: number | null):
         }}
         inputMode="numeric"
         aria-label={t("counter.editLabel")}
-        className="sh-num h-[76px] w-[min(62vw,300px)] rounded-2xl border border-primary/50 bg-background/70 text-center font-display text-[52px] font-bold outline-none focus:ring-4 focus:ring-primary/20"
+        className="sh-num h-[76px] w-[min(62vw,300px)] rounded-lg border border-primary/50 bg-background/70 text-center font-display text-[52px] font-bold outline-none focus:ring-4 focus:ring-primary/20"
         data-testid="sh-count-input"
       />
       <div className="flex flex-col gap-1.5">
-        <button type="submit" className="h-9 rounded-full bg-primary px-4 text-[14px] font-semibold text-primary-foreground hover:brightness-110" data-testid="sh-count-save">
+        <button type="submit" className="h-9 rounded-md bg-primary px-4 text-[14px] font-semibold text-primary-foreground hover:brightness-110" data-testid="sh-count-save">
           {t("counter.save")}
         </button>
-        <button type="button" onClick={() => onDone(null)} className="h-9 rounded-full bg-foreground/[0.07] px-4 text-[14px] font-semibold hover:bg-foreground/[0.11]">
+        <button type="button" onClick={() => onDone(null)} className="h-9 rounded-md bg-foreground/[0.07] px-4 text-[14px] font-semibold hover:bg-foreground/[0.11]">
           {t("counter.cancel")}
         </button>
       </div>

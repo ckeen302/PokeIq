@@ -26,7 +26,7 @@ export function HuntsView({ state, names, onNew, onAction }: { state: HuntsState
       <section>
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="font-display uppercase text-[22px] font-bold tracking-tight">{t("hunts.active")}</h2>
-          <button type="button" onClick={onNew} className="sh-count inline-flex h-11 items-center gap-2 rounded-full px-5 font-display text-[14px] font-bold uppercase italic tracking-wide" style={{ "--lip": "4px" } as React.CSSProperties} data-testid="sh-new-hunt">
+          <button type="button" onClick={onNew} className="sh-count inline-flex h-11 items-center gap-2 rounded-md px-5 font-display text-[14px] font-bold uppercase italic tracking-wide" style={{ "--lip": "4px" } as React.CSSProperties} data-testid="sh-new-hunt">
             <Plus className="h-4 w-4" aria-hidden /> {t("hunts.new")}
           </button>
         </div>
@@ -37,7 +37,7 @@ export function HuntsView({ state, names, onNew, onAction }: { state: HuntsState
             ))}
           </ul>
         ) : (
-          <p className="rounded-[22px] border border-dashed border-foreground/[0.12] px-5 py-8 text-center text-[15px] text-muted-foreground">{t("hunts.empty")}</p>
+          <p className="rounded-lg border border-dashed border-foreground/[0.12] px-5 py-8 text-center text-[15px] text-muted-foreground">{t("hunts.empty")}</p>
         )}
       </section>
       {old.length > 0 && (
@@ -62,7 +62,7 @@ function HuntCard({ hunt, names, current, onAction }: { hunt: Hunt; names: Names
   const chance = chanceByNow(p, hunt.count);
   const isArchived = hunt.status === "archived";
   return (
-    <li className={cn("group relative flex items-stretch overflow-hidden rounded-[24px] border bg-card shadow-[0_16px_40px_-32px_hsl(var(--shade)/0.9)] transition-[border-color,transform] hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0", current ? "border-primary/50 ring-1 ring-primary/30" : "border-foreground/[0.08] hover:border-foreground/[0.16]", isArchived && "opacity-80")} data-testid="sh-hunt-card">
+    <li className={cn("group relative flex items-stretch overflow-hidden rounded-lg border bg-card shadow-[0_16px_40px_-32px_hsl(var(--shade)/0.9)] transition-[border-color,transform] hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0", current ? "border-primary/50 ring-1 ring-primary/30" : "border-foreground/[0.08] hover:border-foreground/[0.16]", isArchived && "opacity-80")} data-testid="sh-hunt-card">
       <button type="button" onClick={() => onAction("open", hunt)} className="flex min-w-0 flex-1 items-stretch text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring" data-testid="sh-hunt-open">
         <ShinyStage id={hunt.species} type={names.type(hunt.species)} compact className="flex w-[104px] shrink-0 items-center rounded-none px-1.5" figureClassName="w-full" />
         <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-3 pl-3.5 pr-1">
@@ -130,7 +130,7 @@ function Menu({ label, items, onPick }: { label: string; items: { id: HuntAction
         <MoreHorizontal className="h-5 w-5" aria-hidden />
       </button>
       {open && (
-        <div role="menu" aria-label={label} className="absolute right-0 top-12 z-30 min-w-[180px] overflow-hidden rounded-2xl border border-foreground/[0.1] bg-card p-1.5 shadow-[0_20px_50px_-12px_hsl(var(--shade)/0.6)]">
+        <div role="menu" aria-label={label} className="absolute right-0 top-12 z-30 min-w-[180px] overflow-hidden rounded-lg border border-foreground/[0.1] bg-card p-1.5 shadow-[0_20px_50px_-12px_hsl(var(--shade)/0.6)]">
           {items.map((it) => (
             <button
               key={it.id}
@@ -162,7 +162,7 @@ export function TrophiesView({ state, names, onOpen }: { state: HuntsState; name
   const dateFmt = new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: "medium" });
   if (!list.length)
     return (
-      <div className="sh-stage dark-scope flex flex-col items-center rounded-[30px] px-6 py-16 text-center" data-testid="sh-trophies">
+      <div className="sh-stage dark-scope flex flex-col items-center rounded-lg px-6 py-16 text-center" data-testid="sh-trophies">
         <div className="sh-beam" aria-hidden />
         <span className="relative flex h-28 w-28 items-center justify-center">
           <span className="absolute inset-0 rounded-full bg-[radial-gradient(closest-side,rgb(255_201_60/0.35),transparent)]" aria-hidden />
@@ -175,7 +175,7 @@ export function TrophiesView({ state, names, onOpen }: { state: HuntsState; name
   return (
     <div data-testid="sh-trophies">
       <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-b from-[#ffe27a] to-[#f5a516] text-[#3a2200] shadow-[inset_0_-3px_0_rgb(0_0_0/0.18),0_8px_20px_-8px_rgb(255_190_40/0.6)]" aria-hidden>
+        <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-gradient-to-b from-[#ffe27a] to-[#f5a516] text-[#3a2200] shadow-[inset_0_-3px_0_rgb(0_0_0/0.18),0_8px_20px_-8px_rgb(255_190_40/0.6)]" aria-hidden>
           <Trophy className="h-5 w-5" strokeWidth={2.4} />
         </span>
         <div>
@@ -187,7 +187,7 @@ export function TrophiesView({ state, names, onOpen }: { state: HuntsState; name
         {list.map((h) => (
           <li key={h.id}>
             <button type="button" onClick={() => onOpen(h)} className="sh-foil block w-full text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/60" data-testid="sh-trophy">
-              <span className="block overflow-hidden rounded-[22px] bg-card">
+              <span className="block overflow-hidden rounded-lg bg-card">
                 <ShinyStage id={h.species} type={names.type(h.species)} compact className="rounded-none px-4 pb-1 pt-5" figureClassName="w-full">
                   <span className="sh-holo pointer-events-none absolute inset-0" aria-hidden />
                   <span className="sh-num absolute left-2.5 top-2.5 rounded-full bg-black/40 px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-white/80 ring-1 ring-white/10 backdrop-blur">

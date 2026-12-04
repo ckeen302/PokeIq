@@ -22,8 +22,8 @@ function Chip({ on, onClick, children, testId, dot }: { on: boolean; onClick(): 
       onClick={onClick}
       data-testid={testId}
       className={cn(
-        "inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-md:h-10",
-        on ? "border-primary/50 bg-primary/[0.14] text-foreground" : "border-foreground/[0.09] text-muted-foreground hover:border-foreground/20 hover:text-foreground"
+        "inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-md border px-3 font-display text-[11px] font-bold uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-md:h-10",
+        on ? "border-primary bg-primary text-primary-foreground" : "border-foreground/[0.09] text-muted-foreground hover:border-foreground/20 hover:text-foreground"
       )}
     >
       {dot && <span className="h-2.5 w-2.5 rounded-full" style={{ background: dot }} aria-hidden />}
@@ -57,14 +57,14 @@ export function Setup({ mons, pool, onChange, onStart, lastFavorite, onShowLast 
   const allTypes = 2 ** TYPES.length - 1;
   const filtered = pool.gens || pool.types || pool.cat !== "all" || pool.forms;
   return (
-    <section className="rounded-[28px] border border-foreground/[0.08] bg-card p-7 shadow-[0_20px_60px_-40px_hsl(var(--shade)/0.6)] max-sm:rounded-[22px] max-sm:p-5" data-testid="fp-setup">
+    <section className="rounded-lg border border-foreground/[0.08] bg-card p-7 shadow-[0_20px_60px_-40px_hsl(var(--shade)/0.6)] max-sm:rounded-lg max-sm:p-5" data-testid="fp-setup">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-display uppercase text-[26px] font-bold tracking-tight max-sm:text-[22px]">{t("setup.title")}</h2>
           <p className="mt-1 text-[15px] text-muted-foreground">{t("setup.hint")}</p>
         </div>
         {lastFavorite && (
-          <button type="button" onClick={onShowLast} className="inline-flex h-10 items-center gap-2 rounded-full bg-[hsl(var(--warning)/0.14)] px-4 text-sm font-semibold text-foreground hover:bg-[hsl(var(--warning)/0.22)]" data-testid="fp-last">
+          <button type="button" onClick={onShowLast} className="inline-flex h-10 items-center gap-2 rounded-md bg-[hsl(var(--warning)/0.14)] px-4 text-sm font-semibold text-foreground hover:bg-[hsl(var(--warning)/0.22)]" data-testid="fp-last">
             <Crown className="h-4 w-4 text-[hsl(var(--warning))]" aria-hidden /> {t("setup.lastResult")}
           </button>
         )}

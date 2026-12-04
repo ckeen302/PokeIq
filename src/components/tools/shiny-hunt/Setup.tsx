@@ -92,7 +92,7 @@ export function Setup({ hunt, onChange, prefs, onPref }: { hunt: Hunt; onChange(
                 title={t("setup.gen", { n: g.gen })}
                 onClick={() => set({ game: g.id as GameId })}
                 className={cn(
-                  "inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border pl-1.5 pr-3.5 text-[13.5px] font-semibold transition-[background-color,border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-sm:h-9 max-sm:text-[13px]",
+                  "inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-md border pl-1.5 pr-3.5 text-[13.5px] font-semibold transition-[background-color,border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-sm:h-9 max-sm:text-[13px]",
                   on ? "border-transparent text-foreground" : "border-foreground/[0.09] bg-foreground/[0.025] text-foreground/80 hover:bg-foreground/[0.06] hover:text-foreground"
                 )}
                 style={on ? { background: `color-mix(in srgb, ${a} 16%, transparent)`, boxShadow: `inset 0 0 0 2px ${a}` } : undefined}
@@ -122,7 +122,7 @@ export function Setup({ hunt, onChange, prefs, onPref }: { hunt: Hunt; onChange(
                 aria-checked={on}
                 onClick={() => set({ method: m.id as MethodId })}
                 className={cn(
-                  "group relative flex min-h-[64px] w-full flex-col rounded-[18px] border p-3 text-left transition-[background-color,border-color,transform] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:active:scale-100",
+                  "group relative flex min-h-[64px] w-full flex-col rounded-lg border p-3 text-left transition-[background-color,border-color,transform] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:active:scale-100",
                   on ? "border-primary/60 bg-primary/[0.08] shadow-[0_8px_24px_-14px_hsl(var(--primary)/0.7)]" : "border-foreground/[0.09] bg-foreground/[0.02] hover:border-foreground/[0.16] hover:bg-foreground/[0.045]"
                 )}
                 data-testid={`sh-method-${m.id}`}
@@ -187,7 +187,7 @@ export function Setup({ hunt, onChange, prefs, onPref }: { hunt: Hunt; onChange(
               <Box label={t(`setup.chain.${method.id as ChainMethod}`)} hint={method.id === "dexNav" ? t("setup.chainHintDexNav") : method.chainMax ? t("setup.chainHintWrap", { n: cap, max: method.chainMax }) : t("setup.chainHint", { n: cap })}>
                 <div className="flex flex-wrap items-center gap-2">
                   <Stepper value={hunt.chain} min={0} max={method.chainMax ?? 9999} onChange={(v) => set({ chain: v })} downLabel={t("setup.chainDown")} upLabel={t("setup.chainUp")} label={t(`setup.chain.${method.id as ChainMethod}`)} testId="sh-chain" />
-                  <button type="button" onClick={() => set({ chain: 0 })} disabled={!hunt.chain} className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-[14px] font-semibold text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground disabled:opacity-40">
+                  <button type="button" onClick={() => set({ chain: 0 })} disabled={!hunt.chain} className="inline-flex h-11 items-center gap-1.5 rounded-md px-3 text-[14px] font-semibold text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground disabled:opacity-40">
                     <RotateCcw className="h-4 w-4" aria-hidden /> {t("setup.chainReset")}
                   </button>
                 </div>
@@ -221,7 +221,7 @@ function choiceLabel(t: Translator<typeof counter.en>, id: ChoiceId, option: str
 
 function Box({ label, hint, wide, children }: { label: string; hint?: string; wide?: boolean; children: React.ReactNode }) {
   return (
-    <div className={cn("rounded-[18px] border border-foreground/[0.09] bg-foreground/[0.02] p-3", wide && "sm:col-span-2")}>
+    <div className={cn("rounded-lg border border-foreground/[0.09] bg-foreground/[0.02] p-3", wide && "sm:col-span-2")}>
       <p className="mb-2 text-[13px] font-semibold">{label}</p>
       {children}
       {hint && <p className="mt-2 text-[12.5px] leading-snug text-muted-foreground">{hint}</p>}
@@ -238,7 +238,7 @@ function Toggle({ on, onChange, label, icon, testId }: { on: boolean; onChange(v
       aria-checked={on}
       onClick={() => onChange(!on)}
       className={cn(
-        "flex min-h-[60px] w-full items-center gap-3 rounded-[18px] border px-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "flex min-h-[60px] w-full items-center gap-3 rounded-lg border px-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         on ? "border-[hsl(var(--warning)/0.55)] bg-[hsl(var(--warning)/0.10)]" : "border-foreground/[0.09] bg-foreground/[0.02] hover:bg-foreground/[0.045]"
       )}
       data-testid={testId}
@@ -266,7 +266,7 @@ export function Switch({ on, onChange, label, icon, testId }: { on: boolean; onC
       role="switch"
       aria-checked={on}
       onClick={() => onChange(!on)}
-      className="inline-flex h-10 items-center gap-2 rounded-full border border-foreground/[0.09] pl-3 pr-2 text-[13.5px] font-semibold text-foreground/85 transition-colors hover:bg-foreground/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex h-10 items-center gap-2 rounded-md border border-foreground/[0.09] pl-3 pr-2 text-[13.5px] font-semibold text-foreground/85 transition-colors hover:bg-foreground/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       data-testid={testId}
     >
       {icon && <span className="text-muted-foreground">{icon}</span>}
@@ -281,7 +281,7 @@ export function Stepper({ value, min, max, step = 1, onChange, downLabel, upLabe
   const locale = useLocale();
   const clamp = (v: number) => Math.min(max, Math.max(min, Math.round(v)));
   return (
-    <div className="inline-flex h-11 items-center rounded-full bg-foreground/[0.06] p-1 shadow-[inset_0_1px_2px_hsl(var(--shade)/0.25)]" data-testid={testId}>
+    <div className="inline-flex h-11 items-center rounded-md bg-foreground/[0.06] p-1 shadow-[inset_0_1px_2px_hsl(var(--shade)/0.25)]" data-testid={testId}>
       <button type="button" className="sh-tap flex h-9 w-9 items-center justify-center rounded-full bg-card text-foreground/80 shadow-[0_1px_0_hsl(var(--foreground)/0.06),0_2px_4px_-2px_hsl(var(--shade)/0.5)] transition-colors hover:text-foreground disabled:opacity-35" onClick={() => onChange(clamp(value - step))} disabled={value <= min} aria-label={downLabel} title={downLabel} data-testid={testId && `${testId}-down`}>
         <Minus className="h-4 w-4" aria-hidden />
       </button>

@@ -227,7 +227,7 @@ function Grid({ mons, art, shiny, tile, names, selected, moving, zone, from, onT
   return (
     <div
       ref={scroller}
-      className="tlm-scroll relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden rounded-2xl"
+      className="tlm-scroll relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden rounded-lg"
       data-scroll
       {...(zone && { "data-drop": zone })}
       data-testid={testId ? `${testId}-grid` : undefined}

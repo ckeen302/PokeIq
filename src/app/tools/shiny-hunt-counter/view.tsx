@@ -95,7 +95,7 @@ function SharedCard({ h }: { h: SharedHunt }) {
     ...(h.found ? [{ label: t("shared.date"), value: new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: "medium", timeZone: "UTC" }).format(foundDate(h.found)) }] : []),
   ];
   return (
-    <section className="relative mt-6 overflow-hidden rounded-[28px] border border-[hsl(var(--warning)/0.35)] bg-[radial-gradient(60%_80%_at_20%_40%,hsl(var(--warning)/0.16),transparent_70%),hsl(var(--card))] p-5 sm:p-7" data-testid="sh-shared">
+    <section className="relative mt-6 overflow-hidden rounded-lg border border-[hsl(var(--warning)/0.35)] bg-[radial-gradient(60%_80%_at_20%_40%,hsl(var(--warning)/0.16),transparent_70%),hsl(var(--card))] p-5 sm:p-7" data-testid="sh-shared">
       <div className="flex items-center gap-5 max-sm:flex-col max-sm:items-start">
         <img src={artUrl(h.species, 400, true)} alt={c("counter.shinyAlt", { name: pokemon })} width={160} height={160} className="h-40 w-40 shrink-0 object-contain drop-shadow-[0_14px_18px_hsl(var(--shade)/0.35)] max-sm:h-32 max-sm:w-32" />
         <div className="min-w-0 flex-1">
@@ -106,7 +106,7 @@ function SharedCard({ h }: { h: SharedHunt }) {
           </p>
           <dl className="mt-4 flex flex-wrap gap-2">
             {stats.map((s) => (
-              <div key={s.label} className="rounded-2xl bg-foreground/[0.05] px-3.5 py-2">
+              <div key={s.label} className="rounded-lg bg-foreground/[0.05] px-3.5 py-2">
                 <dt className="text-[11.5px] font-semibold uppercase tracking-wider text-muted-foreground">{s.label}</dt>
                 <dd className="font-display text-[18px] font-bold [font-variant-numeric:tabular-nums]">{s.value}</dd>
               </div>
@@ -114,7 +114,7 @@ function SharedCard({ h }: { h: SharedHunt }) {
           </dl>
         </div>
       </div>
-      <a href={localeHref(PATH, locale).href} className="mt-5 inline-flex h-11 items-center rounded-full bg-primary px-5 text-[14px] font-semibold text-primary-foreground transition-[filter] hover:brightness-110">
+      <a href={localeHref(PATH, locale).href} className="mt-5 inline-flex h-11 items-center rounded-md bg-primary px-5 text-[14px] font-semibold text-primary-foreground transition-[filter] hover:brightness-110">
         {t("shared.cta")}
       </a>
     </section>
@@ -144,7 +144,7 @@ export function ShinyCounterView({ raw }: { raw: string | undefined }) {
         <p className="max-w-4xl text-[17px] text-muted-foreground max-sm:hidden">{t("subtitle")}</p>
       </header>
       {shared && <SharedCard h={shared} />}
-      {!shared && raw && <p className="mt-6 rounded-2xl bg-foreground/[0.05] px-4 py-3 text-[14px] text-muted-foreground">{t("shared.broken")}</p>}
+      {!shared && raw && <p className="mt-6 rounded-lg bg-foreground/[0.05] px-4 py-3 text-[14px] text-muted-foreground">{t("shared.broken")}</p>}
       <ClientMessages namespaces={[counter]}>
         <CounterShell {...(local && { local })} />
       </ClientMessages>

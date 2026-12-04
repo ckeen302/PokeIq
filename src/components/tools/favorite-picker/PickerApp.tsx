@@ -294,7 +294,7 @@ export default function PickerApp({ roster, shared }: { roster: Roster; shared: 
       </div>
 
       {view && (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-screen/[0.08] px-4 py-2.5 text-sm" data-testid="fp-shared-banner">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-screen/[0.08] px-4 py-2.5 text-sm" data-testid="fp-shared-banner">
           <span>{t("share.banner")}</span>
           <button type="button" onClick={makeYours} className="font-semibold text-screen hover:underline" data-testid="fp-make-yours">
             {t("share.makeYours")}
@@ -348,7 +348,7 @@ export default function PickerApp({ roster, shared }: { roster: Roster; shared: 
         ) : (
           <>
             {s.typeRun && (
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-primary/[0.08] px-4 py-2.5 text-sm" data-testid="fp-type-paused">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-primary/[0.08] px-4 py-2.5 text-sm" data-testid="fp-type-paused">
                 <span>{t("chart.running", { type: typeName(t, s.typeRun.type) })}</span>
                 <button type="button" onClick={() => runType(s.typeRun!.type)} className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
                   <Play className="h-3.5 w-3.5" aria-hidden /> {t("run.cancel")}
@@ -381,7 +381,7 @@ export default function PickerApp({ roster, shared }: { roster: Roster; shared: 
 function EmptyShared({ onMake }: { onMake(): void }) {
   const t = useT(picker);
   return (
-    <div className="flex min-h-[240px] flex-col items-center justify-center gap-4 rounded-[28px] border border-foreground/[0.08] bg-card p-8 text-center">
+    <div className="flex min-h-[240px] flex-col items-center justify-center gap-4 rounded-lg border border-foreground/[0.08] bg-card p-8 text-center">
       <PillButton primary onClick={onMake}>
         {t("share.makeYours")}
       </PillButton>

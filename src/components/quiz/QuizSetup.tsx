@@ -283,7 +283,7 @@ function Choice({ active, onClick, children }: { active: boolean; onClick: () =>
       className={cn(
         "flex flex-col items-center gap-1 rounded-md border-2 px-2 py-3 text-center text-sm transition-colors",
         active
-          ? "border-screen bg-screen/10 text-foreground shadow-[0_0_16px_-6px_hsl(var(--screen))]"
+          ? "border-primary bg-primary/15 text-foreground"
           : "border-foreground/10 bg-shade/20 text-muted-foreground hover:border-screen/40 hover:text-foreground"
       )}
     >
@@ -300,7 +300,7 @@ function Chip({ active, onClick, children, title }: { active: boolean; onClick: 
       title={title}
       aria-pressed={active}
       className={cn(
-        "rounded-sm border px-2.5 py-1.5 font-pixel text-[10px] uppercase tracking-wider transition-colors",
+        "rounded-[4px] border px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider transition-colors",
         active ? "border-primary bg-primary text-primary-foreground" : "border-foreground/10 bg-shade/20 text-muted-foreground hover:border-primary/50 hover:text-foreground"
       )}
     >

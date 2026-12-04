@@ -31,7 +31,7 @@ export function RoomList() {
             <Link
               href={`/rooms/${r.id}`}
               className={cn(
-                "hud flex h-full items-start gap-4 rounded-lg border bg-card hover:border-primary/60",
+                "flex h-full items-start gap-4 rounded-lg border bg-card hover:border-primary/60",
                 main ? "border-primary/40 p-5 sm:p-6" : "p-4",
               )}
             >

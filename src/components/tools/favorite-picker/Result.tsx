@@ -48,7 +48,7 @@ export function Result(p: Props) {
   return (
     <div data-testid="fp-result">
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-        <section className="relative min-w-0 overflow-hidden rounded-[28px] border border-foreground/[0.08] bg-card p-7 text-center shadow-[0_20px_60px_-40px_hsl(var(--shade)/0.6)] max-sm:rounded-[22px] max-sm:p-5" aria-labelledby="fp-fav-name">
+        <section className="relative min-w-0 overflow-hidden rounded-lg border border-foreground/[0.08] bg-card p-7 text-center shadow-[0_20px_60px_-40px_hsl(var(--shade)/0.6)] max-sm:rounded-lg max-sm:p-5" aria-labelledby="fp-fav-name">
           <div className="fp-crown-glow pointer-events-none absolute left-1/2 top-[44%] h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2" aria-hidden />
           <p className="relative inline-flex items-center gap-2 font-display text-[13px] font-semibold uppercase tracking-[0.18em] text-[hsl(var(--warning))]">
             <Crown className="h-4 w-4" aria-hidden /> {t("result.eyebrow")}
@@ -70,7 +70,7 @@ export function Result(p: Props) {
                 type="button"
                 aria-pressed={fav.s.shiny}
                 onClick={() => setShiny(0, !fav.s.shiny)}
-                className={cn("inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors max-md:h-11", fav.s.shiny ? "bg-[hsl(var(--warning)/0.18)] text-foreground" : "bg-foreground/[0.07] hover:bg-foreground/[0.11]")}
+                className={cn("inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-semibold transition-colors max-md:h-11", fav.s.shiny ? "bg-[hsl(var(--warning)/0.18)] text-foreground" : "bg-foreground/[0.07] hover:bg-foreground/[0.11]")}
                 data-testid="fp-fav-shiny"
               >
                 <Sparkles className={cn("h-4 w-4", fav.s.shiny && "text-[hsl(var(--warning))]")} aria-hidden /> {t("result.shiny")}
@@ -80,13 +80,13 @@ export function Result(p: Props) {
           </div>
         </section>
 
-        <section className="min-w-0 rounded-[28px] border border-foreground/[0.08] bg-card p-6 max-sm:rounded-[22px] max-sm:px-2.5 max-sm:py-4" aria-labelledby="fp-top-title">
+        <section className="min-w-0 rounded-lg border border-foreground/[0.08] bg-card p-6 max-sm:rounded-lg max-sm:px-2.5 max-sm:py-4" aria-labelledby="fp-top-title">
           <h2 id="fp-top-title" className="font-display uppercase text-[22px] font-bold tracking-tight max-sm:px-1.5">
             {t("result.topN", { n: slots.length })}
           </h2>
           <ol className="mt-3 space-y-1" data-testid="fp-top">
             {[fav, ...rest].map(({ s, m }, i) => (
-              <li key={s.k} className={cn("flex min-w-0 items-center gap-2 rounded-2xl py-1 pl-2 pr-1 max-sm:gap-0.5 max-sm:pl-1 max-sm:pr-0", i === 0 ? "bg-[hsl(var(--warning)/0.1)]" : "hover:bg-foreground/[0.03]")} data-testid="fp-top-row">
+              <li key={s.k} className={cn("flex min-w-0 items-center gap-2 rounded-lg py-1 pl-2 pr-1 max-sm:gap-0.5 max-sm:pl-1 max-sm:pr-0", i === 0 ? "bg-[hsl(var(--warning)/0.1)]" : "hover:bg-foreground/[0.03]")} data-testid="fp-top-row">
                 <span className={cn("w-7 shrink-0 text-center font-display text-[17px] font-bold tabular-nums", i === 0 ? "text-[hsl(var(--warning))]" : "text-muted-foreground")}>{i + 1}</span>
                 <span className="relative h-12 w-12 shrink-0 max-sm:h-10 max-sm:w-10">
                   <MonArt mon={m} art={p.art} shiny={s.shiny} className="absolute inset-0 h-full w-full" />

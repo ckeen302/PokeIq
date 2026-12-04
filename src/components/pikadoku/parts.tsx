@@ -225,7 +225,7 @@ function Header({ cat, testId, role }: { cat: PdkCategoryView | undefined; testI
             onFocus={() => setOpen(true)}
             onBlur={() => setOpen(false)}
             onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-            className="absolute right-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="absolute right-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full text-muted-foreground before:absolute before:-inset-3.5 before:content-[''] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Info className="h-3.5 w-3.5" aria-hidden />
           </button>

@@ -26,7 +26,7 @@ function BattleCard({ b, now, avatars }: { b: WatchEntry; now: number; avatars?:
   return (
     <Link
       href={`/battle/live/${b.code}`}
-      className="menu-item hud group flex flex-col gap-3 rounded-lg border bg-card p-4 transition-colors hover:border-screen/60"
+      className="menu-item group flex flex-col gap-3 rounded-lg border bg-card p-4 transition-colors hover:border-screen/60"
       data-testid="watch-battle"
     >
       <span className="flex items-center justify-between gap-2">

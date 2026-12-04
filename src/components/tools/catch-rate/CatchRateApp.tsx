@@ -166,7 +166,7 @@ export default function CatchRateApp({ initial, ballNames, names, alt }: CatchRa
             <button
               type="button"
               onClick={share}
-              className="inline-flex h-14 shrink-0 items-center gap-2 rounded-2xl border border-foreground/[0.09] bg-card px-4 text-[14px] font-semibold shadow-[0_10px_30px_-24px_hsl(var(--shade)/0.8)] transition-colors hover:border-foreground/[0.2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-sm:w-14 max-sm:justify-center max-sm:px-0"
+              className="inline-flex h-14 shrink-0 items-center gap-2 rounded-lg border border-foreground/[0.09] bg-card px-4 text-[14px] font-semibold shadow-[0_10px_30px_-24px_hsl(var(--shade)/0.8)] transition-colors hover:border-foreground/[0.2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-sm:w-14 max-sm:justify-center max-sm:px-0"
               aria-label={note || t("share.button")}
               data-testid="cr-share"
             >
@@ -177,7 +177,7 @@ export default function CatchRateApp({ initial, ballNames, names, alt }: CatchRa
               <button
                 type="button"
                 onClick={reset}
-                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-foreground/[0.09] bg-card text-muted-foreground shadow-[0_10px_30px_-24px_hsl(var(--shade)/0.8)] transition-colors hover:border-foreground/[0.2] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-foreground/[0.09] bg-card text-muted-foreground shadow-[0_10px_30px_-24px_hsl(var(--shade)/0.8)] transition-colors hover:border-foreground/[0.2] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={t("share.reset")}
                 title={t("share.reset")}
                 data-testid="cr-reset"
@@ -227,7 +227,7 @@ function GameStrip({ game, onPick, t }: { game: GameId; onPick(id: GameId): void
               aria-label={td(`game.full.${x.id}`)}
               onClick={() => onPick(x.id)}
               className={cn(
-                "inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full pl-1 pr-3.5 text-[13px] lg:h-9 lg:gap-1.5 lg:pr-3 font-semibold transition-[background-color,box-shadow,transform,color] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                "inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-md pl-1 pr-3.5 text-[13px] lg:h-9 lg:gap-1.5 lg:pr-3 font-semibold transition-[background-color,box-shadow,transform,color] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 on ? "text-white [text-shadow:0_1px_1px_rgb(0_0_0/0.35)]" : "border border-foreground/[0.1] bg-card text-foreground/75 hover:border-foreground/[0.22] hover:text-foreground"
               )}
               style={on ? { background: `linear-gradient(120deg, ${a}, ${b})`, boxShadow: `0 8px 20px -8px ${a}, inset 0 -3px 0 rgb(0 0 0 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.3)` } : undefined}
@@ -270,7 +270,7 @@ function Hud({ r, inputs, set, names, newer, t }: { r: Ranking; inputs: Inputs; 
   const st = inputs.status;
   return (
     <div className="absolute inset-x-3 top-3 z-20 md:left-4 md:right-auto md:top-4 md:w-[380px]" data-testid="cr-hud" aria-label={t("pokemon.label")} role="group">
-      <div className="relative rounded-[20px] bg-[#fbfaf5]/[0.96] py-3 pl-4 pr-3 text-[#1d1b33] shadow-[0_5px_0_rgb(24_20_60/0.35),0_24px_44px_-18px_rgb(0_0_0/0.65)] ring-1 ring-black/10 backdrop-blur [color-scheme:light]">
+      <div className="relative rounded-lg bg-[#fbfaf5]/[0.96] py-3 pl-4 pr-3 text-[#1d1b33] shadow-[0_5px_0_rgb(24_20_60/0.35),0_24px_44px_-18px_rgb(0_0_0/0.65)] ring-1 ring-black/10 backdrop-blur [color-scheme:light]">
         <span className="absolute inset-y-3 left-0 w-[5px] rounded-r-full" style={{ background: `linear-gradient(180deg, ${typeColor(types[0])}, ${typeColor(types[1] ?? types[0])})` }} aria-hidden />
         <div className="flex items-center gap-2">
           <div className="flex min-w-0 flex-1 items-center gap-1.5">
@@ -333,7 +333,7 @@ function Hud({ r, inputs, set, names, newer, t }: { r: Ranking; inputs: Inputs; 
               aria-pressed={r.target.hp === hp}
               aria-label={key === "one" ? `${label}: ${t("hp.oneHint")}` : undefined}
               onClick={() => set({ hp: toPermille(hp) })}
-              className={cn("tap mp-dense h-7 rounded-full px-2.5 text-[11.5px] font-semibold transition-colors max-sm:h-8 max-sm:px-3 max-sm:text-[12.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b7cff]", r.target.hp === hp ? "bg-[#1d1b33] text-white" : "bg-[#1d1b33]/[0.06] text-[#1d1b33]/70 hover:bg-[#1d1b33]/[0.12]")}
+              className={cn("tap mp-dense h-7 rounded-md px-2.5 text-[11.5px] font-semibold transition-colors max-sm:h-8 max-sm:px-3 max-sm:text-[12.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b7cff]", r.target.hp === hp ? "bg-[#1d1b33] text-white" : "bg-[#1d1b33]/[0.06] text-[#1d1b33]/70 hover:bg-[#1d1b33]/[0.12]")}
               data-testid={`cr-hp-${key}`}
             >
               {label}

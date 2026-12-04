@@ -41,12 +41,12 @@ function Skeleton() {
       <div className="mt-4 grid gap-4 lg:h-[calc(100dvh-236px)] lg:min-h-[560px] lg:grid-cols-[minmax(0,1fr)_minmax(300px,400px)] xl:grid-cols-[minmax(0,1fr)_420px]">
         <div className="space-y-1.5 pt-11">
           {[0, 1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="flex h-[92px] overflow-hidden rounded-2xl bg-foreground/[0.035] max-md:h-[70px]">
+            <div key={i} className="flex h-[92px] overflow-hidden rounded-lg bg-foreground/[0.035] max-md:h-[70px]">
               <div className="w-[88px] bg-foreground/[0.06] max-sm:w-16" />
             </div>
           ))}
         </div>
-        <div className="rounded-[24px] border border-foreground/[0.07] bg-card/60 p-3 max-lg:h-[44svh]">
+        <div className="rounded-lg border border-foreground/[0.07] bg-card/60 p-3 max-lg:h-[44svh]">
           <div className="h-11 rounded-xl bg-foreground/[0.05]" />
         </div>
       </div>

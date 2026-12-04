@@ -66,7 +66,7 @@ export default function NameEmAllHub() {
                       data-testid={`nea-cat-${c.id}`}
                     >
                       <span className="min-w-0">
-                        <span className="block truncate font-semibold">{labels[c.id]}</span>
+                        <span className="block truncate font-display font-bold uppercase tracking-wide">{labels[c.id]}</span>
                         <span className="hud-label">{t("count", { n: formatNumber(counts[c.id], t.locale) })}</span>
                       </span>
                       <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />

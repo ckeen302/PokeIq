@@ -115,7 +115,7 @@ export function ExportDialog({ input, initial, onClose }: { input: ExportInput; 
   return (
     <Modal title={t("export.title")} onClose={onClose} closeLabel={t("close")} wide testId="fp-export-dialog">
       <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_240px]">
-        <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-2xl bg-foreground/[0.04] p-3">
+        <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-lg bg-foreground/[0.04] p-3">
           <canvas ref={canvas} className={cn("max-h-[56vh] max-w-full rounded-lg shadow-lg", !pics && "opacity-0")} style={{ aspectRatio: `${SIZES[size].w} / ${SIZES[size].h}` }} data-testid="fp-export-preview" data-ready={pics ? "1" : "0"} />
           {!pics && <p className="absolute text-sm text-muted-foreground">{t("export.drawing")}</p>}
         </div>
@@ -134,7 +134,7 @@ export function ExportDialog({ input, initial, onClose }: { input: ExportInput; 
                   role="radio"
                   aria-checked={size === s}
                   onClick={() => setSize(s)}
-                  className={cn("flex flex-col items-center gap-1.5 rounded-2xl border px-2 py-3 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", size === s ? "border-primary/60 bg-primary/[0.1]" : "border-foreground/[0.08] hover:bg-foreground/[0.05]")}
+                  className={cn("flex flex-col items-center gap-1.5 rounded-lg border px-2 py-3 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", size === s ? "border-primary/60 bg-primary/[0.1]" : "border-foreground/[0.08] hover:bg-foreground/[0.05]")}
                   data-testid={`fp-export-size-${s}`}
                 >
                   <span className={cn("rounded-[5px] border-2 border-current", s === "square" ? "h-7 w-7" : "h-9 w-5", size === s ? "text-primary" : "text-muted-foreground")} aria-hidden />

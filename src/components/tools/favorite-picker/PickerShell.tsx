@@ -29,7 +29,7 @@ function Skeleton() {
         <div className="h-11 w-60 rounded-full bg-foreground/[0.06]" />
         <div className="h-10 w-28 rounded-full bg-foreground/[0.06] max-sm:hidden" />
       </div>
-      <div className="mt-4 h-[560px] rounded-[28px] border border-foreground/[0.07] bg-card/60 max-sm:h-[640px]" />
+      <div className="mt-4 h-[560px] rounded-lg border border-foreground/[0.07] bg-card/60 max-sm:h-[640px]" />
     </div>
   );
 }
@@ -54,7 +54,7 @@ export function PickerShell({ shared, version, local }: { shared: string | null;
     return (
       <div className="flex min-h-[40vh] flex-col items-center justify-center gap-4 text-center" data-testid="favorite-picker-error">
         <p className="text-muted-foreground">{t("loadError")}</p>
-        <button type="button" onClick={load} className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:brightness-110">
+        <button type="button" onClick={load} className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:brightness-110">
           {t("retry")}
         </button>
       </div>

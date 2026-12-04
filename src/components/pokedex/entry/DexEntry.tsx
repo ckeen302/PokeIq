@@ -174,7 +174,7 @@ function DexEntryBody({ data, sprites }: { data: DexEntryData; sprites?: React.R
             <Link
               key={n.id}
               href={`/pokemon/${n.slug}`}
-              className={cn("group flex items-center gap-3 hud rounded-lg border bg-card p-3 transition hover:border-primary/40", i === 1 && "flex-row-reverse text-right")}
+              className={cn("group flex items-center gap-3 rounded-lg border bg-card p-3 transition hover:border-primary/40", i === 1 && "flex-row-reverse text-right")}
             >
               <img src={artUrl(n.id, 96)} loading="lazy" alt="" width={64} height={64} className="h-16 w-16 transition-transform group-hover:scale-110" />
               <div>

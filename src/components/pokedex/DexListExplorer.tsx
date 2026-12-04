@@ -214,7 +214,8 @@ export function DexListExplorer({
         </div>
 
         {kind === "moves" && (
-          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+          // The same one row as the Pokédex page's type chips: all 18 fit edge to edge on a laptop or desktop, narrower it scrolls.
+          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] lg:gap-1 xl:gap-1.5">
             {TYPES.map((ty) => {
               const active = type === ty;
               return (
@@ -224,7 +225,7 @@ export function DexListExplorer({
                   onClick={() => setType(active ? null : ty)}
                   aria-pressed={active}
                   className={cn(
-                    "shrink-0 rounded-[4px] border px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider transition-all",
+                    "flex-1 whitespace-nowrap rounded-[4px] border px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider transition-all lg:px-1 lg:tracking-wide xl:px-1.5 xl:tracking-wider",
                     active ? "border-transparent text-white" : "border-foreground/10 bg-shade/20 text-muted-foreground hover:text-foreground"
                   )}
                   style={active ? { background: typeColor(ty), boxShadow: "inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -2px 0 rgb(0 0 0 / 0.25)" } : { borderColor: `${typeColor(ty)}66` }}
@@ -244,8 +245,8 @@ export function DexListExplorer({
                 onClick={() => setCls(cls === c ? null : c)}
                 aria-pressed={cls === c}
                 className={cn(
-                  "rounded-sm border px-2.5 py-1.5 font-pixel text-[10px] uppercase tracking-wider transition-colors",
-                  cls === c ? "border-screen/70 bg-screen/10 text-foreground" : "border-foreground/10 bg-shade/20 text-muted-foreground hover:text-foreground"
+                  "rounded-[4px] border px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider transition-colors",
+                  cls === c ? "border-primary bg-primary text-primary-foreground" : "border-foreground/10 bg-shade/20 text-muted-foreground hover:text-foreground"
                 )}
               >
                 {t(`cls.${c}`)}

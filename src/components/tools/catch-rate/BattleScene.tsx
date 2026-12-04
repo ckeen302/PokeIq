@@ -169,7 +169,7 @@ export function BattleScene({ place, darkGrass, speciesId, speciesName, status, 
     <div
       ref={scope}
       className={cn(
-        "relative h-[560px] select-none rounded-[28px] shadow-[0_30px_80px_-40px_rgb(0_0_0/0.7)] max-sm:rounded-[24px] sm:h-[600px] lg:h-[clamp(500px,calc(100svh-316px),640px)]",
+        "relative h-[560px] select-none rounded-lg shadow-[0_30px_80px_-40px_rgb(0_0_0/0.7)] max-sm:rounded-lg sm:h-[600px] lg:h-[clamp(500px,calc(100svh-316px),640px)]",
         "[--ew:62%] [--ex:66%] [--ey:69%] [--hy:74%] [--hz:53%] [--mw:56%] [--px:16%] [--py:89%]",
         "md:[--ew:40%] md:[--ex:71%] md:[--ey:61%] md:[--hy:74%] md:[--hz:47%] md:[--mw:42%] md:[--px:17%] md:[--py:91%]"
       )}
@@ -260,7 +260,7 @@ export function BattleScene({ place, darkGrass, speciesId, speciesName, status, 
       {hud}
 
       {/* The text box: what happened, the ball in hand and its odds, and the Throw button. */}
-      <div className="dark-scope absolute inset-x-3 bottom-3 rounded-[20px] border-2 border-white/[0.14] bg-[#14122d]/[0.9] p-3 text-white shadow-[0_16px_40px_-16px_rgb(0_0_0/0.8),inset_0_1px_0_rgb(255_255_255/0.08)] backdrop-blur-md md:left-[33%] md:right-4 md:bottom-4 md:p-3.5">
+      <div className="dark-scope absolute inset-x-3 bottom-3 rounded-lg border-2 border-white/[0.14] bg-[#14122d]/[0.9] p-3 text-white shadow-[0_16px_40px_-16px_rgb(0_0_0/0.8),inset_0_1px_0_rgb(255_255_255/0.08)] backdrop-blur-md md:left-[33%] md:right-4 md:bottom-4 md:p-3.5">
         <div className="flex min-h-[22px] items-start gap-2">
           <p className="min-w-0 flex-1 text-[14.5px] font-semibold leading-snug md:text-[15.5px]" aria-live="polite" data-testid="cr-throw-result" data-caught={result ? String(result.caught) : undefined}>
             {blocked ? (
@@ -303,7 +303,7 @@ export function BattleScene({ place, darkGrass, speciesId, speciesName, status, 
             type="button"
             onClick={() => void go()}
             disabled={busy || chance <= 0}
-            className="relative inline-flex h-12 shrink-0 items-center gap-2 overflow-hidden rounded-full bg-gradient-to-b from-[#ff5b8d] to-[#e0245e] pl-2 pr-5 font-display text-[16px] max-sm:gap-1.5 max-sm:pr-4 max-sm:text-[15px] font-bold uppercase italic tracking-wide text-white shadow-[0_6px_18px_rgb(240_60_110/0.45),inset_0_-4px_0_rgb(0_0_0/0.2),inset_0_2px_0_rgb(255_255_255/0.3)] ring-2 ring-black/20 transition-[filter,transform] hover:brightness-110 active:scale-[0.97] disabled:opacity-55 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/70"
+            className="relative inline-flex h-12 shrink-0 items-center gap-2 overflow-hidden rounded-md bg-gradient-to-b from-[#ff5b8d] to-[#e0245e] pl-2 pr-5 font-display text-[16px] max-sm:gap-1.5 max-sm:pr-4 max-sm:text-[15px] font-bold uppercase italic tracking-wide text-white shadow-[0_6px_18px_rgb(240_60_110/0.45),inset_0_-4px_0_rgb(0_0_0/0.2),inset_0_2px_0_rgb(255_255_255/0.3)] ring-2 ring-black/20 transition-[filter,transform] hover:brightness-110 active:scale-[0.97] disabled:opacity-55 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/70"
             data-testid="cr-throw"
           >
             <BallArt id={ball} size={32} />

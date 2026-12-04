@@ -64,7 +64,7 @@ export default function BattlePage() {
         <HudHeading index={1} title={t("hub.tools")} aside={<span className="max-md:hidden">{t("hub.liveTag")}</span>} />
         <div className="grid gap-4 md:grid-cols-2">
           {live.map(({ href, icon: Icon, title, blurb, points, wide }) => (
-            <Link key={href} href={href} className={`menu-item hud group relative block rounded-lg border bg-card p-6 hover:border-screen/50 max-md:p-4${wide ? " md:col-span-2" : ""}`}>
+            <Link key={href} href={href} className={`menu-item group relative block rounded-lg border bg-card p-6 hover:border-screen/50 max-md:p-4${wide ? " md:col-span-2" : ""}`}>
               <div className="flex items-start gap-4 max-md:gap-3">
                 <span className="screen icon-well flex h-14 w-14 shrink-0 items-center justify-center rounded-md text-screen max-md:h-11 max-md:w-11">
                   <Icon className="relative z-[3] h-6 w-6" aria-hidden />
@@ -97,7 +97,7 @@ export default function BattlePage() {
         <div className="grid gap-4 md:grid-cols-2" data-testid="battle-frontier">
           {frontier.map(({ href, icon: Icon, title, blurb, points }) =>
             href ? (
-              <Link key={title} href={href} className="menu-item hud group relative block rounded-lg border bg-card p-6 hover:border-screen/50 max-md:p-4">
+              <Link key={title} href={href} className="menu-item group relative block rounded-lg border bg-card p-6 hover:border-screen/50 max-md:p-4">
                 <div className="flex items-start gap-4 max-md:gap-3">
                   <span className="screen icon-well flex h-14 w-14 shrink-0 items-center justify-center rounded-md text-screen max-md:h-11 max-md:w-11">
                     <Icon className="relative z-[3] h-6 w-6" aria-hidden />

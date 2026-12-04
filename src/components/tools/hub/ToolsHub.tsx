@@ -14,7 +14,7 @@ function ToolCard({ tool, open, priority }: { tool: HubTool; open: string; prior
   return (
     <Link
       href={tool.href}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-[hsl(var(--ac)/0.6)] hover:shadow-[0_18px_44px_-14px_hsl(var(--ac)/0.45)] focus-visible:border-[hsl(var(--ac)/0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="group flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-[hsl(var(--ac)/0.6)] hover:shadow-[0_18px_44px_-14px_hsl(var(--ac)/0.45)] focus-visible:border-[hsl(var(--ac)/0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       style={{ "--ac": tool.accent } as Vars}
       data-testid={tool.testId}
     >

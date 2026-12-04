@@ -165,7 +165,7 @@ export default function HuntApp() {
     <div className="mt-6 max-sm:mt-4" data-testid="sh-app" data-ready={names.ready ? "1" : "0"}>
       {/* Tabs, and the hunt's setup at a glance (it opens above the stage). */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 max-sm:mb-4">
-        <div role="tablist" aria-label={t("tabs.label")} className="sh-noscroll flex min-w-0 max-w-full gap-1 overflow-x-auto rounded-full bg-foreground/[0.05] p-1 shadow-[inset_0_1px_2px_hsl(var(--shade)/0.25)] max-sm:w-full">
+        <div role="tablist" aria-label={t("tabs.label")} className="sh-noscroll flex min-w-0 max-w-full gap-1 overflow-x-auto rounded-md bg-foreground/[0.05] p-1 shadow-[inset_0_1px_2px_hsl(var(--shade)/0.25)] max-sm:w-full">
           {tabs.map((x) => (
             <button
               key={x.id}
@@ -176,8 +176,8 @@ export default function HuntApp() {
               id={`sh-tab-${x.id}`}
               onClick={() => setTab(x.id)}
               className={cn(
-                "inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-[14px] font-bold transition-[background-color,color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring whitespace-nowrap max-sm:h-9 max-sm:flex-auto max-sm:px-2 max-sm:text-[13.5px]",
-                tab === x.id ? "bg-card text-foreground shadow-[0_1px_3px_hsl(var(--shade)/0.4),0_0_0_1px_hsl(var(--foreground)/0.06)]" : "text-muted-foreground hover:text-foreground"
+                "inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-md px-4 text-[14px] font-bold transition-[background-color,color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring whitespace-nowrap max-sm:h-9 max-sm:flex-auto max-sm:px-2 max-sm:text-[13.5px]",
+                tab === x.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
               )}
               data-testid={`sh-tab-${x.id}`}
             >
@@ -190,7 +190,7 @@ export default function HuntApp() {
         {tab === "counter" && current && <SetupStrip hunt={current} open={setupOpen} onToggle={() => setSetup({ id: current.id, open: !setupOpen })} />}
       </div>
 
-      {!canSave && <p className="mb-4 rounded-2xl border border-[hsl(var(--warning)/0.4)] bg-[hsl(var(--warning)/0.08)] px-4 py-3 text-[14px]">{t("storageOff")}</p>}
+      {!canSave && <p className="mb-4 rounded-lg border border-[hsl(var(--warning)/0.4)] bg-[hsl(var(--warning)/0.08)] px-4 py-3 text-[14px]">{t("storageOff")}</p>}
 
       <div role="tabpanel" id={`sh-panel-${tab}`} aria-labelledby={`sh-tab-${tab}`}>
         {tab === "counter" &&
@@ -225,7 +225,7 @@ export default function HuntApp() {
         <Modal title={dialog.step === "ask" ? t("found.title") : t("found.which")} onClose={() => setDialog(null)} closeLabel={t("close")} wide={dialog.step === "which"} testId="sh-found-dialog">
           {dialog.step === "ask" ? (
             <div className="grid gap-3">
-              <button type="button" onClick={() => found(true)} className="flex items-center gap-4 rounded-[22px] border border-[hsl(var(--warning)/0.45)] bg-[hsl(var(--warning)/0.08)] p-4 text-left transition-colors hover:bg-[hsl(var(--warning)/0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--warning))]" data-testid="sh-found-target">
+              <button type="button" onClick={() => found(true)} className="flex items-center gap-4 rounded-lg border border-[hsl(var(--warning)/0.45)] bg-[hsl(var(--warning)/0.08)] p-4 text-left transition-colors hover:bg-[hsl(var(--warning)/0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--warning))]" data-testid="sh-found-target">
                 <span className="relative h-16 w-16 shrink-0">
                   <MonArt id={current.species} shiny size="sm" className="h-full w-full" />
                 </span>
@@ -234,8 +234,8 @@ export default function HuntApp() {
                   <span className="mt-0.5 block text-[14px] text-muted-foreground">{t("found.targetHint", { name: names.name(current.species) })}</span>
                 </span>
               </button>
-              <button type="button" onClick={() => setDialog({ kind: "found", step: "which" })} className="flex items-center gap-4 rounded-[22px] border border-foreground/[0.1] p-4 text-left transition-colors hover:bg-foreground/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-testid="sh-found-other">
-                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary/10">
+              <button type="button" onClick={() => setDialog({ kind: "found", step: "which" })} className="flex items-center gap-4 rounded-lg border border-foreground/[0.1] p-4 text-left transition-colors hover:bg-foreground/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-testid="sh-found-other">
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-primary/10">
                   <Sparkles className="h-7 w-7 text-primary" aria-hidden />
                 </span>
                 <span>
@@ -267,7 +267,7 @@ export default function HuntApp() {
           <p className="text-[15px] leading-relaxed text-muted-foreground">{t("hunts.deleteBody", { name: deleting.name || names.name(deleting.species), n: deleting.count })}</p>
           <div className="mt-6 flex justify-end gap-2">
             <PillButton onClick={() => setDialog(null)}>{t("hunts.cancel")}</PillButton>
-            <button type="button" onClick={() => { setState((s) => removeHunt(s, deleting.id)); setDialog(null); }} className="inline-flex h-10 items-center rounded-full bg-destructive px-5 text-sm font-semibold text-destructive-foreground hover:brightness-110 max-md:h-11" data-testid="sh-delete-confirm">
+            <button type="button" onClick={() => { setState((s) => removeHunt(s, deleting.id)); setDialog(null); }} className="inline-flex h-10 items-center rounded-md bg-destructive px-5 text-sm font-semibold text-destructive-foreground hover:brightness-110 max-md:h-11" data-testid="sh-delete-confirm">
               {t("hunts.delete")}
             </button>
           </div>
@@ -308,10 +308,10 @@ export default function HuntApp() {
 function Start({ names, onPick }: { names: Names; onPick(id: number): void }) {
   const t = useT(counter);
   return (
-    <section className="relative overflow-hidden rounded-[30px] border border-foreground/[0.08] bg-card p-5 shadow-[0_24px_60px_-40px_hsl(var(--shade)/0.9)] sm:p-8" data-testid="sh-start">
+    <section className="relative overflow-hidden rounded-lg border border-foreground/[0.08] bg-card p-5 shadow-[0_24px_60px_-40px_hsl(var(--shade)/0.9)] sm:p-8" data-testid="sh-start">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-[radial-gradient(60%_100%_at_15%_0%,hsl(var(--warning)/0.16),transparent_70%),radial-gradient(50%_100%_at_90%_0%,hsl(var(--primary)/0.10),transparent_70%)]" aria-hidden />
       <div className="relative flex items-center gap-5 max-sm:flex-col max-sm:items-start max-sm:gap-3">
-        <span className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-[24px] bg-gradient-to-b from-[#ffe27a] to-[#f5a516] text-[#3a2200] shadow-[inset_0_-4px_0_rgb(0_0_0/0.18),inset_0_2px_0_rgb(255_255_255/0.5),0_12px_28px_-10px_rgb(255_190_40/0.7)] max-sm:h-16 max-sm:w-16 max-sm:rounded-[20px]">
+        <span className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-gradient-to-b from-[#ffe27a] to-[#f5a516] text-[#3a2200] shadow-[inset_0_-4px_0_rgb(0_0_0/0.18),inset_0_2px_0_rgb(255_255_255/0.5),0_12px_28px_-10px_rgb(255_190_40/0.7)] max-sm:h-16 max-sm:w-16 max-sm:rounded-lg">
           <Sparkles className="h-9 w-9 max-sm:h-7 max-sm:w-7" strokeWidth={2.2} aria-hidden />
           <Twinkles scale={0.8} />
         </span>
@@ -340,7 +340,7 @@ function SetupStrip({ hunt, open, onToggle }: { hunt: Hunt; open: boolean; onTog
       aria-expanded={open}
       aria-controls="sh-setup-panel"
       className={cn(
-        "group flex h-12 min-w-0 items-center gap-2.5 rounded-full border pl-1.5 pr-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-sm:w-full",
+        "group flex h-12 min-w-0 items-center gap-2.5 rounded-md border pl-1.5 pr-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-sm:w-full",
         open ? "border-primary/50 bg-primary/[0.07]" : "border-foreground/[0.09] bg-card hover:border-foreground/[0.18]"
       )}
       data-testid="sh-setup-toggle"

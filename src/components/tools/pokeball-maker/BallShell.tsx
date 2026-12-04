@@ -19,19 +19,19 @@ function Skeleton() {
           <p className="font-display text-[22px] font-semibold leading-tight tracking-tight">{t("title")}</p>
           <p className="mt-0.5 text-sm text-muted-foreground">{t("subtitle")}</p>
         </header>
-        <section className="dark-scope pbm-skel relative h-[min(440px,56svh)] min-h-[340px] overflow-hidden rounded-[24px] border border-white/[0.06]">
+        <section className="dark-scope pbm-skel relative h-[min(440px,56svh)] min-h-[340px] overflow-hidden rounded-lg border border-white/[0.06]">
           <Ball />
         </section>
-        <div className="flex gap-2 overflow-hidden">{tabs.map((w, i) => <span key={i} className="h-11 shrink-0 rounded-full bg-foreground/[0.05]" style={{ width: w + 16 }} />)}</div>
+        <div className="flex gap-2 overflow-hidden">{tabs.map((w, i) => <span key={i} className="h-11 shrink-0 rounded-md bg-foreground/[0.05]" style={{ width: w + 16 }} />)}</div>
       </div>
-      <section className="dark-scope pbm-skel relative h-[calc(100dvh-108px)] min-h-[640px] overflow-hidden rounded-[28px] border border-white/[0.06] max-lg:hidden">
+      <section className="dark-scope pbm-skel relative h-[calc(100dvh-108px)] min-h-[640px] overflow-hidden rounded-lg border border-white/[0.06] max-lg:hidden">
         <header className="absolute left-9 top-8">
           <h1 className="font-display text-[26px] font-bold uppercase leading-tight tracking-tight">{t("title")}</h1>
           <p className="mt-1 text-[15px] text-muted-foreground">{t("subtitle")}</p>
         </header>
         <Ball />
         <div className="absolute bottom-8 left-1/2 flex h-14 w-[880px] max-w-[calc(100%-48px)] -translate-x-1/2 items-center gap-1.5 rounded-full bg-white/[0.05] px-2">
-          {tabs.map((w, i) => <span key={i} className="h-8 rounded-full bg-white/[0.04]" style={{ width: w }} />)}
+          {tabs.map((w, i) => <span key={i} className="h-8 rounded-md bg-white/[0.04]" style={{ width: w }} />)}
         </div>
       </section>
       <p className="mt-4 px-1 text-center text-[12px] leading-relaxed text-muted-foreground/70">{t("credit")}</p>

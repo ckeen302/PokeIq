@@ -58,7 +58,7 @@ export async function catchRateMetadata(q: Query | null): Promise<Metadata> {
 /** The formula, as the games publish it (symbols, not words, in every language), on a little game screen. */
 function Formula({ children }: { children: string }) {
   return (
-    <pre className="dark-scope mt-3 overflow-x-auto rounded-2xl border border-white/[0.08] bg-[linear-gradient(180deg,#17143a,#0f0d26)] px-4 py-3.5 font-mono text-[13.5px] leading-relaxed text-[#e9e6ff] shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_14px_30px_-22px_rgb(0_0_0/0.8)] max-sm:text-[12.5px]">
+    <pre className="dark-scope mt-3 overflow-x-auto rounded-lg border border-white/[0.08] bg-[linear-gradient(180deg,#17143a,#0f0d26)] px-4 py-3.5 font-mono text-[13.5px] leading-relaxed text-[#e9e6ff] shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_14px_30px_-22px_rgb(0_0_0/0.8)] max-sm:text-[12.5px]">
       <code>{children}</code>
     </pre>
   );
@@ -83,7 +83,7 @@ function Explainer() {
     ["ballsTitle", "balls", "ultra"],
     ["powerTitle", "power", "quick"],
   ] as const;
-  const card = "rounded-[24px] border border-foreground/[0.08] bg-card p-5 shadow-[0_20px_50px_-40px_hsl(var(--shade)/0.7)] sm:p-6";
+  const card = "rounded-lg border border-foreground/[0.08] bg-card p-5 shadow-[0_20px_50px_-40px_hsl(var(--shade)/0.7)] sm:p-6";
   return (
     <section className="mx-auto mt-16 max-sm:mt-12" aria-labelledby="cr-how" data-testid="cr-explainer">
       <h2 id="cr-how" className="font-display uppercase text-[28px] font-bold tracking-tight max-sm:text-[24px]">
@@ -115,7 +115,7 @@ function Explainer() {
               <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">{t(`explain.${body}`)}</p>
             </div>
           ))}
-          <div className="rounded-[24px] border border-dashed border-foreground/[0.14] p-5 sm:p-6">
+          <div className="rounded-lg border border-dashed border-foreground/[0.14] p-5 sm:p-6">
             <h3 className="text-[15px] font-semibold">{t("explain.leftTitle")}</h3>
             <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">{t("explain.left")}</p>
           </div>

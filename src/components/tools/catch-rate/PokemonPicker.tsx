@@ -97,7 +97,7 @@ export function PokemonPicker({ species, names, onPick }: { species: CatchSpecie
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.16 }}
-            className="absolute left-[-4px] top-full z-40 mt-2 w-[min(380px,calc(100vw-40px))] origin-top text-foreground overflow-hidden rounded-[22px] border border-foreground/[0.1] bg-card shadow-[0_24px_60px_-20px_hsl(var(--shade)/0.6)]"
+            className="absolute left-[-4px] top-full z-40 mt-2 w-[min(380px,calc(100vw-40px))] origin-top text-foreground overflow-hidden rounded-lg border border-foreground/[0.1] bg-card shadow-[0_24px_60px_-20px_hsl(var(--shade)/0.6)]"
           >
             <label className="relative block border-b border-foreground/[0.07] p-2">
               <Search className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
@@ -127,7 +127,7 @@ export function PokemonPicker({ species, names, onPick }: { species: CatchSpecie
                 aria-autocomplete="list"
                 aria-label={t("pokemon.search")}
                 placeholder={t("pokemon.search")}
-                className="h-11 w-full rounded-full bg-foreground/[0.05] pl-10 pr-4 text-[16px] outline-none placeholder:text-muted-foreground/70 focus:bg-foreground/[0.07] sm:text-[15px]"
+                className="h-11 w-full rounded-md bg-foreground/[0.05] pl-10 pr-4 text-[16px] outline-none placeholder:text-muted-foreground/70 focus:bg-foreground/[0.07] sm:text-[15px]"
                 data-testid="cr-search"
               />
             </label>
@@ -142,7 +142,7 @@ export function PokemonPicker({ species, names, onPick }: { species: CatchSpecie
                   data-index={i}
                   onPointerMove={() => setActive(i)}
                   onClick={() => pick(s)}
-                  className={cn("flex cursor-pointer items-center gap-3 rounded-2xl px-2 py-1.5", i === active && "bg-foreground/[0.07]", s.id === species.id && "text-primary")}
+                  className={cn("flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5", i === active && "bg-foreground/[0.07]", s.id === species.id && "text-primary")}
                   data-testid={`cr-option-${s.id}`}
                 >
                   <img src={boardArtUrl(s.id)} alt="" width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 shrink-0 object-contain" />

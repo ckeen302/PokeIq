@@ -49,12 +49,12 @@ export function Picker({ current, onPick }: { current: number; onPick: (id: numb
           onKeyDown={(e) => { if (e.key === "Enter" && shown[0]) onPick(shown[0][0]); }}
           placeholder={t("picker.search")}
           aria-label={t("picker.search")}
-          className="h-11 w-full rounded-full border border-white/[0.08] bg-white/[0.05] pl-10 pr-4 text-[15px] outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-white/25"
+          className="h-11 w-full rounded-md border border-white/[0.08] bg-white/[0.05] pl-10 pr-4 text-[15px] outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-white/25"
           data-testid="sm-picker-search"
         />
       </label>
       <ul className="-mx-1 grid min-h-0 flex-1 auto-rows-[84px] grid-cols-[repeat(auto-fill,minmax(76px,1fr))] gap-1 overflow-y-auto overscroll-contain px-1 pb-1" role="listbox" aria-label={t("picker.title")} data-testid="sm-picker-list">
-        {!list && Array.from({ length: 18 }, (_, i) => <li key={i} className="animate-pulse rounded-2xl bg-white/[0.04]" aria-hidden />)}
+        {!list && Array.from({ length: 18 }, (_, i) => <li key={i} className="animate-pulse rounded-lg bg-white/[0.04]" aria-hidden />)}
         {list && !shown.length && <li className="col-span-full py-8 text-center text-[14px] text-muted-foreground">{t("picker.none")}</li>}
         {shown.map(([id, name]) => (
           <li key={id} role="option" aria-selected={id === current} className="[content-visibility:auto] [contain-intrinsic-size:76px_84px]">
@@ -62,7 +62,7 @@ export function Picker({ current, onPick }: { current: number; onPick: (id: numb
               type="button"
               onClick={() => onPick(id)}
               className={cn(
-                "flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-[12px] leading-tight text-foreground/80 transition-colors hover:bg-white/[0.07] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70",
+                "flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-[12px] leading-tight text-foreground/80 transition-colors hover:bg-white/[0.07] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70",
                 id === current && "bg-white/[0.09] text-foreground"
               )}
               data-testid={`sm-pick-${id}`}

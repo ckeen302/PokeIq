@@ -15,8 +15,8 @@ function Skeleton() {
         <span className="h-12 w-[420px] max-w-full rounded-full bg-foreground/[0.04]" />
       </div>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)]">
-        <div className="h-[580px] rounded-[30px] bg-[#0d0a1d]/80 max-sm:h-[340px]" />
-        <div className="h-[580px] rounded-[30px] border border-foreground/[0.07] bg-card/60 max-lg:h-[260px]" />
+        <div className="h-[580px] rounded-lg bg-[#0d0a1d]/80 max-sm:h-[340px]" />
+        <div className="h-[580px] rounded-lg border border-foreground/[0.07] bg-card/60 max-lg:h-[260px]" />
       </div>
     </div>
   );

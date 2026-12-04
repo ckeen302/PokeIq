@@ -75,7 +75,7 @@ export function TournamentLobby() {
             <ul className="space-y-2" data-testid="tournament-list">
               {data.active.map((tm) => (
                 <li key={tm.id}>
-                  <Link href={`/battle/tournaments/${tm.id}`} className="hud flex items-center gap-3 rounded-lg border bg-card p-3 hover:border-primary/60 max-sm:flex-wrap max-sm:gap-y-1.5" data-testid="tournament-row">
+                  <Link href={`/battle/tournaments/${tm.id}`} className="flex items-center gap-3 rounded-lg border bg-card p-3 hover:border-primary/60 max-sm:flex-wrap max-sm:gap-y-1.5" data-testid="tournament-row">
                     {tm.official ? <Crown className="h-5 w-5 shrink-0 text-warning" aria-hidden /> : <Trophy className="h-5 w-5 shrink-0 text-primary" aria-hidden />}
                     <span className="min-w-0 flex-1 max-sm:basis-[calc(100%-2rem)]">
                       <span className="block truncate font-semibold max-sm:whitespace-normal">{tournamentName(t, tm.title)}</span>

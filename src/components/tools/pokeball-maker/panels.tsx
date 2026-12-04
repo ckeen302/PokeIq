@@ -60,7 +60,7 @@ function Tile({ on, onClick, label, children, testId, small }: { on?: boolean; o
       aria-pressed={on}
       title={label}
       className={cn(
-        "group flex flex-col items-center gap-1.5 rounded-2xl p-2 text-center text-[11.5px] leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70",
+        "group flex flex-col items-center gap-1.5 rounded-lg p-2 text-center text-[11.5px] leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70",
         on ? "bg-white/[0.1] text-foreground" : "text-foreground/70 hover:bg-white/[0.06] hover:text-foreground"
       )}
       data-testid={testId}
@@ -92,7 +92,7 @@ function PartChips({ design, value, onChange, t, testId }: { design: Design; val
           aria-checked={value === p}
           onClick={() => onChange(p)}
           className={cn(
-            "flex h-9 items-center gap-2 rounded-full border px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 max-lg:h-10",
+            "flex h-9 items-center gap-2 rounded-md border px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 max-lg:h-10",
             value === p ? "border-white/25 bg-white/[0.1] text-foreground" : "border-white/[0.07] text-foreground/75 hover:border-white/15 hover:text-foreground"
           )}
           data-value={p}
@@ -114,7 +114,7 @@ export function StartPanel({ onPick, onType, onBlank, onRandom, onMatch, t }: { 
   return (
     <div className="space-y-6" data-testid="pbm-start">
       <div className="grid grid-cols-3 gap-2">
-        <button type="button" onClick={onMatch} className="col-span-3 flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3 text-left transition-colors hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-match">
+        <button type="button" onClick={onMatch} className="col-span-3 flex items-center gap-3 rounded-lg border border-white/[0.08] bg-white/[0.04] p-3 text-left transition-colors hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-match">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/[0.06]">
             <img src={boardArtUrl(25)} alt="" width={40} height={40} className="h-10 w-10 object-contain" />
           </span>
@@ -123,10 +123,10 @@ export function StartPanel({ onPick, onType, onBlank, onRandom, onMatch, t }: { 
             <span className="block text-[12.5px] text-muted-foreground">{t("start.matchHint")}</span>
           </span>
         </button>
-        <button type="button" onClick={onBlank} className="flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.08] text-[13px] text-foreground/80 transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-blank">
+        <button type="button" onClick={onBlank} className="flex h-11 items-center justify-center gap-2 rounded-md border border-white/[0.08] text-[13px] text-foreground/80 transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-blank">
           {t("start.blank")}
         </button>
-        <button type="button" onClick={onRandom} className="col-span-2 flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.08] text-[13px] text-foreground/80 transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
+        <button type="button" onClick={onRandom} className="col-span-2 flex h-11 items-center justify-center gap-2 rounded-md border border-white/[0.08] text-[13px] text-foreground/80 transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
           <Dices className="h-4 w-4" aria-hidden /> {t("start.random")}
         </button>
       </div>
@@ -281,7 +281,7 @@ export function ShapePanel({ design, onBegin, onChange, t }: { design: Design; o
               role="radio"
               aria-checked={design.button === b}
               onClick={() => onChange({ button: b }, true)}
-              className={cn("flex h-9 items-center rounded-full border px-3.5 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 max-lg:h-10", design.button === b ? "border-white/25 bg-white/[0.1] text-foreground" : "border-white/[0.07] text-foreground/75 hover:border-white/15 hover:text-foreground")}
+              className={cn("flex h-9 items-center rounded-md border px-3.5 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 max-lg:h-10", design.button === b ? "border-white/25 bg-white/[0.1] text-foreground" : "border-white/[0.07] text-foreground/75 hover:border-white/15 hover:text-foreground")}
               data-value={b}
             >
               {t(`shape.buttons.${b}`)}
@@ -343,7 +343,7 @@ export function StickersPanel({ design, brush, onBrush, sel, onSel, onBegin, onS
   ];
   return (
     <div className="space-y-5" data-testid="pbm-stickers">
-      <p className="rounded-2xl bg-white/[0.05] px-3.5 py-2.5 text-[13px] text-foreground/85">{touch ? t("stickers.hintTouch") : t("stickers.hint")}</p>
+      <p className="rounded-lg bg-white/[0.05] px-3.5 py-2.5 text-[13px] text-foreground/85">{touch ? t("stickers.hintTouch") : t("stickers.hint")}</p>
       {groups.map(([title, ids]) => (
         <Section key={title} title={title}>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(40px,1fr))] gap-1" role="radiogroup" aria-label={title}>
@@ -381,7 +381,7 @@ export function StickersPanel({ design, brush, onBrush, sel, onSel, onBegin, onS
         {design.stickers.length ? (
           <div className="flex flex-wrap gap-1.5" data-testid="pbm-sticker-list">
             {design.stickers.map((st, i) => (
-              <span key={i} className={cn("flex h-10 items-center rounded-full border pl-1 pr-1", sel === i ? "border-white/25 bg-white/[0.1]" : "border-white/[0.07]")}>
+              <span key={i} className={cn("flex h-10 items-center rounded-md border pl-1 pr-1", sel === i ? "border-white/25 bg-white/[0.1]" : "border-white/[0.07]")}>
                 <button type="button" onClick={() => onSel(sel === i ? -1 : i)} aria-pressed={sel === i} aria-label={t("stickers.select", { n: i + 1, name: glyphName(st.glyph, t) })} className="flex h-8 w-8 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" style={{ color: hexOf(st.colour) }}>
                   <Glyph atlas={atlas} i={st.glyph} size={20} />
                 </button>
@@ -416,7 +416,7 @@ export function EffectPanel({ design, onBegin, onEffect, onPlay, compact, t }: {
             role="radio"
             aria-checked={e.kind === k}
             onClick={() => onEffect({ ...e, kind: k }, true)}
-            className={cn("flex h-12 items-center gap-2 rounded-2xl border px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70", e.kind === k ? "border-white/25 bg-white/[0.1] text-foreground" : "border-white/[0.07] text-foreground/75 hover:border-white/15 hover:text-foreground")}
+            className={cn("flex h-12 items-center gap-2 rounded-lg border px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70", e.kind === k ? "border-white/25 bg-white/[0.1] text-foreground" : "border-white/[0.07] text-foreground/75 hover:border-white/15 hover:text-foreground")}
             data-testid={`pbm-effect-${k}`}
           >
             {(() => {
@@ -428,7 +428,7 @@ export function EffectPanel({ design, onBegin, onEffect, onPlay, compact, t }: {
         ))}
       </div>
       {e.kind !== "none" && (
-        <Section title={t("effect.colours")} aside={<button type="button" onClick={onPlay} className="flex h-9 items-center gap-1.5 rounded-full bg-white/[0.08] px-3.5 text-[13px] font-medium transition-colors hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-effect-play"><Play className="h-3.5 w-3.5" aria-hidden /> {t("actions.play")}</button>}>
+        <Section title={t("effect.colours")} aside={<button type="button" onClick={onPlay} className="flex h-9 items-center gap-1.5 rounded-md bg-white/[0.08] px-3.5 text-[13px] font-medium transition-colors hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-effect-play"><Play className="h-3.5 w-3.5" aria-hidden /> {t("actions.play")}</button>}>
           <div className="flex items-center gap-2">
             {[0, 1, 2].map((k) => (
               <Well key={k} value={e.colours[k]} label={t("patterns.colourN", { n: k + 1 })} open={well === k} onToggle={() => setWell((w) => (w === k ? -1 : k))} />
@@ -460,7 +460,7 @@ export function InsidePanel({ design, name, onChoose, onShiny, onClear, onLink, 
     <div className="space-y-5" data-testid="pbm-inside">
       <p className="text-[13px] text-muted-foreground">{t("inside.hint")}</p>
       {id ? (
-        <div className="flex items-center gap-3 rounded-2xl bg-white/[0.05] p-3">
+        <div className="flex items-center gap-3 rounded-lg bg-white/[0.05] p-3">
           <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/[0.06]">
             <img src={boardArtUrl(id)} alt="" width={52} height={52} className="h-[52px] w-[52px] object-contain" />
           </span>
@@ -468,7 +468,7 @@ export function InsidePanel({ design, name, onChoose, onShiny, onClear, onLink, 
             <p className="truncate text-[15px] font-medium" data-testid="pbm-inside-name">{name ?? `#${id}`}</p>
             {design.inside.custom && <p className="text-[12px] text-muted-foreground">{t("inside.custom")}</p>}
           </div>
-          <button type="button" onClick={onChoose} className="h-9 rounded-full border border-white/[0.1] px-3.5 text-[13px] transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-inside-change">
+          <button type="button" onClick={onChoose} className="h-9 rounded-md border border-white/[0.1] px-3.5 text-[13px] transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-inside-change">
             {t("inside.change")}
           </button>
           <button type="button" onClick={onClear} aria-label={t("inside.remove")} title={t("inside.remove")} className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
@@ -478,7 +478,7 @@ export function InsidePanel({ design, name, onChoose, onShiny, onClear, onLink, 
       ) : (
         <div className="space-y-3">
           <p className="text-[13px] text-foreground/80">{t("inside.none")}</p>
-          <button type="button" onClick={onChoose} className="flex h-11 w-full items-center justify-center rounded-full bg-white/[0.08] text-[14px] font-medium transition-colors hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-inside-choose">
+          <button type="button" onClick={onChoose} className="flex h-11 w-full items-center justify-center rounded-md bg-white/[0.08] text-[14px] font-medium transition-colors hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" data-testid="pbm-inside-choose">
             {t("inside.choose")}
           </button>
         </div>
@@ -498,8 +498,8 @@ export function InsidePanel({ design, name, onChoose, onShiny, onClear, onLink, 
       >
         <label className="block text-[12.5px] text-muted-foreground" htmlFor="pbm-shiny-link">{t("inside.link")}</label>
         <div className="flex gap-2">
-          <input id="pbm-shiny-link" value={link} onChange={(e) => setLink(e.target.value)} placeholder={t("inside.linkPlaceholder")} className="h-10 min-w-0 flex-1 rounded-full border border-white/[0.08] bg-white/[0.05] px-4 text-[13.5px] outline-none placeholder:text-muted-foreground/70 focus:border-white/25 max-lg:text-[16px]" data-testid="pbm-shiny-link" />
-          <button type="submit" className="h-10 rounded-full bg-white/[0.08] px-4 text-[13px] font-medium transition-colors hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">{t("inside.use")}</button>
+          <input id="pbm-shiny-link" value={link} onChange={(e) => setLink(e.target.value)} placeholder={t("inside.linkPlaceholder")} className="h-10 min-w-0 flex-1 rounded-md border border-white/[0.08] bg-white/[0.05] px-4 text-[13.5px] outline-none placeholder:text-muted-foreground/70 focus:border-white/25 max-lg:text-[16px]" data-testid="pbm-shiny-link" />
+          <button type="submit" className="h-10 rounded-md bg-white/[0.08] px-4 text-[13px] font-medium transition-colors hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">{t("inside.use")}</button>
         </div>
         {linkError && <p className="text-[12.5px] text-[hsl(0_80%_72%)]" role="alert">{t("inside.badShiny")}</p>}
       </form>
@@ -509,8 +509,8 @@ export function InsidePanel({ design, name, onChoose, onShiny, onClear, onLink, 
 
 export function ItemCard({ design, still, t }: { design: Design; still: string | null; t: T }) {
   return (
-    <div className="flex gap-4 rounded-[22px] border border-white/[0.08] bg-[linear-gradient(180deg,hsl(248_28%_15%),hsl(248_30%_11%))] p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]" data-testid="pbm-item-card">
-      <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/[0.06]">
+    <div className="flex gap-4 rounded-lg border border-white/[0.08] bg-[linear-gradient(180deg,hsl(248_28%_15%),hsl(248_30%_11%))] p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]" data-testid="pbm-item-card">
+      <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-white/[0.06]">
         {still ? <img src={still} alt="" width={56} height={56} className="h-14 w-14" /> : <CssBall design={design} size={48} />}
       </span>
       <div className="min-w-0">

@@ -102,7 +102,7 @@ function LabCard({ experience: e, priority, lone }: { experience: LabExperience;
   const title = t(`cards.${e.id}.title`);
   return (
     <article className={cn("lab-card group relative", lone && "md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)]")} style={{ "--lab-accent": e.accent } as Vars} data-testid={`lab-card-${e.id}`}>
-      <div className="lab-glow flex h-full flex-col overflow-hidden rounded-xl border bg-card max-sm:overflow-visible max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:!shadow-none">
+      <div className="lab-glow flex h-full flex-col overflow-hidden rounded-lg border bg-card max-sm:overflow-visible max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:!shadow-none">
         {/* Every card's picture is the same 16:9 box, the screenshots' own shape: nothing is cropped or letterboxed. */}
         <Link
           href={e.href}
