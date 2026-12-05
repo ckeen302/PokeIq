@@ -98,8 +98,26 @@ const TITLE =
 /** What a hovered mode points at on the globe: one region (an atlas name), or the whole world. */
 export type HubFocus = string | "world" | null;
 
-/** The motion: CSS only, and all of it off for reduced motion (the end states are the resting ones). */
+/** The landing's CSS: the trainer and world sizing (wider than a phone), then the motion, all of it off for reduced motion (the end states are the resting ones). */
 const MOTION = `
+/*
+ * Wider than a phone, the trainer and the world are sized as one: the trainer is 0.44 of the planet's diameter and
+ * stands on it (its feet 0.1 of its height into the planet's top), so the pair is 1.396 diameters tall. That pair fits
+ * the band from just under the title (--fit-top) to 1.5rem above the landing's foot (the landing is 100svh less 7rem,
+ * 4rem from lg), and is centred in it when the width is what limits the planet.
+ */
+@media (min-width: 768px) {
+  .gh-fit {
+    --fit-top: calc(min(3vh, 2rem) + 7.75rem);
+    --fit-band: calc(100svh - 7rem - var(--fit-top) - 1.5rem);
+    --gd: min(44vw, calc(100vw - 2 * (var(--side) + var(--cw) + 3rem)), calc(var(--fit-band) / 1.396));
+    --ah: calc(var(--gd) * 0.44);
+    --gt: calc(var(--fit-top) + (var(--fit-band) - var(--gd) * 1.396) / 2 + var(--ah) * 0.9);
+  }
+}
+@media (min-width: 1024px) {
+  .gh-fit { --fit-band: calc(100svh - 4rem - var(--fit-top) - 1.5rem); }
+}
 @keyframes gh-rise { from { transform: translateY(14%) scale(.94); opacity: 0 } to { transform: none; opacity: 1 } }
 @keyframes gh-drop {
   0% { transform: translateY(-45vh); opacity: 0 }
@@ -970,12 +988,8 @@ export function HubTop({ d }: { d: HubTopData }) {
         cheer={d.dailyPlayed}
         covered={d.covered}
         hopRef={trainer}
-        className={`${LAYOUT} [--ah:8rem] [--gd:min(80vw,19.5rem)] [--gt:11rem] max-md:[--globe-floor:33rem] md:[--ah:clamp(8.5rem,26vh,15rem)] md:[--gd:min(44vw,74vh,calc(100vw-2*(var(--side)+var(--cw)+3rem)),calc(60svh-5.7rem),calc(100svh-21.5rem))] md:[--gt:max(13rem,40%)] lg:[--gd:min(44vw,74vh,calc(100vw-2*(var(--side)+var(--cw)+3rem)),calc(60svh-3.9rem),calc(100svh-18.5rem))]`}
+        className={`${LAYOUT} gh-fit [--ah:8rem] [--gd:min(80vw,19.5rem)] [--gt:11rem] max-md:[--globe-floor:33rem]`}
       />
-      {/*
-        Wider: the planet's diameter is also capped by the room under its top (--gt is 40% of the landing, at least 13rem,
-        and the landing is 100svh less 7rem, 4rem from lg), less 1.5rem, so the whole world shows above the landing's foot.
-      */}
       {/* Phone: the whole world shows under the trainer; just its glow fades out above the Daily (the globe draws nothing below --globe-floor). */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 top-[30.5rem] bg-[linear-gradient(180deg,transparent,#09081a_2.5rem)] md:hidden [.light_&]:bg-[linear-gradient(180deg,transparent,#e4ddff_2.5rem)]"
