@@ -970,8 +970,12 @@ export function HubTop({ d }: { d: HubTopData }) {
         cheer={d.dailyPlayed}
         covered={d.covered}
         hopRef={trainer}
-        className={`${LAYOUT} [--ah:8rem] [--gd:min(80vw,19.5rem)] [--gt:11rem] max-md:[--globe-floor:33rem] md:[--ah:clamp(8.5rem,26vh,15rem)] md:[--gd:min(44vw,74vh,calc(100vw-2*(var(--side)+var(--cw)+3rem)))] md:[--gt:max(13rem,40%)]`}
+        className={`${LAYOUT} [--ah:8rem] [--gd:min(80vw,19.5rem)] [--gt:11rem] max-md:[--globe-floor:33rem] md:[--ah:clamp(8.5rem,26vh,15rem)] md:[--gd:min(44vw,74vh,calc(100vw-2*(var(--side)+var(--cw)+3rem)),calc(60svh-5.7rem),calc(100svh-21.5rem))] md:[--gt:max(13rem,40%)] lg:[--gd:min(44vw,74vh,calc(100vw-2*(var(--side)+var(--cw)+3rem)),calc(60svh-3.9rem),calc(100svh-18.5rem))]`}
       />
+      {/*
+        Wider: the planet's diameter is also capped by the room under its top (--gt is 40% of the landing, at least 13rem,
+        and the landing is 100svh less 7rem, 4rem from lg), less 1.5rem, so the whole world shows above the landing's foot.
+      */}
       {/* Phone: the whole world shows under the trainer; just its glow fades out above the Daily (the globe draws nothing below --globe-floor). */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 top-[30.5rem] bg-[linear-gradient(180deg,transparent,#09081a_2.5rem)] md:hidden [.light_&]:bg-[linear-gradient(180deg,transparent,#e4ddff_2.5rem)]"
