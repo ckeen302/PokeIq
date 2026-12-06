@@ -102,21 +102,22 @@ export type HubFocus = string | "world" | null;
 const MOTION = `
 /*
  * Wider than a phone, the trainer and the world are sized as one: the trainer is 0.44 of the planet's diameter and
- * stands on it (its feet 0.1 of its height into the planet's top), so the pair is 1.396 diameters tall. That pair fits
- * the band from just under the title (--fit-top) to 1.5rem above the landing's foot (the landing is 100svh less 7rem,
- * 4rem from lg), and is centred in it when the width is what limits the planet.
+ * stands on it (its feet 0.1 of its height into the planet's top), and the planet's glow reaches 0.125 of a diameter
+ * past its edge (the globe's box is 1 / HUB_GLOBE_FRAC = 1.25 diameters), so trainer, planet and the glow under it are
+ * 1.521 diameters tall. That fits the band from just under the title (--fit-top) to 0.5rem above the landing's foot
+ * (the landing is 100svh less 7rem, 4rem from lg), centred in it when the width is what limits the planet.
  */
 @media (min-width: 768px) {
   .gh-fit {
     --fit-top: calc(min(3vh, 2rem) + 7.75rem);
-    --fit-band: calc(100svh - 7rem - var(--fit-top) - 1.5rem);
-    --gd: min(44vw, calc(100vw - 2 * (var(--side) + var(--cw) + 3rem)), calc(var(--fit-band) / 1.396));
+    --fit-band: calc(100svh - 7rem - var(--fit-top) - 0.5rem);
+    --gd: min(44vw, calc(100vw - 2 * (var(--side) + var(--cw) + 3rem)), calc(var(--fit-band) / 1.521));
     --ah: calc(var(--gd) * 0.44);
-    --gt: calc(var(--fit-top) + (var(--fit-band) - var(--gd) * 1.396) / 2 + var(--ah) * 0.9);
+    --gt: calc(var(--fit-top) + (var(--fit-band) - var(--gd) * 1.521) / 2 + var(--ah) * 0.9);
   }
 }
 @media (min-width: 1024px) {
-  .gh-fit { --fit-band: calc(100svh - 4rem - var(--fit-top) - 1.5rem); }
+  .gh-fit { --fit-band: calc(100svh - 4rem - var(--fit-top) - 0.5rem); }
 }
 @keyframes gh-rise { from { transform: translateY(14%) scale(.94); opacity: 0 } to { transform: none; opacity: 1 } }
 @keyframes gh-drop {
