@@ -1,6 +1,6 @@
 /**
- * PokéGuessr's background music: four calm, free-licensed tracks (8-bit lo-fi,
- * lo-fi hip hop and deep house; public/audio/guessr/CREDITS.md) shuffled with long crossfades, carrying on
+ * PokéGuessr's background music: three calm, free-licensed tracks (8-bit lo-fi
+ * and lo-fi hip hop; public/audio/guessr/CREDITS.md) shuffled with long crossfades, carrying on
  * from round to round while a game is on (use-guessr-music.ts says when), and
  * fading out when it ends.
  *
@@ -20,7 +20,7 @@ import { isMuted, liveAudio, onEffect, onMuteChange, type SoundKind } from "./so
 import { ShufflePlaylist } from "./guessr-playlist";
 import { guessrMusicPrefs, musicGain, subscribeGuessrMusicPrefs } from "./guessr-music-prefs";
 
-export const GUESSR_TRACKS = ["riverside-town", "kodama", "deep-house-sunset", "lazy-afternoon"] as const;
+export const GUESSR_TRACKS = ["riverside-town", "kodama", "lazy-afternoon"] as const;
 export type GuessrTrack = (typeof GUESSR_TRACKS)[number];
 
 /** Seconds two tracks overlap. */

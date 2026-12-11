@@ -8,10 +8,6 @@
 #   - encodes Ogg Opus 96 kbps and MP3 96 kbps (for Safari).
 #
 #   scripts/guessr-music/encode.sh <source> <name> [<source> <name> ...]
-#
-# Deep House Sunset's vocals were removed before this step with Demucs
-# (htdemucs, two stems: python -m demucs --two-stems=vocals -n htdemucs <file>);
-# its no_vocals.wav is the source here.
 set -euo pipefail
 D=$(cd "$(dirname "$0")" && pwd)
 DEST=$D/../../public/audio/guessr
