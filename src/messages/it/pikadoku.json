@@ -51,15 +51,13 @@
     "daily": "Giornaliera n. {n} · {diff}",
     "unlimited": "Illimitata"
   },
-  "ttt": "Tris",
   "subtitle": "Sudoku Pokémon: un Pokémon per casella, adatto alla sua riga e alla sua colonna.",
   "modes": {
     "label": "Modalità di Pikadoku",
     "daily": "Giornaliera",
     "dailyTitle": "La griglia di oggi, uguale per tutti",
     "unlimited": "Illimitata",
-    "unlimitedTitle": "Crea la tua griglia",
-    "tttTitle": "Tris: prendete a turno le caselle contro un amico o uno sconosciuto"
+    "unlimitedTitle": "Crea la tua griglia"
   },
   "tools": {
     "label": "Opzioni di Pikadoku",

@@ -51,15 +51,13 @@
     "daily": "Daily #{n} · {diff}",
     "unlimited": "Unlimited"
   },
-  "ttt": "Tic Tac Toe",
   "subtitle": "Pokémon Sudoku: one Pokémon for each cell, matching its row and its column.",
   "modes": {
     "label": "Pikadoku mode",
     "daily": "Daily",
     "dailyTitle": "Today's grid, the same for everyone",
     "unlimited": "Unlimited",
-    "unlimitedTitle": "Build your own board",
-    "tttTitle": "Tic Tac Toe: take turns claiming cells against a friend or a stranger"
+    "unlimitedTitle": "Build your own board"
   },
   "tools": {
     "label": "Pikadoku options",

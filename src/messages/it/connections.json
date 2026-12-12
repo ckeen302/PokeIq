@@ -53,8 +53,6 @@
     "aria": "Opzioni di PokéConnections",
     "howTo": "Come si gioca",
     "stats": "Statistiche",
-    "duelTitle": "Sfida un amico o uno sconosciuto a chi trova prima i quattro gruppi",
-    "duel": "Sfida",
     "createTitle": "Crea il tuo puzzle e condividi un link",
     "create": "Crea"
   },
@@ -109,7 +107,6 @@
     "groups": "Gruppi",
     "next": "Prossimo puzzle ▶",
     "unlimited": "Gioca senza limiti",
-    "duel": "Sfida un amico",
     "hinted": "Hai usato l'indizio. Le partite con indizio sono in classifica dietro tutte quelle senza.",
     "summary": "<b>{solved}%</b> di {players} {n, plural, one {Allenatore} other {Allenatori}} ha risolto quello di oggi · <b>{perfect}%</b> senza errori",
     "playToday": "Gioca a PokéConnections di oggi",

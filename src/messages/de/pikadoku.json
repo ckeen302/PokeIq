@@ -51,15 +51,13 @@
     "daily": "Tagesrätsel Nr. {n} · {diff}",
     "unlimited": "Unbegrenzt"
   },
-  "ttt": "Tic-Tac-Toe",
   "subtitle": "Pokémon-Sudoku: ein Pokémon pro Feld, passend zu Zeile und Spalte.",
   "modes": {
     "label": "Pikadoku-Modus",
     "daily": "Täglich",
     "dailyTitle": "Das heutige Raster, für alle gleich",
     "unlimited": "Unbegrenzt",
-    "unlimitedTitle": "Bau dein eigenes Raster",
-    "tttTitle": "Tic-Tac-Toe: abwechselnd Felder holen, gegen Freunde oder Fremde"
+    "unlimitedTitle": "Bau dein eigenes Raster"
   },
   "tools": {
     "label": "Pikadoku-Optionen",

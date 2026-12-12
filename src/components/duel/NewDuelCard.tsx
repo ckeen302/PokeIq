@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { useEffect, useId, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { Loader2, Swords, UserSearch, X } from "lucide-react";
@@ -37,6 +38,7 @@ function useTicker(on: boolean): number {
  */
 export function NewDuelCard({
   flat,
+  bare,
   onCreated,
   endpoint = "/api/duel",
   body,
@@ -61,10 +63,13 @@ export function NewDuelCard({
   info?: React.ReactNode;
   /** Inside a modal: no card of its own. */
   flat?: boolean;
+  /** Inside a puzzle page's duel pop-up (DuelSheet): no card, padding or "Duel a friend" line of its own. */
+  bare?: boolean;
   /** When given, a new room is handed here instead of opening its page (the modal shows its lobby). */
   onCreated?: (code: string) => void;
 }) {
   const t = useT(duel);
+  const Shell = bare ? "div" : Card;
   const router = useRouter();
   const progress = useProgress();
   const id = useId();
@@ -103,12 +108,16 @@ export function NewDuelCard({
   }
 
   return (
-    <Card className={flat ? "overflow-visible border-0 bg-transparent shadow-none" : "overflow-hidden border-primary/40"}>
+    // A puzzle page's duel pop-up (bare): no card of its own, nor its corner marks.
+    <Shell className={bare ? undefined : flat ? "overflow-visible border-0 bg-transparent shadow-none" : "overflow-hidden border-primary/40"}>
       <form className="grid grid-cols-1 md:grid-cols-[1fr_auto]" onSubmit={create}>
-        <CardContent className="space-y-2 p-6 max-md:p-5">
-          <p className="hud-label flex items-center gap-1.5 text-primary">
-            <Swords className="h-3.5 w-3.5" aria-hidden /> {t("card.eyebrow")}
-          </p>
+        <CardContent className={bare ? "space-y-2 p-0 md:pr-6" : "space-y-2 p-6 max-md:p-5"}>
+          {/* In the pop-up, its title already says "Duel a friend". */}
+          {!bare && (
+            <p className="hud-label flex items-center gap-1.5 text-primary">
+              <Swords className="h-3.5 w-3.5" aria-hidden /> {t("card.eyebrow")}
+            </p>
+          )}
           <p className="font-display text-2xl font-bold uppercase max-md:text-xl max-md:leading-tight">{heading}</p>
           {children}
           <HowItWorks>
@@ -122,7 +131,7 @@ export function NewDuelCard({
             </p>
           )}
         </CardContent>
-        <div className="flex flex-col justify-center gap-2 p-6 pt-0 max-md:px-5 max-md:pb-5 md:w-72 md:pt-6">
+        <div className={cn("flex flex-col justify-center gap-2", bare ? "pt-5 md:w-64 md:pt-0" : "p-6 pt-0 max-md:px-5 max-md:pb-5 md:w-72 md:pt-6")}>
           <label htmlFor={id} className="hud-label">
             {t("card.nameLabel")}
           </label>
@@ -164,6 +173,6 @@ export function NewDuelCard({
           )}
         </div>
       </form>
-    </Card>
+    </Shell>
   );
 }

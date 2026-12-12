@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { dleLabels, dleNames } from "@/lib/dle-lexicon";
 import { PokedleWithCommunity } from "@/components/pokedle/PokedleCommunity";
-import { PokedleDuelCard } from "@/components/pokedle/PokedleDuelCard";
 import { GameInfo } from "@/components/seo/GameInfo";
 import { ClientMessages } from "@/i18n/ClientMessages";
 import { getLocale, serverT } from "@/i18n/server";
@@ -28,9 +27,6 @@ export default function PokedlePage() {
     <div className="space-y-10">
       <ClientMessages namespaces={[board, game, duelShared, share, howto, countdown]}>
         <PokedleWithCommunity names={names} labels={dleLabels(locale)} />
-        <div id="duel" className="mx-auto max-w-3xl scroll-mt-24 space-y-4">
-          <PokedleDuelCard />
-        </div>
       </ClientMessages>
       <GameInfo
         howToButton

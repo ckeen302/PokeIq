@@ -34,7 +34,7 @@ const HOME = "/pikadoku";
 const TURN_CHOICES = [15, 30, 45, 60];
 
 /** "Duel a friend" on /pikadoku, with the lobby's custom rules: the turn timer and the categories. */
-export function PikadokuDuelCard() {
+export function PikadokuDuelCard({ bare }: { bare?: boolean } = {}) {
   const [turnSecs, setTurnSecs] = useState(30);
   const [families, setFamilies] = useState<string[]>([...PDK_FAMILIES]);
   const [steals, setSteals] = useState(false);
@@ -43,6 +43,7 @@ export function PikadokuDuelCard() {
   const body = useMemo(() => ({ kind: "pikadoku", turnSecs, families, ...(steals && { steals: true }) }), [turnSecs, families, steals]);
   return (
     <NewDuelCard
+      bare={bare}
       body={body}
       href={(code) => pvpHref("pikadoku", code)}
       match={{ game: "pikadoku", ...(steals && { steals: true }) }}

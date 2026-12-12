@@ -53,8 +53,6 @@
     "aria": "Opciones de PokéConnections",
     "howTo": "Cómo se juega",
     "stats": "Estadísticas",
-    "duelTitle": "Compite contra un amigo o un desconocido por encontrar los cuatro grupos",
-    "duel": "Duelo",
     "createTitle": "Crea tu propio puzle y comparte un enlace",
     "create": "Crear"
   },
@@ -109,7 +107,6 @@
     "groups": "Grupos",
     "next": "Siguiente puzle ▶",
     "unlimited": "Jugar ilimitado",
-    "duel": "Retar a un amigo",
     "hinted": "Has usado la pista. Las partidas con pista quedan por debajo de todas las que no la usaron.",
     "summary": "<b>{solved} %</b> de {players} {n, plural, one {Entrenador} other {Entrenadores}} ha resuelto el de hoy · <b>{perfect} %</b> sin fallos",
     "playToday": "Jugar al PokéConnections de hoy",

@@ -4,15 +4,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 
 /**
- * The cards under the board (duel, party): their code loads only
- * when the player scrolls near them (or follows a #duel link), so the
- * board's own JavaScript arrives first. Each keeps its anchor and a box of
+ * The card under the board (party; the duel is a pop-up from the toolbar):
+ * its code loads only when the player scrolls near it (or follows a #party
+ * link), so the board's own JavaScript arrives first. Each keeps its anchor and a box of
  * about its height while it loads, so nothing below it jumps.
  */
 
 const Placeholder = ({ minH }: { minH: string }) => <div className="animate-pulse rounded-lg border border-foreground/10 bg-card/60" style={{ minHeight: minH }} aria-hidden />;
 
-const DuelCard = dynamic(() => import("./ConnectionsDuelCard").then((m) => m.ConnectionsDuelCard), { ssr: false, loading: () => <Placeholder minH="17rem" /> });
 const PartyCard = dynamic(() => import("./ConnectionsParty").then((m) => m.ConnectionsPartyCard), { ssr: false, loading: () => <Placeholder minH="12rem" /> });
 
 /** Renders `children` once the box is within a screen of the viewport (at once when the URL points at it). */
@@ -49,9 +48,6 @@ function WhenNear({ id, minH, children }: { id: string; minH: string; children: 
 export function ConnectionsLazyCards() {
   return (
     <>
-      <WhenNear id="duel" minH="17rem">
-        <DuelCard />
-      </WhenNear>
       <WhenNear id="party" minH="12rem">
         <PartyCard />
       </WhenNear>

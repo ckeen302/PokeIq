@@ -53,8 +53,6 @@
     "aria": "PokéConnections-Optionen",
     "howTo": "Spielanleitung",
     "stats": "Statistik",
-    "duelTitle": "Tritt gegen Freunde oder Fremde an: Wer findet zuerst die vier Gruppen?",
-    "duel": "Duell",
     "createTitle": "Bau dein eigenes Rätsel und teile einen Link",
     "create": "Erstellen"
   },
@@ -109,7 +107,6 @@
     "groups": "Gruppen",
     "next": "Nächstes Rätsel ▶",
     "unlimited": "Endlos spielen",
-    "duel": "Freund herausfordern",
     "hinted": "Du hast den Tipp genutzt. Spiele mit Tipp stehen in der Rangliste hinter allen ohne Tipp.",
     "summary": "<b>{solved} %</b> von {players} {n, plural, one {Trainer} other {Trainern}} haben das heutige gelöst · <b>{perfect} %</b> fehlerfrei",
     "playToday": "Heutiges PokéConnections spielen",

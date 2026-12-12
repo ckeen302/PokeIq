@@ -53,8 +53,6 @@
     "aria": "PokéConnectionsのオプション",
     "howTo": "遊び方",
     "stats": "成績",
-    "duelTitle": "友だちや誰かと、4つのグループを先に見つける勝負",
-    "duel": "対戦",
     "createTitle": "自分でパズルを作ってリンクで共有",
     "create": "作成"
   },
@@ -109,7 +107,6 @@
     "groups": "グループ",
     "next": "次のパズル ▶",
     "unlimited": "エンドレスで遊ぶ",
-    "duel": "友だちと対戦",
     "hinted": "ヒントを使いました。ヒントありのゲームは、ヒントなしのすべてのゲームより下の順位になります。",
     "summary": "{players}人のトレーナー{n, plural, other {}}のうち<b>{solved}%</b>が今日のパズルをクリア・<b>{perfect}%</b>がノーミス",
     "playToday": "今日のPokéConnectionsで遊ぶ",

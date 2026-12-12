@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { PikadokuDuelCard } from "./PikadokuDuel";
 import dynamic from "next/dynamic";
 import { MotionConfig } from "framer-motion";
 import { Archive, BarChart3, ChevronDown, CircleHelp, Dices, Flag, Loader2, Settings, SlidersHorizontal, Swords } from "lucide-react";
@@ -44,6 +43,8 @@ import { ShareButton } from "@/components/share/ShareButton";
 import { NewBadges, StreakFlame, useCelebration } from "@/components/connections/results";
 import { PdkBoard, PdkLocalProvider, PdkPicker, iconButton, useCatLabel, useDex, usePdkLocal, type BoardCell, type DexName } from "./parts";
 import { PdkHowToSheet } from "./howto-sheet";
+import { DuelSheet, useDuelSheet } from "@/components/duel/DuelSheet";
+import duelShared from "@/messages/duel";
 import { howToShownEarly, releaseHowToFirst } from "@/lib/howto-first";
 // The sheets (stats, the archive) load only when one opens. How to play comes with the board: a first visit's copy
 // is in the page's HTML (lib/howto-first).
@@ -67,6 +68,10 @@ import { GuessToast, NextPuzzleCountdown, PdkDailyStatsCard, PdkStatusBanners, P
 import { RARITY_EMOJI, rarityGrid, rarityLetter } from "@/lib/pikadoku/share";
 import { cn } from "@/lib/utils";
 import { DailyEmailNudge } from "@/components/email/DailyEmailNudge";
+
+/** A link to Pikadoku's duel opens the pop-up. */
+const DUEL_HASH = /^#(duel|pdk-duel|tic-tac-toe)$/;
+const PikadokuDuelCard = dynamic(() => import("./PikadokuDuel").then((m) => m.PikadokuDuelCard), { ssr: false });
 
 type Mode = "daily" | "weekly" | "practice" | "archive";
 type Target = { date: string; difficulty: PdkDifficulty; archive?: true } | { week: string; difficulty: "normal" } | { practice: string; difficulty: "normal"; settings: PdkSettings };
@@ -137,11 +142,9 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
   const dex = useDex();
   const names = useMemo(() => new Map(dex.map((p) => [p.id, p.name])), [dex]);
   const [mode, setMode] = useState<Mode>("daily");
-  // Tic Tac Toe is its own tab: the duel lobby replaces the board while it's open.
-  const [ttt, setTtt] = useState(false);
-  useEffect(() => {
-    if (/^#(pdk-duel|tic-tac-toe)$/.test(window.location.hash)) setTtt(true);
-  }, []);
+  // Tic Tac Toe (a duel): a pop-up over the board (the toolbar's swords, the result, or a link to #duel, #tic-tac-toe or #pdk-duel).
+  const duel = useDuelSheet(DUEL_HASH);
+  const dt = useT(duelShared);
   const [prefs, setPrefs] = useState<Prefs | null>(null);
   const [seed, setSeed] = useState<string | null>(null);
   /** The settings the Unlimited board in play was dealt with (a challenge link's, or this device's at Generate), and the result to beat. */
@@ -479,13 +482,11 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
     setChallenge(null);
     setNoBoard(null);
     setSetup(false);
-    setTtt(false);
     setMode("practice");
     setSeed(newSeed());
   }
   /** Unlimited's setup panel, over the board (which stays in play behind it). */
   function openSetup() {
-    setTtt(false);
     setMode("practice");
     setSetup(true);
   }
@@ -610,7 +611,7 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
         <div className="space-y-3 text-center sm:space-y-4">
           <div className="space-y-1 sm:space-y-2">
             <p className="hud-label text-screen" data-testid="pdk-title">
-              {ttt ? t("ttt") : heading}
+              {heading}
             </p>
             {/* A touch larger on phones (same line height): the title, painted with the HTML, outranks the nav logo as the page's largest paint. */}
             <h1 className="font-display text-3xl font-bold uppercase tracking-tight min-[360px]:text-[2rem]/9 sm:text-5xl">Pikadoku</h1>
@@ -620,43 +621,26 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
             <div className="flex justify-center rounded-md border border-foreground/15 bg-card p-0.5" role="radiogroup" aria-label={t("modes.label")}>
               {(
                 [
-                  { id: "daily", label: t("modes.daily"), title: t("modes.dailyTitle"), on: () => (setTtt(false), setMode("daily")) },
-                  { id: "practice", label: t("modes.unlimited"), title: t("modes.unlimitedTitle"), on: () => (setTtt(false), setMode("practice")) },
+                  { id: "daily", label: t("modes.daily"), title: t("modes.dailyTitle"), on: () => setMode("daily") },
+                  { id: "practice", label: t("modes.unlimited"), title: t("modes.unlimitedTitle"), on: () => setMode("practice") },
                 ] as const
               ).map((m) => (
                 <button
                   key={m.id}
                   type="button"
                   role="radio"
-                  aria-checked={!ttt && (m.id === "daily" ? mode !== "practice" : mode === m.id)}
+                  aria-checked={m.id === "daily" ? mode !== "practice" : mode === m.id}
                   title={m.title}
                   onClick={m.on}
                   data-testid={`pdk-mode-${m.id}`}
                   className={cn(
                     "rounded px-2.5 py-1.5 font-display text-xs sm:min-w-24 sm:px-4 sm:text-sm font-semibold uppercase tracking-wider transition-colors sm:min-w-24 sm:px-4",
-                    !ttt && (m.id === "daily" ? mode !== "practice" : mode === m.id) ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                    (m.id === "daily" ? mode !== "practice" : mode === m.id) ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {m.label}
                 </button>
               ))}
-              <button
-                type="button"
-                role="radio"
-                aria-checked={ttt}
-                data-testid="pdk-mode-ttt"
-                onClick={() => {
-                  setTtt(true);
-                  history.replaceState(null, "", "#tic-tac-toe");
-                }}
-                title={t("modes.tttTitle")}
-                className={cn(
-                  "flex items-center justify-center gap-1.5 rounded px-2.5 py-1.5 font-display text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors sm:min-w-24 sm:px-4",
-                  ttt ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <Swords className="h-3.5 w-3.5" aria-hidden /> {t("ttt")}
-              </button>
             </div>
           </div>
           {/* The tools under the modes, as in Pokédle and PokéConnections. */}
@@ -670,6 +654,9 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
             <button type="button" className={cn(iconButton, mode === "practice" && !showSetup && "text-screen")} onClick={() => newPractice()} aria-label={t("tools.newGrid")} title={t("tools.newGrid")}>
               <Dices className="h-5 w-5" />
             </button>
+            <button type="button" className={iconButton} onClick={duel.show} aria-haspopup="dialog" aria-label={dt("card.eyebrow")} title={dt("card.eyebrow")} data-testid="pdk-duel-open">
+              <Swords className="h-5 w-5" />
+            </button>
             <div className="relative flex items-center">
               <button type="button" className={cn(iconButton, showSetup && "bg-screen/10 text-foreground")} onClick={openSetup} aria-pressed={showSetup} aria-label={t("tools.settings")} title={t("tools.settings")} data-testid="pdk-settings">
                 <Settings className="h-5 w-5" />
@@ -678,12 +665,6 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
           </div>
         </div>
 
-        {ttt ? (
-          <div id="pdk-duel" data-testid="pdk-ttt">
-            <PikadokuDuelCard />
-          </div>
-        ) : (
-        <>
         {mode === "weekly" && weekly && (
           <p className="mx-auto max-w-md rounded-md border border-warning/50 bg-warning/10 px-3 py-2 text-center text-sm" data-testid="pdk-weekly">
             {t.rich("weeklyNote", { theme: weekly.theme, blurb: weekly.blurb, sunday: weekly.sunday, b: (c) => <b>{c}</b> })}
@@ -864,6 +845,9 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
               )}
               <div className="flex flex-wrap justify-center gap-2">
                 <ShareButton getText={shareText} kind="pikadoku" label={t("result.share")} size="lg" />
+                <Button type="button" size="lg" variant="outline" onClick={duel.show} aria-haspopup="dialog" data-testid="pdk-result-duel">
+                  <Swords className="h-4 w-4" aria-hidden /> {dt("card.eyebrow")}
+                </Button>
                 {mode === "practice" && <ShareButton getText={challengeText} kind="pikadoku-challenge" label={t("shareGrid")} variant="outline" data-testid="pdk-share-grid" />}
                 {mode === "practice" && (
                   <Button type="button" onClick={() => newPractice(settings)} data-testid="pdk-new-board">
@@ -932,8 +916,6 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
             )}
           </section>
         )}
-        </>
-        )}
       </div>
 
       {picking !== null && grid && (
@@ -946,6 +928,11 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
           onPick={(p) => void pick(p)}
           onClose={closePicker}
         />
+      )}
+      {duel.open && (
+        <DuelSheet onClose={duel.close}>
+          <PikadokuDuelCard bare />
+        </DuelSheet>
       )}
       {sheet === "archive" && today && (
         <PdkArchiveSheet

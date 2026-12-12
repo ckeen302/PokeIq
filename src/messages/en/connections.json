@@ -53,8 +53,6 @@
     "aria": "PokéConnections options",
     "howTo": "How to play",
     "stats": "Statistics",
-    "duelTitle": "Race a friend or a stranger to the four groups",
-    "duel": "Duel",
     "createTitle": "Build your own puzzle and share a link",
     "create": "Create"
   },
@@ -109,7 +107,6 @@
     "groups": "Groups",
     "next": "Next puzzle ▶",
     "unlimited": "Play unlimited",
-    "duel": "Duel a friend",
     "hinted": "You used the hint. Hinted games rank below every hint-free game on the leaderboard.",
     "summary": "<b>{solved}%</b> of {players} {n, plural, one {trainer} other {trainers}} solved today's · <b>{perfect}%</b> got it perfect",
     "playToday": "Play today's PokéConnections",

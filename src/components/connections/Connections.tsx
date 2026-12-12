@@ -31,12 +31,14 @@ import {
   type ConnTile,
 } from "@/lib/connections/types";
 import type { ConnChallenge, ConnGroupStats, ConnHintResponse, ConnScore } from "@/lib/connections/social";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Popover } from "@/components/ui/popover";
 import { ShareButton } from "@/components/share/ShareButton";
 import { howToShownEarly, releaseHowToFirst } from "@/lib/howto-first";
 import { ConnHowToSheet } from "./howto-sheet";
+import { DuelSheet, useDuelSheet } from "@/components/duel/DuelSheet";
+import duelNs from "@/messages/duel";
 import { PanelSelect } from "./PanelSelect";
 import { CONTROLS_DOCK, CONTROLS_WRAP, GridTile, GroupBar, GuessHistory, LevelLegend, MistakeDots, TILE_H4, TILE_H5, WhyPanel, preloadTileArt, type TileMotion } from "./parts";
 // The pop-ups (stats, the archive) load when first opened, not with the board. How to play comes with the board:
@@ -58,6 +60,8 @@ import { useLocale } from "@/i18n/locale-context";
 import conn from "@/messages/connections";
 import share from "@/messages/share";
 import { useTileName } from "./names";
+
+const ConnectionsDuelCard = dynamic(() => import("./ConnectionsDuelCard").then((m) => m.ConnectionsDuelCard), { ssr: false });
 
 type ConnT = Translator<typeof conn.en>;
 
@@ -165,6 +169,9 @@ export function Connections({ customId, initial }: { customId?: string; initial?
   const [toast, setToast] = useState<{ text: string; n: number } | null>(null);
   const [tileMotion, setTileMotion] = useState<{ kind: Exclude<TileMotion, null>; ids: number[]; n: number } | null>(null);
   const [sheet, setSheet] = useState<"howto" | "stats" | "archive" | null>(null);
+  // Duel a friend: a pop-up over the board (the toolbar's swords, the result, or a link to /pokeconnections#duel).
+  const duel = useDuelSheet();
+  const dt = useT(duelNs);
   /**
    * The first-visit How to play that came in the page's HTML: rendered (hidden, unless the page's inline script
    * showed it) until the first-visit check below has run. It then stays as the open pop-up or goes; a copy the
@@ -752,12 +759,13 @@ export function Connections({ customId, initial }: { customId?: string; initial?
                 <BarChart3 className="h-5 w-5" />
               </button>
               {/* Icon-only like the other tools (and Pokédle's and Pikadoku's): the name is in the tooltip and read aloud. */}
-              <a href="#duel" title={t("tools.duelTitle")} aria-label={t("tools.duel")} className={cn("tap", iconButton)}>
-                <Swords className="h-5 w-5" aria-hidden />
-              </a>
               <Anchor href="/pokeconnections/create" title={t("tools.createTitle")} aria-label={t("tools.create")} data-testid="conn-create-link" className={cn("tap", iconButton)}>
                 <PencilLine className="h-5 w-5" aria-hidden />
               </Anchor>
+            {/* Duel a friend: the same button, in the same place (just before settings), on Pokédle, PokéConnections and Pikadoku. */}
+            <button type="button" className={iconButton} onClick={duel.show} aria-haspopup="dialog" aria-label={dt("card.eyebrow")} title={dt("card.eyebrow")} data-testid="conn-duel-open">
+              <Swords className="h-5 w-5" aria-hidden />
+            </button>
             <div className="relative flex items-center">
               <button
                 type="button"
@@ -1019,9 +1027,9 @@ export function Connections({ customId, initial }: { customId?: string; initial?
                       <Button size="lg" variant="success" onClick={() => newPractice()} data-testid="conn-play-unlimited">
                         <InfinityIcon className="h-5 w-5" aria-hidden /> {t("result.unlimited")}
                       </Button>
-                      <a href="#duel" className={cn(buttonVariants({ size: "lg", variant: "outline" }))} data-testid="conn-duel-link">
-                        <Swords className="h-5 w-5" aria-hidden /> {t("result.duel")}
-                      </a>
+                      <Button type="button" size="lg" variant="outline" onClick={duel.show} aria-haspopup="dialog" data-testid="conn-duel-link">
+                        <Swords className="h-5 w-5" aria-hidden /> {dt("card.eyebrow")}
+                      </Button>
                     </div>
                   </div>
                 )}
@@ -1069,6 +1077,11 @@ export function Connections({ customId, initial }: { customId?: string; initial?
         <div key={howToMount} className={sheet === "howto" ? "contents" : "howto-ssr"}>
           <ConnHowToSheet onClose={closeSheet} onNever={closeHowToForever} />
         </div>
+      )}
+      {duel.open && (
+        <DuelSheet onClose={duel.close}>
+          <ConnectionsDuelCard bare />
+        </DuelSheet>
       )}
       {sheet === "stats" && stats && <ConnStatsSheet stats={stats} todayMistakes={todayMistakes} onClose={closeSheet} />}
       {sheet === "archive" && today && progress && (

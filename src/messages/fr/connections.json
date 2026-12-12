@@ -53,8 +53,6 @@
     "aria": "Options de PokéConnections",
     "howTo": "Comment jouer",
     "stats": "Statistiques",
-    "duelTitle": "Affronte un ami ou un inconnu pour trouver les quatre groupes en premier",
-    "duel": "Duel",
     "createTitle": "Crée ton propre puzzle et partage un lien",
     "create": "Créer"
   },
@@ -109,7 +107,6 @@
     "groups": "Groupes",
     "next": "Puzzle suivant ▶",
     "unlimited": "Jouer en illimité",
-    "duel": "Défier un ami",
     "hinted": "Tu as utilisé l'indice. Les parties avec indice sont classées derrière toutes celles sans indice.",
     "summary": "<b>{solved} %</b> des {players} {n, plural, one {Dresseur} other {Dresseurs}} ont résolu celui du jour · <b>{perfect} %</b> sans faute",
     "playToday": "Jouer au PokéConnections du jour",

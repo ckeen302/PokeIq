@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
  * same Pokédex level and format (Classic or Stats, each with its
  * standard rules: few queues, so they fill up).
  */
-export function PokedleDuelCard() {
+export function PokedleDuelCard({ bare }: { bare?: boolean } = {}) {
   const t = useT(game);
   const bt = useT(board);
   const prefs = useDlePrefs();
@@ -30,6 +30,7 @@ export function PokedleDuelCard() {
   const body = useMemo(() => ({ kind: "pokedle", assist, settings }), [assist, settings]);
   return (
     <NewDuelCard
+      bare={bare}
       body={body}
       href={(code) => pvpHref("pokedle", code)}
       // Matchmaking plays every generation (one queue per level and format, so it fills up); pick generations and more in a duel with a friend.

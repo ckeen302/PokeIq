@@ -51,15 +51,13 @@
     "daily": "デイリー #{n} · {diff}",
     "unlimited": "無制限"
   },
-  "ttt": "三目並べ",
   "subtitle": "ポケモン数独：行と列の両方に合うポケモンを、マスごとに1匹。",
   "modes": {
     "label": "Pikadokuのモード",
     "daily": "デイリー",
     "dailyTitle": "今日のグリッド。全員共通です",
     "unlimited": "無制限",
-    "unlimitedTitle": "自分だけのグリッドを作る",
-    "tttTitle": "三目並べ：友だちや誰かと交互にマスを取り合う"
+    "unlimitedTitle": "自分だけのグリッドを作る"
   },
   "tools": {
     "label": "Pikadokuのオプション",

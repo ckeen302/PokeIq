@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { track } from "@vercel/analytics";
-import { BarChart3, BookOpen, CalendarDays, CircleHelp, Dices, Lightbulb, RefreshCw, Settings, Timer, UserRound, X } from "lucide-react";
+import { BarChart3, BookOpen, CalendarDays, CircleHelp, Dices, Lightbulb, RefreshCw, Settings, Swords, Timer, UserRound, X } from "lucide-react";
 import { dailyNumber } from "@/lib/daily";
 import { dleBlock, getProgress, saveDle, useProgress } from "@/lib/progress";
 import { useToday } from "@/lib/use-today";
@@ -21,6 +21,8 @@ import { useT } from "@/i18n/client";
 import board from "@/messages/pokedle-board";
 import game from "@/messages/pokedle-game";
 import shareNs from "@/messages/share";
+import duelNs from "@/messages/duel";
+import { DuelSheet, useDuelSheet } from "@/components/duel/DuelSheet";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Popover } from "@/components/ui/popover";
@@ -44,6 +46,7 @@ const SettingsPanel = dynamic(() => import("./SettingsPanel").then((m) => m.Sett
 const HowToSheet = dynamic(() => import("./sheets").then((m) => m.HowToSheet), { ssr: false });
 const StatsSheet = dynamic(() => import("./sheets").then((m) => m.StatsSheet), { ssr: false });
 const ArchiveSheet = dynamic(() => import("./sheets").then((m) => m.ArchiveSheet), { ssr: false });
+const PokedleDuelCard = dynamic(() => import("./PokedleDuelCard").then((m) => m.PokedleDuelCard), { ssr: false });
 
 /** The daily (in a format), a past Classic daily from the archive (never counted), or a practice puzzle under the player's settings. */
 type Target = { kind: "daily"; date: string; format: DleDailyFormat } | { kind: "archive"; date: string } | { kind: "practice"; seed: string; settings: DleSettings };
@@ -116,6 +119,9 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sheet, setSheet] = useState<"howto" | "stats" | "archive" | null>(null);
+  // Duel a friend: a pop-up over the board (the toolbar's swords, the result, or a link to /pokedle#duel).
+  const duel = useDuelSheet();
+  const dt = useT(duelNs);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
   /** The community panel's percentile for the share, with the finished game it belongs to. */
@@ -518,6 +524,10 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
             >
               <Dices className="h-5 w-5" />
             </button>
+            {/* Duel a friend: the same button, in the same place (just before settings), on Pokédle, PokéConnections and Pikadoku. */}
+            <button type="button" className={iconButton} onClick={duel.show} aria-haspopup="dialog" aria-label={dt("card.eyebrow")} title={dt("card.eyebrow")} data-testid="dle-duel-open">
+              <Swords className="h-5 w-5" />
+            </button>
             <div className="relative flex items-center">
               <button
                 type="button"
@@ -710,6 +720,9 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
                     <RefreshCw className="h-4 w-4" /> {mode === "practice" ? t("result.newPuzzle") : t("result.practiceMode")}
                   </Button>
                 </div>
+                <Button variant="outline" className="w-full" onClick={duel.show} aria-haspopup="dialog" data-testid="dle-result-duel">
+                  <Swords className="h-4 w-4" aria-hidden /> {dt("card.eyebrow")}
+                </Button>
                 {mode === "practice" && (
                   <Button variant="outline" className="w-full" onClick={backToDaily}>
                     {t("result.todays")}
@@ -765,6 +778,11 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
       )}
 
       {sheet === "howto" && <HowToSheet onClose={closeSheet} onNever={closeHowToForever} />}
+      {duel.open && (
+        <DuelSheet onClose={duel.close}>
+          <PokedleDuelCard bare />
+        </DuelSheet>
+      )}
       {sheet === "stats" && stats && progress && today && (
         <StatsSheet
           stats={stats}

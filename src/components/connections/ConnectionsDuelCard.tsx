@@ -14,12 +14,13 @@ const MATCH = { game: "connections" };
  * "Duel a friend" on /pokeconnections: opens a PokéConnections race and goes to
  * its lobby, or finds an opponent searching right now.
  */
-export function ConnectionsDuelCard() {
+export function ConnectionsDuelCard({ bare }: { bare?: boolean } = {}) {
   const t = useT(cards);
   const [size, setSize] = useState<ConnSize>(4);
   const body = useMemo(() => ({ kind: "connections", size }), [size]);
   return (
     <NewDuelCard
+      bare={bare}
       body={body}
       href={(code) => pvpHref("connections", code)}
       // Matchmaking pairs 4×4 boards only.

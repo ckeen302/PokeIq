@@ -51,15 +51,13 @@
     "daily": "Quotidien n° {n} · {diff}",
     "unlimited": "Illimité"
   },
-  "ttt": "Morpion",
   "subtitle": "Sudoku Pokémon : un Pokémon par case, qui correspond à sa ligne et à sa colonne.",
   "modes": {
     "label": "Mode de Pikadoku",
     "daily": "Quotidien",
     "dailyTitle": "La grille du jour, la même pour tout le monde",
     "unlimited": "Illimité",
-    "unlimitedTitle": "Crée ta propre grille",
-    "tttTitle": "Morpion : prenez des cases à tour de rôle, contre un ami ou un inconnu"
+    "unlimitedTitle": "Crée ta propre grille"
   },
   "tools": {
     "label": "Options de Pikadoku",

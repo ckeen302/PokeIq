@@ -51,15 +51,13 @@
     "daily": "Diario n.º {n} · {diff}",
     "unlimited": "Ilimitado"
   },
-  "ttt": "Tres en raya",
   "subtitle": "Sudoku Pokémon: un Pokémon por casilla, que encaje con su fila y su columna.",
   "modes": {
     "label": "Modo de Pikadoku",
     "daily": "Diario",
     "dailyTitle": "La cuadrícula de hoy, la misma para todos",
     "unlimited": "Ilimitado",
-    "unlimitedTitle": "Crea tu propia cuadrícula",
-    "tttTitle": "Tres en raya: haceos por turnos con casillas contra un amigo o un desconocido"
+    "unlimitedTitle": "Crea tu propia cuadrícula"
   },
   "tools": {
     "label": "Opciones de Pikadoku",
