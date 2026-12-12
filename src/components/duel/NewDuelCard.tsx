@@ -111,7 +111,7 @@ export function NewDuelCard({
     // A puzzle page's duel pop-up (bare): no card of its own, nor its corner marks.
     <Shell className={bare ? undefined : flat ? "overflow-visible border-0 bg-transparent shadow-none" : "overflow-hidden border-primary/40"}>
       <form className="grid grid-cols-1 md:grid-cols-[1fr_auto]" onSubmit={create}>
-        <CardContent className={bare ? "space-y-2 p-0 md:pr-6" : "space-y-2 p-6 max-md:p-5"}>
+        <CardContent className={bare ? "space-y-3 p-0 max-md:text-center md:space-y-2 md:pr-6" : "space-y-2 p-6 max-md:p-5"}>
           {/* In the pop-up, its title already says "Duel a friend". */}
           {!bare && (
             <p className="hud-label flex items-center gap-1.5 text-primary">
@@ -121,7 +121,7 @@ export function NewDuelCard({
           {/* In the pop-up on a phone, its title ("Duel a friend") is the only heading: the page already says which game. */}
           <p className={cn("font-display text-2xl font-bold uppercase max-md:text-xl max-md:leading-tight", bare && "max-md:hidden")}>{heading}</p>
           {children}
-          <HowItWorks>
+          <HowItWorks center={bare}>
             <p>{blurb}</p>
             {info}
             {match && <p>{t("card.match")}</p>}
@@ -133,7 +133,7 @@ export function NewDuelCard({
           )}
         </CardContent>
         <div className={cn("flex flex-col justify-center gap-2", bare ? "pt-5 md:w-64 md:pt-0" : "p-6 pt-0 max-md:px-5 max-md:pb-5 md:w-72 md:pt-6")}>
-          <label htmlFor={id} className="hud-label">
+          <label htmlFor={id} className={cn("hud-label", bare && "max-md:text-center")}>
             {t("card.nameLabel")}
           </label>
           <input

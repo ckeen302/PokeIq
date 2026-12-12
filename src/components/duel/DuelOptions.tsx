@@ -4,11 +4,11 @@ import { cn } from "@/lib/utils";
 
 /**
  * The duel cards' options, the same on every puzzle game (Pokédle, PokéConnections, Pikadoku): a label on its own
- * line, then the choice under it, so the rows line up on a phone as on a desktop.
+ * line, then the choice under it, so the rows line up; on a phone (the pop-up's bottom sheet) both are centred.
  */
 export function DuelOption({ label, icon, children }: { label: string; icon?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-1.5 max-md:flex max-md:flex-col max-md:items-center">
       <p className="hud-label flex items-center gap-1">
         {icon}
         {label}
@@ -37,7 +37,7 @@ export function DuelSegmented<T extends string | number | boolean>({
   testId?: string;
 }) {
   return (
-    <div className="inline-flex flex-wrap rounded-md border border-foreground/15 p-0.5" role="radiogroup" aria-label={label} data-testid={testId}>
+    <div className="inline-flex flex-wrap justify-center rounded-md border border-foreground/15 p-0.5" role="radiogroup" aria-label={label} data-testid={testId}>
       {options.map((o) => (
         <button key={String(o.value)} type="button" role="radio" aria-checked={o.value === value} title={o.title} data-testid={o.testId} onClick={() => onChange(o.value)} className={cn(item, o.value === value ? on : off)}>
           {o.label}
@@ -50,7 +50,7 @@ export function DuelSegmented<T extends string | number | boolean>({
 /** Any of several (at least one stays on): the same size and corners as the segmented control's buttons. */
 export function DuelToggles<T extends string>({ values, options, onChange, label }: { values: T[]; options: { value: T; label: string }[]; onChange: (next: T[]) => void; label: string }) {
   return (
-    <div className="flex flex-wrap gap-1.5" role="group" aria-label={label}>
+    <div className="flex flex-wrap gap-1.5 max-md:justify-center" role="group" aria-label={label}>
       {options.map((o) => {
         const pressed = values.includes(o.value);
         return (

@@ -13,7 +13,7 @@ import { Sheet } from "@/components/pokedle/sheet";
 export function DuelSheet({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
   const t = useT(duel);
   return (
-    <Sheet title={t("card.eyebrow")} onClose={onClose} wide>
+    <Sheet title={t("card.eyebrow")} onClose={onClose} wide centerTitle>
       <div data-testid="duel-sheet">{children}</div>
     </Sheet>
   );

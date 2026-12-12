@@ -58,7 +58,7 @@ export function PikadokuDuelCard({ bare }: { bare?: boolean } = {}) {
         </>
       }
     >
-      <div className="space-y-3 text-left" data-testid="pdk-lobby-rules">
+      <div className="space-y-3 text-left max-md:text-center" data-testid="pdk-lobby-rules">
         <DuelOption label={t("card.mode")}>
           <DuelSegmented
             label={t("card.mode")}
