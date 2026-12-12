@@ -19,7 +19,7 @@ import { DuelGone, DuelLoading, DuelLobby, DuelNotice, DuelVisitor, LeaveButton,
 import { DuelChat, DuelTools, EmoteFeed } from "@/components/duel/DuelReactions";
 import { SeriesScore, seriesTag } from "@/components/duel/DuelSeries";
 import { NewDuelCard } from "@/components/duel/NewDuelCard";
-import { DuelOption, DuelSegmented, DuelToggles } from "@/components/duel/DuelOptions";
+import { DuelOption, DuelSelect, DuelMultiSelect } from "@/components/duel/DuelOptions";
 import { AddFriendAfterGame } from "@/components/community/AddFriend";
 import { NewBadges } from "@/components/connections/results";
 import { PdkBoard, PdkLocalProvider, PdkPicker, useCatLabel, useDex, type BoardCell, type DexName } from "./parts";
@@ -58,9 +58,9 @@ export function PikadokuDuelCard({ bare }: { bare?: boolean } = {}) {
         </>
       }
     >
-      <div className="space-y-3 text-left max-md:text-center" data-testid="pdk-lobby-rules">
+      <div className="space-y-3 text-left" data-testid="pdk-lobby-rules">
         <DuelOption label={t("card.mode")}>
-          <DuelSegmented
+          <DuelSelect
             label={t("card.mode")}
             value={steals}
             onChange={setSteals}
@@ -71,10 +71,10 @@ export function PikadokuDuelCard({ bare }: { bare?: boolean } = {}) {
           />
         </DuelOption>
         <DuelOption label={t("card.timer")} icon={<Timer className="h-3.5 w-3.5" aria-hidden />}>
-          <DuelSegmented label={t("card.timer")} value={turnSecs} onChange={setTurnSecs} options={TURN_CHOICES.map((sec) => ({ value: sec, label: t("card.secs", { s: sec }) }))} />
+          <DuelSelect label={t("card.timer")} value={turnSecs} onChange={setTurnSecs} options={TURN_CHOICES.map((sec) => ({ value: sec, label: t("card.secs", { s: sec }) }))} />
         </DuelOption>
         <DuelOption label={t("card.categories")}>
-          <DuelToggles label={t("card.categoriesLabel")} values={families} onChange={setFamilies} options={PDK_FAMILIES.map((f) => ({ value: f, label: tb(`family.${f}`) }))} />
+          <DuelMultiSelect label={t("card.categoriesLabel")} values={families} onChange={setFamilies} options={PDK_FAMILIES.map((f) => ({ value: f, label: tb(`family.${f}`) }))} />
         </DuelOption>
       </div>
     </NewDuelCard>

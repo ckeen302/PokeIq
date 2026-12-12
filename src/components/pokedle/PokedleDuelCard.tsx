@@ -8,7 +8,7 @@ import game from "@/messages/pokedle-game";
 import { getDlePrefs, setDlePrefs, useDlePrefs } from "@/lib/dle-local";
 import { DLE_DUEL_ROUNDS, DLE_DUEL_ROUND_MS, pvpHref } from "@/lib/pvp-types";
 import { NewDuelCard } from "@/components/duel/NewDuelCard";
-import { DuelOption, DuelSegmented } from "@/components/duel/DuelOptions";
+import { DuelOption, DuelSelect } from "@/components/duel/DuelOptions";
 import { DLE_ASSISTS } from "@/lib/dle-assist";
 import { BookOpen } from "lucide-react";
 
@@ -47,7 +47,7 @@ export function PokedleDuelCard({ bare }: { bare?: boolean } = {}) {
     >
       <div className="space-y-3 text-left">
         <DuelOption label={bt("settings.format")}>
-          <DuelSegmented
+          <DuelSelect
             label={t("duelCard.format")}
             value={format}
             onChange={(f) => setDlePrefs({ settings: { ...getDlePrefs().settings, format: f } })}
@@ -55,7 +55,7 @@ export function PokedleDuelCard({ bare }: { bare?: boolean } = {}) {
           />
         </DuelOption>
         <DuelOption label={bt("picker.pokedex")} icon={<BookOpen className="h-3.5 w-3.5" aria-hidden />}>
-          <DuelSegmented label={t("duelCard.assist")} value={assist} onChange={(a) => setDlePrefs({ assist: a })} options={DLE_ASSISTS.map((a) => ({ value: a, label: bt(`assist.${a}.label`), title: bt(`assist.${a}.blurb`) }))} />
+          <DuelSelect label={t("duelCard.assist")} value={assist} onChange={(a) => setDlePrefs({ assist: a })} options={DLE_ASSISTS.map((a) => ({ value: a, label: bt(`assist.${a}.label`), title: bt(`assist.${a}.blurb`) }))} />
         </DuelOption>
       </div>
     </NewDuelCard>

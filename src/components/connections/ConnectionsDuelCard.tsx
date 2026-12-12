@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { CONN_DUEL_PENALTY_MS, pvpHref } from "@/lib/pvp-types";
 import { CONN_MAX_MISTAKES, CONN_SIZES, type ConnSize } from "@/lib/connections/types";
 import { NewDuelCard } from "@/components/duel/NewDuelCard";
-import { DuelOption, DuelSegmented } from "@/components/duel/DuelOptions";
+import { DuelOption, DuelSelect } from "@/components/duel/DuelOptions";
 import { useT } from "@/i18n/client";
 import cards from "@/messages/connections-cards";
 
@@ -35,7 +35,7 @@ export function ConnectionsDuelCard({ bare }: { bare?: boolean } = {}) {
       }
     >
       <DuelOption label={t("duel.board")}>
-        <DuelSegmented
+        <DuelSelect
           label={t("duel.boardAria")}
           testId="conn-duel-size"
           value={size}

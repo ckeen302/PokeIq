@@ -7,13 +7,13 @@ import { useT } from "@/i18n/client";
 import duel from "@/messages/duel";
 
 /** "How it works": a card's longer explanation, folded away until asked for. */
-export function HowItWorks({ children, extra, center }: { children: React.ReactNode; /** Shown beside the toggle, e.g. a link. */ extra?: React.ReactNode; /** Phones: the toggle centred (the duel pop-up). */ center?: boolean }) {
+export function HowItWorks({ children, extra }: { children: React.ReactNode; /** Shown beside the toggle, e.g. a link. */ extra?: React.ReactNode }) {
   const t = useT(duel);
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
     <div className="space-y-2">
-      <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-1 text-xs", center && "max-md:justify-center")}>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
         <button
           type="button"
           aria-expanded={open}
@@ -27,7 +27,7 @@ export function HowItWorks({ children, extra, center }: { children: React.ReactN
         {extra}
       </div>
       {open && (
-        <div id={id} className={cn("space-y-1.5 rounded-md border bg-shade/20 p-3 text-xs leading-relaxed text-muted-foreground", center && "max-md:text-left")}>
+        <div id={id} className="space-y-1.5 rounded-md border bg-shade/20 p-3 text-xs leading-relaxed text-muted-foreground">
           {children}
         </div>
       )}
