@@ -26,9 +26,10 @@ type Vars = React.CSSProperties & Record<`--${string}`, string>;
 export function LabPage() {
   const t = serverT(lab);
   const experiences = liveLabExperiences();
-  // The two history films share the last row; with an odd number of cards before them, the one left alone on the row
-  // above sits centred instead of beside a gap.
-  const lone = experiences.length % 2 === 1 ? experiences.length - 3 : -1;
+  // With an odd number of cards, one sits alone on a row, centred instead of beside a gap: the one just above the two
+  // history films when they close the grid (so they share the last row), otherwise the last.
+  const filmsLast = experiences.at(-1)?.id === "world-history" && experiences.at(-2)?.id === "pokemon-story";
+  const lone = experiences.length % 2 === 1 ? experiences.length - (filmsLast ? 3 : 1) : -1;
   return (
     <div className="mx-auto max-w-6xl space-y-12 sm:space-y-16 max-sm:space-y-6" data-testid="lab-page">
       <LabHero />

@@ -24,15 +24,18 @@ export const MASS_BATTLE_LIVE = true;
  * the sitemap and from the Pokémon Timeline only once this is true. Until
  * then its pages work by URL but stay out of search.
  */
-export const WORLD_HISTORY_LIVE = true;
+export const WORLD_HISTORY_LIVE = false;
 
 /**
  * The Story of Pokémon (/lab/pokemon-story), the real history of the
  * franchise as a 3D film, takes the Pokémon Timeline's card on /lab and
  * goes in the sitemap only once this is true. Until then its pages work by
- * URL but stay out of search, and /lab keeps the Timeline card.
+ * URL but stay out of search.
  */
-export const POKEMON_STORY_LIVE = true;
+export const POKEMON_STORY_LIVE = false;
+
+/** The Pokémon Timeline's card on /lab while The Story of Pokémon is off (off too while the history films are hidden). */
+export const TIMELINE_CARD_LIVE = false;
 
 /**
  * The PokéIQ Games (/lab/games): its card on /lab, its pages in the sitemap
@@ -76,7 +79,7 @@ const TIMELINE_CARD: LabExperience = {
   tags: ["Guided tour", "Era transitions", "Japanese and Western dates"],
   image: "/lab/timeline.webp",
   accent: "258 94% 74%",
-  live: true,
+  live: TIMELINE_CARD_LIVE,
 };
 
 /** The Story of Pokémon's card, in the Timeline's slot once it's live. */
@@ -97,7 +100,7 @@ const STORY_CARD: LabExperience = {
  * The hub's order: the experiences that impress most, run best on phones and
  * are easiest to share lead (docs/lab-audit.md): Sizes, Mass Battle, the
  * World Globe. The two history films close it, side by side on the last row
- * (they must stay the last two).
+ * (they must stay the last two); both are hidden for now (their flags above).
  */
 export const LAB_EXPERIENCES: LabExperience[] = [
   {
