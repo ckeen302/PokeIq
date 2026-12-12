@@ -33,10 +33,11 @@ export function generateMetadata(): Metadata {
 type LiveKey = keyof typeof pagesNs.en.hub.live;
 type FrontierKey = keyof typeof pagesNs.en.hub.frontier;
 
-const LIVE: { href: string; icon: LucideIcon; key: LiveKey; wide?: boolean }[] = [
-  { href: "/battle/play", icon: Bot, key: "cpu" },
-  { href: "/battle/play?vs=anyone", icon: UserSearch, key: "online" },
-  { href: "/battle/teams", icon: Users, key: "teams" },
+/** `phone: false`: left off on a phone, where the battle box above already has the button (Vs computer, Find an opponent, Team builder). */
+const LIVE: { href: string; icon: LucideIcon; key: LiveKey; wide?: boolean; phone?: false }[] = [
+  { href: "/battle/play", icon: Bot, key: "cpu", phone: false },
+  { href: "/battle/play?vs=anyone", icon: UserSearch, key: "online", phone: false },
+  { href: "/battle/teams", icon: Users, key: "teams", phone: false },
   { href: "/battle/calc", icon: Calculator, key: "calc" },
   { href: "/battle/lab", icon: FlaskConical, key: "lab", wide: true },
 ];
@@ -63,8 +64,8 @@ export default function BattlePage() {
       <section className="space-y-5">
         <HudHeading index={1} title={t("hub.tools")} aside={<span className="max-md:hidden">{t("hub.liveTag")}</span>} />
         <div className="grid gap-4 md:grid-cols-2">
-          {live.map(({ href, icon: Icon, title, blurb, points, wide }) => (
-            <Link key={href} href={href} className={`menu-item group relative block rounded-lg border bg-card p-6 hover:border-screen/50 max-md:p-4${wide ? " md:col-span-2" : ""}`}>
+          {live.map(({ href, icon: Icon, title, blurb, points, wide, phone }) => (
+            <Link key={href} href={href} className={`menu-item group relative block rounded-lg border bg-card p-6 hover:border-screen/50 max-md:p-4${wide ? " md:col-span-2" : ""}${phone === false ? " max-md:hidden" : ""}`}>
               <div className="flex items-start gap-4 max-md:gap-3">
                 <span className="screen icon-well flex h-14 w-14 shrink-0 items-center justify-center rounded-md text-screen max-md:h-11 max-md:w-11">
                   <Icon className="relative z-[3] h-6 w-6" aria-hidden />
@@ -85,7 +86,7 @@ export default function BattlePage() {
                     ))}
                   </ul>
                 </div>
-                <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground max-md:hidden" aria-hidden />
+                <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground max-md:h-4 max-md:w-4 max-md:self-center" aria-hidden />
               </div>
             </Link>
           ))}
@@ -113,7 +114,7 @@ export default function BattlePage() {
                       ))}
                     </ul>
                   </div>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground max-md:hidden" aria-hidden />
+                  <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground max-md:h-4 max-md:w-4 max-md:self-center" aria-hidden />
                 </div>
               </Link>
             ) : (

@@ -87,7 +87,8 @@ export function ClueLegend({ close = true, className }: { close?: boolean; class
  * Full Pokédex's clue filters).
  *
  * `slots` keeps a place for every guess the game allows (the empty ones
- * dashed, at the bottom), so the board never changes height as you play;
+ * dashed, at the bottom), so the board never changes height as you play
+ * (on a phone, only the next one);
  * `pending` shows a guess at once, before its clues come back. On a phone
  * each guess's name sits on a line of its own above its clues, so all the
  * clue columns fit the screen.
@@ -175,7 +176,8 @@ export function Board({
           );
         })}
         {Array.from({ length: empty }, (_, i) => (
-          <div key={`empty-${i}`} className={grid} aria-hidden data-testid="dle-empty-row">
+          // A phone shows only the next guess's place: eight empty rows filled the whole screen before a single guess.
+          <div key={`empty-${i}`} className={cn(grid, i > 0 && "max-sm:hidden")} aria-hidden data-testid="dle-empty-row">
             <div className="col-span-full flex h-7 items-center pl-1 font-pixel text-[9px] uppercase tracking-[0.12em] text-muted-foreground/40 sm:col-span-1 sm:h-12 sm:rounded-lg sm:border sm:border-dashed sm:border-foreground/10 sm:pl-3">
               {t("board.empty", { n: rows.length + (pendingRow ? 1 : 0) + i + 1 })}
             </div>

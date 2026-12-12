@@ -66,6 +66,7 @@ function SetupLoading() {
 }
 import { GuessToast, NextPuzzleCountdown, PdkDailyStatsCard, PdkStatusBanners, PpPips, RarityPreview, RevealGrid, useOnline } from "./results";
 import { RARITY_EMOJI, rarityGrid, rarityLetter } from "@/lib/pikadoku/share";
+import { gameHeader } from "@/components/game/game-header";
 import { cn } from "@/lib/utils";
 import { DailyEmailNudge } from "@/components/email/DailyEmailNudge";
 
@@ -608,17 +609,17 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="mx-auto max-w-3xl space-y-5">
-        <div className="space-y-3 text-center sm:space-y-4">
-          <div className="space-y-1 sm:space-y-2">
-            <p className="hud-label text-screen" data-testid="pdk-title">
+        <div className={cn("space-y-3 text-center sm:space-y-4", gameHeader.root)}>
+          <div className={cn("space-y-1 sm:space-y-2", gameHeader.titles)}>
+            <p className={cn("hud-label text-screen", gameHeader.kicker)} data-testid="pdk-title">
               {heading}
             </p>
             {/* A touch larger on phones (same line height): the title, painted with the HTML, outranks the nav logo as the page's largest paint. */}
-            <h1 className="font-display text-3xl font-bold uppercase tracking-tight min-[360px]:text-[2rem]/9 sm:text-5xl">Pikadoku</h1>
+            <h1 className={cn("font-display text-3xl font-bold uppercase tracking-tight min-[360px]:text-[2rem]/9 sm:text-5xl", gameHeader.h1)}>Pikadoku</h1>
             <p className="hidden text-sm text-muted-foreground sm:block">{t("subtitle")}</p>
           </div>
-          <div className="flex justify-center">
-            <div className="flex justify-center rounded-md border border-foreground/15 bg-card p-0.5" role="radiogroup" aria-label={t("modes.label")}>
+          <div className={cn("flex justify-center", gameHeader.modesRow)}>
+            <div className={cn("flex justify-center rounded-md border border-foreground/15 bg-card p-0.5", gameHeader.modes)} role="radiogroup" aria-label={t("modes.label")}>
               {(
                 [
                   { id: "daily", label: t("modes.daily"), title: t("modes.dailyTitle"), on: () => setMode("daily") },
@@ -635,6 +636,7 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
                   data-testid={`pdk-mode-${m.id}`}
                   className={cn(
                     "rounded px-2.5 py-1.5 font-display text-xs sm:min-w-24 sm:px-4 sm:text-sm font-semibold uppercase tracking-wider transition-colors sm:min-w-24 sm:px-4",
+                    gameHeader.mode,
                     (m.id === "daily" ? mode !== "practice" : mode === m.id) ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -644,7 +646,7 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
             </div>
           </div>
           {/* The tools under the modes, as in Pokédle and PokéConnections. */}
-          <div className="flex items-center justify-center gap-1" role="toolbar" aria-label={t("tools.label")}>
+          <div className={cn("flex items-center justify-center gap-1", gameHeader.tools)} role="toolbar" aria-label={t("tools.label")}>
             <button type="button" className={iconButton} onClick={() => setSheet("howto")} aria-label={t("tools.howTo")} title={t("tools.howTo")}>
               <CircleHelp className="h-5 w-5" />
             </button>

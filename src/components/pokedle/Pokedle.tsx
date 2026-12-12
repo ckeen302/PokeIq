@@ -35,6 +35,7 @@ import type { DexPick } from "./DexPanel";
 import { AssistPicker } from "./AssistPicker";
 import { dexClues } from "@/lib/dle-dex";
 import { DLE_ASSIST_INFO, dleAssistOf, type DleAssist } from "@/lib/dle-assist";
+import { gameHeader } from "@/components/game/game-header";
 import { cn } from "@/lib/utils";
 import { DailyEmailNudge } from "@/components/email/DailyEmailNudge";
 
@@ -462,7 +463,7 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
           : t(mode === "daily" && format === "squirdle" ? "title.dailyStats" : "title.daily", { n: dailyNumber(date) })
         : t("title.loading");
   const iconButton =
-    "relative rounded-md p-2 max-sm:p-2.5 text-muted-foreground transition-colors hover:bg-screen/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
+    "relative rounded-md p-2 text-muted-foreground transition-colors hover:bg-screen/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
   const locked = guesses.length > 0;
   const bonus = localBonusText(rules, bt);
   const timeUp = Boolean(timerMs) && clockStart !== null && clockLeft <= 0;
@@ -476,14 +477,14 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
     // The game, and beside it (below on smaller screens) the reference Pokédex.
     <div className={cn("mx-auto grid max-w-3xl grid-cols-1 gap-6", assist !== "off" && "xl:max-w-none xl:grid-cols-[minmax(0,1fr)_30rem] xl:items-start")}>
       <div className="min-w-0 space-y-5">
-        <div className="space-y-4 text-center">
-          <div className="space-y-2">
-            <p className="hud-label text-screen">{title}</p>
-            <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">Pokédle</h1>
+        <div className={cn("space-y-4 text-center", gameHeader.root)}>
+          <div className={cn("space-y-2", gameHeader.titles)}>
+            <p className={cn("hud-label text-screen", gameHeader.kicker)}>{title}</p>
+            <h1 className={cn("font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl", gameHeader.h1)}>Pokédle</h1>
             <p className="hidden text-sm text-muted-foreground sm:block">{t("tagline")}</p>
           </div>
-          <div className="flex justify-center">
-            <div className="flex rounded-md border border-foreground/15 bg-card p-0.5" role="radiogroup" aria-label={t("formats.label")}>
+          <div className={cn("flex justify-center", gameHeader.modesRow)}>
+            <div className={cn("flex rounded-md border border-foreground/15 bg-card p-0.5", gameHeader.modes)} role="radiogroup" aria-label={t("formats.label")}>
               {(["classic", "squirdle"] as const).map((f) => (
                 <button
                   key={f}
@@ -496,6 +497,7 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
                   disabled={!today || (f === "squirdle" && !!today && today < DLE_SQUIRDLE_FROM)}
                   className={cn(
                     "min-w-24 rounded px-4 py-1.5 font-display text-sm font-semibold uppercase tracking-wider transition-colors",
+                    gameHeader.mode,
                     mode === "daily" && format === f ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -504,7 +506,7 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
               ))}
             </div>
           </div>
-          <div className="flex items-center justify-center gap-1" role="toolbar" aria-label={t("toolbar.label")}>
+          <div className={cn("flex items-center justify-center gap-1", gameHeader.tools)} role="toolbar" aria-label={t("toolbar.label")}>
             <button type="button" className={iconButton} onClick={() => setSheet("howto")} aria-label={t("toolbar.howTo")} title={t("toolbar.howTo")}>
               <CircleHelp className="h-5 w-5" />
             </button>

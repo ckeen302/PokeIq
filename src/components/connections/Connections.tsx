@@ -50,6 +50,7 @@ const ConnArchiveSheet = dynamic(() => loadSheets().then((m) => m.ConnArchiveShe
 const ConnStatsCard = dynamic(() => import("./stats").then((m) => m.ConnStatsCard), { ssr: false, loading: () => <div className="mx-auto h-[19rem] max-w-md animate-pulse rounded-lg border bg-card/60" aria-hidden /> });
 import { ChallengeBanner, ChallengeResult, FeedbackPanel, GroupStats } from "./social";
 import { ComeBackTomorrow, DailyLeaderboard, KeyHints, NewBadges, PerfectBanner, StreakFlame, useCelebration } from "./results";
+import { gameHeader } from "@/components/game/game-header";
 import { cn } from "@/lib/utils";
 import { CUSTOM_SEED_RE, customSeed } from "@/lib/connections/custom";
 import { DailyEmailNudge } from "@/components/email/DailyEmailNudge";
@@ -703,7 +704,7 @@ export function Connections({ customId, initial }: { customId?: string; initial?
         ? t(mode === "archive" ? "title.archive" : "title.daily", { n: connNumber(daily.date), date: daily.date })
         : t("title.dailyPlain");
   const iconButton =
-    "relative rounded-md p-2 max-sm:p-2.5 text-muted-foreground transition-colors hover:bg-screen/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
+    "relative rounded-md p-2 text-muted-foreground transition-colors hover:bg-screen/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
   const motionFor = (id: number): TileMotion => (tileMotion?.ids.includes(id) ? tileMotion.kind : null);
   const todayRecord = today && progress ? connBlock(progress).results[today] : undefined;
   const todayMistakes = todayRecord?.over ? (todayRecord.solved ? todayRecord.mistakes : CONN_MAX_MISTAKES) : null;
@@ -713,18 +714,18 @@ export function Connections({ customId, initial }: { customId?: string; initial?
   return (
     <MotionConfig reducedMotion="user">
       <div className="mx-auto max-w-3xl space-y-4 sm:space-y-5">
-        <div className="space-y-3 text-center sm:space-y-4">
-          <div className="space-y-1 sm:space-y-2">
-            <p className="hud-label text-screen" data-testid="conn-title">
+        <div className={cn("space-y-3 text-center sm:space-y-4", gameHeader.root)}>
+          <div className={cn("space-y-1 sm:space-y-2", gameHeader.titles)}>
+            <p className={cn("hud-label text-screen", gameHeader.kicker)} data-testid="conn-title">
               {title}
             </p>
-            <h1 className="font-display text-2xl font-bold uppercase tracking-tight min-[360px]:text-3xl sm:text-5xl">PokéConnections</h1>
+            <h1 className={cn("font-display text-2xl font-bold uppercase tracking-tight min-[360px]:text-3xl sm:text-5xl", gameHeader.h1)}>PokéConnections</h1>
             <p className="hidden text-sm text-muted-foreground sm:block">
               {t(size === 5 ? "tagline5" : "tagline4")}
             </p>
           </div>
-          <div className="flex flex-col items-center justify-center gap-2 sm:gap-4">
-            <div className="flex justify-center rounded-md border border-foreground/15 bg-card p-0.5" role="radiogroup" aria-label={t("mode.aria")}>
+          <div className={cn("flex flex-col items-center justify-center gap-2 sm:gap-4", gameHeader.group)}>
+            <div className={cn("flex justify-center rounded-md border border-foreground/15 bg-card p-0.5", gameHeader.modesRow)} role="radiogroup" aria-label={t("mode.aria")}>
               {(
                 [
                   { id: "daily", label: t("mode.daily"), title: t("mode.dailyTitle"), on: backToDaily, disabled: !today },
@@ -744,6 +745,7 @@ export function Connections({ customId, initial }: { customId?: string; initial?
                   disabled={"disabled" in m && m.disabled}
                   className={cn(
                     "min-w-[4.75rem] rounded px-3 py-1.5 font-display text-[13px] font-semibold uppercase tracking-wider transition-colors sm:min-w-24 sm:px-4 sm:text-sm",
+                    gameHeader.mode,
                     mode === m.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -751,7 +753,7 @@ export function Connections({ customId, initial }: { customId?: string; initial?
                 </button>
               ))}
             </div>
-            <div className="flex items-center justify-center gap-0.5" role="toolbar" aria-label={t("tools.aria")}>
+            <div className={cn("flex items-center justify-center gap-0.5", gameHeader.tools)} role="toolbar" aria-label={t("tools.aria")}>
               <button type="button" className={iconButton} onClick={() => setSheet("howto")} aria-label={t("tools.howTo")} title={t("tools.howTo")}>
                 <CircleHelp className="h-5 w-5" />
               </button>

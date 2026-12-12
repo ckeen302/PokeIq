@@ -316,7 +316,7 @@ export function BattleHome() {
           <p className="hud-label flex items-center gap-2 text-screen max-md:hidden">
             <span className="led h-1.5 w-1.5 animate-blink text-screen" /> {t("unit")}
           </p>
-          <h1 className="font-display text-5xl font-bold uppercase leading-none tracking-tight">
+          <h1 className="font-display text-5xl font-bold uppercase leading-none tracking-tight max-sm:text-4xl">
             {/* The title ends with its own space where the language wants one (BattleHeader). */}
             {t("title")}<span className="text-primary [text-shadow:0_0_30px_hsl(var(--primary)/0.45)]">{t("accent")}</span>
           </h1>
@@ -497,7 +497,8 @@ export function BattleHome() {
         </div>
 
         <div className="space-y-4">
-          <nav className="grid grid-cols-2 gap-2" aria-label={t("moreNav")}>
+          {/* An odd last button spans the row, so none sits alone beside a gap. */}
+          <nav className="grid grid-cols-2 gap-2 [&>:last-child:nth-child(odd)]:col-span-2" aria-label={t("moreNav")}>
             {SECONDARY.map(({ href, onClick, icon: Icon, label: key, testId }) => {
               const label = t(`secondary.${key}`);
               const cls = "menu-item flex items-center gap-2 rounded-lg border bg-card px-3 py-3 font-display text-sm font-bold uppercase tracking-wide hover:border-screen/60";

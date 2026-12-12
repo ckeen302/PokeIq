@@ -22,8 +22,8 @@ export default function PlayPage() {
   const t = serverT(pages);
   return (
     <div className="mx-auto max-w-5xl space-y-10">
-      <div className="space-y-2 text-center">
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("hub.h1")}</h1>
+      <div className="space-y-2 text-center max-md:text-left">
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight max-sm:text-3xl sm:text-5xl">{t("hub.h1")}</h1>
       </div>
       <ClientMessages namespaces={[featured]}>
         <QuizFeatured />

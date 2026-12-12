@@ -9,7 +9,7 @@ export function HubHeading({ title, free, className, children }: { title: string
         <p className="hud-label flex items-center gap-2 text-screen">
           <span className="led h-1.5 w-1.5 animate-blink text-success motion-reduce:animate-none" aria-hidden /> {free}
         </p>
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{title}</h1>
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight max-sm:text-3xl sm:text-5xl">{title}</h1>
       </div>
       {children}
     </header>
