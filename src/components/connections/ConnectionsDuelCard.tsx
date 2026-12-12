@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { cn } from "@/lib/utils";
 import { CONN_DUEL_PENALTY_MS, pvpHref } from "@/lib/pvp-types";
 import { CONN_MAX_MISTAKES, CONN_SIZES, type ConnSize } from "@/lib/connections/types";
 import { NewDuelCard } from "@/components/duel/NewDuelCard";
+import { DuelOption, DuelSegmented } from "@/components/duel/DuelOptions";
 import { useT } from "@/i18n/client";
 import cards from "@/messages/connections-cards";
 
@@ -34,28 +34,15 @@ export function ConnectionsDuelCard({ bare }: { bare?: boolean } = {}) {
         </>
       }
     >
-      <div className="flex items-center gap-2">
-        <span className="hud-label">{t("duel.board")}</span>
-        <div className="flex gap-1" role="radiogroup" aria-label={t("duel.boardAria")} data-testid="conn-duel-size">
-          {CONN_SIZES.map((n) => (
-            <button
-              key={n}
-              type="button"
-              role="radio"
-              aria-checked={size === n}
-              data-testid={`conn-duel-size-${n}`}
-              title={t(n === 4 ? "duel.size4" : "duel.size5")}
-              onClick={() => setSize(n)}
-              className={cn(
-                "h-8 rounded-sm border px-2.5 font-pixel text-[10px] uppercase tracking-wider transition-colors",
-                size === n ? "border-primary bg-primary text-primary-foreground" : "border-foreground/10 bg-shade/20 text-muted-foreground hover:border-primary/50 hover:text-foreground"
-              )}
-            >
-              {n}×{n}
-            </button>
-          ))}
-        </div>
-      </div>
+      <DuelOption label={t("duel.board")}>
+        <DuelSegmented
+          label={t("duel.boardAria")}
+          testId="conn-duel-size"
+          value={size}
+          onChange={setSize}
+          options={CONN_SIZES.map((n) => ({ value: n, label: `${n}×${n}`, title: t(n === 4 ? "duel.size4" : "duel.size5"), testId: `conn-duel-size-${n}` }))}
+        />
+      </DuelOption>
     </NewDuelCard>
   );
 }

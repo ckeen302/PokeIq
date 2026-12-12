@@ -19,6 +19,7 @@ import { DuelGone, DuelLoading, DuelLobby, DuelNotice, DuelVisitor, LeaveButton,
 import { DuelChat, DuelTools, EmoteFeed } from "@/components/duel/DuelReactions";
 import { SeriesScore, seriesTag } from "@/components/duel/DuelSeries";
 import { NewDuelCard } from "@/components/duel/NewDuelCard";
+import { DuelOption, DuelSegmented, DuelToggles } from "@/components/duel/DuelOptions";
 import { AddFriendAfterGame } from "@/components/community/AddFriend";
 import { NewBadges } from "@/components/connections/results";
 import { PdkBoard, PdkLocalProvider, PdkPicker, useCatLabel, useDex, type BoardCell, type DexName } from "./parts";
@@ -57,45 +58,24 @@ export function PikadokuDuelCard({ bare }: { bare?: boolean } = {}) {
         </>
       }
     >
-      <div className="space-y-2 text-left" data-testid="pdk-lobby-rules">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="hud-label">{t("card.mode")}</span>
-          {[false, true].map((on) => (
-            <button key={String(on)} type="button" aria-pressed={steals === on} data-testid={`pdk-steals-${on ? "on" : "off"}`} onClick={() => setSteals(on)} title={on ? t("card.stealsTitle") : t("card.classicTitle")} className={cn("rounded border px-2 py-0.5 text-xs font-semibold", steals === on ? "border-primary bg-primary/15" : "border-foreground/15 text-muted-foreground")}>
-              {on ? t("card.steals") : t("card.classic")}
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="hud-label flex items-center gap-1">
-            <Timer className="h-3.5 w-3.5" aria-hidden /> {t("card.timer")}
-          </span>
-          {TURN_CHOICES.map((s) => (
-            <button key={s} type="button" aria-pressed={turnSecs === s} onClick={() => setTurnSecs(s)} className={cn("rounded border px-2 py-0.5 text-xs font-semibold", turnSecs === s ? "border-primary bg-primary/15" : "border-foreground/15 text-muted-foreground")}>
-              {t("card.secs", { s })}
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t("card.categoriesLabel")}>
-          <span className="hud-label">{t("card.categories")}</span>
-          {PDK_FAMILIES.map((f) => {
-            const on = families.includes(f);
-            return (
-              <button
-                key={f}
-                type="button"
-                aria-pressed={on}
-                onClick={() => {
-                  const next = on ? families.filter((x) => x !== f) : [...families, f];
-                  if (next.length) setFamilies(next);
-                }}
-                className={cn("rounded-full border px-2.5 py-0.5 text-xs font-semibold", on ? "border-primary bg-primary/15" : "border-foreground/15 text-muted-foreground")}
-              >
-                {tb(`family.${f}`)}
-              </button>
-            );
-          })}
-        </div>
+      <div className="space-y-3 text-left" data-testid="pdk-lobby-rules">
+        <DuelOption label={t("card.mode")}>
+          <DuelSegmented
+            label={t("card.mode")}
+            value={steals}
+            onChange={setSteals}
+            options={[
+              { value: false, label: t("card.classic"), title: t("card.classicTitle"), testId: "pdk-steals-off" },
+              { value: true, label: t("card.steals"), title: t("card.stealsTitle"), testId: "pdk-steals-on" },
+            ]}
+          />
+        </DuelOption>
+        <DuelOption label={t("card.timer")} icon={<Timer className="h-3.5 w-3.5" aria-hidden />}>
+          <DuelSegmented label={t("card.timer")} value={turnSecs} onChange={setTurnSecs} options={TURN_CHOICES.map((sec) => ({ value: sec, label: t("card.secs", { s: sec }) }))} />
+        </DuelOption>
+        <DuelOption label={t("card.categories")}>
+          <DuelToggles label={t("card.categoriesLabel")} values={families} onChange={setFamilies} options={PDK_FAMILIES.map((f) => ({ value: f, label: tb(`family.${f}`) }))} />
+        </DuelOption>
       </div>
     </NewDuelCard>
   );

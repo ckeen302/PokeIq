@@ -118,7 +118,8 @@ export function NewDuelCard({
               <Swords className="h-3.5 w-3.5" aria-hidden /> {t("card.eyebrow")}
             </p>
           )}
-          <p className="font-display text-2xl font-bold uppercase max-md:text-xl max-md:leading-tight">{heading}</p>
+          {/* In the pop-up on a phone, its title ("Duel a friend") is the only heading: the page already says which game. */}
+          <p className={cn("font-display text-2xl font-bold uppercase max-md:text-xl max-md:leading-tight", bare && "max-md:hidden")}>{heading}</p>
           {children}
           <HowItWorks>
             <p>{blurb}</p>
