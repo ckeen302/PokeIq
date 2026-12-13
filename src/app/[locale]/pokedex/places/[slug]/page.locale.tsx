@@ -3,9 +3,9 @@
 import * as Source from "@/app/pokedex/places/[slug]/page";
 import { mirrorPage } from "@/i18n/mirror";
 
-const m = mirrorPage("/pokedex/places/[slug]", Source, { image: { route: "/pokedex", alt: "pokedex" } });
+const m = mirrorPage("/pokedex/places/[slug]", Source, { openParams: true, image: { route: "/pokedex", alt: "pokedex" } });
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 export const generateStaticParams = m.generateStaticParams;
 export const generateMetadata = m.generateMetadata;
 export default m.Page;

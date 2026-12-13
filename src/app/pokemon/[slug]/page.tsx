@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
 import { jsonLd, pageMetadata } from "@/lib/seo";
 import { dexBreadcrumbs, dexDescription, dexSummary, dexTitle } from "@/lib/pokemon/dex-seo";
-import { POKEDEX, artworkUrl, getPokemonBySlug } from "@/lib/pokemon/pokedex";
+import { artworkUrl, getPokemonBySlug } from "@/lib/pokemon/pokedex";
 import { englishDexEntry, getDexEntry } from "@/lib/pokemon/details";
 import { DexEntry } from "@/components/pokedex/entry/DexEntry";
 import { SpritesSection } from "@/components/pokedex/entry/SpritesSection";
@@ -26,10 +26,15 @@ import { localDexBreadcrumbs, localDexDescription, localDexSummary, localDexTitl
 
 /** Static, crawlable study page for every species (1,025 pages at build time). */
 
-export const dynamicParams = false;
+/**
+ * Built the first time someone opens it, then cached: none of these pages are pre-built with each deployment
+ * (thousands of them made every build about 2 GB, which Vercel bills to store, and most of each build's minutes).
+ * An unknown address still 404s: the page itself calls notFound().
+ */
+export const dynamicParams = true;
 
 export function generateStaticParams() {
-  return POKEDEX.map((p) => ({ slug: p.slug }));
+  return [];
 }
 
 interface PageProps {

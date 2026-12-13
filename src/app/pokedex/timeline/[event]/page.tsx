@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { TIMELINE } from "@/lib/timeline/data";
 import { localTimeline } from "@/lib/timeline/localize";
 import { entryPath } from "@/lib/timeline/deeplink";
-import { dateRows, firstRelease, formatDate, isCompact } from "@/lib/timeline/types";
+import { dateRows, firstRelease, formatDate } from "@/lib/timeline/types";
 import { TimelinePage } from "@/components/timeline/TimelinePage";
 import { getLocale, serverT } from "@/i18n/server";
 import timelineNs from "@/messages/timeline";
@@ -21,10 +20,15 @@ import pageNs from "@/messages/timeline-page";
  * entries render on first request and are cached from then on. An id that
  * is not an entry is a 404.
  */
+/**
+ * Built the first time someone opens it, then cached: none of these pages are pre-built with each deployment
+ * (thousands of them made every build about 2 GB, which Vercel bills to store, and most of each build's minutes).
+ * An unknown address still 404s: the page itself calls notFound().
+ */
 export const dynamicParams = true;
 
 export function generateStaticParams() {
-  return TIMELINE.filter((e) => !isCompact(e)).map((e) => ({ event: e.id }));
+  return [];
 }
 
 /** The entry in the page's language. */

@@ -14,14 +14,15 @@ import { dexNames } from "@/lib/dex/local-names";
 import { serverT } from "@/i18n/server";
 import trainersNs from "@/messages/trainers";
 
-export const dynamicParams = false;
+/**
+ * Built the first time someone opens it, then cached: none of these pages are pre-built with each deployment
+ * (thousands of them made every build about 2 GB, which Vercel bills to store, and most of each build's minutes).
+ * An unknown address still 404s: the page itself calls notFound().
+ */
+export const dynamicParams = true;
 
 export function generateStaticParams() {
-  return TRAINER_GAMES.flatMap((g) => {
-    const f = gameFile(g.key)!;
-    const used = new Set(f.teams.flatMap((t) => t.at.map((s) => s.a)));
-    return f.areas.filter((_, i) => used.has(i)).map((a) => ({ game: g.key, area: a.slug }));
-  });
+  return [];
 }
 
 interface PageProps {

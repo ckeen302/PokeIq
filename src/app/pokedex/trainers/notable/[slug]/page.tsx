@@ -21,10 +21,15 @@ import { dexNames } from "@/lib/dex/local-names";
 import { serverT } from "@/i18n/server";
 import trainersNs from "@/messages/trainers";
 
-export const dynamicParams = false;
+/**
+ * Built the first time someone opens it, then cached: none of these pages are pre-built with each deployment
+ * (thousands of them made every build about 2 GB, which Vercel bills to store, and most of each build's minutes).
+ * An unknown address still 404s: the page itself calls notFound().
+ */
+export const dynamicParams = true;
 
 export function generateStaticParams() {
-  return notableDirectory().map((n) => ({ slug: n.slug }));
+  return [];
 }
 
 interface PageProps {
