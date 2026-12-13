@@ -6,8 +6,12 @@ The site is on Vercel Pro ($20/month). The owner must never pay more than that. 
 $128.65 because of how this repo was worked on: 187 builds in about two weeks, every build pre-rendering
 6,773 pages (about 2 GB), and every deployment kept forever. Never let that happen again.
 
-**Every merge or push to `main` is a paid production build.** Other branches don't build (`vercel.json`
-`git.deploymentEnabled` builds `main` only). So:
+**Builds are locked.** `vercel.json`'s `ignoreCommand` skips every Vercel build unless the commit's message
+contains `[deploy]`, and `git.deploymentEnabled` already skips every branch but `main`. Never write `[deploy]` in a
+commit, PR title or merge message unless the owner has said, for that release, to go live. Never remove or weaken
+that `ignoreCommand`.
+
+**A `[deploy]` merge to `main` is a paid production build.** So:
 
 - Never push or merge to `main`, and never open a PR, without the owner's explicit go-ahead.
 - When the owner does want to go live: one merge with all the work batched into it, never a series of small PRs.

@@ -17,5 +17,6 @@
       "main": true,
       "**": false
     }
-  }
+  },
+  "ignoreCommand": "git log -1 --pretty=%B | grep -qF '[deploy]' && exit 1 || exit 0"
 }
