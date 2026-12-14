@@ -8,7 +8,7 @@ import geoRetired from "@/data/geo-retired.json";
 import shotSpots2d from "@/data/geo-shot-spots.json";
 import shotSpots3d from "@/data/geo-shot-spots-3d.json";
 import { geoSpotScore } from "@/lib/geo-spot-score";
-import { GEO_WORLD_PERIOD, wrapDistance } from "@/lib/geo-wrap";
+import { mapDistance } from "@/lib/geo-one-map";
 import {
   DEFAULT_DIFFICULTY,
   fitsMode,
@@ -685,12 +685,12 @@ export function worldPointOf(spec: Pick<GeoSpec, "region">, x: number, y: number
   return [r((x0 + x * (x1 - x0)) / W), r((y0 + y * (y1 - y0)) / H)];
 }
 
-/** A whole-world map (the world, a themed map) wraps sideways: its distances go the short way across the join (lib/geo-wrap). */
-const periodOf = (region: Region) => (isWorldwide(region.id) ? GEO_WORLD_PERIOD : undefined);
-
-/** Distance in map pixels between two of a map's 0–1 points (the short way round on a whole-world map). */
+/**
+ * Distance in map pixels between two of a map's 0–1 points, straight across the one map. A whole-world map repeats
+ * sideways as it's dragged, but a guess is never measured over the join to the copy beside it (lib/geo-one-map).
+ */
 function mapPx(region: Region, x: number, y: number, px: number, py: number): number {
-  return wrapDistance(x, y, px, py, periodOf(region), region.map.width, region.map.height);
+  return mapDistance(x, y, px, py, region.map.width, region.map.height);
 }
 
 /** Distance in map pixels from (x, y) to the nearest point of a location's area. */

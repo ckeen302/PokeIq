@@ -178,11 +178,23 @@ export function wrapShifts(v: AtlasView, width: number, period: number, margin =
 /** x in [0, period). */
 export const wrapMod = (x: number, period: number) => ((x % period) + period) % period;
 
+/**
+ * Where a camera looks along one axis of a map `m` long, with a view `v` long: its middle `c` moved so the view stays on the
+ * map where it is shorter than the map, and takes all of the map in where it is longer, but only as far as `lo`–`hi` (the
+ * middles that keep what it frames in view). With no such room, it stays at `c`.
+ */
+export function onMapCentre(c: number, v: number, m: number, lo: number, hi: number): number {
+  if (!(lo <= hi)) return c;
+  const want = v >= m ? Math.min(v / 2, Math.max(m - v / 2, c)) : Math.min(m - v / 2, Math.max(v / 2, c));
+  return Math.min(hi, Math.max(lo, want));
+}
+
 export interface AtlasEngine {
   flyTo: (x: number, y: number, zoom: "region" | "place" | "world") => Promise<void>;
   /** Zoom to show a box of the world, never closer than `min` world pixels across; `duration` (ms) eases out instead of the default glide. */
   /** `room`: how much bigger than the box the view is (1.5 by default; 1, the box fills it). */
-  fitBox: (box: Box, min?: number, duration?: number, room?: number) => Promise<void>;
+  /** `pad`: screen px along the top and bottom kept clear of the box (a page's tracker and buttons sit there). */
+  fitBox: (box: Box, min?: number, duration?: number, room?: number, pad?: { top: number; bottom: number }) => Promise<void>;
   /** Back to the whole map (the world, or the region's box). */
   reset: () => void;
   /** Back to where the map started, at once (a new round on the same map). */
@@ -869,20 +881,38 @@ export function createAtlas(canvas: HTMLCanvasElement, stage: HTMLElement, atlas
     return glide(wx, wy, zoom === "world" ? fit : zoom === "region" ? fit * 5 : fit * 9);
   }
 
-  function fitBox(box: Box, min = 0, duration?: number, room = 1.5): Promise<void> {
+  function fitBox(box: Box, min = 0, duration?: number, room = 1.5, pad?: { top: number; bottom: number }): Promise<void> {
     if (!W || !H) {
-      pending = () => void fitBox(box, min, duration, room);
+      pending = () => void fitBox(box, min, duration, room, pad);
       return Promise.resolve();
     }
     touched = true;
     const [x0, y0, x1, y1] = box;
     const w = Math.max(x1 - x0, min);
     const h = Math.max(y1 - y0, min);
-    const cx = (x0 + x1) / 2;
-    const cy = (y0 + y1) / 2;
-    const target = fitTo([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], room);
+    const mx = (x0 + x1) / 2;
+    const my = (y0 + y1) / 2;
+    // Room kept clear at the top and bottom: the box grows into them, so it sits in what's left between.
+    const [top, bottom] = pad && H > pad.top + pad.bottom + 80 ? [pad.top, pad.bottom] : [0, 0];
+    const free = H - top - bottom;
+    const grown = (h * H) / free;
+    let cx = mx;
+    let cy = my + (h * (bottom - top)) / free / 2;
+    const framed: Box = [cx - w / 2, cy - grown / 2, cx + w / 2, cy + grown / 2];
+    const target = fitTo(framed, room);
     // A whole map framed exactly (room 1, the end's breakdown) is never clamped bigger and cut off: the floor drops to it.
     if (room <= 1) minS = Math.min(minS, (fitFloor = target.s));
+    if (wrap) {
+      // A repeating map frames the one map: no wider than it while the box still fits (the copies beside it are only the
+      // same map again), and kept on it (see onMapCentre), so a guess and its answer at its two edges fill the view with it.
+      // The box keeps clear of the padding as it moves.
+      const s = Math.min(MAX_SCALE, Math.max(minS, target.s, Math.min(W / atlas.W, fitTo(framed, 1).s)));
+      const [vw, vh] = [W / s, H / vsc(s)];
+      const [padTop, padBottom] = [top / vsc(s), bottom / vsc(s)];
+      cx = onMapCentre(cx, vw, atlas.W, mx + w / 2 - vw / 2, mx - w / 2 + vw / 2);
+      cy = onMapCentre(cy, vh, atlas.H, my + h / 2 - vh / 2 + padBottom, my - h / 2 + vh / 2 - padTop);
+      target.s = s;
+    }
     return duration === undefined ? glide(cx, cy, target.s) : glide(cx, cy, target.s, duration, true);
   }
 
