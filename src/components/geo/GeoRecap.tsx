@@ -8,7 +8,8 @@ import { placeLabel, squaresText } from "@/lib/geo-names";
 import { BEST_COLOR, WORST_COLOR, bestAndWorst } from "@/lib/geo-results";
 import { NextDailyCountdown } from "@/components/NextDailyCountdown";
 import { cn } from "@/lib/utils";
-import { GeoMap, type RevealedRound } from "./GeoMap";
+import { GeoMap, mapAspect, type RevealedRound } from "./GeoMap";
+import { usePhone } from "./GameShell";
 import { EndTracker, RoundTag, type TrackerCell } from "./EndScreen";
 import { GeoShareCard } from "./GeoSummary";
 import type { Game, Played } from "./GeoGame";
@@ -77,6 +78,11 @@ export function GeoRecap({
   const max = game.rounds * GEO_MAX_ROUND_SCORE;
   const { best: bestRound, worst } = isStreak ? { best: null, worst: null } : bestAndWorst(scores);
   const [focus, setFocus] = useState<number | null>(null);
+  // The map's panel is the map's own shape plus the room kept clear above and below it (the round tracker, on a wide
+  // screen), so the whole map fills it edge to edge: no slice of a repeated copy, with its pins, at either side.
+  const phone = usePhone();
+  const pad = phone ? { top: 12, bottom: 12 } : { top: 96, bottom: 28 };
+  const mapHeight = `min(calc(100cqw / ${mapAspect(game.region)} + ${pad.top + pad.bottom}px), 75vh)`;
 
   // The page opens at its top (the end screen was over the hub's scroll). A block body: scrollTo can return a Promise,
   // which React would take for the effect's cleanup.
@@ -146,15 +152,18 @@ export function GeoRecap({
           </header>
 
           {/* The map: the whole of it, with every round's pin, line and numbered flag. The tracker picks a round; the map frames it. */}
-          <div
-            className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#14326b] shadow-[0_18px_44px_-12px_rgb(0_0_0/0.7)] ring-2 ring-[#5a4fb8]/70 sm:aspect-[16/9] lg:aspect-[2.3/1] [.light_&]:shadow-[0_18px_44px_-16px_rgb(70_50_170/0.45)] [.light_&]:ring-[#b9abff]"
-            role="region"
-            aria-label={t("recap.mapLabel")}
-            data-testid="geo-recap-map"
-          >
-            <GeoMap region={game.region} revealed={revealed} fill controls={false} fit={{ duration: 700, pad: { top: 96, bottom: 28 }, whole: true }} focus={focus} />
-            <div className="absolute right-3 top-3 z-10 max-md:hidden">
-              <EndTracker cells={cells} total={isStreak ? fmt(streak) : fmt(total)} focus={focus} onFocus={setFocus} perRow={isStreak ? 10 : 5} />
+          <div className="[container-type:inline-size]">
+            <div
+              className="relative overflow-hidden rounded-2xl bg-[#14326b] shadow-[0_18px_44px_-12px_rgb(0_0_0/0.7)] ring-2 ring-[#5a4fb8]/70 [.light_&]:shadow-[0_18px_44px_-16px_rgb(70_50_170/0.45)] [.light_&]:ring-[#b9abff]"
+              style={{ height: mapHeight }}
+              role="region"
+              aria-label={t("recap.mapLabel")}
+              data-testid="geo-recap-map"
+            >
+              <GeoMap region={game.region} revealed={revealed} fill controls={false} fit={{ duration: 700, pad, whole: true }} focus={focus} />
+              <div className="absolute right-3 top-3 z-10 max-md:hidden">
+                <EndTracker cells={cells} total={isStreak ? fmt(streak) : fmt(total)} focus={focus} onFocus={setFocus} perRow={isStreak ? 10 : 5} />
+              </div>
             </div>
           </div>
 
