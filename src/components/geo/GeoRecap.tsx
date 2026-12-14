@@ -145,14 +145,14 @@ export function GeoRecap({
             </div>
           </header>
 
-          {/* The map: every round's pin, line and numbered flag, framed on them. The tracker picks a round; the map frames it. */}
+          {/* The map: the whole of it, with every round's pin, line and numbered flag. The tracker picks a round; the map frames it. */}
           <div
             className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#14326b] shadow-[0_18px_44px_-12px_rgb(0_0_0/0.7)] ring-2 ring-[#5a4fb8]/70 sm:aspect-[16/9] lg:aspect-[2.3/1] [.light_&]:shadow-[0_18px_44px_-16px_rgb(70_50_170/0.45)] [.light_&]:ring-[#b9abff]"
             role="region"
             aria-label={t("recap.mapLabel")}
             data-testid="geo-recap-map"
           >
-            <GeoMap region={game.region} revealed={revealed} fill controls={false} fit={{ duration: 700, pad: { top: 96, bottom: 28 } }} focus={focus} />
+            <GeoMap region={game.region} revealed={revealed} fill controls={false} fit={{ duration: 700, pad: { top: 96, bottom: 28 }, whole: true }} focus={focus} />
             <div className="absolute right-3 top-3 z-10 max-md:hidden">
               <EndTracker cells={cells} total={isStreak ? fmt(streak) : fmt(total)} focus={focus} onFocus={setFocus} perRow={isStreak ? 10 : 5} />
             </div>
