@@ -75,14 +75,11 @@ export function GeoSummary({
   const bt = useT(badgesNs);
   const rt = useT(geoRecord);
   const nt = useT(geoNamesNs);
-  const names = useGeoNames();
-  const shareT = useT(share);
   const fmt = (n: number) => formatNumber(n, t.locale);
   const { region } = game;
   const isStreak = game.kind === "streak";
   const total = played.reduce((s, p) => s + p.graded.score, 0);
   const bonus = game.guessGame ? (played.at(-1)?.graded.bonusTotal ?? 0) : null;
-  const streak = played.filter((p) => p.graded.hit).length;
 
   // The achievements shown here are seen: they don't pop up again as toasts once this screen goes.
   const seen = useRef<string[]>([]);
@@ -91,22 +88,7 @@ export function GeoSummary({
   seenBy.current = onSeen;
   useEffect(() => () => seen.current.forEach((id) => seenBy.current?.(id)), []);
 
-  const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const shareResult: GuessrShareResult = {
-    game: "guessr",
-    ...(game.daily ? { daily: dailyNumber(game.daily) } : game.weekly ? { weekly: geoWeeklyNumber(game.weekly) } : {}),
-    region: region.id,
-    ...(isStreak ? { streak } : { rounds: played.map((p) => p.graded.score) }),
-  };
-  // The Daily and the Weekly are the same places for everyone: a friend plays their own (ranked) game from the result's link,
-  // never a challenge replay of them (unranked, and it would use up their places). Other games challenge with the same places.
-  const sharedPlaces = !!(game.daily || game.weekly);
-  const challengeUrl = challengeToken && !sharedPlaces ? `${origin}${localeHref(`/pokeguessr/c/${encodeURIComponent(challengeToken)}`, t.locale).href}` : null;
   const canRank = !game.practice && !!resultToken;
-  const modeName = game.difficulty ? names.difficulty(game.difficulty) : undefined;
-  // The result, then the challenge link (same places) when there is one, else the result's own page.
-  const shareBody = guessrShareText(shareResult, names.map(region), undefined, { mode: modeName }, shareT);
-  const shareLink = challengeUrl ?? shareUrl(shareResult, t.locale);
 
   const theirs = challenge?.score ?? 0;
   const outcome = challenge ? (total > theirs ? "win" : total < theirs ? "lose" : "tie") : null;
@@ -163,14 +145,7 @@ export function GeoSummary({
   rows.push({
     key: "share",
     node: (
-      <EndShareCard
-        title={challengeUrl ? g("end.challengeTitle") : g("end.shareTitle")}
-        sub={isStreak ? g("inARow", { n: streak }) : g("end.scoreLine", { score: fmt(total) })}
-        text={shareBody}
-        url={shareLink}
-        kind="guessr"
-        picture={<ShareSquares rows={squares(isStreak ? streak : null, played.map((p) => p.graded.score))} label={isStreak ? g("inARow", { n: streak }) : played.map((p) => fmt(p.graded.score)).join(" · ")} />}
-      />
+      <GeoShareCard game={game} played={played} challengeToken={challengeToken} />
     ),
   });
   rows.push({
@@ -239,6 +214,60 @@ export function GeoSummary({
 }
 
 /** The share card's squares: a round's colour each (five a row), or a streak's ticks and its cross. */
+/**
+ * The result's share card (the end screen's row, and the results page after it): the squares, the score, and Share,
+ * which sends the result with its link. The Daily and the Weekly link to the result's own page (a friend plays their
+ * own game of the same places); any other game links a challenge of the same places.
+ */
+export function GeoShareCard({
+  game,
+  played,
+  challengeToken,
+  testId,
+  buttonTestId,
+}: {
+  game: Pick<Game, "region" | "kind" | "daily" | "weekly" | "difficulty">;
+  played: Pick<Played, "graded">[];
+  challengeToken?: string;
+  testId?: string;
+  buttonTestId?: string;
+}) {
+  const g = useT(geoNs);
+  const shareT = useT(share);
+  const names = useGeoNames();
+  const fmt = (n: number) => formatNumber(n, g.locale);
+  const isStreak = game.kind === "streak";
+  const total = played.reduce((s, p) => s + p.graded.score, 0);
+  const streak = played.filter((p) => p.graded.hit).length;
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const shareResult: GuessrShareResult = {
+    game: "guessr",
+    ...(game.daily ? { daily: dailyNumber(game.daily) } : game.weekly ? { weekly: geoWeeklyNumber(game.weekly) } : {}),
+    region: game.region.id,
+    ...(isStreak ? { streak } : { rounds: played.map((p) => p.graded.score) }),
+  };
+  // The Daily and the Weekly are the same places for everyone: a friend plays their own (ranked) game from the result's link,
+  // never a challenge replay of them (unranked, and it would use up their places). Other games challenge with the same places.
+  const sharedPlaces = !!(game.daily || game.weekly);
+  const challengeUrl = challengeToken && !sharedPlaces ? `${origin}${localeHref(`/pokeguessr/c/${encodeURIComponent(challengeToken)}`, g.locale).href}` : null;
+  const modeName = game.difficulty ? names.difficulty(game.difficulty) : undefined;
+  // The result, then the challenge link (same places) when there is one, else the result's own page.
+  const text = guessrShareText(shareResult, names.map(game.region), undefined, { mode: modeName }, shareT);
+  const url = challengeUrl ?? shareUrl(shareResult, g.locale);
+  return (
+    <EndShareCard
+      title={challengeUrl ? g("end.challengeTitle") : g("end.shareTitle")}
+      sub={isStreak ? g("inARow", { n: streak }) : g("end.scoreLine", { score: fmt(total) })}
+      text={text}
+      url={url}
+      kind="guessr"
+      testId={testId}
+      buttonTestId={buttonTestId}
+      picture={<ShareSquares rows={squares(isStreak ? streak : null, played.map((p) => p.graded.score))} label={isStreak ? g("inARow", { n: streak }) : played.map((p) => fmt(p.graded.score)).join(" · ")} />}
+    />
+  );
+}
+
 function squares(streak: number | null, scores: number[]): string[][] {
   const all = streak !== null ? [...Array<string>(Math.min(streak, PER_ROW * 2 - 1)).fill("✅"), "❌"] : scores.map(emoji);
   const rows: string[][] = [];

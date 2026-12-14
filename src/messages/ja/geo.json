@@ -131,5 +131,14 @@
   "scoreTotal": "合計",
   "roundOf": "ラウンド{n}/{of}",
   "roundN": "ラウンド{n}",
-  "retry": "もう一度"
+  "retry": "もう一度",
+  "recap": {
+    "ptsUnit": "点",
+    "back": "PokéGuessrに戻る",
+    "yourGame": "あなたのゲーム",
+    "sec": "{n}秒",
+    "minSec": "{m}分{s}秒",
+    "mapLabel": "各ラウンドの予想と正解の地図",
+    "pick": "ラウンド{n}を地図に表示"
+  }
 }

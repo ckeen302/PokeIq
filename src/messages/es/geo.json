@@ -131,5 +131,14 @@
   "scoreTotal": "Total",
   "roundOf": "Ronda {n}/{of}",
   "roundN": "Ronda {n}",
-  "retry": "Reintentar"
+  "retry": "Reintentar",
+  "recap": {
+    "ptsUnit": "pts",
+    "back": "Volver a PokéGuessr",
+    "yourGame": "Tu partida",
+    "sec": "{n} s",
+    "minSec": "{m} min {s} s",
+    "mapLabel": "Tu chincheta y la respuesta de cada ronda en el mapa",
+    "pick": "Mostrar la ronda {n} en el mapa"
+  }
 }

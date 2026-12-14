@@ -59,22 +59,25 @@ const loadResults = () => import("./GeoResults");
 const loadSummary = () => import("./GeoSummary");
 const loadLearn = () => import("./LearnCard");
 const loadReport = () => import("./ReportShot");
+const loadRecap = () => import("./GeoRecap");
 const LazyResults = dynamic(() => loadResults().then((m) => m.GeoResults), { ssr: false });
 const LazySummary = dynamic(() => loadSummary().then((m) => m.GeoSummary), { ssr: false });
 const LazyLearn = dynamic(() => loadLearn().then((m) => m.LearnCard), { ssr: false });
 const LazyReport = dynamic(() => loadReport().then((m) => m.ReportShot), { ssr: false });
+const LazyRecap = dynamic(() => loadRecap().then((m) => m.GeoRecap), { ssr: false });
 /** The parts once fetched: rendered directly, so they show in the same frame as before (no lazy hand-off). */
 let loaded: Partial<{
   GeoResults: typeof import("./GeoResults").GeoResults;
   GeoSummary: typeof import("./GeoSummary").GeoSummary;
   LearnCard: typeof import("./LearnCard").LearnCard;
   ReportShot: typeof import("./ReportShot").ReportShot;
+  GeoRecap: typeof import("./GeoRecap").GeoRecap;
 }> = {};
 /** Fetches the after-the-round code ahead, so the reveal and the results show at once. */
 const preloadAfterRound = () =>
-  void Promise.all([loadResults(), loadSummary(), loadLearn(), loadReport()])
-    .then(([r, s, l, rep]) => {
-      loaded = { GeoResults: r.GeoResults, GeoSummary: s.GeoSummary, LearnCard: l.LearnCard, ReportShot: rep.ReportShot };
+  void Promise.all([loadResults(), loadSummary(), loadLearn(), loadReport(), loadRecap()])
+    .then(([r, s, l, rep, rc]) => {
+      loaded = { GeoResults: r.GeoResults, GeoSummary: s.GeoSummary, LearnCard: l.LearnCard, ReportShot: rep.ReportShot, GeoRecap: rc.GeoRecap };
     })
     .catch(() => undefined);
 /** A round's picture that fails to load is asked for again this long after each failure (ms), then the round offers a retry. */
@@ -102,7 +105,8 @@ import geoSolo from "@/messages/geo-solo";
 import geoNamesNs from "@/messages/geo-names";
 import { useGeoNames, type GeoLocal } from "@/lib/geo-i18n-client";
 
-type Phase = "setup" | "loading" | "guessing" | "submitting" | "revealed" | "results" | "error";
+/** "recap": the results page NEXT leads to from the end screen (GeoGuessr's Daily Challenge page). */
+type Phase = "setup" | "loading" | "guessing" | "submitting" | "revealed" | "results" | "recap" | "error";
 
 export interface Game {
   /** The map being played (a daily or a challenge picks its own). */
@@ -131,6 +135,8 @@ export interface Played {
   graded: GeoGuessResponse;
   /** The screenshot's URL, for reporting it. */
   shot: string;
+  /** How long the round took, from its picture showing to the guess (ms); unknown for rounds saved before it was kept. */
+  ms?: number;
 }
 
 /** The personal-best and leaderboard board of a game: its map, kind and era (hand-picked games keep a best of their own). */
@@ -1015,6 +1021,7 @@ function GeoGameInner({
   /** `timeUp`: the round's clock ran out, so the pin (if any) is guessed where it is. */
   async function guess(timeUp = false, resend?: Record<string, unknown>) {
     if (!game || (!pick && !timeUp && !resend) || (phase !== "guessing" && !resend) || (pausedRef.current && !resend)) return;
+    const pressedAt = Date.now();
     setPhase("submitting");
     try {
       const at = pick ?? { x: 0, y: 0, timeout: true };
@@ -1027,7 +1034,10 @@ function GeoGameInner({
       const graded = await postRetrying<GeoGuessResponse>("/api/geo/guess", body);
       guessApiAt = Date.now();
       pendingGuess.current = null;
-      const nextPlayed = [...played, { guess: pick, graded, shot: game.round.shot }];
+      // The round's time, from its clock (which carries over a reload or a pause), never more than the round's timer.
+      const limit = game.settings.timer ? game.settings.timer * 1000 : Infinity;
+      const ms = !resend && clock?.shot === game.round.shot && clock.at ? Math.max(0, Math.min(limit, pressedAt - clock.at)) : undefined;
+      const nextPlayed = [...played, { guess: pick, graded, shot: game.round.shot, ...(ms !== undefined ? { ms } : {}) }];
       setPlayed(nextPlayed);
       setGame({ ...game, token: graded.token });
       rememberArea(graded.answer);
@@ -1519,10 +1529,10 @@ function GeoGameInner({
     const base = endBase.current;
     const earned = reward ? fresh.filter((id) => !base.fresh.includes(id)) : [];
     const rival = isChallenge && challenge ? { name: challenge.name || t("summary.them"), score: challenge.score, rounds: challenge.rounds } : undefined;
-    // NEXT: back to the hub (solo: where Play again is; the Daily and the Weekly are played once). Escape and the X: the same.
+    // NEXT: the results page (the game round by round). Escape and the X: back to the hub.
     const leave = () => setPhase("setup");
     return (
-      <GeoResults game={game} played={played} pinImage={pinImage} mode={modeLineOf(game)} resultToken={last?.resultToken} rival={rival} onNext={leave} onExit={leave}>
+      <GeoResults game={game} played={played} pinImage={pinImage} mode={modeLineOf(game)} resultToken={last?.resultToken} rival={rival} onNext={() => setPhase("recap")} onExit={leave}>
         <GeoSummary
           game={game}
           played={played}
@@ -1536,6 +1546,29 @@ function GeoGameInner({
           onSeen={onSeen}
         />
       </GeoResults>
+    );
+  }
+
+  if (phase === "recap" && game) {
+    const GeoRecap = loaded.GeoRecap ?? LazyRecap;
+    const last = played[played.length - 1]?.graded;
+    const rival = isChallenge && challenge ? { name: challenge.name || t("summary.them"), score: challenge.score, rounds: challenge.rounds } : undefined;
+    const title = game.daily ? t("hud.daily", { n: dailyNumber(game.daily) }) : game.weekly ? t("hub.weekly.numbered", { n: geoWeeklyNumber(game.weekly) }) : names.map(game.region);
+    // Free play goes again with the same map and settings; the Daily, the Weekly and a challenge are played once.
+    const again = !game.daily && !game.weekly && !isChallenge ? () => void start({ kind: game.kind }) : undefined;
+    return (
+      <GeoRecap
+        game={game}
+        played={played}
+        title={title}
+        mode={modeLineOf(game)}
+        pinImage={pinImage}
+        challengeToken={last?.challengeToken}
+        rival={rival}
+        best={!!(reward?.best && reward.previous)}
+        onBack={() => setPhase("setup")}
+        onAgain={again}
+      />
     );
   }
 

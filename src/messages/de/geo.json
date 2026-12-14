@@ -131,5 +131,14 @@
   "scoreTotal": "Gesamt",
   "roundOf": "Runde {n}/{of}",
   "roundN": "Runde {n}",
-  "retry": "Erneut versuchen"
+  "retry": "Erneut versuchen",
+  "recap": {
+    "ptsUnit": "Pkt.",
+    "back": "Zurück zu PokéGuessr",
+    "yourGame": "Dein Spiel",
+    "sec": "{n} Sek.",
+    "minSec": "{m} Min. {s} Sek.",
+    "mapLabel": "Tipp und Lösung jeder Runde auf der Karte",
+    "pick": "Runde {n} auf der Karte zeigen"
+  }
 }

@@ -131,5 +131,14 @@
   "scoreTotal": "Total",
   "roundOf": "Manche {n}/{of}",
   "roundN": "Manche {n}",
-  "retry": "Réessayer"
+  "retry": "Réessayer",
+  "recap": {
+    "ptsUnit": "pts",
+    "back": "Retour à PokéGuessr",
+    "yourGame": "Ta partie",
+    "sec": "{n} s",
+    "minSec": "{m} min {s} s",
+    "mapLabel": "Ton repère et la réponse de chaque manche sur la carte",
+    "pick": "Afficher la manche {n} sur la carte"
+  }
 }
