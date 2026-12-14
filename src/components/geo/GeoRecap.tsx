@@ -158,7 +158,7 @@ export function GeoRecap({
             </div>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-stretch">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
             {/* The game, round by round: GeoGuessr's table. A column a round (a row on a phone), then the total. */}
             <section className={cn(PANEL, "overflow-hidden")} aria-labelledby="geo-recap-rounds">
               <h2 id="geo-recap-rounds" className={cn(LABEL, "border-b border-white/10 px-4 py-3 [.light_&]:border-[#e6dfff]")}>
@@ -200,8 +200,9 @@ export function GeoRecap({
                             <span className="ml-1 text-xs font-semibold not-italic opacity-80 md:text-sm">{t("recap.ptsUnit")}</span>
                           </span>
                         )}
-                        <span className="col-start-2 row-start-1 w-full truncate text-sm font-semibold leading-tight">{place(i)}</span>
-                        <span className={cn("col-start-2 row-start-2 w-full truncate text-xs leading-tight", SOFT)}>
+                        {/* A phone's row: the place on one line, how far off and how long under it. A column: each on its own line, whole. */}
+                        <span className="col-start-2 row-start-1 w-full text-sm font-semibold leading-tight max-md:truncate md:line-clamp-2">{place(i)}</span>
+                        <span className={cn("col-start-2 row-start-2 w-full truncate text-xs leading-tight md:hidden", SOFT)}>
                           {away(i)}
                           {took && (
                             <>
@@ -210,6 +211,8 @@ export function GeoRecap({
                             </>
                           )}
                         </span>
+                        <span className={cn("text-xs leading-snug max-md:hidden", SOFT)}>{away(i)}</span>
+                        {took && <span className={cn("text-xs leading-snug tabular-nums max-md:hidden", SOFT)}>{took}</span>}
                         {theirs !== undefined && (
                           <span className="col-start-3 row-start-2 whitespace-nowrap text-right text-xs tabular-nums text-[#a99cff] md:text-left [.light_&]:text-[#5b47c7]">
                             {rival?.name}: {fmt(theirs)}
@@ -259,7 +262,7 @@ export function GeoRecap({
                 <button
                   type="button"
                   onClick={onBack}
-                  className="flex h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#62d42a] to-[#3f9e12] px-5 font-display text-base font-bold uppercase italic tracking-wide text-white shadow-[0_3px_10px_rgb(76_187_23/0.4),inset_0_-3px_0_rgb(0_0_0/0.2)] transition-[filter,transform] hover:brightness-110 active:scale-[0.98]"
+                  className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-b from-[#62d42a] to-[#3f9e12] px-4 font-display text-[15px] font-bold uppercase italic tracking-wide text-white shadow-[0_3px_10px_rgb(76_187_23/0.4),inset_0_-3px_0_rgb(0_0_0/0.2)] transition-[filter,transform] hover:brightness-110 active:scale-[0.98]"
                   data-testid="geo-recap-back"
                 >
                   <Home className="h-4 w-4" aria-hidden />
@@ -269,7 +272,7 @@ export function GeoRecap({
                   <button
                     type="button"
                     onClick={onAgain}
-                    className="flex h-11 items-center justify-center gap-2 rounded-full bg-white/10 px-5 font-display text-base font-bold uppercase italic tracking-wide ring-1 ring-white/20 transition-colors hover:bg-white/15 [.light_&]:bg-[#f3efff] [.light_&]:ring-[#d4c9ff] [.light_&]:hover:bg-[#e9e3ff]"
+                    className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white/10 px-4 font-display text-[15px] font-bold uppercase italic tracking-wide ring-1 ring-white/20 transition-colors hover:bg-white/15 [.light_&]:bg-[#f3efff] [.light_&]:ring-[#d4c9ff] [.light_&]:hover:bg-[#e9e3ff]"
                     data-testid="geo-recap-again"
                   >
                     <RotateCcw className="h-4 w-4" aria-hidden />
