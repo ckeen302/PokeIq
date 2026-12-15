@@ -22,10 +22,10 @@ export type HuntPlay = "daily" | "free";
 const HUNT_HAS_DAILY = false;
 
 /**
- * The hunt's map tiles: wild grass in each region (public/geo/hunt-tiles). A region without its own picture yet shows
- * Classic's tile, as the world does.
+ * The hunt's map tiles: wild grass in each region (public/geo/hunt-tiles). The world (with no picture of its own) shows
+ * Classic's tile, the globe.
  */
-const HUNT_TILES = new Set(["hoenn", "sinnoh", "alola", "galar", "paldea"]);
+const HUNT_TILES = new Set(["kanto", "johto", "hoenn", "sinnoh", "unova", "kalos", "alola", "galar", "paldea"]);
 const HUNT_TILE_PICTURES: Record<string, string> = Object.fromEntries(
   ["world", "kanto", "johto", "hoenn", "sinnoh", "unova", "kalos", "alola", "galar", "paldea"].map((id) => [id, `/geo/${HUNT_TILES.has(id) ? "hunt" : "classic"}-tiles/${id}.webp`]),
 );
