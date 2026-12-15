@@ -40,8 +40,11 @@ const TOAST_MS = 1600;
 // Starting one
 // ---------------------------------------------------------------------------
 
-/** "Start a party" on /pokeconnections: opens a party and goes to its lobby, where the share link is. */
-export function ConnectionsPartyCard() {
+/**
+ * "Start a party" on /pokeconnections: opens a party and goes to its lobby, where the share link is.
+ * `bare`: inside the page's duel pop-up, under the duel's own options (no card of its own).
+ */
+export function ConnectionsPartyCard({ bare }: { bare?: boolean } = {}) {
   const t = useT(partyNs);
   const ct = useT(communityNs);
   const router = useRouter();
@@ -72,9 +75,8 @@ export function ConnectionsPartyCard() {
     }
   }
 
-  return (
-    <Card data-testid="conn-party-card">
-      <CardContent className="grid gap-4 p-6 md:grid-cols-[1fr_15rem]">
+  const inner = (
+      <div className={cn("grid gap-4 md:grid-cols-[1fr_15rem]", bare ? "mt-5 border-t border-foreground/10 pt-5" : "p-6")} data-testid={bare ? "conn-party-card" : undefined}>
         <div className="space-y-2">
           <p className="hud-label flex items-center gap-1.5 text-screen">
             <Users className="h-3.5 w-3.5" aria-hidden /> {t("eyebrow")}
@@ -108,7 +110,12 @@ export function ConnectionsPartyCard() {
             </p>
           )}
         </div>
-      </CardContent>
+      </div>
+  );
+  if (bare) return inner;
+  return (
+    <Card data-testid="conn-party-card">
+      <CardContent className="p-0">{inner}</CardContent>
     </Card>
   );
 }

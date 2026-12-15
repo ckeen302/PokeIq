@@ -62,6 +62,7 @@ import conn from "@/messages/connections";
 import share from "@/messages/share";
 import { useTileName } from "./names";
 
+const ConnectionsPartyCard = dynamic(() => import("./ConnectionsParty").then((m) => m.ConnectionsPartyCard), { ssr: false });
 const ConnectionsDuelCard = dynamic(() => import("./ConnectionsDuelCard").then((m) => m.ConnectionsDuelCard), { ssr: false });
 
 type ConnT = Translator<typeof conn.en>;
@@ -171,7 +172,7 @@ export function Connections({ customId, initial }: { customId?: string; initial?
   const [tileMotion, setTileMotion] = useState<{ kind: Exclude<TileMotion, null>; ids: number[]; n: number } | null>(null);
   const [sheet, setSheet] = useState<"howto" | "stats" | "archive" | null>(null);
   // Duel a friend: a pop-up over the board (the toolbar's swords, the result, or a link to /pokeconnections#duel).
-  const duel = useDuelSheet();
+  const duel = useDuelSheet(/^#(duel|party)$/);
   const dt = useT(duelNs);
   /**
    * The first-visit How to play that came in the page's HTML: rendered (hidden, unless the page's inline script
@@ -1083,6 +1084,7 @@ export function Connections({ customId, initial }: { customId?: string; initial?
       {duel.open && (
         <DuelSheet onClose={duel.close}>
           <ConnectionsDuelCard bare />
+          <ConnectionsPartyCard bare />
         </DuelSheet>
       )}
       {sheet === "stats" && stats && <ConnStatsSheet stats={stats} todayMistakes={todayMistakes} onClose={closeSheet} />}

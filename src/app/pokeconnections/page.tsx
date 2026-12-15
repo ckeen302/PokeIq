@@ -3,7 +3,6 @@ import { pageMetadata } from "@/lib/seo";
 import { Connections } from "@/components/connections/Connections";
 import { PuzzleOfTheDay } from "@/components/connections/PuzzleOfTheDay";
 import { GameInfo } from "@/components/seo/GameInfo";
-import { ConnectionsLazyCards } from "@/components/connections/LazyCards";
 import { ConnNamesProvider } from "@/components/connections/names";
 import { connDailyViews } from "@/lib/server/connections-today";
 import { puzzleView } from "@/lib/server/connections";
@@ -91,7 +90,6 @@ export default async function ConnectionsPage() {
         <ConnNamesProvider names={connTileNames(locale)}>
           <Connections initial={initial} />
           <PuzzleOfTheDay />
-          <ConnectionsLazyCards />
         </ConnNamesProvider>
       </ClientMessages>
       <GameInfo
