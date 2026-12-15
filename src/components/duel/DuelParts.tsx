@@ -183,7 +183,7 @@ export function DuelLobby({ view, path, tag, title, invite, about, shareText, ru
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="space-y-3 text-center">
         <p className="hud-label text-screen">{tag}</p>
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-6xl">{title}</h1>
+        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{title}</h1>
         <p className="mx-auto max-w-xl text-muted-foreground">{me === null && view.players.length < 2 ? invite(host) : about}</p>
       </div>
 

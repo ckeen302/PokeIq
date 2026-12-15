@@ -69,7 +69,7 @@ export function NeaRace({ code, label }: { code: string; label?: string }) {
     <div className="space-y-1 text-center">
       <p className="hud-label text-screen">{t("eyebrow")}</p>
       <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">
-        {t.rich("title", { label: cat.label, hl: (c) => <span className="text-primary">{c}</span> })}
+        {t.rich("title", { label: cat.label, hl: (c) => <span>{c}</span> })}
       </h1>
       <p className="text-sm text-muted-foreground">
         {t("info", { total: view.total, minutes: view.minutes })}

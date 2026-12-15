@@ -38,7 +38,7 @@ export function DailyChallenge() {
   const header = (
     <div className="mx-auto max-w-2xl space-y-2 text-center">
       <p className="hud-label text-screen">{number ? t("labelNumber", { n: number }) : t("label")}</p>
-      <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
+      <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
       <p className="text-muted-foreground">{t("intro")}</p>
     </div>
   );

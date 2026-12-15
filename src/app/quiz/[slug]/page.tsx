@@ -103,7 +103,7 @@ export default async function QuizPage({ params }: PageProps) {
           <ModeIcon module={preset.module} className="relative z-[3] h-7 w-7" />
         </span>
         <p className="hud-label max-md:hidden text-screen">{t("preset.modeSelect")}</p>
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{text.h1}</h1>
+        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{text.h1}</h1>
         <p className="text-muted-foreground">{text.description}</p>
       </div>
 

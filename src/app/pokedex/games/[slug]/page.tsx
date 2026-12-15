@@ -121,7 +121,7 @@ export default async function GamePage({ params }: PageProps) {
             <p className="hud-label text-screen">
               {t("game.kicker", { gen: g.gen, kind: t(`kind.${g.kind}`) })}
             </p>
-            <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{g.name}</h1>
+            <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{g.name}</h1>
             <p className="max-w-2xl text-foreground/90">{g.summary}</p>
             <dl className="grid gap-2 sm:grid-cols-2" data-testid="game-facts">
               {facts.map(([k, v]) => (

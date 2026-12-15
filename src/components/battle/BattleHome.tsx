@@ -316,9 +316,9 @@ export function BattleHome() {
           <p className="hud-label flex items-center gap-2 text-screen max-md:hidden">
             <span className="led h-1.5 w-1.5 animate-blink text-screen" /> {t("unit")}
           </p>
-          <h1 className="font-display text-5xl font-bold uppercase leading-none tracking-tight max-sm:text-4xl">
+          <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">
             {/* The title ends with its own space where the language wants one (BattleHeader). */}
-            {t("title")}<span className="text-primary [text-shadow:0_0_30px_hsl(var(--primary)/0.45)]">{t("accent")}</span>
+            {t("title")}<span>{t("accent")}</span>
           </h1>
         </div>
         {(!!counts?.online || !!counts?.battles) && (

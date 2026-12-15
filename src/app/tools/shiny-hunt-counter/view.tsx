@@ -140,7 +140,7 @@ export function ShinyCounterView({ raw }: { raw: string | undefined }) {
     <div className="mx-auto max-w-6xl" data-testid="shiny-counter-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <header className="space-y-2 pt-2 max-sm:pt-0">
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
+        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
         <p className="max-w-4xl text-[17px] text-muted-foreground max-sm:hidden">{t("subtitle")}</p>
       </header>
       {shared && <SharedCard h={shared} />}

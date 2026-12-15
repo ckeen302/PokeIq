@@ -13,7 +13,7 @@ export function HuntPage({ maps }: { maps: GeoRegionInfo[] }) {
     <div className="mx-auto max-w-6xl space-y-6" data-testid="hunt-page">
       <div className="space-y-2">
         <BackButtonClient href="/pokeguessr#hunt" label={t("setup.back")} className="mb-1" />
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("name")}</h1>
+        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("name")}</h1>
       </div>
       <HuntGame maps={maps} />
     </div>

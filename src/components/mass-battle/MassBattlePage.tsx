@@ -78,7 +78,7 @@ export function MassBattlePage({ preset, battle, question, playback }: { preset?
             <span className="led h-1.5 w-1.5 text-success" aria-hidden /> <Link href={LAB_PATH} className="hover:text-foreground">{t("lab")}</Link> {"//"} {t("kicker")}
           </p>
         </div>
-        <h1 className="font-display text-3xl font-bold uppercase leading-[0.95] tracking-tight max-sm:sr-only sm:text-5xl">{shown ? shown.title : t.rich("h1", { b: (x) => <span className="text-primary">{x}</span> })}</h1>
+        <h1 className="font-display text-3xl font-bold uppercase leading-[0.95] tracking-tight max-sm:sr-only sm:text-5xl">{shown ? shown.title : t.rich("h1", { b: (x) => <span>{x}</span> })}</h1>
       </div>
       {names ? <MbNamesProvider value={names}>{experience}</MbNamesProvider> : experience}
       <p className="max-w-3xl text-muted-foreground sm:text-lg">

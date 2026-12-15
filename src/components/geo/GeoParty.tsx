@@ -772,7 +772,7 @@ function PartyLobby({
         <p className="hud-label text-screen">
           {t("lobby.tag", { mode: t(`modes.${s.mode}`), map: map ? mapName(map, names) : s.region })}
         </p>
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-6xl">{t.rich("lobby.title", { g: (c) => <span className="text-primary">{c}</span> })}</h1>
+        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t.rich("lobby.title", { g: (c) => <span>{c}</span> })}</h1>
         <p className="mx-auto max-w-xl text-muted-foreground">
           {me === null
             ? t("lobby.invite", { host: view.players[view.host]?.name ?? t("aTrainer"), mode: t(`modes.${s.mode}`) })

@@ -382,7 +382,7 @@ export function WorldGlobe({ regions, eras, local }: { regions: GlobeRegionCard[
               <Link href={LAB_PATH} className={btn} data-testid="globe-lab">{t("lab")}</Link>
               <Link href="/pokeguessr" className={btn}>PokéGuessr</Link>
             </nav>
-            <h1 className="font-display text-xl font-bold uppercase tracking-[0.14em] sm:text-3xl">{t.rich("title", { accent: (chunks) => <span className="text-primary">{chunks}</span> })}</h1>
+            <h1 className="font-display text-xl font-bold uppercase tracking-tight sm:text-3xl">{t.rich("title", { accent: (chunks) => <span>{chunks}</span> })}</h1>
             <p className="mt-1.5 font-pixel text-[10px] uppercase tracking-[0.14em] text-screen">
               {state === "ready" ? t("tagline") : t("loading")}
             </p>

@@ -20,7 +20,7 @@ export default function NotFound() {
         <img src="/api/art/201?s=160" alt="" className="relative z-[1] h-32 w-32 object-contain [filter:brightness(0)]" />
       </div>
       <div className="space-y-2">
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("notFound.heading")}</h1>
+        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("notFound.heading")}</h1>
         <p className="mx-auto max-w-sm text-muted-foreground">
           {t("notFound.body")}
         </p>

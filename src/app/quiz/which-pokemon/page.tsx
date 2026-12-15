@@ -53,7 +53,7 @@ export default function WhichPokemonPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
       <header className="mx-auto max-w-2xl space-y-2 text-center">
         <p className="hud-label max-md:hidden text-screen">{t("page.kicker")}</p>
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">{t("page.title")}</h1>
+        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("page.title")}</h1>
         <p className="text-muted-foreground">{t("page.lead")}</p>
       </header>
       <ClientMessages namespaces={[quiz]}>

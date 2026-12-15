@@ -17,7 +17,7 @@ export function generateMetadata(): Metadata {
   });
 }
 
-const hl = (c: React.ReactNode) => <span className="text-primary">{c}</span>;
+const hl = (c: React.ReactNode) => <span>{c}</span>;
 
 export default function RoomsPage() {
   const t = serverT(roomsPage);
@@ -26,7 +26,7 @@ export default function RoomsPage() {
     <BackButton href="/" />
       <div className="space-y-2">
         <p className="hud-label max-md:hidden text-screen">{t("list.label")}</p>
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">
+        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">
           {t.rich("list.heading", { hl })}
         </h1>
         <p className="max-w-2xl text-muted-foreground">{t("list.intro")}</p>

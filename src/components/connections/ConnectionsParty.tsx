@@ -236,7 +236,7 @@ export function ConnectionsParty({ code }: { code: string }) {
         {notice}
         <div className="space-y-2 text-center">
           <p className="hud-label text-screen">{t("lobbyEyebrow")}</p>
-          <h1 className="font-display text-4xl font-bold uppercase tracking-tight">{t.rich("lobbyTitle", { l: (c) => <span className="text-primary">{c}</span> })}</h1>
+          <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t.rich("lobbyTitle", { l: (c) => <span>{c}</span> })}</h1>
           <p className="text-sm text-muted-foreground">{t("here", { n: view.players.length, max: view.max })}</p>
         </div>
         <Card>

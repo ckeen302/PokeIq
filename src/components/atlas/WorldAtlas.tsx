@@ -129,8 +129,8 @@ export function WorldAtlas({ src, regions, names: local }: { src: string; region
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <p className="hud-label max-md:hidden text-screen">{t("kicker")}</p>
-          <h1 className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">
-            {t.rich("title", { accent: (chunks) => <span className="text-primary">{chunks}</span> })}
+          <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">
+            {t.rich("title", { accent: (chunks) => <span>{chunks}</span> })}
           </h1>
           <Link href="/pokeguessr/globe" className="inline-block font-display text-xs font-bold uppercase tracking-wider text-screen hover:underline">
             {t("globe")}
