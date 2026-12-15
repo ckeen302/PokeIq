@@ -382,7 +382,8 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
   const geo = useMemo(() => {
     const W = stage.w, H = stage.h;
     if (!W || !H || !sp) return null;
-    const restTop = phone ? 56 : 104, restBottom = phone ? 64 : 116;
+    // The same room above as below: the figure's middle is the stage's middle.
+    const restTop = phone ? 60 : 110, restBottom = phone ? 60 : 110;
     // On a phone the sheet (about 310 px above the tab bar) covers the stage's lower part.
     const stageTop = stageBox.current?.getBoundingClientRect().top ?? 150;
     const openTop = phone ? 52 : 26, openBottom = phone ? Math.max(18, H - (window.innerHeight - 56 - 310 - Math.max(0, stageTop))) : 352;

@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { forwardRef, useMemo, useEffect, useImperativeHandle, useRef } from "react";
 import type { Species } from "@/lib/shiny-maker/data";
 import type { Design } from "@/lib/shiny-maker/design";
 import { perPixel, renderPixels, type View } from "@/lib/shiny-maker/recolor";
@@ -121,8 +121,21 @@ export const PixelFigure = forwardRef<FigureHandle, {
     ctx.stroke();
   }, [sp, hover, selected, scale, anim, view]);
 
+  // The Pokémon's own middle (its sprite, or every frame of its animation, can sit off-centre in the picture) set on
+  // the box's middle, so it stands dead centre in the stage in every style.
+  const shift = useMemo(() => {
+    let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    const see = (px: ArrayLike<number>) => {
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (px[y * W + x] >= 0) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    };
+    if (anim && frames) frames.frames.forEach((f) => see(f.pixels));
+    else see(sp.index);
+    if (x1 < 0) return undefined;
+    return `translate(${Math.round((W / 2 - (x0 + x1 + 1) / 2) * scale)}px, ${Math.round((H / 2 - (y0 + y1 + 1) / 2) * scale)}px)`;
+  }, [sp, anim, frames, W, H, scale]);
+
   return (
-    <div className="relative" style={{ width: W * scale, height: H * scale }}>
+    <div className="relative" style={{ width: W * scale, height: H * scale, transform: shift }}>
       <canvas
         ref={canvas}
         role="img"
