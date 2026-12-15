@@ -81,11 +81,6 @@ function LabHero() {
           <h1 className="lab-title font-display text-6xl font-bold uppercase leading-[0.9] tracking-tight sm:text-8xl">
             {t.rich("title", { b: (c) => <b>{c}</b> })}
           </h1>
-          {/* Phones: one short line. */}
-          <p className="text-lg text-foreground/80 sm:hidden">{t("linePhone")}</p>
-          <p className="max-w-md text-base text-foreground/80 sm:text-lg max-sm:hidden">
-            {t("line")}
-          </p>
           <div className="flex flex-wrap items-center gap-3 pt-1 max-sm:hidden">
             <Link href="#experiences" className={buttonVariants({ size: "lg" })}>
               {t("explore")} <ArrowDown className="h-4 w-4" aria-hidden />

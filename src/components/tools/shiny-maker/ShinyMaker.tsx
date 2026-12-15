@@ -414,12 +414,12 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
     return { rest, open, side, sideShift: 222, cmp };
   }, [stage.w, stage.h, sp, phone, style, frames]);
   const drawer = !phone && panel !== null;
-  const moved = popOpen || sheetOpen || drawer;
-  // A colour open on a desktop sits at the stage's right side (like a drawer): the figure steps left, at its own height.
-  const target = geo ? (drawer || popOpen ? geo.side : geo.open) : null;
+  // A colour open on a desktop (at the stage's right side) leaves the figure exactly where it is.
+  const moved = sheetOpen || drawer;
+  const target = geo ? (drawer ? geo.side : geo.open) : null;
   const k = geo && target ? (style === "hd" || style === "art" ? target.size / geo.rest.size : target.s / geo.rest.s) : 1;
   const dy = geo && target ? target.cy - geo.rest.cy : 0;
-  const dx = geo && popOpen ? -geo.sideShift : drawer && geo ? (panel === "extras" ? -geo.sideShift : geo.sideShift) : 0;
+  const dx = drawer && geo ? (panel === "extras" ? -geo.sideShift : geo.sideShift) : 0;
 
   const cbFilter = cb !== "off" ? `url(#sm-cb-${cb})` : "";
   const glowFilter = design?.glow && shownView === "yours" ? `drop-shadow(0 0 ${phone ? 12 : 22}px ${mainColour}aa)` : "";
