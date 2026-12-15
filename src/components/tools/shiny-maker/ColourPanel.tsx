@@ -41,6 +41,7 @@ export function ColourPanel({
   onToggleLock,
   onShade,
   compact,
+  stack,
 }: {
   sp: Species;
   design: Design;
@@ -54,6 +55,8 @@ export function ColourPanel({
   onToggleLock: () => void;
   onShade: (slot: number, rgb: RGB | null) => void;
   compact?: boolean;
+  /** One narrow column (ring over swatches): the desktop editor at the stage's side. */
+  stack?: boolean;
 }) {
   const t = useT(tools);
   const st = design.parts[part];
@@ -83,8 +86,8 @@ export function ColourPanel({
   const shown = expert ? slotColours(sp, design).rgb : [];
 
   return (
-    <div className={cn("flex gap-5", compact ? "flex-col items-center gap-4" : "items-center")}>
-      <div className={cn("flex items-center gap-5", compact && "w-full justify-center")}>
+    <div className={cn("flex gap-5", compact || stack ? "flex-col items-center gap-4" : "items-center")}>
+      <div className={cn("flex items-center gap-5", compact && "w-full justify-center", stack && "flex-col gap-4")}>
         <HueRing
           tone={tone}
           size={ringSize}
@@ -92,7 +95,7 @@ export function ColourPanel({
           onChange={(tn) => onLive(fromTone(tn))}
           labels={{ hue: t("colour.hue"), tone: t("colour.tone"), toneValue: t("colour.toneValue", { l: Math.round(tone.l * 100), c: Math.round(tone.x * 100) }) }}
         />
-        <div className="flex w-[140px] flex-col justify-center gap-4">
+        <div className={cn("flex flex-col justify-center gap-4", stack ? "w-[176px]" : "w-[140px]")}>
           <div className="grid grid-cols-4 gap-x-3 gap-y-3.5" role="group" aria-label={t("colour.swatches")}>
             {swatches.map((c, i) => {
               const h = hex(lchToRgb(c.l, c.c, c.h));
@@ -139,7 +142,7 @@ export function ColourPanel({
         </div>
       </div>
       {expert && (
-        <div className={cn("flex flex-col gap-3 border-white/[0.07] text-[12.5px] text-muted-foreground", compact ? "w-full border-t pt-3" : "w-[170px] border-l pl-5")}>
+        <div className={cn("flex flex-col gap-3 border-white/[0.07] text-[12.5px] text-muted-foreground", compact || stack ? "w-full border-t pt-3" : "w-[170px] border-l pl-5")}>
           <label className="flex flex-col gap-1.5">
             <span>{t("colour.contrast")}</span>
             <input

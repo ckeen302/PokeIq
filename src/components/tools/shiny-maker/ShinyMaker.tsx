@@ -391,7 +391,8 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
     const anim = style === "sd" && frames;
     const baseW = Math.max(anim ? frames.width : sp.w, 64), baseH = Math.max(anim ? frames.height : sp.h, 64);
     const fit = (top: number, bottom: number) => {
-      const ah = Math.max(60, H - top - bottom), aw = W - (phone ? 24 : 96);
+      // Desktop: the colour editor's column (SIDE px, at the right) is kept clear on both sides, so the centred figure never reaches it.
+      const ah = Math.max(60, H - top - bottom), aw = W - (phone ? 24 : 2 * SIDE);
       // Painted: the Pokémon itself fills what the pixel sprite would (`fill`), whatever margin its picture leaves.
       if (painted) {
         const ps = Math.max(1, Math.min(10, Math.floor(Math.min(aw / Math.max(sp.w, 64), ah / Math.max(sp.h, 64)))));
@@ -552,6 +553,7 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
           popover={
             sel >= 0 && sp && design && ready ? (
               <ColourPanel
+                stack
                 sp={sp}
                 design={design}
                 part={sel}
@@ -764,6 +766,9 @@ function PartChip({ sp, design, i, name, on, locked, onClick, onHover, phone }: 
   );
 }
 
+/** The desktop colour editor's column at the stage's right: its width, its inset and a gap. */
+const SIDE = 264;
+
 const Dock = ({ ref, sp, design, parts, sel, locked, panel, onPart, onPanel, onRandomise, onShare, onHover, popover, t }: DockProps & {
   ref: React.Ref<HTMLDivElement>;
   panel: Panel;
@@ -777,7 +782,7 @@ const Dock = ({ ref, sp, design, parts, sel, locked, panel, onPart, onPanel, onR
     <>
       {popover && (
         // At the stage's right side, level with the Pokémon: opening a colour never covers or lifts it.
-        <div className="pointer-events-none absolute inset-y-0 right-6 z-30 flex items-center pb-24">
+        <div className="pointer-events-none absolute inset-y-0 right-6 z-30 flex w-[216px] items-center justify-end pb-24">
           <div
             key={sel}
             className="sm-pop sm-enter pointer-events-auto rounded-lg p-4 pr-5"
