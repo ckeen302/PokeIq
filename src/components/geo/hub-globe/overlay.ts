@@ -29,6 +29,9 @@ const smooth = (a: number, b: number, x: number) => {
   return k * k * (3 - 2 * k);
 };
 
+/** The regions' names on the globe: off (the landing shows the bare planet). The regions still light and turn. */
+const SHOW_NAMES: boolean = false;
+
 const PIN_SVG = `<svg width="12" height="17" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 13.5C5 13.5 9.5 8.6 9.5 5A4.5 4.5 0 0 0 .5 5c0 3.6 4.5 8.5 4.5 8.5Z" fill="#ffd23c" stroke="#3a2200" stroke-width="1"/><circle cx="5" cy="5" r="1.6" fill="#3a2200"/></svg>`;
 
 export function createOverlay(
@@ -42,7 +45,7 @@ export function createOverlay(
     const lon = lonOf(r.x, ATLAS.W), lat = latOf(r.y, ATLAS.W, ATLAS.H);
     return { name: r.name, lon, lat, v: toVec(lon, lat, 1.01) };
   });
-  const labels: (Mark & { name: string })[] = regions.map((r) => {
+  const labels: (Mark & { name: string })[] = (SHOW_NAMES ? regions : []).map((r) => {
     const el = document.createElement("span");
     el.className = "hg-label";
     el.textContent = o.label(r.name);
