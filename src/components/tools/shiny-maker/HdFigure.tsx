@@ -153,7 +153,11 @@ async function bitmap(url: string, cors: boolean, N: number): Promise<ImageBitma
   return createImageBitmap(blob, { premultiplyAlpha: "none", colorSpaceConversion: "none", resizeWidth: N, resizeHeight: N, resizeQuality: "high" });
 }
 
-interface HdAssets { normal: ImageBitmap; shiny: ImageBitmap | null; labels: ImageBitmap; labelData: Uint8Array; size: number }
+interface HdAssets {
+  normal: ImageBitmap; shiny: ImageBitmap | null; labels: ImageBitmap; labelData: Uint8Array; size: number;
+  /** The Pokémon's own extent in the picture (fractions of it): the pictures leave different margins round it. */
+  box: { cx: number; cy: number; w: number; h: number };
+}
 const assets = new Map<string, Promise<HdAssets>>();
 export function loadHd(id: number, kind: PaintedKind = "hd"): Promise<HdAssets> {
   const key = `${kind}:${id}`;
@@ -174,7 +178,10 @@ export function loadHd(id: number, kind: PaintedKind = "hd"): Promise<HdAssets> 
       const data = ctx.getImageData(0, 0, N, N).data;
       const labelData = new Uint8Array(N * N);
       for (let i = 0; i < labelData.length; i++) labelData[i] = data[i * 4];
-      return { normal, shiny, labels, labelData, size: N };
+      let x0 = N, y0 = N, x1 = -1, y1 = -1;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (labelData[y * N + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      const box = x1 < 0 ? { cx: 0.5, cy: 0.5, w: 1, h: 1 } : { cx: (x0 + x1 + 1) / 2 / N, cy: (y0 + y1 + 1) / 2 / N, w: (x1 - x0 + 1) / N, h: (y1 - y0 + 1) / N };
+      return { normal, shiny, labels, labelData, size: N, box };
     })();
     p.catch(() => assets.delete(key));
     assets.set(key, p);
@@ -193,12 +200,14 @@ export const HdFigure = forwardRef<FigureHandle, {
   design: Design;
   view: View;
   size: number;
+  /** The space (CSS px) the Pokémon itself should fill, so every style shows it at one size; without it, the whole picture at `size`. */
+  fill?: { w: number; h: number };
   hover: number;
   motion: boolean;
   label: string;
   onReady?: () => void;
   onFail: () => void;
-}>(function HdFigure({ kind, sp, design, view, size, hover, motion, label, onReady, onFail }, ref) {
+}>(function HdFigure({ kind, sp, design, view, size, fill, hover, motion, label, onReady, onFail }, ref) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [data, setData] = useState<HdAssets | null>(null);
   const gl = useRef<{ gl: WebGL2RenderingContext; prog: WebGLProgram; tex: WebGLTexture[]; u: Record<string, WebGLUniformLocation | null> } | null>(null);
@@ -319,6 +328,10 @@ export const HdFigure = forwardRef<FigureHandle, {
     return () => cancelAnimationFrame(raf);
   }, [data, sp, design, view, hover, motion, kind]);
 
+  // The Pokémon brought to the middle and sized to fill `fill` (at most twice the picture's own size).
+  const b = data?.box;
+  const zoom = fill && b && size > 0 ? `scale(${Math.min(2, fill.w / (b.w * size), fill.h / (b.h * size)).toFixed(3)}) translate(${((0.5 - b.cx) * 100).toFixed(2)}%, ${((0.5 - b.cy) * 100).toFixed(2)}%)` : undefined;
+
   return (
     <canvas
       ref={canvas}
@@ -327,7 +340,7 @@ export const HdFigure = forwardRef<FigureHandle, {
       role="img"
       aria-label={label}
       className="block transition-opacity duration-300"
-      style={{ width: size, height: size, opacity: data ? 1 : 0 }}
+      style={{ width: size, height: size, opacity: data ? 1 : 0, transform: zoom }}
       data-testid="sm-hd-canvas"
     />
   );

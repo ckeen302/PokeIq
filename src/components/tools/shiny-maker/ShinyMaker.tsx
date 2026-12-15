@@ -393,7 +393,11 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
     const baseW = Math.max(anim ? frames.width : sp.w, 64), baseH = Math.max(anim ? frames.height : sp.h, 64);
     const fit = (top: number, bottom: number) => {
       const ah = Math.max(60, H - top - bottom), aw = W - (phone ? 24 : 96);
-      if (painted) return { s: 1, size: Math.min(560, aw, ah * 1.08), cy: top + ah / 2 };
+      // Painted: the Pokémon itself fills what the pixel sprite would (`fill`), whatever margin its picture leaves.
+      if (painted) {
+        const ps = Math.max(1, Math.min(10, Math.floor(Math.min(aw / Math.max(sp.w, 64), ah / Math.max(sp.h, 64)))));
+        return { s: 1, size: Math.min(560, aw, ah * 1.08), cy: top + ah / 2, fill: { w: Math.min(aw, sp.w * ps), h: Math.min(ah, sp.h * ps) } };
+      }
       const s = Math.max(1, Math.min(10, Math.floor(Math.min(aw / baseW, ah / baseH))));
       return { s, size: 0, cy: top + ah / 2 };
     };
@@ -411,10 +415,11 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
   }, [stage.w, stage.h, sp, phone, style, frames]);
   const drawer = !phone && panel !== null;
   const moved = popOpen || sheetOpen || drawer;
-  const target = geo ? (drawer ? geo.side : geo.open) : null;
+  // A colour open on a desktop sits at the stage's right side (like a drawer): the figure steps left, at its own height.
+  const target = geo ? (drawer || popOpen ? geo.side : geo.open) : null;
   const k = geo && target ? (style === "hd" || style === "art" ? target.size / geo.rest.size : target.s / geo.rest.s) : 1;
   const dy = geo && target ? target.cy - geo.rest.cy : 0;
-  const dx = drawer && geo ? (panel === "extras" ? -geo.sideShift : geo.sideShift) : 0;
+  const dx = geo && popOpen ? -geo.sideShift : drawer && geo ? (panel === "extras" ? -geo.sideShift : geo.sideShift) : 0;
 
   const cbFilter = cb !== "off" ? `url(#sm-cb-${cb})` : "";
   const glowFilter = design?.glow && shownView === "yours" ? `drop-shadow(0 0 ${phone ? 12 : 22}px ${mainColour}aa)` : "";
@@ -503,6 +508,7 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
               design={design}
               view={shownView}
               size={geo.rest.size}
+              fill={"fill" in geo.rest ? geo.rest.fill : undefined}
               hover={hover >= 0 ? hover : sel}
               motion={motion}
               label={label}
@@ -768,17 +774,22 @@ const Dock = ({ ref, sp, design, parts, sel, locked, panel, onPart, onPanel, onR
 }) => {
   const chipRefs = useRef<Map<number, HTMLDivElement>>(new Map());
   const dock = useRef<HTMLDivElement | null>(null);
-  const [popX, setPopX] = useState<number | null>(null);
-  useLayoutEffect(() => {
-    if (sel < 0) return;
-    const chip = chipRefs.current.get(sel), d = dock.current;
-    if (!chip || !d) return;
-    setPopX(chip.offsetLeft + chip.offsetWidth / 2);
-  }, [sel, parts.length]);
-  const dw = dock.current?.offsetWidth ?? 0;
-  const popW = 380;
-  const left = popX === null ? dw / 2 : Math.min(Math.max(popX, popW / 2 - 40), dw - popW / 2 + 40);
   return (
+    <>
+      {popover && (
+        // At the stage's right side, level with the Pokémon: opening a colour never covers or lifts it.
+        <div className="pointer-events-none absolute inset-y-0 right-6 z-30 flex items-center pb-24">
+          <div
+            key={sel}
+            className="sm-pop sm-enter pointer-events-auto rounded-lg p-4 pr-5"
+            role="dialog"
+            aria-label={t("colour.dialog", { part: sp?.parts[sel]?.l ?? sp?.parts[sel]?.n ?? "" })}
+            data-testid="sm-popover"
+          >
+            {popover}
+          </div>
+        </div>
+      )}
     <div
       ref={(el) => {
         dock.current = el;
@@ -790,19 +801,6 @@ const Dock = ({ ref, sp, design, parts, sel, locked, panel, onPart, onPanel, onR
       aria-label={t("dock.toolbar")}
       data-testid="sm-dock"
     >
-      {popover && (
-        <div
-          key={sel}
-          className="sm-pop sm-enter absolute bottom-full mb-4 rounded-lg p-4 pr-5"
-          style={{ left, transform: "translateX(-50%)" }}
-          role="dialog"
-          aria-label={t("colour.dialog", { part: sp?.parts[sel]?.l ?? sp?.parts[sel]?.n ?? "" })}
-          data-testid="sm-popover"
-        >
-          {popover}
-          <span className="sm-pop absolute -bottom-[7px] h-3.5 w-3.5 -translate-x-1/2 rotate-45 rounded-[3px] [clip-path:polygon(100%_0,100%_100%,0_100%)]" style={{ left: (popX ?? dw / 2) - left + popW / 2 > 0 ? `calc(50% + ${(popX ?? dw / 2) - left}px)` : "50%" }} aria-hidden />
-        </div>
-      )}
       <button
         type="button"
         onClick={() => onPanel("picker")}
@@ -856,6 +854,7 @@ const Dock = ({ ref, sp, design, parts, sel, locked, panel, onPart, onPanel, onR
         <Share2 className="h-4 w-4" aria-hidden /> {t("dock.share")}
       </button>
     </div>
+    </>
   );
 };
 
