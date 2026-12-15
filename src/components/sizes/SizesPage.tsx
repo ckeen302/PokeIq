@@ -123,7 +123,7 @@ function FocusHeader({ item, all, t, tl }: { item: SizeItem; all: SizeItem[]; t:
       <p className="hud-label text-screen">
         <Link href="/pokedex/sizes" className="hover:text-foreground">{t("focus.sizes")}</Link> · #{String(item.species).padStart(4, "0")}{item.kind !== "pokemon" ? ` · ${tl(`kind.${item.kind}`)}` : ""}
       </p>
-      <h1 className="break-words font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("focus.title", { name: item.name })}</h1>
+      <h1 className="break-words font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{t("focus.title", { name: item.name })}</h1>
       <p className="text-lg">
         <span className="font-display font-bold">{sizeText(item, tl)}</span> <span className="text-muted-foreground">{t(item.length ? "focus.length" : "focus.height")}</span>
         {item.kg != null && <span className="text-muted-foreground">{t("focus.kg", { kg: tl.locale === "en" ? item.kg.toLocaleString("en-US") : formatNumber(item.kg, tl.locale) })}</span>}
@@ -143,7 +143,7 @@ function CompareHeader({ items, t, tl }: { items: SizeItem[]; t: P; tl: L }) {
         <BackButton href="/pokedex/sizes" label={t("focus.back")} />
       </div>
       <p className="hud-label text-screen">{t("compare.kicker")}</p>
-      <h1 className="break-words font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{items.map((i) => i.name).join(tl("compare.sep"))}</h1>
+      <h1 className="break-words font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{items.map((i) => i.name).join(tl("compare.sep"))}</h1>
       <p className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm">
         {items.map((i) => (
           <span key={i.key}>

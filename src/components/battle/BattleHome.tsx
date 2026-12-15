@@ -316,7 +316,7 @@ export function BattleHome() {
           <p className="hud-label flex items-center gap-2 text-screen max-md:hidden">
             <span className="led h-1.5 w-1.5 animate-blink text-screen" /> {t("unit")}
           </p>
-          <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">
+          <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">
             {/* The title ends with its own space where the language wants one (BattleHeader). */}
             {t("title")}<span>{t("accent")}</span>
           </h1>

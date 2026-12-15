@@ -57,7 +57,7 @@ export default async function NameEmAllCategoryPage({ params }: PageProps) {
       />
       <header className="mx-auto max-w-3xl space-y-2 text-center">
         <p className="hud-label text-screen">{t("title")}</p>
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{text.h1}</h1>
+        <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{text.h1}</h1>
         <p className="text-sm text-muted-foreground sm:text-base">
           {t("category.lead", { count: formatNumber(targets.length, t.locale), minutes, description: text.description })}
         </p>

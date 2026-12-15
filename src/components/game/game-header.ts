@@ -16,7 +16,7 @@ export const gameHeader = {
   /** The daily's number: top left. */
   kicker: "max-md:col-start-1 max-md:row-start-1 max-md:min-w-0 max-md:truncate",
   /** The title: its own line, the full width. */
-  h1: "max-md:col-span-2 max-md:row-start-2 max-md:-mt-2 max-md:!text-[1.75rem] max-md:!leading-none",
+  h1: "max-md:col-span-2 max-md:row-start-2 max-md:-mt-2 max-md:!leading-none",
   /** A wrapper that only groups the switch and the tools: none on a phone, so they take their own places. */
   group: "max-md:contents",
   /** The mode switch's row: under the title, full width. */

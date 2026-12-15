@@ -36,7 +36,7 @@ export default function NameEmAllHub() {
       <BackButton href="/quiz" />
       <header className="mx-auto max-w-2xl space-y-2 text-center">
         <p className="hud-label max-md:hidden text-screen">{t("hub.eyebrow")}</p>
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
+        <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
         <p className="text-muted-foreground">
           {t("hub.lead")}
         </p>

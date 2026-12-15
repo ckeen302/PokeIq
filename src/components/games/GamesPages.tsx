@@ -156,7 +156,7 @@ export function GamesEventPage({ event, keys = [], seed = null, rain = false }: 
             <div className="space-y-3 text-center">
               <div className="text-left"><BackButton href={eventPath(event)} label={eName} /></div>
               <p className="hud-label text-screen">{t("kickerEvent", { event: eName })}</p>
-              <h1 className="break-words font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{title}</h1>
+              <h1 className="break-words font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{title}</h1>
               {winner && <p className="text-muted-foreground">{event === "wrestling" ? t("winsBracket", { name: localName(winner) }) : t("winsWith", { name: localName(winner), mark: formatMark(event, out.marks.get(winner.key), lc) })}</p>}
             </div>
           ) : (

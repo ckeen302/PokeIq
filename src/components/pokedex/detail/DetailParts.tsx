@@ -66,7 +66,7 @@ export function DetailHero({
       {media}
       <div className="min-w-0 flex-1 space-y-3">
         <p className="hud-label text-screen">{kicker}</p>
-        <h1 className={cn("break-words font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl", phoneTitleSize(title, !!media))}>{title}</h1>
+        <h1 className={cn("break-words font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl", phoneTitleSize(title, !!media))}>{title}</h1>
         {children}
       </div>
     </header>
@@ -150,7 +150,7 @@ export function ListHeader({ kicker, title, accent, blurb, back }: { kicker: str
         </div>
       )}
       <p className="hud-label max-md:hidden text-screen">{kicker}</p>
-      <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">
+      <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">
         {title}
         <span>{accent}</span>
       </h1>

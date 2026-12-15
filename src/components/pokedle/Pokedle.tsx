@@ -480,7 +480,7 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
         <div className={cn("space-y-4 text-center", gameHeader.root)}>
           <div className={cn("space-y-2", gameHeader.titles)}>
             <p className={cn("hud-label text-screen", gameHeader.kicker)}>{title}</p>
-            <h1 className={cn("font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl", gameHeader.h1)}>Pokédle</h1>
+            <h1 className={cn("font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl", gameHeader.h1)}>Pokédle</h1>
             <p className="hidden text-sm text-muted-foreground sm:block">{t("tagline")}</p>
           </div>
           <div className={cn("flex justify-center", gameHeader.modesRow)}>

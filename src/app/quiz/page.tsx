@@ -23,7 +23,7 @@ export default function PlayPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-10">
       <div className="space-y-2 text-center max-md:text-left">
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("hub.h1")}</h1>
+        <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{t("hub.h1")}</h1>
       </div>
       <ClientMessages namespaces={[featured]}>
         <QuizFeatured />

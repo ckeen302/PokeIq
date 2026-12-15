@@ -125,7 +125,7 @@ export default async function CardPage({ params }: PageProps) {
         <div className="min-w-0 space-y-6">
           <header className="hud space-y-3 rounded-lg border bg-card p-5">
             <p className="hud-label text-screen">{[card.supertype, ...(card.subtypes ?? [])].filter(Boolean).join(" · ") || t("card.card")}</p>
-            <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl" data-testid="tcg-card-name">
+            <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl" data-testid="tcg-card-name">
               {card.name}
             </h1>
             <div className="flex flex-wrap items-center gap-2">

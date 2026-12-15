@@ -66,7 +66,7 @@ export function RacePage({ preset = DEFAULT_PRESET, vs, distance, seed }: { pres
             <div className="space-y-3 text-center">
               <div className="text-left"><BackButton href="/pokedex/race" label={t("page.back")} /></div>
               <p className="hud-label text-screen">{t("page.customKicker", { d: spec.distance })}</p>
-              <h1 className="break-words font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{field.title}</h1>
+              <h1 className="break-words font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{field.title}</h1>
               <p className="text-muted-foreground">{t("page.wins", { name: winner.entrant.name, time: formatTime(winner.time) })}</p>
             </div>
           ) : preset.id === HUB_PRESET ? (

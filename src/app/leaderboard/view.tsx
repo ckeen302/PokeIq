@@ -104,7 +104,7 @@ export async function LeaderboardView({ params }: { params: LeaderboardParams })
     return (
       <div className="mx-auto max-w-3xl space-y-6">
         <div className="space-y-4 text-center">
-          <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("heading")}</h1>
+          <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{t("heading")}</h1>
           {tabRow}
           <p className="text-sm text-muted-foreground">
             {t("battle.intro")}{" "}
@@ -140,7 +140,7 @@ export async function LeaderboardView({ params }: { params: LeaderboardParams })
     return (
       <div className="mx-auto max-w-3xl space-y-6" data-testid="leaderboard-geo-ranked">
         <div className="space-y-4 text-center">
-          <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("heading")}</h1>
+          <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{t("heading")}</h1>
           {tabRow}
           <p className="text-sm text-muted-foreground">{t("geoRanked.intro")}</p>
         </div>
@@ -216,7 +216,7 @@ export async function LeaderboardView({ params }: { params: LeaderboardParams })
       <div className="mx-auto max-w-3xl space-y-6" data-testid="leaderboard-connections">
         {!params.date && <LocalDateRedirect serverDate={connDate} board="connections" />}
         <div className="space-y-4 text-center">
-          <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("heading")}</h1>
+          <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{t("heading")}</h1>
           {tabRow}
           <p className="text-sm text-muted-foreground">
             {t("connections.intro", { n: connNumber(connDate), date: connDate })}
@@ -318,7 +318,7 @@ export async function LeaderboardView({ params }: { params: LeaderboardParams })
       <div className="mx-auto max-w-3xl space-y-6">
         {!mode && !params.date && <LocalDateRedirect serverDate={date} board="geo" />}
         <div className="space-y-4 text-center">
-          <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("heading")}</h1>
+          <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{t("heading")}</h1>
           {tabRow}
           <div className="flex flex-wrap justify-center gap-2">
             <Link href="/leaderboard?board=geo">
@@ -422,7 +422,7 @@ export async function LeaderboardView({ params }: { params: LeaderboardParams })
     <div className="mx-auto max-w-3xl space-y-6">
       {board === "daily" && !params.date && <LocalDateRedirect serverDate={date} />}
       <div className="space-y-4 text-center">
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("heading")}</h1>
+        <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{t("heading")}</h1>
         {tabRow}
         {board === "daily" ? (
           <p className="text-sm text-muted-foreground">{t("dailyIntro", { n: dailyNumber(date), date })}</p>

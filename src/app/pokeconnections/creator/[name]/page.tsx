@@ -51,7 +51,7 @@ export default async function CreatorPage({ params }: { params: Promise<{ name: 
     <BackButton href="/pokeconnections/community" label={t("backCommunity")} />
       <div className="space-y-1">
         <p className="hud-label text-screen">{t("creator.eyebrow")}</p>
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl" data-testid="creator-name">
+        <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl" data-testid="creator-name">
           {page.name}
         </h1>
         <p className="text-sm text-muted-foreground" data-testid="creator-totals">

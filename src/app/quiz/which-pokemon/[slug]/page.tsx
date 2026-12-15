@@ -96,7 +96,7 @@ export default async function WhichPokemonResultPage({ params }: PageProps) {
               <img src={artUrl(pokemon.id, 400)} alt={name} width={400} height={400} className="h-48 w-48 shrink-0 object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)] sm:h-56 sm:w-56" />
               <div className="min-w-0 space-y-2">
                 <p className="hud-label text-screen">{t("result.kicker")}</p>
-                <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">
+                <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">
                   {t.rich("result.youAre", {
                     name,
                     c: (c) => <span style={{ color: accent }}>{c}</span>,

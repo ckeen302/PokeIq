@@ -182,7 +182,7 @@ export function StreakGame({ world }: { world: GeoRegionInfo }) {
       <div className="mx-auto max-w-3xl space-y-8" data-testid="streak-setup">
         <div className="space-y-3 text-center">
           <p className="hud-label max-md:hidden text-screen">{t("setup.eyebrow")}</p>
-          <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">
+          <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">
             {t.rich("setup.title", { b: (c) => <span>{c}</span> })}
           </h1>
           <p className="mx-auto max-w-xl text-muted-foreground">{t("setup.intro")}</p>

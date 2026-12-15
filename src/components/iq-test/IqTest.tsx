@@ -29,7 +29,7 @@ export function IqTest({ local }: { local?: CogLocal }) {
     <div className="space-y-8">
       <div className="mx-auto max-w-2xl space-y-3 text-center">
         <p className="hud-label max-md:hidden text-screen">{t("kicker")}</p>
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">
+        <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">
           {t.rich("h1", { p: (c) => <span>{c}</span> })}
         </h1>
         {!playing && (

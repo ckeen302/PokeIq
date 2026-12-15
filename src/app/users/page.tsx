@@ -27,7 +27,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
     <BackButton href="/" />
       <div className="space-y-2">
         <p className="hud-label max-md:hidden text-screen">{t("users.label")}</p>
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">
+        <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">
           {t.rich("users.heading", { hl })}
         </h1>
         <p className="text-muted-foreground">{t("users.intro")}</p>

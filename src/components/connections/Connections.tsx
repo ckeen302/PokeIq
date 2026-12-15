@@ -720,7 +720,7 @@ export function Connections({ customId, initial }: { customId?: string; initial?
             <p className={cn("hud-label text-screen", gameHeader.kicker)} data-testid="conn-title">
               {title}
             </p>
-            <h1 className={cn("font-display text-2xl font-bold uppercase tracking-tight min-[360px]:text-3xl sm:text-5xl", gameHeader.h1)}>PokéConnections</h1>
+            <h1 className={cn("font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl", gameHeader.h1)}>PokéConnections</h1>
             <p className="hidden text-sm text-muted-foreground sm:block">
               {t(size === 5 ? "tagline5" : "tagline4")}
             </p>

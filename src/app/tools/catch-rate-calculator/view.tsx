@@ -145,7 +145,7 @@ export function CatchRateView({ query }: { query: Query | null }) {
     <div className="mx-auto max-w-6xl" data-testid="catch-rate-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <header className="space-y-1.5 pt-1 max-sm:pt-0">
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
+        <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
         <p className="max-w-3xl text-[16px] text-muted-foreground max-sm:text-[14.5px]">{t("subtitle")}</p>
       </header>
       <ClientMessages namespaces={[calc]}>

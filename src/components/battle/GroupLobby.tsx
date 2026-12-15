@@ -96,7 +96,7 @@ export function GroupLobby({ view, gameType, path, formatName, rules, settings, 
     <div className="mx-auto max-w-3xl space-y-6" data-testid="group-lobby">
       <div className="space-y-3 text-center">
         <p className="hud-label text-screen">{t("live", { format: formatName })}</p>
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">
+        <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">
           {t.rich(multi ? "multiTitle" : "ffaTitle", { b: (chunks) => <span>{chunks}</span> })}
         </h1>
         <p className="mx-auto max-w-xl text-muted-foreground">

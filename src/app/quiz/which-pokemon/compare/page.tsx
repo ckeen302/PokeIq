@@ -35,7 +35,7 @@ export default function ComparePage() {
       <BackButton href={QUIZ_PATH} label={t("result.back")} />
       <header className="mx-auto max-w-2xl space-y-2 text-center">
         <p className="hud-label text-screen">{t("compare.kicker")}</p>
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">{t("compare.title2")}</h1>
+        <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{t("compare.title2")}</h1>
       </header>
       <ClientMessages namespaces={[resultNs, share]}>
         <WpLocalProvider local={wpLocal(getLocale())}>

@@ -46,7 +46,7 @@ export default function PokedexPage() {
     <div className="mx-auto max-w-6xl space-y-4">
       <div className="space-y-2 text-center max-md:text-left">
         <p className="hud-label max-md:hidden text-screen">{t("hub.kicker")}</p>
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">
+        <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">
           {t.rich("title", { accent: (c) => <span>{c}</span> })}
         </h1>
         <p className="mx-auto max-w-2xl text-muted-foreground max-md:text-sm">
