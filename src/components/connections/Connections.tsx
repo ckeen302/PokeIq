@@ -721,9 +721,6 @@ export function Connections({ customId, initial }: { customId?: string; initial?
               {title}
             </p>
             <h1 className={cn("font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl", gameHeader.h1)}>PokéConnections</h1>
-            <p className="hidden text-sm text-muted-foreground sm:block">
-              {t(size === 5 ? "tagline5" : "tagline4")}
-            </p>
           </div>
           <div className={cn("flex flex-col items-center justify-center gap-2 sm:gap-4", gameHeader.group)}>
             <div className={cn("flex justify-center rounded-md border border-foreground/15 bg-card p-0.5", gameHeader.modesRow)} role="radiogroup" aria-label={t("mode.aria")}>

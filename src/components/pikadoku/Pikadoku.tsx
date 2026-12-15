@@ -616,7 +616,6 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
             </p>
             {/* A touch larger on phones (same line height): the title, painted with the HTML, outranks the nav logo as the page's largest paint. */}
             <h1 className={cn("font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl", gameHeader.h1)}>Pikadoku</h1>
-            <p className="hidden text-sm text-muted-foreground sm:block">{t("subtitle")}</p>
           </div>
           <div className={cn("flex justify-center", gameHeader.modesRow)}>
             <div className={cn("flex justify-center rounded-md border border-foreground/15 bg-card p-0.5", gameHeader.modes)} role="radiogroup" aria-label={t("modes.label")}>

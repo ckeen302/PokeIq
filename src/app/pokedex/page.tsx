@@ -49,9 +49,6 @@ export default function PokedexPage() {
         <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">
           {t.rich("title", { accent: (c) => <span>{c}</span> })}
         </h1>
-        <p className="mx-auto max-w-2xl text-muted-foreground max-md:text-sm">
-          {t("hub.blurb")}
-        </p>
       </div>
       <DexTabs active="pokemon" />
       <ClientMessages namespaces={[explorerNs]}>
