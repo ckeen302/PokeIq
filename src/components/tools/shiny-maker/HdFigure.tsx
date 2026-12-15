@@ -200,8 +200,8 @@ export const HdFigure = forwardRef<FigureHandle, {
   design: Design;
   view: View;
   size: number;
-  /** The space (CSS px) the Pokémon itself should fill, so every style shows it at one size; without it, the whole picture at `size`. */
-  fill?: { w: number; h: number };
+  /** The area (CSS px²) the Pokémon itself should cover, inside w × h, so every style shows it at one size; without it, the whole picture at `size`. */
+  fill?: { area: number; w: number; h: number };
   hover: number;
   motion: boolean;
   label: string;
@@ -330,7 +330,7 @@ export const HdFigure = forwardRef<FigureHandle, {
 
   // The Pokémon brought to the middle and sized to fill `fill` (at most twice the picture's own size).
   const b = data?.box;
-  const zoom = fill && b && size > 0 ? `scale(${Math.min(2, fill.w / (b.w * size), fill.h / (b.h * size)).toFixed(3)}) translate(${((0.5 - b.cx) * 100).toFixed(2)}%, ${((0.5 - b.cy) * 100).toFixed(2)}%)` : undefined;
+  const zoom = fill && b && size > 0 ? `scale(${Math.min(2, Math.sqrt(fill.area / (b.w * size * b.h * size)), fill.w / (b.w * size), fill.h / (b.h * size)).toFixed(3)}) translate(${((0.5 - b.cx) * 100).toFixed(2)}%, ${((0.5 - b.cy) * 100).toFixed(2)}%)` : undefined;
 
   return (
     <canvas

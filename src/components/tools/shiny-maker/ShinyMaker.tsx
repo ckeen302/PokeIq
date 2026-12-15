@@ -397,7 +397,11 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
       // Painted: the Pokémon itself fills what the pixel sprite would (`fill`), whatever margin its picture leaves.
       if (painted) {
         const ps = Math.max(1, Math.min(10, Math.floor(Math.min(aw / Math.max(sp.w, 64), ah / Math.max(sp.h, 64)))));
-        return { s: 1, size: Math.min(560, aw, ah * 1.08), cy: top + ah / 2, fill: { w: Math.min(aw, sp.w * ps), h: Math.min(ah, sp.h * ps) } };
+        // The pixel sprite's own extent (not its picture's): the painted Pokémon covers the same area on screen.
+        let x0 = sp.w, y0 = sp.h, x1 = -1, y1 = -1;
+        for (let y = 0; y < sp.h; y++) for (let x = 0; x < sp.w; x++) if (sp.index[y * sp.w + x] >= 0) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        const area = x1 < 0 ? sp.w * sp.h * ps * ps : (x1 - x0 + 1) * (y1 - y0 + 1) * ps * ps;
+        return { s: 1, size: Math.min(560, aw, ah * 1.08), cy: top + ah / 2, fill: { area, w: aw, h: ah } };
       }
       const s = Math.max(1, Math.min(10, Math.floor(Math.min(aw / baseW, ah / baseH))));
       return { s, size: 0, cy: top + ah / 2 };
