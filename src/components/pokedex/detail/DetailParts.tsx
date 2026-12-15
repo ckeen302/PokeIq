@@ -141,7 +141,7 @@ export function SpeciesGrid({ list }: { list: SpeciesChip[] }) {
  * reached with its SECTION menu, so they get no Back button and their title sits exactly where the Pokédex page's does
  * (switching sections doesn't make the page jump). Pages under another page pass `back`.
  */
-export function ListHeader({ kicker, title, accent, blurb, back }: { kicker: string; title: string; accent: string; blurb: string; back?: { href: string; label?: string } }) {
+export function ListHeader({ kicker, title, accent, back }: { kicker: string; title: string; accent: string; /** Not shown: the sections go without a line under their title. */ blurb?: string; back?: { href: string; label?: string } }) {
   return (
     <div className="space-y-2 text-center">
       {back && (
@@ -154,7 +154,6 @@ export function ListHeader({ kicker, title, accent, blurb, back }: { kicker: str
         {title}
         <span>{accent}</span>
       </h1>
-      <p className="mx-auto max-w-2xl text-muted-foreground">{blurb}</p>
     </div>
   );
 }
