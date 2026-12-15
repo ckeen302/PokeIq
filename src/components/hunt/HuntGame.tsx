@@ -14,7 +14,6 @@ import type { MapPin } from "@/components/geo/GeoMap";
 import { ConfirmExit, GameShell } from "@/components/geo/GameShell";
 import {
   HUNT_DAILY_FROM,
-  isHuntDifficulty,
   isHuntMapRegion,
   type HuntDifficulty,
   type HuntGuessResponse,
@@ -148,7 +147,6 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
   const [now, setNow] = useState(() => Date.now());
   const [confirmExit, setConfirmExit] = useState(false);
   const [map, setMap] = useState<string>(WORLD_REGION);
-  const [difficulty, setDifficulty] = useState<HuntDifficulty>("normal");
   /** The setup's choice: today's Daily Hunt, or a free hunt. */
   const [mode, setMode] = useState<HuntPlay>("free");
   const [today, setToday] = useState<string | null>(null);
@@ -168,17 +166,12 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
     const rec = read<DailyRecord | null>(DAILY_KEY, null);
     setDaily(rec?.date === date ? rec : null);
     setBest(read(BEST_KEY, {}));
-    const setup = read<{ map?: string; difficulty?: string }>(SETUP_KEY, {});
+    const setup = read<{ map?: string }>(SETUP_KEY, {});
     if (setup.map && (setup.map === WORLD_REGION || isHuntMapRegion(setup.map))) setMap(setup.map);
-    if (isHuntDifficulty(setup.difficulty)) setDifficulty(setup.difficulty);
   }, []);
   const chooseMap = (id: string) => {
     setMap(id);
-    write(SETUP_KEY, { map: id, difficulty });
-  };
-  const chooseDifficulty = (d: HuntDifficulty) => {
-    setDifficulty(d);
-    write(SETUP_KEY, { map, difficulty: d });
+    write(SETUP_KEY, { map: id });
   };
 
   const active = phase !== "setup";
@@ -208,13 +201,12 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
     setPhase("starting");
     setError(null);
     const free = what === "free";
-    const hard = difficulty === "hard";
-    const region = free && !hard && map !== WORLD_REGION && isHuntMapRegion(map) ? map : undefined;
+    const region = free && map !== WORLD_REGION && isHuntMapRegion(map) ? map : undefined;
     try {
       const body = await post<HuntStartResponse>("/api/geo/hunt", {
         mode: !free ? "daily" : region ? "region" : "classic",
         ...(region ? { region } : {}),
-        ...(free ? { difficulty, recent: read<string[]>(RECENT_KEY, []) } : { date: localDateString() }),
+        ...(free ? { recent: read<string[]>(RECENT_KEY, []) } : { date: localDateString() }),
       });
       setGame({ token: body.token, mode: body.mode, map: mapOf(body.map), rounds: body.rounds, timer: body.timer, daily: body.daily, difficulty: body.difficulty, practice: body.practice, round: body.round });
       setPlayed([]);
@@ -339,20 +331,18 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
   };
 
   // ---- render ---------------------------------------------------------------------------
-  const picked = huntPicked(setupMaps, map, difficulty);
+  const picked = huntPicked(setupMaps, map);
   const dailyInfo = today ? { n: dailyNumberOf(today), ...(daily ? { score: daily.score } : {}) } : null;
   const setupProps = {
     maps: setupMaps,
     map,
     onMap: chooseMap,
-    difficulty,
-    onDifficulty: chooseDifficulty,
     mode,
     onMode: setMode,
     onPlay: (what: HuntPlay) => void start(what),
     busy,
     daily: dailyInfo,
-    best: best[bestKey("classic", difficulty === "hard" ? WORLD_REGION : map, difficulty)],
+    best: best[bestKey("classic", map, "normal")],
     board,
     error: phase === "setup" ? error : null,
   };

@@ -9,10 +9,9 @@ import { useT } from "@/i18n/client";
 import { formatNumber } from "@/i18n/format";
 import huntNs from "@/messages/hunt";
 import { useGeoNames } from "@/lib/geo-i18n-client";
-import { HUNT_DIFFICULTIES, type HuntDifficulty } from "@/lib/hunt/types";
 import { HuntBoardLine, type HuntBoardState } from "./HuntBoard";
 
-/** What the setup's action starts: today's Daily, or a free hunt on the picked map and difficulty. */
+/** What the setup's action starts: today's Daily, or a free hunt on the picked map. */
 export type HuntPlay = "daily" | "free";
 
 /**
@@ -21,10 +20,9 @@ export type HuntPlay = "daily" | "free";
  */
 const HUNT_HAS_DAILY = false;
 
-/** The map a free hunt is played on: the picked one, or the world on Hard (which is always the world). */
-export function huntPicked(maps: GeoRegionInfo[], map: string, difficulty: HuntDifficulty): GeoRegionInfo {
-  const hard = difficulty === "hard";
-  return maps.find((m) => m.id === (hard ? WORLD_REGION : map)) ?? maps[0];
+/** The map a free hunt is played on: the picked one (the world if it's gone). */
+export function huntPicked(maps: GeoRegionInfo[], map: string): GeoRegionInfo {
+  return maps.find((m) => m.id === map) ?? maps[0];
 }
 
 /**
@@ -67,8 +65,8 @@ export function HuntPlayAction({
 
 /**
  * Pokémon Hunt's setup: a segmented choice between today's Daily Hunt and a free hunt. The Daily shows its card
- * with today's board in one line under it; a free hunt picks the map (the same tiles as Classic) and the
- * difficulty (Classic's segmented control). The action is HuntPlayAction, in the modal's footer or, on the page
+ * with today's board in one line under it; a free hunt picks the map (the same tiles as Classic). There is one
+ * difficulty: every hunt runs from a famous Pokémon to the hardest. The action is HuntPlayAction, in the modal's footer or, on the page
  * (`flat` off), at the foot of the card. Classic's palette, so it sits in the same purple face.
  */
 export function HuntSetup({
@@ -76,8 +74,6 @@ export function HuntSetup({
   maps,
   map,
   onMap,
-  difficulty,
-  onDifficulty,
   mode,
   onMode,
   onPlay,
@@ -94,15 +90,13 @@ export function HuntSetup({
   /** The picked map's id ("world", "kanto"). */
   map: string;
   onMap: (id: string) => void;
-  difficulty: HuntDifficulty;
-  onDifficulty: (d: HuntDifficulty) => void;
   mode: HuntPlay;
   onMode: (m: HuntPlay) => void;
   onPlay: (what: HuntPlay) => void;
   busy?: HuntPlay | null;
   /** Today's Daily Hunt: its number, and the score once it's been played here. */
   daily: { n: number; score?: number } | null;
-  /** The best total for the picked map and difficulty. */
+  /** The best total for the picked map. */
   best?: number;
   board: HuntBoardState;
   error?: string | null;
@@ -112,8 +106,7 @@ export function HuntSetup({
   const t = useT(huntNs);
   const names = useGeoNames();
   const fmt = (n: number) => formatNumber(n, t.locale);
-  const hard = difficulty === "hard";
-  const picked = huntPicked(maps, map, difficulty);
+  const picked = huntPicked(maps, map);
   const played = daily?.score !== undefined;
   const shown: HuntPlay = HUNT_HAS_DAILY ? mode : "free";
 
@@ -156,23 +149,8 @@ export function HuntSetup({
               onChange={onMap}
               testId="hunt-map"
               scroll
-              options={maps.map((m) => ({ value: m.id, label: names.map(m), disabled: hard && m.id !== WORLD_REGION }))}
+              options={maps.map((m) => ({ value: m.id, label: names.map(m) }))}
             />
-            {hard && <p className="text-sm text-[#d9d2ff]/80 [.light_&]:text-[#5a4fa0]">{t("setup.hardWorld")}</p>}
-          </SetupSection>
-
-          <SetupSection label={t("setup.difficulty")}>
-            <Segmented<HuntDifficulty>
-              label={t("setup.difficulty")}
-              value={difficulty}
-              onChange={onDifficulty}
-              testId="hunt-difficulty"
-              columns={3}
-              options={HUNT_DIFFICULTIES.map((d) => ({ value: d, label: t(`setup.level.${d}`) }))}
-            />
-            <p className="text-sm text-[#d9d2ff]/80 [.light_&]:text-[#5a4fa0]" data-testid="hunt-difficulty-blurb">
-              {t(`setup.blurb.${difficulty}`)}
-            </p>
             {best !== undefined && <p className="text-xs font-semibold text-[#ffd27a] [.light_&]:text-[#8a5a00]">{t("setup.best", { score: fmt(best) })}</p>}
           </SetupSection>
         </div>

@@ -236,11 +236,9 @@ export function startHunt(input: HuntStartInput, now = Date.now()): HuntStartOut
     if (!isHuntDailyDate(date, now)) return { ok: false, status: 400, error: "That Daily Hunt isn't open." };
     spec.daily = date;
     if (input.repeat) spec.practice = "repeat-daily";
-  } else if (input.difficulty === "easy" || input.difficulty === "hard") {
-    // Hard is the world map, no hints.
-    if (input.difficulty === "hard" && input.mode === "region") return { ok: false, status: 400, error: "Hard is played on the world map." };
-    spec.difficulty = input.difficulty;
   }
+  // One difficulty: every hunt runs from a famous Pokémon to the hardest (the old Normal). An Easy or Hard asked for
+  // by an older page is played the same way; a game started as one before keeps its own (its token carries it).
   const seed = spec.daily ? `hunt-daily:${spec.daily}` : randomId();
   const dealt = dealFor(spec, seed, spec.daily ? undefined : input.recent);
   if (dealt.length < HUNT_ROUNDS) return { ok: false, status: 409, error: "Not enough Pokémon to hunt on that map yet." };

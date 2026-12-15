@@ -17,18 +17,11 @@
     },
     "free": "Caza libre",
     "map": "Mapa",
-    "difficulty": "Dificultad",
     "level": {
       "easy": "Fácil",
       "normal": "Normal",
       "hard": "Difícil"
     },
-    "blurb": {
-      "easy": "Pokémon famosos en su región de origen.",
-      "normal": "Una mezcla de fáciles y difíciles, con pistas.",
-      "hard": "Cualquier Pokémon, en el mapa del mundo y sin pistas."
-    },
-    "hardWorld": "El modo Difícil siempre se juega en el mapa del mundo.",
     "play": "Jugar",
     "playOn": "Jugar en {map}",
     "best": "Mejor: {score}",

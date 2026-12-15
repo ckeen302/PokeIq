@@ -177,7 +177,7 @@ async function pick(page, group, attr, value) {
 export async function runHunt({ browser, BASE, OUT, errors, step }) {
   const fails = (prefix) => (msg) => errors.push(`hunt ${prefix}: ${msg}`);
 
-  step("pokémon hunt: the landing's tile opens the setup in place; a Normal hunt with a hint, the reveal and the end screen");
+  step("pokémon hunt: the landing's tile opens the setup in place (a map, no difficulty); a hunt with a hint, the reveal and the end screen");
   {
     const f = fails("desktop");
     const { context, page } = await open(browser, { width: 1440, height: 900 }, false);
@@ -189,25 +189,17 @@ export async function runHunt({ browser, BASE, OUT, errors, step }) {
       await openSetup(page, f);
       await page.screenshot({ path: `${OUT}/hunt-setup.png` });
       await pick(page, "hunt-map-picker", "data-map", "world");
-      await pick(page, "hunt-difficulty", "data-difficulty", "normal");
+      if (await page.getByTestId("hunt-difficulty").count()) f("the setup still offers a difficulty");
       await page.getByTestId("hunt-play").click();
-      await playGame(page, { phone: false, fail: f, label: "normal", hint: "place", shot: `${OUT}/hunt-reveal-desktop.png`, shotBreakdown: `${OUT}/hunt-breakdown-desktop.png` });
+      await playGame(page, { phone: false, fail: f, label: "world", hint: "place", shot: `${OUT}/hunt-reveal-desktop.png`, shotBreakdown: `${OUT}/hunt-breakdown-desktop.png` });
       await page.screenshot({ path: `${OUT}/hunt-results-desktop.png` });
 
-      step("pokémon hunt: Easy on Galar's map, then Hard (world only, no hints)");
+      step("pokémon hunt: a hunt on Galar's map");
       await page.getByTestId("geo-exit").click();
       await page.getByTestId("hunt-setup").waitFor();
       await pick(page, "hunt-map-picker", "data-map", "galar");
-      await pick(page, "hunt-difficulty", "data-difficulty", "easy");
       await page.getByTestId("hunt-play").click();
-      await playGame(page, { phone: false, fail: f, label: "easy galar", shot: `${OUT}/hunt-reveal-region.png` });
-      await page.getByTestId("geo-exit").click();
-      await page.getByTestId("hunt-setup").waitFor();
-      await pick(page, "hunt-difficulty", "data-difficulty", "hard");
-      if (!(await page.locator("[data-testid=hunt-map-picker] [data-map=galar]").isDisabled())) f("Hard still lets a region be picked");
-      await page.getByTestId("hunt-play").click();
-      await playRound(page, { phone: false, fail: f, label: "hard", spot: SPOTS[0], noHints: true });
-      if (!/World|Welt|Monde|Mundo|世界/i.test(await page.getByTestId("geo-shell").innerText())) f("Hard isn't on the world map");
+      await playGame(page, { phone: false, fail: f, label: "galar", shot: `${OUT}/hunt-reveal-region.png` });
     } catch (e) {
       f(e.message);
       await page.screenshot({ path: `${OUT}/hunt-desktop-failure.png` }).catch(() => {});

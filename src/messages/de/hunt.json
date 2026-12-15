@@ -17,18 +17,11 @@
     },
     "free": "Freie Jagd",
     "map": "Karte",
-    "difficulty": "Schwierigkeit",
     "level": {
       "easy": "Leicht",
       "normal": "Normal",
       "hard": "Schwer"
     },
-    "blurb": {
-      "easy": "Berühmte Pokémon in ihrer Heimatregion.",
-      "normal": "Eine Mischung aus leichten und schweren, mit Tipps.",
-      "hard": "Jedes Pokémon, auf der Weltkarte, ohne Tipps."
-    },
-    "hardWorld": "Schwer wird immer auf der Weltkarte gespielt.",
     "play": "Spielen",
     "playOn": "In {map} spielen",
     "best": "Bestwert: {score}",

@@ -222,21 +222,19 @@ describe("Pokémon Hunt on the server", () => {
     expect(huntPlaceKindsOf([{ methods: [{ method: "Wild" }] }])).toEqual([]);
   });
 
-  it("offers no hints on Hard, which is always the world map", () => {
-    const hard = startHunt({ mode: "classic", difficulty: "hard" });
-    if (!hard.ok) throw new Error(hard.error);
-    expect(hard.body.round.hints).toEqual([]);
-    expect(hard.body.difficulty).toBe("hard");
-    expect(hintFor(readHunt(hard.body.token)!, "type").ok).toBe(false);
-    expect(startHunt({ mode: "region", region: "kanto", difficulty: "hard" }).ok).toBe(false);
-  });
-
-  it("deals famous Pokémon in their home region on Easy, on every map", () => {
-    const easy = startHunt({ mode: "classic", difficulty: "easy" });
-    if (!easy.ok) throw new Error(easy.error);
-    const e = huntEntries().find((x) => x.id === easy.body.round.id)!;
-    expect(e.famous && e.home).toBeTruthy();
-    for (const region of HUNT_MAP_REGIONS) expect(startHunt({ mode: "region", region, difficulty: "easy" }).ok, region).toBe(true);
+  it("has one difficulty: an Easy or Hard asked for by an older page is the same game, with hints, on any map", () => {
+    for (const difficulty of ["easy", "hard"] as const) {
+      const game = startHunt({ mode: "classic", difficulty });
+      if (!game.ok) throw new Error(game.error);
+      expect(game.body.difficulty).toBe("normal");
+      expect(game.body.round.hints.length).toBeGreaterThan(0);
+      expect(startHunt({ mode: "region", region: "kanto", difficulty }).ok).toBe(true);
+    }
+    // Every hunt opens on a famous Pokémon in its home region.
+    const game = startHunt({ mode: "classic" });
+    if (!game.ok) throw new Error(game.error);
+    const first = huntEntries().find((x) => x.id === game.body.round.id)!;
+    expect(first.famous && first.home).toBeTruthy();
   });
 
   it("signs a first Daily for the board, never one played again", () => {

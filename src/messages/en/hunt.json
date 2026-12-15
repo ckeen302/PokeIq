@@ -17,18 +17,11 @@
     },
     "free": "Free hunt",
     "map": "Map",
-    "difficulty": "Difficulty",
     "level": {
       "easy": "Easy",
       "normal": "Normal",
       "hard": "Hard"
     },
-    "blurb": {
-      "easy": "Famous Pokémon in their home region.",
-      "normal": "A mix of easy and hard, with hints.",
-      "hard": "Any Pokémon, on the world map, with no hints."
-    },
-    "hardWorld": "Hard is always played on the world map.",
     "play": "Play",
     "playOn": "Play on {map}",
     "best": "Best: {score}",
