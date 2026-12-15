@@ -5,6 +5,7 @@ import { WORLD_REGION, type GeoRegionInfo } from "@/lib/geo-types";
 import { cn } from "@/lib/utils";
 import { CARD } from "@/components/geo/HubTop";
 import { PrimaryAction, Segmented, SetupSection } from "@/components/geo/SetupModal";
+import { MapTiles } from "@/components/geo/MapTiles";
 import { useT } from "@/i18n/client";
 import { formatNumber } from "@/i18n/format";
 import huntNs from "@/messages/hunt";
@@ -19,6 +20,15 @@ export type HuntPlay = "daily" | "free";
  * so the Hunt pop-up is the free hunt alone. Flip this to bring the Daily/Free choice and the Daily's card back.
  */
 const HUNT_HAS_DAILY = false;
+
+/**
+ * The hunt's map tiles: wild grass in each region (public/geo/hunt-tiles). A region without its own picture yet shows
+ * Classic's tile, as the world does.
+ */
+const HUNT_TILES = new Set(["hoenn", "sinnoh", "alola", "galar", "paldea"]);
+const HUNT_TILE_PICTURES: Record<string, string> = Object.fromEntries(
+  ["world", "kanto", "johto", "hoenn", "sinnoh", "unova", "kalos", "alola", "galar", "paldea"].map((id) => [id, `/geo/${HUNT_TILES.has(id) ? "hunt" : "classic"}-tiles/${id}.webp`]),
+);
 
 /** The map a free hunt is played on: the picked one (the world if it's gone). */
 export function huntPicked(maps: GeoRegionInfo[], map: string): GeoRegionInfo {
@@ -104,7 +114,6 @@ export function HuntSetup({
   flat?: boolean;
 }) {
   const t = useT(huntNs);
-  const names = useGeoNames();
   const fmt = (n: number) => formatNumber(n, t.locale);
   const picked = huntPicked(maps, map);
   const played = daily?.score !== undefined;
@@ -143,14 +152,7 @@ export function HuntSetup({
       ) : (
         <div className="space-y-7" data-testid="hunt-free">
           <SetupSection label={t("setup.map")}>
-            <Segmented<string>
-              label={t("setup.map")}
-              value={picked.id}
-              onChange={onMap}
-              testId="hunt-map"
-              scroll
-              options={maps.map((m) => ({ value: m.id, label: names.map(m) }))}
-            />
+            <MapTiles maps={maps} value={picked.id} onChange={onMap} label={t("setup.map")} tilePrefix="hunt-map" testId="hunt-map-picker" pictures={HUNT_TILE_PICTURES} />
             {best !== undefined && <p className="text-xs font-semibold text-[#ffd27a] [.light_&]:text-[#8a5a00]">{t("setup.best", { score: fmt(best) })}</p>}
           </SetupSection>
         </div>
