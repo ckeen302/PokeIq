@@ -378,7 +378,6 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
   const mainColour = sp && design && ready ? hex(partSwatch(sp, design, visibleParts[0]?.i ?? 0)) : "#ffffff";
 
   // Figure geometry: whole-number pixel scale at rest; with a colour open it eases up and steps back.
-  const popOpen = sel >= 0 && !phone;
   const sheetOpen = phone && (sel >= 0 || panel !== null);
   const geo = useMemo(() => {
     const W = stage.w, H = stage.h;
