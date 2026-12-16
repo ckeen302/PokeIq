@@ -485,7 +485,6 @@ function WorldRise({
 }
 
 function Title() {
-  const t = useT(geoSolo);
   return (
     <div className="gh-in-d text-center">
       <h1
