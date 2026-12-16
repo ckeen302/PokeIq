@@ -25,12 +25,7 @@ import huntEmblem from "@/assets/guessr/emblems/hunt.webp";
 import duelsEmblem from "@/assets/guessr/emblems/duels.webp";
 import rankedEmblem from "@/assets/guessr/emblems/ranked.webp";
 import partyEmblem from "@/assets/guessr/emblems/party.webp";
-import partySil from "@/assets/guessr/party-trio.webp";
-import huntSil from "@/assets/guessr/hunt-detective.webp";
-import classicSil from "@/assets/guessr/classic-explorer.webp";
-import rankedSil from "@/assets/guessr/ranked-podium.webp";
-import dailySil from "@/assets/guessr/daily-jirachi.webp";
-import duelsSil from "@/assets/guessr/duels-clash.webp";
+import { MODE_ART, type ModeArt } from "./mode-art";
 
 /** Who stands on the globe until a player makes their own 3D trainer (and for visitors): the creator's first look. */
 const STAND_IN = presetTrainer(TRAINER_PRESETS[0]);
@@ -240,7 +235,7 @@ function Space({ children }: { children: React.ReactNode }) {
       )}
       data-testid="geo-home"
     >
-      <style>{MOTION}</style>
+      <style>{MOTION + MODE_CARD_CSS}</style>
       <div
         className="gh-px-far pointer-events-none absolute -inset-4"
         aria-hidden
@@ -541,7 +536,7 @@ function StreakCard({
         {t("hub.daily.streak", { n: streak })}
       </span>
       <div className={cn(CARD, "relative px-3 pb-3 pt-2.5")}>
-        <Backdrop pattern="streak" />
+        <Backdrop />
         <Image
           src={streakEmblem}
           alt=""
@@ -599,156 +594,156 @@ function StreakCard({
 
 const svgUrl = (svg: string) =>
   `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-const LINE = "fill='none' stroke='white' stroke-width='1.4'";
-/**
- * Each card's faint backdrop, after GeoGuessr's: line art in white at a few percent, what the mode is about
- * (a calendar's grid, a globe's lines, speed lines, radar rings, a duel's ring and crossed slashes, rank chevrons under a star, a confetti burst).
- */
-const PATTERNS = {
-  daily: {
-    image: svgUrl(
-      `<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26'><path d='M26 0V26H0' ${LINE}/></svg>`,
-    ),
-    size: "26px 26px",
-    at: "0 0",
-  },
-  classic: {
-    image: svgUrl(
-      `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><g ${LINE}><circle cx='60' cy='60' r='56'/><ellipse cx='60' cy='60' rx='38' ry='56'/><ellipse cx='60' cy='60' rx='16' ry='56'/><path d='M60 4V116M4 60H116M12 32H108M12 88H108'/></g></svg>`,
-    ),
-    size: "auto 165%",
-    at: "88% 40%",
-  },
-  streak: {
-    image: svgUrl(
-      `<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><path d='M-4 26L26 -4M11 41L41 11' ${LINE}/></svg>`,
-    ),
-    size: "30px 30px",
-    at: "0 0",
-  },
-  hunt: {
-    image: svgUrl(
-      `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><g ${LINE}><circle cx='80' cy='80' r='18'/><circle cx='80' cy='80' r='38'/><circle cx='80' cy='80' r='58'/><circle cx='80' cy='80' r='78'/><path d='M80 0V160M0 80H160'/></g></svg>`,
-    ),
-    size: "auto 190%",
-    at: "86% 45%",
-  },
-  duels: {
-    image: svgUrl(
-      `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><g ${LINE}><circle cx='80' cy='80' r='72'/><circle cx='80' cy='80' r='52'/><circle cx='80' cy='80' r='14'/><path d='M22 22L138 138M138 22L22 138M80 8V28M80 132V152M8 80H28M132 80H152'/></g></svg>`,
-    ),
-    size: "auto 190%",
-    at: "86% 45%",
-  },
-  ranked: {
-    image: svgUrl(
-      `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><g ${LINE}><path d='M80 14l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z'/><path d='M38 104L80 82L122 104M38 126L80 104L122 126M38 148L80 126L122 148'/><path d='M24 60a58 58 0 0 0 20 64M136 60a58 58 0 0 1-20 64'/></g></svg>`,
-    ),
-    size: "auto 175%",
-    at: "86% 42%",
-  },
-  party: {
-    image: svgUrl(
-      `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><g ${LINE}><path d='M80 80L80 10M80 80L130 30M80 80L150 80M80 80L130 130M80 80L80 150M80 80L30 130M80 80L10 80M80 80L30 30' stroke-dasharray='4 9'/><circle cx='80' cy='80' r='24'/></g><g fill='white'><rect x='104' y='22' width='12' height='5' rx='2' transform='rotate(30 110 24)'/><rect x='30' y='48' width='12' height='5' rx='2' transform='rotate(-35 36 50)'/><rect x='118' y='104' width='12' height='5' rx='2' transform='rotate(60 124 106)'/><rect x='40' y='118' width='12' height='5' rx='2' transform='rotate(15 46 120)'/><circle cx='56' cy='22' r='3.5'/><circle cx='138' cy='64' r='3'/><circle cx='22' cy='100' r='3'/><circle cx='100' cy='142' r='3.5'/><path d='M126 140l2.5 5 5.5 .8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z'/><path d='M24 16l2.5 5 5.5 .8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z'/></g></svg>`,
-    ),
-    size: "auto 190%",
-    at: "86% 45%",
-  },
-} as const;
-type Pattern = keyof typeof PATTERNS;
+/** The streak card's faint backdrop: speed lines in white at a few percent. */
+const STREAK_LINES = svgUrl(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><path d='M-4 26L26 -4M11 41L41 11' fill='none' stroke='white' stroke-width='1.4'/></svg>`,
+);
 
-/** Each mode's own colour: a soft light behind its emblem, so no two cards look alike. */
-const GLOW: Record<Pattern, string> = {
-  daily: "#ff5d5d",
-  classic: "#38b6ff",
-  streak: "#ff7a1f",
-  hunt: "#ff4d79",
-  duels: "#ff5470",
-  ranked: "#c25cff",
-  party: "#ffb52e",
-};
-
-/**
- * Each mode's Pokémon, a faint silhouette in its card: worn as a mask, so it takes each theme's colour, and sat in the
- * face's open space, under the name and clear of the emblem. They all stand the same height.
- */
-const SILHOUETTES: Partial<
-  Record<Pattern, { src: StaticImageData; box: string }>
-> = {
-  daily: { src: dailySil, box: "right-[47%] aspect-[877/560]" },
-  classic: { src: classicSil, box: "right-[43%] aspect-[641/640]" },
-  hunt: { src: huntSil, box: "right-[43%] aspect-[597/640]" },
-  duels: { src: duelsSil, box: "right-[45%] aspect-[1026/560]" },
-  ranked: { src: rankedSil, box: "right-[45%] aspect-[710/560]" },
-  party: { src: partySil, box: "right-[45%] aspect-[900/449]" },
-};
-
-/**
- * A card's backdrop: its mode's colour glowing behind the emblem, and its Pokémon's silhouette (or, on a card with
- * none, its line drawing fading in from the left so the name stays on a plain face). Both are masks, white by night
- * and violet by day, so one picture serves both themes.
- */
-function Backdrop({ pattern, pulse }: { pattern: Pattern; pulse?: boolean }) {
-  const p = PATTERNS[pattern];
-  const sil = SILHOUETTES[pattern];
-  const tile = p.size.includes("%") ? "no-repeat" : "repeat";
+/** The streak card's backdrop: its flame's colour glowing behind the emblem, and speed lines fading in from the left. */
+function Backdrop() {
   return (
     <span
       className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"
       aria-hidden
     >
-      {sil && (
-        <span
-          className={cn(
-            "absolute bottom-[3%] h-[60%] bg-white/[0.16] [.light_&]:bg-[#5a46d0]/[0.2]",
-            sil.box,
-          )}
-          style={{
-            maskImage: `url(${sil.src.src})`,
-            WebkitMaskImage: `url(${sil.src.src})`,
-            maskSize: "contain",
-            WebkitMaskSize: "contain",
-            maskRepeat: "no-repeat",
-            WebkitMaskRepeat: "no-repeat",
-            maskPosition: "center bottom",
-            WebkitMaskPosition: "center bottom",
-          }}
-        />
-      )}
       <span
-        className={cn(
-          "absolute -right-[6%] -top-[30%] aspect-square h-[150%] rounded-full opacity-50 [.light_&]:opacity-35",
-          pulse && "gh-pulse",
-        )}
+        className="absolute -right-[6%] -top-[30%] aspect-square h-[150%] rounded-full opacity-50 [.light_&]:opacity-35"
         style={{
-          background: `radial-gradient(closest-side, ${GLOW[pattern]}, transparent)`,
+          background: "radial-gradient(closest-side, #ff7a1f, transparent)",
         }}
       />
-      {!sil && (
-        <span
-          className="absolute inset-0 bg-white/[0.16] [.light_&]:bg-[#5a46d0]/[0.2]"
-          style={{
-            maskImage: `${p.image}, linear-gradient(90deg, rgb(0 0 0 / .5), black 55%)`,
-            WebkitMaskImage: `${p.image}, linear-gradient(90deg, rgb(0 0 0 / .5), black 55%)`,
-            maskSize: `${p.size}, 100% 100%`,
-            WebkitMaskSize: `${p.size}, 100% 100%`,
-            maskPosition: `${p.at}, 0 0`,
-            WebkitMaskPosition: `${p.at}, 0 0`,
-            maskRepeat: `${tile}, no-repeat`,
-            WebkitMaskRepeat: `${tile}, no-repeat`,
-            maskComposite: "intersect",
-            WebkitMaskComposite: "source-in",
-          }}
-        />
-      )}
+      <span
+        className="absolute inset-0 bg-white/[0.16] [.light_&]:bg-[#5a46d0]/[0.2]"
+        style={{
+          maskImage: `${STREAK_LINES}, linear-gradient(90deg, rgb(0 0 0 / .5), black 55%)`,
+          WebkitMaskImage: `${STREAK_LINES}, linear-gradient(90deg, rgb(0 0 0 / .5), black 55%)`,
+          maskSize: "30px 30px, 100% 100%",
+          WebkitMaskSize: "30px 30px, 100% 100%",
+          maskPosition: "0 0, 0 0",
+          WebkitMaskPosition: "0 0, 0 0",
+          maskRepeat: "repeat, no-repeat",
+          WebkitMaskRepeat: "repeat, no-repeat",
+          maskComposite: "intersect",
+          WebkitMaskComposite: "source-in",
+        }}
+      />
     </span>
   );
 }
 
-/** A mode as a card: its name top left, its emblem big on the right, bursting out of the card's top edge. */
+/**
+ * The mode cards' CSS. A card is a slab (lit along its top, a darker lip along its bottom) with its mode's drawing on
+ * its face (MODE_ART) and its emblem over it. The drawings are in the card's own 200 by 90 box, anchored to its right
+ * edge, so they scale with it; by day the same drawings take the day's colours through these variables.
+ */
+const MODE_CARD_CSS = `
+.gm {
+  --a: #5142c8; --m: #3a2c9c; --b: #2a1f7a; --lip: #1a1250; --lipline: rgb(255 255 255 / .07);
+  --sheen: rgb(255 255 255 / .16); --hi: rgb(255 255 255 / .3); --edge: rgb(255 255 255 / .09); --out: #130d3c;
+  --ink: #fff; --soft: #c9c0ff; --ts: rgb(16 9 58 / .6); --halo: rgb(16 9 58 / .5); --drop: .75;
+  --route: #fff; --pat: rgb(255 255 255 / .16); --map: rgb(255 255 255 / .19); --hot: #ff9fb0; --blend: screen;
+  --spark: #ffe7a3; --star: #ffe07a; --starglow: rgb(255 200 70 / .95); --ray: #ffd98a; --shade: rgb(10 5 45 / .5);
+  --grain: .5; --go: .42; --dub: .7; --dur: .85; --duflash: .85;
+  position: relative; display: flex; align-items: center; height: 100%; width: 100%; text-align: left;
+  padding: 0 0 7px 7.5%; border-radius: 1rem; color: var(--ink); container-type: inline-size;
+  background: radial-gradient(95% 130% at 0% 0%, var(--sheen), transparent 58%), linear-gradient(165deg, var(--a) 0%, var(--m) 46%, var(--b) 100%);
+  box-shadow: inset 0 1.5px 0 var(--hi), inset 0 0 0 1px var(--edge), inset 0 -7px 0 var(--lip), inset 0 -8px 0 var(--lipline), 0 0 0 1px var(--out), 0 12px 18px -9px rgb(0 0 0 / var(--drop));
+  transition: transform .2s ease-out, box-shadow .2s ease-out;
+}
+.light .gm {
+  --a: #fff; --m: #f6f2ff; --b: #e9e2ff; --lip: #c5b8fb; --lipline: rgb(255 255 255 / .9);
+  --sheen: rgb(255 255 255 / .9); --hi: #fff; --edge: rgb(124 104 230 / .16); --out: #b9abf3;
+  --ink: #1d1552; --soft: #6557b8; --ts: rgb(255 255 255 / .95); --halo: rgb(255 255 255 / .8); --drop: .3;
+  --route: #4a3bb0; --pat: rgb(90 70 210 / .16); --map: rgb(90 70 210 / .2); --hot: #e5345a; --blend: normal;
+  --spark: #f2a51c; --star: #f5a70a; --starglow: rgb(255 190 60 / .55); --shade: rgb(10 5 45 / .22);
+  --grain: .35; --go: .2; --dub: .3; --dur: .34; --duflash: .6;
+}
+.gm[data-m="daily"] { --go: .46 } .light .gm[data-m="daily"] { --go: .22 }
+.gm[data-m="hunt"] { --go: .4 } .light .gm[data-m="hunt"] { --go: .18 }
+.gm[data-m="ranked"], .gm[data-m="party"] { --go: .44 } .light .gm[data-m="ranked"], .light .gm[data-m="party"] { --go: .16 }
+.gm:hover:not(:disabled) { box-shadow: inset 0 1.5px 0 var(--hi), inset 0 0 0 1.5px color-mix(in srgb, var(--g) 80%, #fff), inset 0 -7px 0 var(--lip), inset 0 -8px 0 var(--lipline), 0 0 0 1px var(--out), 0 16px 22px -9px rgb(0 0 0 / var(--drop)) }
+.gm:active:not(:disabled) { transform: translateY(4px); box-shadow: inset 0 1.5px 0 var(--hi), inset 0 0 0 1px var(--edge), inset 0 -3px 0 var(--lip), 0 0 0 1px var(--out), 0 5px 8px -6px rgb(0 0 0 / var(--drop)) }
+.gm:disabled { cursor: default; opacity: .7 }
+.gm-fx { position: absolute; inset: 0 0 7px 0; overflow: hidden; border-radius: 1rem 1rem .7rem .7rem; pointer-events: none }
+.gm-fx::after { content: ""; position: absolute; inset: 0; opacity: var(--grain); mix-blend-mode: soft-light; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") }
+/* The face's drawing: the card's box less its lip (83 of its 90), drawn at the card's own scale. */
+.gm-art { position: absolute; right: 0; top: 0; height: calc((100% + 7px) * 83 / 90); aspect-ratio: 200 / 83; overflow: visible }
+.gm-top { position: absolute; right: 0; top: 0; height: 100%; aspect-ratio: 200 / 90; overflow: visible; pointer-events: none }
+.gm-glow { mix-blend-mode: var(--blend) }
+.gm[data-pulse] .gm-glow { animation: gh-pulse 3.2s ease-in-out infinite }
+.gm-shade { fill: var(--shade) }
+.gm-spark { fill: var(--spark) }
+.gm-emb { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 8px 6px rgb(8 4 40 / .42)); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1) }
+.light .gm-emb { filter: drop-shadow(0 7px 7px rgb(70 50 170 / .28)) }
+.gm:hover:not(:disabled) .gm-emb { transform: translateY(-7px) scale(1.06) }
+.gm[data-m="ranked"]:hover:not(:disabled) .gm-emb { transform: translateY(-3px) scale(1.04) }
+.gm-txt { position: relative; display: flex; min-width: 0; max-width: 50%; flex-direction: column; align-items: flex-start; gap: .3rem }
+.gm-name { font-size: 1.2rem; line-height: 1.06; letter-spacing: -.012em; overflow-wrap: break-word; max-width: 100%; text-shadow: 0 2px 0 var(--ts), 0 0 14px var(--halo) }
+.gm-sub { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--soft); text-shadow: 0 1px 0 var(--ts) }
+@media (min-width: 768px) {
+  .gm-name { font-size: 10cqw }
+  .gm-name[data-len="s"] { font-size: 12cqw }
+  .gm-name[data-len="l"] { font-size: 8.4cqw }
+  .gm-name[data-len="xl"] { font-size: 7.2cqw }
+  .gm-sub { font-size: clamp(10px, 5.6cqw, 13px) }
+}
+.gm[data-m="daily"] .rays { transform-origin: 150px 40px; transition: rotate 1.2s cubic-bezier(.16, 1, .3, 1) }
+.gm[data-m="daily"]:hover:not(:disabled) .rays { rotate: 15deg }
+.gm[data-m="daily"] .rays, .gm[data-m="daily"] .gm-art > circle:not(.gm-glow) { mix-blend-mode: var(--blend) }
+.gm[data-m="daily"] { --dy-ray: var(--ray) }
+.gm[data-m="classic"] .gm-art { -webkit-mask-image: linear-gradient(94deg, rgb(0 0 0 / .28) 0%, rgb(0 0 0 / .45) 34%, #000 60%); mask-image: linear-gradient(94deg, rgb(0 0 0 / .28) 0%, rgb(0 0 0 / .45) 34%, #000 60%) }
+.gm[data-m="classic"] .map { color: var(--map) }
+.gm[data-m="classic"] .r { stroke: var(--route); stroke-opacity: .85 }
+.gm[data-m="classic"] .stop { fill: var(--route) }
+.gm[data-m="classic"] .stop-o { stroke: var(--route); stroke-opacity: .45 }
+.gm[data-m="hunt"] .gm-art { -webkit-mask-image: linear-gradient(94deg, transparent 0%, rgb(0 0 0 / .35) 40%, #000 66%); mask-image: linear-gradient(94deg, transparent 0%, rgb(0 0 0 / .35) 40%, #000 66%) }
+.gm[data-m="hunt"] .dial { color: var(--route); opacity: .56 }
+.gm[data-m="hunt"] .b1 { fill: var(--hot); filter: drop-shadow(0 0 3px var(--hot)) }
+.gm[data-m="hunt"] .b2 { fill: none; stroke: var(--hot); stroke-width: 1.1; stroke-opacity: .6 }
+.gm[data-m="duels"] { --du-b: var(--dub); --du-r: var(--dur) }
+.gm[data-m="duels"] .lt { mix-blend-mode: var(--blend) }
+.gm[data-m="duels"] .chev { color: var(--route) }
+.gm[data-m="duels"] .seam { stroke-width: 1.6; fill: none }
+.gm[data-m="duels"] .seam-glow { stroke: #fff; stroke-width: 7; fill: none; opacity: .45 }
+.gm[data-m="duels"] .flash { fill: #fffdf0 }
+.gm[data-m="duels"] .flash-glow { fill: #ffd76a; opacity: var(--duflash) }
+.gm[data-m="ranked"] .rings { color: var(--route) }
+.gm[data-m="ranked"] .stars { fill: var(--star); filter: drop-shadow(0 0 3.5px var(--starglow)) }
+.gm[data-m="party"] .p { color: var(--pat) }
+@media (prefers-reduced-motion: reduce) {
+  .gm, .gm-emb, .gm[data-m="daily"] .rays { transition: none }
+  .gm:hover:not(:disabled) .gm-emb { transform: none }
+  .gm[data-m="daily"]:hover:not(:disabled) .rays { rotate: none }
+  .gm[data-pulse] .gm-glow { animation: none }
+}
+`;
+
+/** Each mode's own colour (its card's edge lights in it under the pointer) and where its emblem sits in the card's 200 by 90 box. */
+const MODE_LOOK: Record<
+  ModeArt,
+  { glow: string; x: number; y: number; size: number; turn: number }
+> = {
+  daily: { glow: "#ffb92e", x: 117, y: -9.9, size: 90, turn: 5 },
+  classic: { glow: "#3fd36b", x: 116, y: -12, size: 92, turn: -5 },
+  hunt: { glow: "#ff5c6c", x: 116, y: -12, size: 92, turn: 6 },
+  duels: { glow: "#6aa5ff", x: 114, y: -12.6, size: 96, turn: 0 },
+  ranked: { glow: "#b07bff", x: 115, y: 7.8, size: 70, turn: -8 },
+  party: { glow: "#ff6fb8", x: 116, y: -10.2, size: 92, turn: 4 },
+};
+
+/** How big a name is set, by its longest word, so a long one in any language stays clear of the emblem. */
+function nameLen(title: string): "s" | "m" | "l" | "xl" {
+  if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(title)) return "l";
+  const n = Math.max(...title.split(/[\s-]+/).map((w) => w.length));
+  const words = title.trim().split(/\s+/).length;
+  if (words === 1 && n <= 6) return "s";
+  return n <= 8 ? "m" : n <= 11 ? "l" : "xl";
+}
+
+/** A mode as a card: its name on the left, its drawing across the face, its emblem big on the right, out over the card's top edge. */
 function ModeTile({
   emblem,
-  pattern,
+  mode,
   pulse,
   title,
   sub,
@@ -759,11 +754,11 @@ function ModeTile({
   button,
 }: {
   emblem: StaticImageData;
-  pattern: Pattern;
+  mode: ModeArt;
   /** The mode's light breathes (the Daily, while today's is still to play). */
   pulse?: boolean;
   title: string;
-  /** Where the player stands in it (time left, a best), under the name. */
+  /** Where the player stands in it (played, a score), under the name. */
   sub?: string | null;
   onClick?: () => void;
   href?: string;
@@ -771,45 +766,59 @@ function ModeTile({
   disabled?: boolean;
   button?: React.ButtonHTMLAttributes<HTMLButtonElement>;
 }) {
+  const look = MODE_LOOK[mode];
+  const art = MODE_ART[mode];
+  const mid = `${look.x + look.size / 2} ${look.y + look.size / 2}`;
   const body = (
     <>
-      <Backdrop pattern={pattern} pulse={pulse} />
-      <Image
-        src={emblem}
-        alt=""
-        aria-hidden
-        sizes="128px"
-        className="pointer-events-none absolute -top-[12%] right-[4%] h-[94%] w-auto drop-shadow-[0_10px_10px_rgb(10_5_40/0.55)] [.light_&]:drop-shadow-[0_8px_10px_rgb(70_50_170/0.3)] transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:rotate-[-4deg] group-hover:scale-105 motion-reduce:transition-none"
-      />
-      <span className="relative block min-w-0 max-w-[58%] px-3.5 pt-3.5">
-        <span className="block font-display text-[1.05rem] font-bold italic leading-[1.05] text-white [text-shadow:0_2px_0_rgb(18_10_60/0.6)] md:text-[clamp(0.95rem,1.1vw,1.45rem)] [:lang(en)_&]:capitalize [.light_&]:text-[#1d1552] [.light_&]:[text-shadow:0_1px_0_rgb(255_255_255/0.9)]">
+      <span className="gm-fx" aria-hidden>
+        <svg
+          className="gm-art"
+          viewBox="0 2.5 200 83"
+          dangerouslySetInnerHTML={{ __html: art.art }}
+        />
+      </span>
+      <svg className="gm-top" viewBox="0 0 200 90" aria-hidden>
+        <g transform={`rotate(${look.turn} ${mid})`}>
+          <image
+            className="gm-emb"
+            href={emblem.src}
+            x={look.x}
+            y={look.y}
+            width={look.size}
+            height={look.size}
+          />
+        </g>
+        {/* Drawn for the mock's 200 by 88 box, centred on the card: the same sparkles, in the card's box. */}
+        <g
+          transform="translate(100 45) scale(1.0227) translate(-100 -44)"
+          dangerouslySetInnerHTML={{ __html: art.over }}
+        />
+      </svg>
+      <span className="gm-txt">
+        <span
+          className="gm-name font-display font-bold italic [:lang(en)_&]:capitalize"
+          data-len={nameLen(title)}
+        >
           {title}
         </span>
-        {sub && (
-          <span className="mt-1 block truncate text-[12px] font-semibold text-[#c9c0ff] [.light_&]:text-[#6b5fb5] md:text-[clamp(11px,0.75vw,13px)]">
-            {sub}
-          </span>
-        )}
+        {sub && <span className="gm-sub">{sub}</span>}
       </span>
     </>
   );
-  const cls = cn(
-    CARD,
-    "group relative flex h-full w-full flex-col text-left transition-[transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 disabled:cursor-default disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:brightness-100",
-  );
+  const shared = {
+    className: "gm",
+    "data-m": mode,
+    "data-pulse": pulse ? "" : undefined,
+    "data-testid": testId,
+    style: { "--g": look.glow } as React.CSSProperties,
+  };
   return href ? (
-    <Link href={href} className={cls} data-testid={testId}>
+    <Link href={href} {...shared}>
       {body}
     </Link>
   ) : (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className={cls}
-      data-testid={testId}
-      {...button}
-    >
+    <button type="button" onClick={onClick} disabled={disabled} {...shared} {...button}>
       {body}
     </button>
   );
@@ -906,7 +915,7 @@ export function HubTop({ d }: { d: HubTopData }) {
     <div key="daily" data-testid="geo-daily-card">
       <ModeTile
         emblem={dailyEmblem}
-        pattern="daily"
+        mode="daily"
         pulse={!dailyDone && !!d.dailyNum}
         title={t("hub.daily.title")}
         sub={
@@ -940,7 +949,7 @@ export function HubTop({ d }: { d: HubTopData }) {
     <div key="classic" data-testid="geo-solo-card">
       <ModeTile
         emblem={classicEmblem}
-        pattern="classic"
+        mode="classic"
         title={t("hub.solo.title")}
         onClick={d.onClassic}
         button={{ "aria-expanded": d.soloOpen, "aria-controls": "solo" }}
@@ -950,7 +959,7 @@ export function HubTop({ d }: { d: HubTopData }) {
     <div key="hunt">
       <ModeTile
         emblem={huntEmblem}
-        pattern="hunt"
+        mode="hunt"
         title={h("tile.title")}
         onClick={d.onHunt}
         button={{ "aria-expanded": d.huntOpen, "aria-controls": "hunt" }}
@@ -961,21 +970,21 @@ export function HubTop({ d }: { d: HubTopData }) {
   const versus = [
     {
       emblem: duelsEmblem,
-      pattern: "duels" as const,
+      mode: "duels" as const,
       title: t("hub.multi.duels"),
       onClick: d.onDuels,
       testId: "geo-home-duels",
     },
     {
       emblem: rankedEmblem,
-      pattern: "ranked" as const,
+      mode: "ranked" as const,
       title: t("hub.multi.ranked"),
       onClick: d.onRanked,
       testId: "geo-home-ranked",
     },
     {
       emblem: partyEmblem,
-      pattern: "party" as const,
+      mode: "party" as const,
       title: t("hub.multi.party"),
       onClick: d.onParty,
       testId: "geo-home-party",
@@ -1096,7 +1105,7 @@ export function HubTop({ d }: { d: HubTopData }) {
               >
                 <ModeTile
                   emblem={v.emblem}
-                  pattern={v.pattern}
+                  mode={v.mode}
                   title={v.title}
                   onClick={v.onClick}
                   testId={v.testId}
