@@ -504,9 +504,6 @@ function Title() {
           />
         </span>
       </h1>
-      <p className="mt-1.5 text-[clamp(0.8rem,2.2vh,1rem)] text-white/70 max-md:hidden [.light_&]:font-medium [.light_&]:text-[#2a1f6e]/80">
-        {t("hub.tagline")}
-      </p>
     </div>
   );
 }
