@@ -676,7 +676,6 @@ export default function BallMaker({ initial, linkBroken }: { initial: Design | n
       {!phone && (
         <header className="pointer-events-none absolute left-9 top-8 z-10">
           <h1 className="font-display text-[26px] font-bold uppercase leading-tight tracking-tight">{t("title")}</h1>
-          <p className="mt-1 text-[15px] text-muted-foreground">{t("subtitle")}</p>
         </header>
       )}
       <div className={cn("absolute z-10 flex items-center gap-1 rounded-md bg-black/25 p-1 backdrop-blur-md", phone ? "bottom-3 left-1/2 -translate-x-1/2" : "right-8 top-8")} onPointerDown={(e) => e.stopPropagation()}>
@@ -722,7 +721,6 @@ export default function BallMaker({ initial, linkBroken }: { initial: Design | n
         <div className="space-y-4">
           <header className="px-1">
             <h1 className="font-display text-[22px] font-bold uppercase leading-tight tracking-tight">{t("title")}</h1>
-            <p className="mt-0.5 text-sm text-muted-foreground">{t("subtitle")}</p>
           </header>
           {/* While a panel is open the stage sticks under the header, on a backing so nothing shows round its corners. */}
           <div className={cn(panel && "sticky top-14 z-20 -mx-4 px-4 pb-1 pt-2")} style={panel ? { background: pageBg } : undefined}>{stage}</div>

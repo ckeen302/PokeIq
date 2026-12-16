@@ -22,11 +22,10 @@ export default function TierListHome() {
   const t = serverT(tierList);
   const locale = getLocale();
   return (
-    <div className="mx-auto max-w-5xl pt-2 max-sm:pt-0" data-testid="tier-list-home">
+    <div className="mx-auto max-w-6xl pt-2 max-sm:pt-0" data-testid="tier-list-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(toolJsonLd({ name: t("title"), path: PATH, description: t("metaDescription"), ...(locale !== "en" && { locale, crumbs: { tools: serverT(tools)("hub.title"), maker: t("title") } }) })) }} />
       <header className="space-y-3">
         <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
-        <p className="max-w-2xl text-[17px] text-muted-foreground max-sm:text-[15px]">{t("subtitle")}</p>
         <ClientMessages namespaces={[tierList]}>
           <ContinueChip />
         </ClientMessages>

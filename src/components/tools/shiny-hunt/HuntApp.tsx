@@ -4,7 +4,7 @@ import "../tier-list/tier-list.css";
 import "./hunt.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, ChevronDown, Settings2, Sparkles, Trophy } from "lucide-react";
+import { ArrowLeft, ChevronDown, Settings2, Sparkles } from "lucide-react";
 import { useT } from "@/i18n/client";
 import counter from "@/messages/shiny-counter";
 import {
@@ -181,7 +181,6 @@ export default function HuntApp() {
               )}
               data-testid={`sh-tab-${x.id}`}
             >
-              {x.id === "trophies" && <Trophy className="h-4 w-4 text-[hsl(var(--warning))] max-sm:hidden" aria-hidden />}
               {x.label}
               {!!x.n && <span className={cn("sh-num min-w-[20px] rounded-full px-1.5 text-center text-[11.5px] leading-5", tab === x.id ? "bg-primary text-primary-foreground" : "bg-foreground/[0.08]")}>{x.n}</span>}
             </button>

@@ -84,11 +84,10 @@ export function FavoritePickerView({ raw }: { raw: string | undefined }) {
     })
   );
   return (
-    <div className="mx-auto max-w-5xl" data-testid="favorite-picker-page">
+    <div className="mx-auto max-w-6xl" data-testid="favorite-picker-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <header className="space-y-2 pt-2 max-sm:pt-0">
         <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
-        <p className="max-w-2xl text-[17px] text-muted-foreground max-sm:text-[15px]">{t("subtitle")}</p>
       </header>
       <ClientMessages namespaces={[picker]}>
         <PickerShell shared={raw ?? null} version={ROSTER_JSON_VERSION} {...(locale !== "en" && { local: tierListLocal(locale) })} />

@@ -141,7 +141,6 @@ export function ShinyCounterView({ raw }: { raw: string | undefined }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <header className="space-y-2 pt-2 max-sm:pt-0">
         <h1 className="font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl">{t("title")}</h1>
-        <p className="max-w-4xl text-[17px] text-muted-foreground max-sm:hidden">{t("subtitle")}</p>
       </header>
       {shared && <SharedCard h={shared} />}
       {!shared && raw && <p className="mt-6 rounded-lg bg-foreground/[0.05] px-4 py-3 text-[14px] text-muted-foreground">{t("shared.broken")}</p>}

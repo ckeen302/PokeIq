@@ -446,7 +446,6 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
       {!phone && (
         <header className="absolute left-9 top-8 z-10">
           <h1 className="font-display text-[26px] font-bold uppercase leading-tight tracking-tight">{t("maker.title")}</h1>
-          <p className="mt-1 text-[15px] text-muted-foreground">{t("maker.subtitle")}</p>
         </header>
       )}
       <div className={cn("absolute z-10", phone ? "left-1/2 top-3 -translate-x-1/2" : "right-8 top-8")}>
@@ -626,7 +625,6 @@ export default function ShinyMaker({ initial, linkBroken }: { initial: Design | 
         <div className="space-y-4">
           <header className="px-1">
             <h1 className="font-display text-[22px] font-bold uppercase leading-tight tracking-tight">{t("maker.title")}</h1>
-            <p className="mt-0.5 text-sm text-muted-foreground">{t("maker.subtitle")}</p>
           </header>
           {stageEl}
           <PhoneControls

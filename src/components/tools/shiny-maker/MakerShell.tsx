@@ -19,7 +19,6 @@ function Skeleton() {
         {/* One H1 in the page's HTML (the desktop one below); the phone's copy is the same words. */}
         <header className="px-1" aria-hidden>
           <p className="font-display text-[22px] font-semibold leading-tight tracking-tight">{t("maker.title")}</p>
-          <p className="mt-0.5 text-sm text-muted-foreground">{t("maker.subtitle")}</p>
         </header>
         <section className="dark-scope sm-stage-skel relative h-[min(440px,56svh)] min-h-[340px] overflow-hidden rounded-lg border border-white/[0.06]">
           <Glow />
@@ -33,7 +32,6 @@ function Skeleton() {
       <section className="dark-scope sm-stage-skel relative h-[calc(100dvh-108px)] min-h-[640px] overflow-hidden rounded-lg border border-white/[0.06] max-lg:hidden">
         <header className="absolute left-9 top-8">
           <h1 className="font-display text-[26px] font-bold uppercase leading-tight tracking-tight">{t("maker.title")}</h1>
-          <p className="mt-1 text-[15px] text-muted-foreground">{t("maker.subtitle")}</p>
         </header>
         <Glow />
         <div className="absolute bottom-8 left-1/2 flex h-14 w-[760px] max-w-[calc(100%-48px)] -translate-x-1/2 items-center gap-2 rounded-full bg-white/[0.05] px-2">

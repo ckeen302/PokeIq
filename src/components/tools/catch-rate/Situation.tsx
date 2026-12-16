@@ -173,12 +173,10 @@ export function SituationButton({ r, inputs, set, kind, setKind, open, onOpen }:
       onClick={onOpen}
       aria-expanded={open}
       aria-controls="cr-situation"
-      className="group flex h-14 min-w-0 flex-1 items-center gap-3 rounded-lg border border-foreground/[0.09] bg-card px-3 text-left shadow-[0_10px_30px_-24px_hsl(var(--shade)/0.8)] transition-colors hover:border-foreground/[0.2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex h-12 min-w-0 flex-1 items-center gap-3 rounded-md border border-foreground/[0.1] px-3 text-left transition-colors hover:border-foreground/[0.22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       data-testid="cr-situation-open"
     >
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/[0.12] text-primary max-[400px]:hidden" aria-hidden>
-        <SlidersHorizontal className="h-[18px] w-[18px]" />
-      </span>
+      <SlidersHorizontal className="h-[18px] w-[18px] shrink-0 text-muted-foreground" aria-hidden />
       <span className="min-w-0 shrink-0 text-[14px] font-semibold">{t("situation.label")}</span>
       {/* The summary sits on the right; when it doesn't fit, its last icons are cut, never the turn. */}
       <span className="flex min-w-0 flex-1 overflow-hidden">
@@ -204,8 +202,7 @@ export function SituationButton({ r, inputs, set, kind, setKind, open, onOpen }:
 
 /**
  * The situation: the turn, the time and place, and from Generation 5 on your Pokédex and progress. Only what a ball or
- * rule in the chosen game cares about. On a phone it's a sheet from the bottom; on a wide screen it rises over the
- * bottom of the scene, so the backdrop changes in view.
+ * rule in the chosen game cares about. On a phone it's a sheet from the bottom; on a wide screen, a dialog.
  */
 export function SituationSheet({ r, inputs, set, kind, setKind, open, onClose }: SituationProps & { open: boolean; onClose(): void }) {
   const t = useT(msgs);
@@ -232,7 +229,7 @@ export function SituationSheet({ r, inputs, set, kind, setKind, open, onClose }:
     <AnimatePresence>
       {open && (
         <>
-          <motion.div key="shade" className="fixed inset-0 z-[55] bg-black/50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} aria-hidden />
+          <motion.div key="shade" className="fixed inset-0 z-[55] bg-black/50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} aria-hidden />
           <motion.div
             key="sheet"
             ref={panel}
@@ -246,7 +243,7 @@ export function SituationSheet({ r, inputs, set, kind, setKind, open, onClose }:
             transition={{ type: "spring", stiffness: 420, damping: 38 }}
             className={cn(
               "fixed inset-x-0 bottom-0 z-[60] flex max-h-[86svh] flex-col rounded-t-[28px] border border-foreground/[0.1] bg-card shadow-[0_-24px_60px_-12px_rgb(0_0_0/0.5)] outline-none",
-              "lg:absolute lg:inset-x-3 lg:bottom-[76px] lg:z-30 lg:max-h-[min(500px,calc(100%-110px))] lg:rounded-lg lg:bg-card/[0.97] lg:backdrop-blur-xl"
+              "lg:inset-x-0 lg:bottom-auto lg:top-[12vh] lg:mx-auto lg:max-h-[76vh] lg:w-[660px] lg:rounded-lg"
             )}
             data-testid="cr-situation"
           >
