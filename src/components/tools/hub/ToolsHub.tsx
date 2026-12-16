@@ -10,15 +10,15 @@ type Vars = React.CSSProperties & Record<`--${string}`, string>;
  * themselves). A plain card face, so it sits on the page in either theme. Pointing at it lights its border in the tool's
  * colour and eases the picture in.
  */
-function ToolCard({ tool, open, priority, wide }: { tool: HubTool; open: string; priority?: boolean; /** One of the two big cards of the top row (a wide screen). */ wide?: boolean }) {
+function ToolCard({ tool, open, priority }: { tool: HubTool; open: string; priority?: boolean }) {
   return (
     <Link
       href={tool.href}
-      className={cn("group flex h-full flex-col overflow-hidden rounded-lg border bg-card max-sm:flex-row max-sm:items-center transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-[hsl(var(--ac)/0.6)] hover:shadow-[0_18px_44px_-14px_hsl(var(--ac)/0.45)] focus-visible:border-[hsl(var(--ac)/0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0", wide ? "lg:col-span-3" : "lg:col-span-2")}
+      className="group flex h-full flex-col overflow-hidden rounded-lg border bg-card max-sm:flex-row max-sm:items-center transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-[hsl(var(--ac)/0.6)] hover:shadow-[0_18px_44px_-14px_hsl(var(--ac)/0.45)] focus-visible:border-[hsl(var(--ac)/0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       style={{ "--ac": tool.accent } as Vars}
       data-testid={tool.testId}
     >
-      <div className={cn("relative aspect-[4/3] shrink-0 overflow-hidden bg-[hsl(250_40%_7%)] max-sm:w-28", wide && "lg:aspect-[16/9]")}>
+      <div className="relative aspect-[4/3] shrink-0 overflow-hidden bg-[hsl(250_40%_7%)] max-sm:w-28">
         {/* By night and by day, as the theme is. */}
         {(["", "-light"] as const).map((v) => {
           const src = tool.image.replace(".webp", `${v}.webp`);
@@ -28,7 +28,7 @@ function ToolCard({ tool, open, priority, wide }: { tool: HubTool; open: string;
               key={v}
               src={src.replace(".webp", "-800.webp")}
               srcSet={`${src.replace(".webp", "-800.webp")} 640w, ${src} 1200w`}
-              sizes={wide ? "(min-width: 1152px) 566px, 48vw" : "(min-width: 1152px) 370px, (min-width: 1024px) 31vw, 48vw"}
+              sizes="(min-width: 1152px) 370px, (min-width: 1024px) 31vw, 48vw"
               alt=""
               decoding="async"
               loading={priority && !v ? undefined : "lazy"}
@@ -46,14 +46,14 @@ function ToolCard({ tool, open, priority, wide }: { tool: HubTool; open: string;
   );
 }
 
-/** /tools: the tools as cards under the page's title: on a wide screen two big cards over three smaller ones (no empty slot), two wide on a tablet; a list on a phone (picture beside the name). */
+/** /tools: the tools as cards under the page's title: three wide on a wide screen, two wide on a tablet; a list on a phone (picture beside the name). */
 export function ToolsHub({ data }: { data: HubData }) {
   return (
     <div className="mx-auto max-w-6xl" data-testid="tools-page">
       <HubHeading title={data.title} free={data.free} className="mb-5 sm:mb-6" />
-      <div className="grid grid-cols-2 gap-3 max-sm:grid-cols-1 max-sm:gap-2.5 sm:gap-5 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 max-sm:grid-cols-1 max-sm:gap-2.5 sm:gap-5 lg:grid-cols-3">
         {data.tools.map((tool, i) => (
-          <ToolCard key={tool.href} tool={tool} open={data.open} priority={i < 3} wide={i < 2} />
+          <ToolCard key={tool.href} tool={tool} open={data.open} priority={i < 3} />
         ))}
       </div>
     </div>
