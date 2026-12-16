@@ -3,7 +3,7 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "@/components/ui/Link";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Flame, Pencil } from "lucide-react";
+import { Flame, Pencil } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAccount } from "@/lib/account";
 import { useGeoNames } from "@/lib/geo-i18n-client";
@@ -674,15 +674,12 @@ const MODE_CARD_CSS = `
 .gm:hover:not(:disabled) .gm-emb { transform: translateY(-7px) scale(1.06) }
 .gm[data-m="ranked"]:hover:not(:disabled) .gm-emb { transform: translateY(-3px) scale(1.04) }
 .gm-txt { position: relative; display: flex; min-width: 0; max-width: 50%; flex-direction: column; align-items: flex-start; gap: .3rem }
-.gm-name { font-size: 1.2rem; line-height: 1.06; letter-spacing: -.012em; overflow-wrap: break-word; max-width: 100%; text-shadow: 0 2px 0 var(--ts), 0 0 14px var(--halo) }
-.gm-sub { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--soft); text-shadow: 0 1px 0 var(--ts) }
-@media (min-width: 768px) {
-  .gm-name { font-size: 10cqw }
-  .gm-name[data-len="s"] { font-size: 12cqw }
-  .gm-name[data-len="l"] { font-size: 8.4cqw }
-  .gm-name[data-len="xl"] { font-size: 7.2cqw }
-  .gm-sub { font-size: clamp(10px, 5.6cqw, 13px) }
-}
+.gm-name { font-size: 10cqw; line-height: 1.06; letter-spacing: -.012em; overflow-wrap: break-word; max-width: 100%; text-shadow: 0 2px 0 var(--ts), 0 0 14px var(--halo) }
+.gm-sub { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--soft); text-shadow: 0 1px 0 var(--ts) }
+.gm-name[data-len="s"] { font-size: 12cqw }
+.gm-name[data-len="l"] { font-size: 8.4cqw }
+.gm-name[data-len="xl"] { font-size: 7.2cqw }
+.gm-sub { font-size: clamp(10px, 5.6cqw, 13px) }
 .gm[data-m="daily"] .rays { transform-origin: 150px 40px; transition: rotate 1.2s cubic-bezier(.16, 1, .3, 1) }
 .gm[data-m="daily"]:hover:not(:disabled) .rays { rotate: 15deg }
 .gm[data-m="daily"] .rays, .gm[data-m="daily"] .gm-art > circle:not(.gm-glow) { mix-blend-mode: var(--blend) }
@@ -820,60 +817,6 @@ function ModeTile({
   );
 }
 
-/** A phone's section of modes, folded into one bar: its name, its modes' emblems, a chevron; open, its cards drop below. */
-function DropBar({
-  label,
-  emblems,
-  open,
-  onToggle,
-  controls,
-  testId,
-}: {
-  label: string;
-  emblems: StaticImageData[];
-  open: boolean;
-  onToggle(): void;
-  controls: string;
-  testId: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-expanded={open}
-      aria-controls={controls}
-      className={cn(
-        CARD,
-        "group relative flex h-[4.25rem] w-full items-center gap-3 overflow-hidden px-4 text-left transition-[filter] active:brightness-110 md:hidden",
-      )}
-      data-testid={testId}
-    >
-      <span className="font-display text-[1.2rem] font-bold italic leading-none text-white [text-shadow:0_2px_0_rgb(18_10_60/0.6)] [.light_&]:text-[#1d1552] [.light_&]:[text-shadow:0_1px_0_rgb(255_255_255/0.9)]">
-        {label}
-      </span>
-      <span className="ml-auto flex items-center" aria-hidden>
-        {emblems.map((e, i) => (
-          <Image
-            key={i}
-            src={e}
-            alt=""
-            sizes="48px"
-            className="-ml-2.5 h-10 w-10 object-contain drop-shadow-[0_4px_6px_rgb(10_5_40/0.5)] [.light_&]:drop-shadow-[0_4px_6px_rgb(70_50_170/0.3)] first:ml-0"
-            style={{ transform: `rotate(${(i - 1) * 8}deg)` }}
-          />
-        ))}
-      </span>
-      <ChevronDown
-        className={cn(
-          "h-5 w-5 shrink-0 text-white/85 transition-transform duration-300 [.light_&]:text-[#4a3bb0]",
-          open && "rotate-180",
-        )}
-        aria-hidden
-      />
-    </button>
-  );
-}
-
 /**
  * The wide layout's measures, shared by the world and the cards around it: --cw a card column's width (GeoGuessr's
  * share of the screen), --side the margin at each edge (from 1280px wide, room for a 160px-wide ad beside the cards).
@@ -882,14 +825,11 @@ function DropBar({
 const LAYOUT =
   "[--cw:min(clamp(12.5rem,13.1vw,17rem),calc((100svh-25rem)/1.8))] [--side:clamp(1rem,calc((100vw-1100px)*0.9),11rem)]";
 
-/** A mode's slot: on a phone a row of its section's dropdown; wider, a card of its column, GeoGuessr's shape (2.24 wide to 1 tall). */
-const SLOT = "h-[4.75rem] md:aspect-[2.24/1] md:h-auto md:w-full";
+/** A mode's slot: a card of its column, GeoGuessr's shape (2.24 wide to 1 tall), on a phone as on a wide screen. */
+const SLOT = "aspect-[2.24/1] w-full";
 
 export function HubTop({ d }: { d: HubTopData }) {
   const t = useT(geoSolo);
-  // A phone folds each section of modes into a dropdown.
-  const [solo, setSolo] = useState(false);
-  const [multi, setMulti] = useState(false);
   const h = useT(huntNs);
   const delay = (i: number) => ({ animationDelay: `${0.15 + i * 0.08}s` });
   const [focus, setFocus] = useState<HubFocus>(null);
@@ -994,11 +934,11 @@ export function HubTop({ d }: { d: HubTopData }) {
         cheer={d.dailyPlayed}
         covered={d.covered}
         hopRef={trainer}
-        className={`${LAYOUT} gh-fit [--ah:8rem] [--gd:min(80vw,19.5rem)] [--gt:11rem] max-md:[--globe-floor:33rem]`}
+        className={`${LAYOUT} gh-fit [--ah:6.5rem] [--gd:min(100vw,26rem)] [--gt:9.5rem] max-md:[--globe-floor:15.5rem]`}
       />
-      {/* Phone: the whole world shows under the trainer; just its glow fades out above the Daily (the globe draws nothing below --globe-floor). */}
+      {/* Phone: the trainer stands on the top of the world; the world fades out under them, above the streak (the globe draws nothing below --globe-floor). */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 top-[30.5rem] bg-[linear-gradient(180deg,transparent,#09081a_2.5rem)] md:hidden [.light_&]:bg-[linear-gradient(180deg,transparent,#e4ddff_2.5rem)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-[11.5rem] bg-[linear-gradient(180deg,transparent,#09081a_4rem)] md:hidden [.light_&]:bg-[linear-gradient(180deg,transparent,#e4ddff_4rem)]"
         aria-hidden
       />
       <HowToHelpButton className="gh-fade absolute right-2 top-2 z-10 text-white max-md:scale-90 md:right-5 md:top-4 [.light_&]:text-[#2a1f6e]" />
@@ -1018,8 +958,8 @@ export function HubTop({ d }: { d: HubTopData }) {
         <div className="md:absolute md:left-1/2 md:top-[clamp(0.75rem,3vh,2rem)] md:-translate-x-1/2">
           <Title />
         </div>
-        {/* Phone: the trainer and the whole world get this room, clear of every card. */}
-        <div className="h-[28rem] shrink-0 md:hidden" aria-hidden />
+        {/* Phone: the trainer and the top of the world get this room, clear of every card. */}
+        <div className="h-[11.25rem] shrink-0 md:hidden" aria-hidden />
         <div
           className="gh-in-s pointer-events-auto mt-3 md:col-start-1 md:row-start-2 md:mb-[calc(var(--gap)*1.6)] md:mt-0"
           style={delay(1)}
@@ -1027,25 +967,15 @@ export function HubTop({ d }: { d: HubTopData }) {
         >
           <StreakCard streak={d.streak} days={d.days} />
         </div>
-        <div className="mt-4 flex flex-col gap-3.5 pb-16 max-md:pointer-events-auto md:contents">
+        <div className="mt-4 grid grid-cols-2 gap-x-3 pb-16 max-md:pointer-events-auto md:contents">
           <div
             id="hub-solo-modes"
-            className="flex flex-col gap-3.5 md:col-start-1 md:row-start-3 md:gap-[var(--gap)]"
+            className="flex min-w-0 flex-col gap-2.5 md:col-start-1 md:row-start-3 md:gap-[var(--gap)]"
           >
-            <div className="gh-in-s md:hidden" style={delay(2)}>
-              <DropBar
-                label={t("hub.play.eyebrow")}
-                emblems={[dailyEmblem, classicEmblem, huntEmblem]}
-                open={solo}
-                onToggle={() => setSolo((o) => !o)}
-                controls="hub-solo-modes"
-                testId="hub-drop-solo"
-              />
-            </div>
             <span
               className={cn(
                 TAB,
-                "gh-in-s ml-3 -mb-[var(--gap)] self-start max-md:hidden",
+                "gh-in-s ml-3 -mb-2.5 self-start md:-mb-[var(--gap)]",
               )}
               style={delay(2)}
             >
@@ -1057,7 +987,6 @@ export function HubTop({ d }: { d: HubTopData }) {
                 className={cn(
                   "gh-in-s pointer-events-auto [&>div]:h-full",
                   SLOT,
-                  !solo && "max-md:hidden",
                 )}
                 style={delay(3 + i)}
                 {...points(tileFocus[i])}
@@ -1068,22 +997,12 @@ export function HubTop({ d }: { d: HubTopData }) {
           </div>
           <div
             id="hub-multi-modes"
-            className="flex flex-col gap-3.5 md:col-start-3 md:row-start-3 md:gap-[var(--gap)]"
+            className="flex min-w-0 flex-col gap-2.5 md:col-start-3 md:row-start-3 md:gap-[var(--gap)]"
           >
-            <div className="gh-in-e md:hidden" style={delay(3)}>
-              <DropBar
-                label={t("hub.multi.title")}
-                emblems={[duelsEmblem, rankedEmblem, partyEmblem]}
-                open={multi}
-                onToggle={() => setMulti((o) => !o)}
-                controls="hub-multi-modes"
-                testId="hub-drop-multi"
-              />
-            </div>
             <span
               className={cn(
                 TAB,
-                "gh-in-e ml-3 -mb-[var(--gap)] self-start max-md:hidden",
+                "gh-in-e ml-3 -mb-2.5 self-start md:-mb-[var(--gap)]",
               )}
               style={delay(1)}
             >
@@ -1095,7 +1014,6 @@ export function HubTop({ d }: { d: HubTopData }) {
                 className={cn(
                   "gh-in-e [&>button]:h-full",
                   SLOT,
-                  !multi && "max-md:hidden",
                 )}
                 style={delay(2 + i)}
               >
