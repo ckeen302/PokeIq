@@ -638,7 +638,7 @@ const MODE_CARD_CSS = `
   --sheen: rgb(255 255 255 / .16); --hi: rgb(255 255 255 / .3); --edge: rgb(255 255 255 / .09); --out: #130d3c;
   --ink: #fff; --soft: #c9c0ff; --ts: rgb(16 9 58 / .6); --halo: rgb(16 9 58 / .5); --drop: .75;
   --route: #fff; --pat: rgb(255 255 255 / .16); --map: rgb(255 255 255 / .19); --hot: #ff9fb0; --blend: screen;
-  --spark: #ffe7a3; --star: #ffe07a; --starglow: rgb(255 200 70 / .95); --ray: #ffd98a; --shade: rgb(10 5 45 / .5);
+  --spark: #ffe7a3; --ray: #ffd98a; --shade: rgb(10 5 45 / .5);
   --grain: .5; --go: .42; --dub: .7; --dur: .85; --duflash: .85;
   position: relative; display: flex; align-items: center; height: 100%; width: 100%; text-align: left;
   padding: 0 0 7px 7.5%; border-radius: 1rem; color: var(--ink); container-type: inline-size;
@@ -651,7 +651,7 @@ const MODE_CARD_CSS = `
   --sheen: rgb(255 255 255 / .9); --hi: #fff; --edge: rgb(124 104 230 / .16); --out: #b9abf3;
   --ink: #1d1552; --soft: #6557b8; --ts: rgb(255 255 255 / .95); --halo: rgb(255 255 255 / .8); --drop: .3;
   --route: #4a3bb0; --pat: rgb(90 70 210 / .16); --map: rgb(90 70 210 / .2); --hot: #e5345a; --blend: normal;
-  --spark: #f2a51c; --star: #f5a70a; --starglow: rgb(255 190 60 / .55); --shade: rgb(10 5 45 / .22);
+  --spark: #f2a51c; --shade: rgb(10 5 45 / .22);
   --grain: .35; --go: .2; --dub: .3; --dur: .34; --duflash: .6;
 }
 .gm[data-m="daily"] { --go: .46 } .light .gm[data-m="daily"] { --go: .22 }
@@ -701,7 +701,6 @@ const MODE_CARD_CSS = `
 .gm[data-m="duels"] .flash { fill: #fffdf0 }
 .gm[data-m="duels"] .flash-glow { fill: #ffd76a; opacity: var(--duflash) }
 .gm[data-m="ranked"] .rings { color: var(--route) }
-.gm[data-m="ranked"] .stars { fill: var(--star); filter: drop-shadow(0 0 3.5px var(--starglow)) }
 .gm[data-m="party"] .p { color: var(--pat) }
 @media (prefers-reduced-motion: reduce) {
   .gm, .gm-emb, .gm[data-m="daily"] .rays { transition: none }
