@@ -166,7 +166,6 @@ export function TimerPicker({ value, onChange }: { value: GeoTimer; onChange: (n
         columns={4}
         options={GEO_TIMERS.map((s) => ({ value: s, label: s ? timerLabel(s) : t("settings.off") }))}
       />
-      <p className="text-xs leading-relaxed text-[#d9d2ff]/75 [.light_&]:text-[#6b5fb5]" data-testid="geo-timer-blurb">{t("settings.timerBlurb")}</p>
     </SetupSection>
   );
 }
