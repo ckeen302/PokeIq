@@ -134,12 +134,9 @@ const MOTION = `
 @keyframes gh-drift { to { transform: translate3d(var(--dx), 0, 0) } }
 @keyframes gh-shine { 0%, 58% { background-position: 160% 0 } 82%, 100% { background-position: -60% 0 } }
 @keyframes gh-glow { 0%, 62%, 100% { filter: drop-shadow(0 0 0 rgb(255 60 130 / 0)) } 76% { filter: drop-shadow(0 0 14px rgb(255 60 130 / .75)) } }
-@keyframes gh-meteor { 0%, 91% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-32deg) } 92.5% { opacity: 1 } 99% { opacity: 0; transform: translate3d(-30vw, 19vw, 0) rotate(-32deg) } 100% { opacity: 0 } }
-@keyframes gh-sparkle { 0%, 80%, 100% { opacity: 0; transform: scale(.2) rotate(0) } 88% { opacity: .9; transform: scale(1) rotate(45deg) } }
 @keyframes gh-pulse { 0%, 100% { opacity: .38 } 50% { opacity: .85 } }
 @keyframes gh-flicker { 0%, 100% { transform: rotate(8deg) scale(1) } 25% { transform: rotate(6deg) scale(1.03, 1.06) } 50% { transform: rotate(9deg) scale(.98, 1.02) } 75% { transform: rotate(7deg) scale(1.02, .99) } }
 @keyframes gh-pop { 0% { transform: scale(0); opacity: 0 } 60% { transform: scale(1.35); opacity: 1 } 100% { transform: scale(1) } }
-@keyframes gh-twinkle { 0%, 100% { opacity: .15; transform: scale(.6) } 50% { opacity: 1; transform: none } }
 @keyframes gh-sheen { from { transform: translateX(-120%) skewX(-18deg) } to { transform: translateX(260%) skewX(-18deg) } }
 .gh-rise { animation: gh-rise 1.4s cubic-bezier(.16,1,.3,1) both }
 .gh-drop { animation: gh-drop 1.25s cubic-bezier(.3,0,.3,1) .55s both; transform-origin: 50% 90% }
@@ -150,8 +147,6 @@ const MOTION = `
 .gh-fade { animation: gh-fade 1s ease-out both }
 .gh-shine::before { content: attr(data-text); color: transparent; -webkit-text-fill-color: transparent; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / .95) 48%, rgb(255 226 240 / .9) 52%, transparent 62%) 160% 0 / 280% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: gh-shine 6s ease-in-out 1.6s infinite }
 .gh-glow { animation: gh-glow 6s ease-in-out 1.6s infinite }
-.gh-meteor { opacity: 0; transform-origin: 100% 50%; background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / .95)); border-radius: 9999px; box-shadow: 0 0 6px rgb(200 190 255 / .8); animation: gh-meteor linear infinite; will-change: transform, opacity }
-.gh-sparkle { opacity: 0; background: radial-gradient(circle, #fff 0 18%, transparent 20%), conic-gradient(from 45deg, transparent 0 20%, rgb(124 100 255 / .85) 25%, transparent 30% 45%, rgb(124 100 255 / .85) 50%, transparent 55% 70%, rgb(124 100 255 / .85) 75%, transparent 80% 95%, rgb(124 100 255 / .85) 100%); mask: radial-gradient(circle, black 0 30%, transparent 70%); animation: gh-sparkle ease-in-out infinite }
 .gh-pulse { animation: gh-pulse 3.2s ease-in-out infinite }
 .gh-flicker { animation: gh-flicker 2.4s ease-in-out infinite; transform-origin: 50% 90% }
 .gh-pop { animation: gh-pop .6s cubic-bezier(.3,1.6,.5,1) both }
@@ -159,8 +154,46 @@ const MOTION = `
 .gh-px-far { transform: translate3d(calc(var(--px, 0) * 6px), calc(var(--py, 0) * 4px), 0) }
 .gh-px-mid { transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -6px), 0) }
 .gh-px-near { transform: translate3d(calc(var(--px, 0) * 4px), calc(var(--py, 0) * 3px), 0) }
-.gh-stars { animation: gh-drift 240s linear infinite; will-change: transform }
-.gh-twinkle { animation: gh-twinkle 3.2s ease-in-out infinite both }
+.gh-stars { animation: gh-drift 300s linear infinite; will-change: transform }
+.gh-stars-near { animation: gh-sway 220s ease-in-out infinite alternate; will-change: transform }
+@keyframes gh-sway { to { transform: translate3d(-2.6%, 1%, 0) } }
+@keyframes gh-shimmer { 0%, 100% { opacity: var(--lo, .7) } 50% { opacity: 1 } }
+/* The sky, by night: near-black overhead with a cold cast in the corners, warming to violet toward the planet. */
+.gh-sky { background:
+  radial-gradient(70% 52% at 2% 0%, rgb(16 56 84 / .5) 0%, transparent 62%),
+  radial-gradient(64% 50% at 100% 2%, rgb(24 44 96 / .46) 0%, transparent 64%),
+  linear-gradient(to bottom, #010109 0%, #04041a 26%, #090630 56%, #140a3e 86%, #1a0c46 100%) }
+/* By day: gold and sky blue in the top corners, rose and aqua low, a violet lift under the planet. */
+.light .gh-sky { background:
+  radial-gradient(52% 44% at -2% -12%, rgb(255 226 150 / .98) 0%, rgb(255 214 186 / .46) 42%, transparent 72%),
+  radial-gradient(50% 44% at 103% -2%, rgb(104 170 255 / .92) 0%, transparent 70%),
+  radial-gradient(44% 40% at 6% 82%, rgb(255 164 214 / .6) 0%, transparent 72%),
+  radial-gradient(40% 38% at 99% 76%, rgb(126 214 236 / .52) 0%, transparent 74%),
+  radial-gradient(86% 66% at 50% 112%, rgb(198 150 255 / .92) 0%, transparent 64%),
+  linear-gradient(to bottom, #c2b2f6 0%, #d9cffc 28%, #e7e0ff 60%, #efe9ff 100%) }
+.gh-vig { background: radial-gradient(118% 100% at 50% 52%, transparent 38%, rgb(0 0 4 / .78) 100%) }
+.light .gh-vig { background: radial-gradient(116% 100% at 50% 50%, transparent 36%, rgb(76 50 164 / .38) 100%) }
+/* A bright star: a soft core, a bloom and a faint four-point cross, shimmering slowly. */
+.gh-hero { border-radius: 9999px; background: #fff; box-shadow: 0 0 calc(var(--s) * 3.2) rgb(208 216 255 / .55); animation: gh-shimmer var(--p) ease-in-out var(--d) infinite both }
+.gh-hero::before, .gh-hero::after { content: ""; position: absolute; left: 50%; top: 50%; opacity: .7 }
+.gh-hero::before { width: calc(var(--a) * 2); height: 1px; margin-left: calc(var(--a) * -1); background: linear-gradient(90deg, transparent, #fff 42%, #fff 58%, transparent) }
+.gh-hero::after { height: calc(var(--a) * 1.5); width: 1px; margin-top: calc(var(--a) * -.75); background: linear-gradient(180deg, transparent, #fff 42%, #fff 58%, transparent) }
+.light .gh-hero { box-shadow: 0 0 calc(var(--s) * 3) rgb(255 255 255 / .95) }
+/* The planet lights the sky: a bloom peaking on its limb, a thin hot rim, brightest on the lit upper left and
+   falling into shadow on the lower right. Anchored to the planet's own --gd/--gt/--gx, so it follows it at any size. */
+.gh-air { --R: calc(var(--gd) / 2); --CY: calc(var(--gt) + var(--R));
+  --lit: conic-gradient(from 0deg at var(--gx) var(--CY), rgb(0 0 0 / .5) 0deg, rgb(0 0 0 / .12) 64deg, rgb(0 0 0 / .03) 116deg, rgb(0 0 0 / .1) 180deg, rgb(0 0 0 / .56) 250deg, #000 312deg, rgb(0 0 0 / .5) 360deg) }
+.gh-air i { position: absolute; inset: 0 }
+.gh-air .shade { background: radial-gradient(circle calc(var(--R) * 2) at calc(var(--gx) + var(--R) * .92) calc(var(--CY) + var(--R) * .66), rgb(0 0 6 / .72) 0%, rgb(0 0 6 / .34) 40%, transparent 72%) }
+.gh-air .bloom { background: radial-gradient(circle calc(var(--R) * 2.7) at var(--gx) var(--CY), transparent 30%, rgb(170 116 255 / .78) 35%, rgb(136 88 250 / .4) 44%, rgb(96 62 205 / .15) 58%, transparent 80%); -webkit-mask-image: var(--lit); mask-image: var(--lit) }
+.gh-air .rim { background: radial-gradient(circle calc(var(--R) * 1.46) at var(--gx) var(--CY), transparent 63%, rgb(244 228 255 / .7) 68.5%, rgb(188 140 255 / .42) 72%, rgb(140 92 240 / .14) 80%, transparent 92%); -webkit-mask-image: var(--lit); mask-image: var(--lit) }
+.gh-air .warm { background: radial-gradient(circle calc(var(--R) * 1.05) at calc(var(--gx) - var(--R) * .7) calc(var(--CY) - var(--R) * .58), rgb(255 236 255 / .6) 0%, rgb(214 152 255 / .3) 32%, rgb(160 96 246 / .09) 56%, transparent 76%) }
+.gh-air .cool { background: radial-gradient(circle calc(var(--R) * 1.5) at calc(var(--gx) + var(--R) * .74) calc(var(--CY) + var(--R) * .3), rgb(40 92 205 / .3) 0%, rgb(34 64 160 / .12) 44%, transparent 74%) }
+.light .gh-air .shade { background: radial-gradient(circle calc(var(--R) * 2) at calc(var(--gx) + var(--R) * .92) calc(var(--CY) + var(--R) * .66), rgb(96 76 172 / .3) 0%, rgb(96 76 172 / .13) 40%, transparent 72%) }
+.light .gh-air .bloom { background: radial-gradient(circle calc(var(--R) * 2.7) at var(--gx) var(--CY), transparent 30%, rgb(255 246 232 / .8) 35%, rgb(238 214 255 / .44) 44%, rgb(206 176 255 / .16) 58%, transparent 80%) }
+.light .gh-air .rim { background: radial-gradient(circle calc(var(--R) * 1.46) at var(--gx) var(--CY), transparent 63%, rgb(255 252 242 / .88) 68.5%, rgb(248 226 255 / .46) 72%, rgb(214 186 255 / .15) 80%, transparent 92%) }
+.light .gh-air .warm { background: radial-gradient(circle calc(var(--R) * 1.05) at calc(var(--gx) - var(--R) * .7) calc(var(--CY) - var(--R) * .58), rgb(255 250 228 / .92) 0%, rgb(255 232 220 / .42) 32%, rgb(246 214 255 / .13) 56%, transparent 76%) }
+.light .gh-air .cool { background: radial-gradient(circle calc(var(--R) * 1.5) at calc(var(--gx) + var(--R) * .74) calc(var(--CY) + var(--R) * .3), rgb(118 166 238 / .38) 0%, rgb(140 180 238 / .15) 44%, transparent 74%) }
 .gh-lift { transition: transform .25s cubic-bezier(.2,.8,.2,1), filter .2s }
 .gh-lift:not(:disabled):hover { transform: translateY(-3px) }
 .gh-lift::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .16), transparent); transform: translateX(-120%) skewX(-18deg) }
@@ -171,31 +204,15 @@ const MOTION = `
 }
 `;
 
-/** Faint stars that twinkle, over the still starfield (placed by a fixed seed: the same sky every time). */
-const TWINKLES = (() => {
-  let x = 7;
-  const r = () => ((x = (x * 16807) % 2147483647) - 1) / 2147483646;
-  return Array.from({ length: 34 }, () => ({
-    l: r() * 100,
-    t: r() * 70,
-    s: 1.5 + r() * 2.2,
-    d: r() * 3.2,
-    p: 2.6 + r() * 2.4,
-  }));
-})();
-
-/** Shooting stars by night (where each starts, % across and down; its cycle and head start, s): one every few seconds. */
-const METEORS = [
-  { l: 72, t: 6, p: 11, d: 3 },
-  { l: 38, t: 3, p: 17, d: 9 },
-  { l: 90, t: 22, p: 14, d: 14 },
-];
-/** By day, soft sparkles in their place. */
-const SPARKLES = [
-  { l: 16, t: 14, p: 9, d: 1 },
-  { l: 82, t: 9, p: 12, d: 5 },
-  { l: 64, t: 32, p: 10, d: 8 },
-  { l: 28, t: 40, p: 13, d: 3 },
+/** The few bright stars (where, % across and down; core and cross arm, px; shimmer cycle and head start, s). */
+const HEROES = [
+  { l: 76.9, t: 21, s: 2.9, a: 18, p: 6.6, d: 3.8 },
+  { l: 8.5, t: 27, s: 3.2, a: 18, p: 6.1, d: 7.7 },
+  { l: 93.4, t: 38.8, s: 3.5, a: 18, p: 6.5, d: 3.7 },
+  { l: 59, t: 9.5, s: 3.1, a: 17, p: 8.8, d: 1 },
+  { l: 72.6, t: 47.7, s: 3.2, a: 13, p: 8.4, d: 5.9 },
+  { l: 90.3, t: 8.5, s: 3.2, a: 11, p: 7.8, d: 7.9 },
+  { l: 31.8, t: 10.9, s: 3.6, a: 18, p: 10.6, d: 6 },
 ];
 
 function Space({ children }: { children: React.ReactNode }) {
@@ -240,65 +257,31 @@ function Space({ children }: { children: React.ReactNode }) {
         className="gh-px-far pointer-events-none absolute -inset-4"
         aria-hidden
       >
-        {/* Light mode: still space, but bright: a pale lavender void lit by nebulae, the sun flaring in from the upper left, ink-dark stars. */}
-        <div
-          className="pointer-events-none absolute inset-0 hidden [.light_&]:block"
-          aria-hidden
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(55%_50%_at_12%_4%,rgb(255_247_224/0.95)_0%,rgb(255_226_240/0.5)_26%,transparent_55%),radial-gradient(45%_40%_at_88%_30%,rgb(196_224_255/0.75)_0%,transparent_70%),radial-gradient(50%_45%_at_22%_78%,rgb(255_205_236/0.55)_0%,transparent_70%),radial-gradient(70%_60%_at_60%_100%,rgb(186_172_255/0.6)_0%,transparent_75%),linear-gradient(180deg,#e6e0ff_0%,#d9d1ff_55%,#ece8ff_100%)]" />
-          <div className="absolute inset-0 opacity-70 [background-image:radial-gradient(circle,rgb(76_60_170/0.55)_0_1px,transparent_1.6px),radial-gradient(circle,rgb(76_60_170/0.35)_0_0.8px,transparent_1.3px)] [background-position:0_0,37px_53px] [background-size:113px_97px,71px_83px]" />
-        </div>
-        {/* Two layers of the starfield, drifting at different speeds (a slow parallax), and a few stars that twinkle (at night only). */}
-        {/* Each layer is a tile wider than the screen, slid along by a transform (moving a background repaints the whole screen every frame). */}
-        <div
-          className="gh-stars pointer-events-none absolute inset-y-0 left-0 w-[calc(100%+1200px)] opacity-90 [.light_&]:hidden [--dx:-1200px] [background-image:url(/geo/hub-stars.svg)] [background-size:1200px_800px]"
-          aria-hidden
-        />
-        <div
-          className="gh-stars pointer-events-none absolute inset-y-0 left-0 w-[calc(100%+900px)] opacity-90 [.light_&]:hidden [--dx:-900px] [background-image:url(/geo/hub-stars.svg)] [background-position:300px_200px] [background-size:900px_600px]"
-          aria-hidden
-        />
-        <div className="pointer-events-none absolute inset-0" aria-hidden>
-          {TWINKLES.map((s, i) => (
-            <span
-              key={i}
-              className="gh-twinkle absolute rounded-full bg-white [.light_&]:bg-[#4c3caa]"
-              style={{
-                left: `${s.l}%`,
-                top: `${s.t}%`,
-                width: s.s,
-                height: s.s,
-                animationDelay: `${s.d}s`,
-                animationDuration: `${s.p}s`,
-              }}
-            />
-          ))}
-        </div>
-        {/* Shooting stars (by night) and sparkles (by day): now and then, never all at once. */}
-        {METEORS.map((m, i) => (
+        {/* The sky itself: a smooth field, no texture (by night and by day, in MOTION). */}
+        <div className="gh-sky absolute inset-0" />
+        {/* Few stars, each soft and glowing: a far tile that drifts, and a nearer field that sways more (the depth). */}
+        <div className="gh-stars absolute inset-y-0 left-0 w-[calc(100%+720px)] [--dx:-720px] [background-image:url(/geo/hub-stars-far.svg)] [background-size:720px_720px] [.light_&]:opacity-80" />
+        <div className="gh-stars-near absolute -inset-[5%] bg-cover bg-center [background-image:url(/geo/hub-stars-near.svg)]" />
+        {HEROES.map((h, i) => (
           <span
-            key={`m${i}`}
-            className="gh-meteor absolute block h-px w-[clamp(5rem,9vw,9rem)] [.light_&]:hidden"
-            style={{
-              left: `${m.l}%`,
-              top: `${m.t}%`,
-              animationDuration: `${m.p}s`,
-              animationDelay: `${m.d}s`,
-            }}
+            key={i}
+            className="gh-hero absolute"
+            style={
+              {
+                left: `${h.l}%`,
+                top: `${h.t}%`,
+                width: h.s,
+                height: h.s,
+                margin: -h.s / 2,
+                "--s": `${h.s}px`,
+                "--a": `${h.a}px`,
+                "--p": `${h.p}s`,
+                "--d": `${h.d}s`,
+              } as React.CSSProperties
+            }
           />
         ))}
-        {SPARKLES.map((m, i) => (
-          <span
-            key={`s${i}`}
-            className="gh-sparkle absolute hidden h-4 w-4 [.light_&]:block"
-            style={{
-              left: `${m.l}%`,
-              top: `${m.t}%`,
-              animationDuration: `${m.p}s`,
-              animationDelay: `${m.d}s`,
-            }}
-          />
-        ))}
+        <div className="gh-vig absolute inset-0" />
       </div>
       {children}
       {/* The planet runs on under the fold: the page's own background takes over. */}
@@ -411,6 +394,14 @@ function WorldRise({
         className,
       )}
     >
+      {/* The planet's light on the sky around it (.gh-air in MOTION), behind the planet. */}
+      <div className="gh-air gh-fade absolute inset-0 max-md:hidden" aria-hidden>
+        <i className="shade" />
+        <i className="bloom" />
+        <i className="rim" />
+        <i className="warm" />
+        <i className="cool" />
+      </div>
       <div
         className="absolute aspect-square -translate-x-1/2"
         style={{
