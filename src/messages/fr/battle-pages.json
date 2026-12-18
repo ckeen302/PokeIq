@@ -93,6 +93,12 @@
       "step4": "Vérifie les affrontements avec le calculateur de dégâts ou simule des milliers de combats dans le Labo de combat.",
       "labQ": "Qu’est-ce que le Labo de combat ?",
       "labA": "Il te permet de préparer n’importe quel affrontement et de le faire jouer des milliers de fois par le moteur pour estimer les chances de victoire."
+    },
+    "toolsTitle": "Outils",
+    "tile": {
+      "ladder": "Classement par format.",
+      "tournaments": "Des tournois à rejoindre.",
+      "watch": "Regardez des combats en cours."
     }
   },
   "play": {

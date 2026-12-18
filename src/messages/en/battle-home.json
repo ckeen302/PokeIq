@@ -77,5 +77,18 @@
   "moreOptions": "More options",
   "leaving": "Leaving this page ends the search.",
   "moreNav": "More battle",
-  "replays": "Recent replays"
+  "replays": "Recent replays",
+  "opponent": "Opponent",
+  "opp": {
+    "live": "Live player",
+    "cpu": "Computer",
+    "friend": "Friend"
+  },
+  "oppNote": {
+    "live": "You'll be matched with a real trainer who's online.",
+    "cpu": "You'll battle the computer, not a person.",
+    "friend": "Makes a private link to send to a friend.",
+    "custom": "Custom rules are played by invite."
+  },
+  "allRooms": "All rooms"
 }

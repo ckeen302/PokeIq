@@ -77,5 +77,18 @@
   "moreOptions": "Plus d’options",
   "leaving": "Quitter cette page arrête la recherche.",
   "moreNav": "Plus de combats",
-  "replays": "Replays récents"
+  "replays": "Replays récents",
+  "opponent": "Adversaire",
+  "opp": {
+    "live": "Joueur en ligne",
+    "cpu": "Ordi",
+    "friend": "Ami"
+  },
+  "oppNote": {
+    "live": "Vous affronterez un vrai dresseur en ligne.",
+    "cpu": "Vous affronterez l’ordi, pas une personne.",
+    "friend": "Crée un lien privé à envoyer à un ami.",
+    "custom": "Les règles personnalisées se jouent sur invitation."
+  },
+  "allRooms": "Tous les salons"
 }

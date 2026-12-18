@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import Link from "@/components/ui/Link";
 import { useRouter } from "@/i18n/navigation";
 import dynamic from "next/dynamic";
-import { Bot, Castle, ChevronDown, Clapperboard, Eye, Hammer, Link2, Loader2, MessagesSquare, Search, Shuffle, Swords, Trophy, Users, X, type LucideIcon } from "lucide-react";
+import { Bot, ChevronDown, Clapperboard, Link2, Loader2, Shuffle, Swords, X, type LucideIcon } from "lucide-react";
 import { GUEST_TRAINER, PAST_GENS, PLAY_FORMAT_INFO, type PlayFormatId, type StandardFormatId } from "@/lib/battle/play";
 import { BATTLE_FORMATS } from "@/lib/battle/formats";
 import { saveBattleSeat } from "@/lib/battle/seat";
@@ -15,7 +15,6 @@ import { DEFAULT_CUSTOM_RULES, builderFormatFor, lastCustomRules, type CustomRul
 import { NAME_REJECTED, isCleanName } from "@/lib/name-filter";
 import { useProgress } from "@/lib/progress";
 import { useAccount } from "@/lib/account";
-import { openFriends } from "@/lib/friends-client";
 import { unlockAudio } from "@/lib/sound";
 import type { LiveCounts } from "@/lib/community";
 import { glickoBadge } from "./GlickoBadge";
@@ -33,7 +32,7 @@ import { formatNumber } from "@/i18n/format";
 import type { Translator } from "@/i18n/catalog";
 import home from "@/messages/battle-home";
 import formats from "@/messages/battle-formats";
-import { formatName, formatShort, playFormatLabel, type FormatsT } from "@/lib/battle/format-labels";
+import { formatBlurb, formatName, formatShort, playFormatLabel, type FormatsT } from "@/lib/battle/format-labels";
 
 type T = Translator<typeof home.en>;
 
@@ -179,17 +178,19 @@ function useLiveCounts(): LiveCounts | null {
   return counts;
 }
 
-const SECONDARY: { href?: string; onClick?: () => void; icon: LucideIcon; label: keyof typeof home.en.secondary; testId: string }[] = [
-  { href: "/battle/teams", icon: Hammer, label: "teams", testId: "home-teambuilder" },
-  { href: "/battle/ladder", icon: Trophy, label: "ladder", testId: "home-ladder" },
-  { href: "/battle/tournaments", icon: Castle, label: "tournaments", testId: "home-tournaments" },
-  { href: "/battle/watch", icon: Eye, label: "watch", testId: "home-watch" },
-  { href: "/rooms", icon: MessagesSquare, label: "rooms", testId: "home-rooms" },
-  { href: "/users", icon: Search, label: "users", testId: "home-find-user" },
-  { onClick: () => openFriends("friends"), icon: Users, label: "friends", testId: "home-friends" },
+/** Who the battle is against: said outright, so the button never has to be guessed at. */
+type Opponent = "live" | "cpu" | "friend";
+const OPPONENTS: { id: Opponent; icon: LucideIcon }[] = [
+  { id: "live", icon: Swords },
+  { id: "cpu", icon: Bot },
+  { id: "friend", icon: Link2 },
 ];
 
-export function BattleHome() {
+/**
+ * `tools`: the tools and Frontier column (the page's own, drawn on the server). `chat`: the lobby. On a wide screen the
+ * three stand side by side at the battle box's height; narrower, they stack.
+ */
+export function BattleHome({ tools, chat }: { tools?: React.ReactNode; chat?: React.ReactNode }) {
   const t = useT(home);
   const tf = useT(formats);
   const tg = useT(battleGlicko);
@@ -205,6 +206,8 @@ export function BattleHome() {
   const [editName, setEditName] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [ranked, setRanked] = useState(false);
+  /** The opponent picked by hand; until then it follows the name (below). */
+  const [picked, setPicked] = useState<Opponent | null>(null);
   const [busy, setBusy] = useState<"cpu" | "invite" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -249,7 +252,13 @@ export function BattleHome() {
 
   const trainer = name.trim();
   const teamReady = (!needsTeam || !!team) && !rulesBroken;
-  const ready = !!trainer && teamReady;
+  /**
+   * No name is needed to battle: without one, a guest name is made up on the first battle (the same one for the
+   * visit), so a live search is one press too. The name field is there for anyone who wants their own.
+   */
+  const guest = useRef("");
+  const who = () => trainer || (guest.current ||= `${GUEST_TRAINER}${1000 + Math.floor(Math.random() * 9000)}`);
+  const ready = teamReady;
 
   function check(who = trainer): boolean {
     setError(null);
@@ -262,9 +271,10 @@ export function BattleHome() {
   }
 
   async function battle() {
-    if (!check()) return;
+    const as = who();
+    if (!check(as)) return;
     const rankedId = (await ensureBattleId()) ?? undefined;
-    void finder.search(trainer, { ...(needsTeam ? { team } : {}), rankedId, ...(hidden ? { hidden: true } : {}) });
+    void finder.search(as, { ...(needsTeam ? { team } : {}), rankedId, ...(hidden ? { hidden: true } : {}) });
   }
 
   /**
@@ -273,15 +283,15 @@ export function BattleHome() {
    * too (the lobby shows it as well, so a refused clipboard costs nothing).
    */
   async function open(mode: "cpu" | "pvp", { copyLink = false }: { copyLink?: boolean } = {}) {
-    // Against the computer a name is optional: a first battle is one tap.
-    const who = mode === "cpu" ? trainer || GUEST_TRAINER : trainer;
-    if (!check(who)) return;
+    // A name is optional either way: the computer's guest is plain "Guest", a friend's link gets the visit's guest name.
+    const as = mode === "cpu" ? trainer || GUEST_TRAINER : who();
+    if (!check(as)) return;
     unlockAudio();
     setBusy(mode === "cpu" ? "cpu" : "invite");
     try {
       const href = await startBattle({
         mode,
-        name: who,
+        name: as,
         format,
         team: needsTeam ? team : custom ? "random" : undefined,
         rules: custom ? rules : undefined,
@@ -301,14 +311,16 @@ export function BattleHome() {
     await open(mode, { copyLink: mode === "pvp" });
   }
 
-  // No name yet: PvP matchmaking needs one, but the computer doesn't. Lead with the action that's actually
-  // ready to press, rather than a greyed-out Battle! waiting on a field nobody's filled in.
-  const primaryIsCpu = !custom && !trainer && format !== "factory";
+  // Until one is picked: a live opponent, as the page's title promises. Custom rules go by invite, so a live search
+  // is not offered there.
+  const auto: Opponent = custom ? "friend" : "live";
+  const opp: Opponent = picked && !(custom && picked === "live") ? picked : auto;
 
   const problem = error ?? finder.error;
   const waited = searching ? now - (finder.since ?? now) : 0;
   const quiet = searching && waited >= QUEUE_FALLBACK_MS;
 
+  const label = "hud-label";
   return (
     <section className="space-y-5" data-testid="battle-home">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -321,207 +333,215 @@ export function BattleHome() {
             {t("title")}<span>{t("accent")}</span>
           </h1>
         </div>
-        {(!!counts?.online || !!counts?.battles) && (
-          <div className="flex gap-2" data-testid="live-counts">
-            {!!counts?.online && <Counter value={counts.online} label={t("online")} tone="success" locale={t.locale} />}
-            {!!counts?.battles && <Counter value={counts.battles} label={t("battles")} tone="primary" locale={t.locale} />}
-          </div>
-        )}
-      </div>
-
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-        {/* The main action panel */}
-        <div className="hud relative self-start rounded-xl border-2 border-primary/30 bg-card p-5 shadow-[0_24px_60px_-30px_hsl(var(--primary)/0.6)]">
-          <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_260px]">
-            <div className="min-w-0 space-y-4">
-              <div className="space-y-1.5">
-                <p className="hud-label">{t("format")}</p>
-                <FormatMenu value={format} rules={rules} onChange={(f) => (setFormat(f), setTeam(""))} disabled={searching} t={t} tf={tf} />
-              </div>
-              {custom && (
-                <div className="space-y-3 rounded-lg border bg-background/60 p-3">
-                  <CustomRulesEditor rules={rules} onChange={setRules} live />
-                  <RulesVerdictNote verdict={verdict} />
-                </div>
-              )}
-              <div className="space-y-1.5">
-                <p className="hud-label">{t("team")}</p>
-                {needsTeam ? (
-                  <fieldset disabled={searching} className={cn("rounded-lg border bg-background/60 p-3", searching && "opacity-60")}>
-                    <TeamPick
-                      key={custom ? `custom:${rules.base ?? ""}:${rules.gen}:${rules.level}:${rules.levelMode}:${rules.teamSize}` : format}
-                      format={format}
-                      onChange={onTeam}
-                      idPrefix={id}
-                      source={teamSource}
-                    />
-                  </fieldset>
-                ) : (
-                  <div className="flex items-center gap-3 rounded-lg border border-dashed bg-background/60 px-4 py-3 text-sm" data-testid="random-team">
-                    <Shuffle className="h-5 w-5 text-screen" aria-hidden />
-                    <b>{format === "factory" ? t("rentalTeam") : t("randomTeam")}</b>
-                  </div>
-                )}
-              </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {(!!counts?.online || !!counts?.battles) && (
+            <div className="flex gap-2" data-testid="live-counts">
+              {!!counts?.online && <Counter value={counts.online} label={t("online")} tone="success" locale={t.locale} />}
+              {!!counts?.battles && <Counter value={counts.battles} label={t("battles")} tone="primary" locale={t.locale} />}
             </div>
-
-            <div className="flex flex-col gap-3">
-              <div className="space-y-1">
-                <p className="hud-label">{t("trainer")}</p>
-                {editName || !trainer ? (
-                  <input
-                    aria-label={t("nameLabel")}
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    onBlur={() => trainer && setEditName(false)}
-                    maxLength={24}
-                    placeholder={t("namePlaceholder")}
-                    disabled={searching}
-                    className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  />
-                ) : (
-                  <button type="button" onClick={() => setEditName(true)} disabled={searching} className="flex w-full items-center justify-between rounded-md border bg-background px-3 py-2 text-left hover:border-screen/60">
-                    <span className="truncate font-display font-bold">{trainer}</span>
-                    <span className="text-xs text-muted-foreground">{t("change")}</span>
-                  </button>
-                )}
-              </div>
-
-              <label className="flex cursor-pointer items-center gap-2 text-sm">
-                <input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} disabled={searching} data-testid="no-spectators" />
-                {t("noSpectators")}
-              </label>
-
-              {!custom && ladderable && (
-                <label className={cn("flex cursor-pointer items-center gap-2 text-sm", (ladder.status === "off" || needsAccount) && "cursor-not-allowed opacity-50")}>
-                  <input type="checkbox" checked={rankedOn} onChange={(e) => setRanked(e.target.checked)} disabled={searching || ladder.status === "off" || needsAccount} data-testid="ranked-toggle" />
-                  {t("ranked")}
-                  {rankedOn && ladder.status === "ready" && (ladder.you && ladder.you.games > 0 ? glickoBadge({ rating: ladder.you.rating, rd: ladder.you.rd, gxe: ladder.you.gxe, elo: ladder.you.elo, size: "sm" }, tg) : <span className="text-xs text-muted-foreground">{t("startsAt")}</span>)}
-                </label>
-              )}
-              {!custom && ladderable && needsAccount && ladder.status !== "off" && (
-                <p className="-mt-2 pl-6 text-xs text-muted-foreground" data-testid="ranked-sign-in">
-                  {t.rich("signIn", {
-                    link: (chunks) => (
-                      <Link href="/login" className="font-semibold text-primary hover:underline">
-                        {chunks}
-                      </Link>
-                    ),
-                  })}
-                </p>
-              )}
-
-              {problem && (
-                <p role="alert" className="text-sm text-destructive">
-                  {problem}
-                </p>
-              )}
-
-              {searching ? (
-                <div className="space-y-2 rounded-lg border border-screen/40 bg-screen/[0.06] p-3 text-center" role="status" data-testid="battle-searching">
-                  <p className="flex items-center justify-center gap-2 font-display text-sm font-semibold uppercase tracking-wider text-screen">
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> {rankedOn ? t("searchingRanked") : t("searching")}
-                  </p>
-                  <p className="font-pixel text-xs tabular-nums text-muted-foreground">{clock(waited)}</p>
-                  {quiet && (
-                    <div className="space-y-2 border-t border-screen/30 pt-2" data-testid="queue-fallback">
-                      <p className="text-sm font-semibold">{t("nobody", { format: playFormatLabel(tf, format, rules) })}</p>
-                      {counts && counts.battles > 0 && (
-                        <p className="text-xs text-muted-foreground" data-testid="queue-fallback-counts">
-                          {t("inProgress", { n: counts.battles })}
-                        </p>
-                      )}
-                      <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 md:grid-cols-1">
-                        {format === "factory" ? (
-                          <Link href="/battle/factory" onClick={finder.cancel} className="flex items-center justify-center gap-1.5 rounded-md bg-primary px-2 py-2 text-xs font-semibold text-primary-foreground hover:brightness-110" data-testid="queue-fallback-cpu">
-                            <Bot className="h-3.5 w-3.5" aria-hidden /> {t("battleCpu")}
-                          </Link>
-                        ) : (
-                          <Button type="button" size="sm" disabled={!!busy} onClick={() => void fallBack("cpu")} data-testid="queue-fallback-cpu">
-                            {busy === "cpu" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <Bot className="h-3.5 w-3.5" aria-hidden />} {t("battleCpu")}
-                          </Button>
-                        )}
-                        <Button type="button" size="sm" variant="outline" disabled={!!busy} onClick={() => void fallBack("pvp")} data-testid="queue-fallback-invite">
-                          {busy === "invite" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <Link2 className="h-3.5 w-3.5" aria-hidden />} {t("copyLink")}
-                        </Button>
-                      </div>
-                    </div>
-                  )}
-                  <Button type="button" size="sm" variant="ghost" onClick={finder.cancel}>
-                    <X className="h-3.5 w-3.5" aria-hidden /> {t("cancel")}
-                  </Button>
-                </div>
-              ) : custom ? (
-                <Button size="lg" className="h-16 w-full text-xl" disabled={!ready || !!busy} onClick={() => void open("pvp")} data-testid="battle-invite">
-                  {busy === "invite" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Link2 className="h-5 w-5" aria-hidden />} {t("invite")}
-                </Button>
-              ) : primaryIsCpu ? (
-                <Button size="lg" className="h-16 w-full text-2xl tracking-[0.15em]" disabled={!teamReady || !!busy} onClick={() => void open("cpu")} data-testid="battle-button">
-                  {busy === "cpu" ? <Loader2 className="h-6 w-6 animate-spin" aria-hidden /> : <Bot className="h-6 w-6" aria-hidden />} {t("vsCpu")}
-                </Button>
-              ) : (
-                <Button size="lg" className="h-16 w-full text-2xl tracking-[0.15em]" disabled={!ready || !!busy} onClick={() => void battle()} data-testid="battle-button">
-                  <Swords className="h-6 w-6" aria-hidden /> {t("battle")}
-                </Button>
-              )}
-              {!searching && !ready && (!!trainer || !teamReady) && (
-                <p className="text-center text-xs text-muted-foreground" data-testid="battle-why-disabled">
-                  {!trainer ? t("whyName") : needsTeam && !team ? t("whyTeam") : t("whyRules")}
-                </p>
-              )}
-              {!searching && (
-                <div className={cn("grid gap-2", primaryIsCpu ? "grid-cols-1" : "grid-cols-2")}>
-                  {primaryIsCpu ? null : format === "factory" ? (
-                    <Link href="/battle/factory" className="flex items-center justify-center gap-1.5 rounded-md border bg-background px-2 py-2 text-xs font-semibold hover:border-screen/60">
-                      <Bot className="h-3.5 w-3.5" aria-hidden /> {t("vsCpu")}
-                    </Link>
-                  ) : (
-                    <button type="button" disabled={!teamReady || !!busy} onClick={() => void open("cpu")} className="flex items-center justify-center gap-1.5 rounded-md border bg-background px-2 py-2 text-xs font-semibold hover:border-screen/60 disabled:opacity-50 max-md:min-h-11" data-testid="home-vs-cpu">
-                      {busy === "cpu" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <Bot className="h-3.5 w-3.5" aria-hidden />} {t("vsCpu")}
-                    </button>
-                  )}
-                  {custom ? (
-                    <Link href="/battle/play" className="flex items-center justify-center gap-1.5 rounded-md border bg-background px-2 py-2 text-xs font-semibold hover:border-screen/60">
-                      <Swords className="h-3.5 w-3.5" aria-hidden /> {t("moreOptions")}
-                    </Link>
-                  ) : (
-                    <button type="button" disabled={!ready || !!busy} onClick={() => void open("pvp")} className="flex items-center justify-center gap-1.5 rounded-md border bg-background px-2 py-2 text-xs font-semibold hover:border-screen/60 disabled:opacity-50 max-md:min-h-11" data-testid="home-invite">
-                      {busy === "invite" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <Link2 className="h-3.5 w-3.5" aria-hidden />} {t("invite")}
-                    </button>
-                  )}
-                </div>
-              )}
-              {searching && <p className="text-center text-xs text-muted-foreground">{t("leaving")}</p>}
-            </div>
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          {/* An odd last button spans the row, so none sits alone beside a gap. */}
-          <nav className="grid grid-cols-2 gap-2 [&>:last-child:nth-child(odd)]:col-span-2" aria-label={t("moreNav")}>
-            {SECONDARY.map(({ href, onClick, icon: Icon, label: key, testId }) => {
-              const label = t(`secondary.${key}`);
-              const cls = "menu-item flex items-center gap-2 rounded-lg border bg-card px-3 py-3 font-display text-sm font-bold uppercase tracking-wide hover:border-screen/60";
-              const inner = (
-                <>
-                  <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden /> <span className="min-w-0">{label}</span>
-                </>
-              );
-              return href ? (
-                <Link key={label} href={href} className={cls} data-testid={testId}>
-                  {inner}
-                </Link>
-              ) : (
-                <button key={label} type="button" onClick={onClick} className={cn(cls, "text-left")} data-testid={testId}>
-                  {inner}
-                </button>
-              );
-            })}
-          </nav>
-          <Link href="/battle/replays" className="flex items-center gap-2 px-1 text-xs text-muted-foreground hover:text-foreground">
+          )}
+          <Link href="/battle/replays" className="flex items-center gap-2 rounded-full border bg-card px-3.5 py-2 text-xs text-muted-foreground hover:border-screen/60 hover:text-foreground">
             <Clapperboard className="h-3.5 w-3.5" aria-hidden /> {t("replays")}
           </Link>
         </div>
+      </div>
+
+      <div className="grid gap-5 lg:grid-cols-[22rem_minmax(0,1fr)_23rem]">
+        {/* The battle box: one column, top to bottom. Its height sets the row's. */}
+        <div className="hud relative flex flex-col gap-4 rounded-xl border-2 border-primary/30 bg-card p-5 shadow-[0_24px_60px_-30px_hsl(var(--primary)/0.6)]">
+          <div className="space-y-1.5">
+            <p className={label}>{t("format")}</p>
+            <FormatMenu value={format} rules={rules} onChange={(f) => (setFormat(f), setTeam(""))} disabled={searching} t={t} tf={tf} />
+            {!custom && <p className="text-xs leading-snug text-muted-foreground" data-testid="format-blurb">{formatBlurb(tf, format)}</p>}
+          </div>
+          {custom && (
+            <div className="space-y-3 rounded-lg border bg-background/60 p-3">
+              <CustomRulesEditor rules={rules} onChange={setRules} live />
+              <RulesVerdictNote verdict={verdict} />
+            </div>
+          )}
+          <div className="space-y-1.5">
+            <p className={label}>{t("team")}</p>
+            {needsTeam ? (
+              <fieldset disabled={searching} className={cn("rounded-lg border bg-background/60 p-3", searching && "opacity-60")}>
+                <TeamPick
+                  key={custom ? `custom:${rules.base ?? ""}:${rules.gen}:${rules.level}:${rules.levelMode}:${rules.teamSize}` : format}
+                  format={format}
+                  onChange={onTeam}
+                  idPrefix={id}
+                  source={teamSource}
+                />
+              </fieldset>
+            ) : (
+              <div className="flex items-center gap-3 rounded-lg border border-dashed bg-background/60 px-4 py-2.5 text-sm" data-testid="random-team">
+                <Shuffle className="h-5 w-5 text-screen" aria-hidden />
+                <b>{format === "factory" ? t("rentalTeam") : t("randomTeam")}</b>
+              </div>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <p className={label}>{t("trainer")}</p>
+            {editName || !trainer ? (
+              <input
+                aria-label={t("nameLabel")}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                onBlur={() => trainer && setEditName(false)}
+                maxLength={24}
+                placeholder={t("namePlaceholder")}
+                disabled={searching}
+                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            ) : (
+              <button type="button" onClick={() => setEditName(true)} disabled={searching} className="flex w-full items-center justify-between rounded-md border bg-background px-3 py-2 text-left hover:border-screen/60">
+                <span className="truncate font-display font-bold">{trainer}</span>
+                <span className="text-xs text-muted-foreground">{t("change")}</span>
+              </button>
+            )}
+          </div>
+
+          {/* Who the battle is against, said outright: a live trainer, the computer, or a friend by link. */}
+          <div className="space-y-1.5">
+            <p className={label} id={`${id}-opp`}>{t("opponent")}</p>
+            <div role="radiogroup" aria-labelledby={`${id}-opp`} className="grid grid-cols-3 gap-1 rounded-lg border bg-background/60 p-1" data-testid="opponent-pick">
+              {OPPONENTS.map(({ id: o, icon: Icon }) => {
+                const off = searching || (custom && o === "live");
+                return (
+                  <button
+                    key={o}
+                    type="button"
+                    role="radio"
+                    aria-checked={opp === o}
+                    disabled={off}
+                    onClick={() => setPicked(o)}
+                    className={cn(
+                      "flex flex-col items-center gap-1 rounded-md px-1 py-2 text-[11px] font-semibold leading-tight transition-colors disabled:opacity-40 max-md:min-h-11",
+                      opp === o ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                    )}
+                    data-testid={`opponent-${o}`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden /> {t(`opp.${o}`)}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-xs leading-snug text-muted-foreground" data-testid="opponent-note">
+              {custom && opp === "friend" ? t("oppNote.custom") : t(`oppNote.${opp}`)}
+            </p>
+          </div>
+
+          {opp !== "cpu" && (
+            <label className="flex cursor-pointer items-center gap-2 text-sm">
+              <input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} disabled={searching} data-testid="no-spectators" />
+              {t("noSpectators")}
+            </label>
+          )}
+
+          {opp === "live" && ladderable && (
+            <label className={cn("flex cursor-pointer items-center gap-2 text-sm", (ladder.status === "off" || needsAccount) && "cursor-not-allowed opacity-50")}>
+              <input type="checkbox" checked={rankedOn} onChange={(e) => setRanked(e.target.checked)} disabled={searching || ladder.status === "off" || needsAccount} data-testid="ranked-toggle" />
+              {t("ranked")}
+              {rankedOn && ladder.status === "ready" && (ladder.you && ladder.you.games > 0 ? glickoBadge({ rating: ladder.you.rating, rd: ladder.you.rd, gxe: ladder.you.gxe, elo: ladder.you.elo, size: "sm" }, tg) : <span className="text-xs text-muted-foreground">{t("startsAt")}</span>)}
+            </label>
+          )}
+          {opp === "live" && ladderable && needsAccount && ladder.status !== "off" && (
+            <p className="-mt-2 pl-6 text-xs text-muted-foreground" data-testid="ranked-sign-in">
+              {t.rich("signIn", {
+                link: (chunks) => (
+                  <Link href="/login" className="font-semibold text-primary hover:underline">
+                    {chunks}
+                  </Link>
+                ),
+              })}
+            </p>
+          )}
+
+          {problem && (
+            <p role="alert" className="text-sm text-destructive">
+              {problem}
+            </p>
+          )}
+
+          <div className="mt-auto space-y-2">
+            {searching ? (
+              <div className="space-y-2 rounded-lg border border-screen/40 bg-screen/[0.06] p-3 text-center" role="status" data-testid="battle-searching">
+                <p className="flex items-center justify-center gap-2 font-display text-sm font-semibold uppercase tracking-wider text-screen">
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> {rankedOn ? t("searchingRanked") : t("searching")}
+                </p>
+                <p className="font-pixel text-xs tabular-nums text-muted-foreground">{clock(waited)}</p>
+                {quiet && (
+                  <div className="space-y-2 border-t border-screen/30 pt-2" data-testid="queue-fallback">
+                    <p className="text-sm font-semibold">{t("nobody", { format: playFormatLabel(tf, format, rules) })}</p>
+                    {counts && counts.battles > 0 && (
+                      <p className="text-xs text-muted-foreground" data-testid="queue-fallback-counts">
+                        {t("inProgress", { n: counts.battles })}
+                      </p>
+                    )}
+                    <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 lg:grid-cols-1">
+                      {format === "factory" ? (
+                        <Link href="/battle/factory" onClick={finder.cancel} className="flex items-center justify-center gap-1.5 rounded-md bg-primary px-2 py-2 text-xs font-semibold text-primary-foreground hover:brightness-110" data-testid="queue-fallback-cpu">
+                          <Bot className="h-3.5 w-3.5" aria-hidden /> {t("battleCpu")}
+                        </Link>
+                      ) : (
+                        <Button type="button" size="sm" disabled={!!busy} onClick={() => void fallBack("cpu")} data-testid="queue-fallback-cpu">
+                          {busy === "cpu" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <Bot className="h-3.5 w-3.5" aria-hidden />} {t("battleCpu")}
+                        </Button>
+                      )}
+                      <Button type="button" size="sm" variant="outline" disabled={!!busy} onClick={() => void fallBack("pvp")} data-testid="queue-fallback-invite">
+                        {busy === "invite" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <Link2 className="h-3.5 w-3.5" aria-hidden />} {t("copyLink")}
+                      </Button>
+                    </div>
+                  </div>
+                )}
+                <Button type="button" size="sm" variant="ghost" onClick={finder.cancel}>
+                  <X className="h-3.5 w-3.5" aria-hidden /> {t("cancel")}
+                </Button>
+              </div>
+            ) : opp === "friend" ? (
+              <Button size="lg" className="h-14 w-full text-lg" disabled={!ready || !!busy} onClick={() => void open("pvp")} data-testid="battle-invite">
+                {busy === "invite" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Link2 className="h-5 w-5" aria-hidden />} {t("invite")}
+              </Button>
+            ) : opp === "cpu" ? (
+              format === "factory" ? (
+                <Link href="/battle/factory" className="flex h-14 w-full items-center justify-center gap-2 rounded-md bg-primary font-display text-xl font-bold uppercase tracking-[0.12em] text-primary-foreground hover:brightness-110" data-testid="battle-button">
+                  <Bot className="h-6 w-6" aria-hidden /> {t("vsCpu")}
+                </Link>
+              ) : (
+                <Button size="lg" className="h-14 w-full text-xl tracking-[0.12em]" disabled={!teamReady || !!busy} onClick={() => void open("cpu")} data-testid="battle-button">
+                  {busy === "cpu" ? <Loader2 className="h-6 w-6 animate-spin" aria-hidden /> : <Bot className="h-6 w-6" aria-hidden />} {t("vsCpu")}
+                </Button>
+              )
+            ) : (
+              <Button size="lg" className="h-14 w-full text-2xl tracking-[0.15em]" disabled={!ready || !!busy} onClick={() => void battle()} data-testid="battle-button">
+                <Swords className="h-6 w-6" aria-hidden /> {t("battle")}
+              </Button>
+            )}
+            {!searching && !teamReady && (
+              <p className="text-center text-xs text-muted-foreground" data-testid="battle-why-disabled">
+                {needsTeam && !team ? t("whyTeam") : t("whyRules")}
+              </p>
+            )}
+            {!searching && custom && (
+              <Link href="/battle/play" className="flex items-center justify-center gap-1.5 rounded-md border bg-background px-2 py-2 text-xs font-semibold hover:border-screen/60">
+                <Swords className="h-3.5 w-3.5" aria-hidden /> {t("moreOptions")}
+              </Link>
+            )}
+            {searching && <p className="text-center text-xs text-muted-foreground">{t("leaving")}</p>}
+          </div>
+        </div>
+
+        {/* Wide: the tools and the lobby take the battle box's height (they fill the row it sets); narrower, they follow it. */}
+        {tools && (
+          <div className="relative min-w-0">
+            <div className="lg:absolute lg:inset-0 lg:overflow-y-auto">{tools}</div>
+          </div>
+        )}
+        {chat && (
+          <div className="relative min-w-0 max-lg:h-[20rem]">
+            <div className="h-full lg:absolute lg:inset-0">{chat}</div>
+          </div>
+        )}
       </div>
     </section>
   );

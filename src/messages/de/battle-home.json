@@ -77,5 +77,18 @@
   "moreOptions": "Mehr Optionen",
   "leaving": "Wenn du diese Seite verlässt, endet die Suche.",
   "moreNav": "Mehr zum Kämpfen",
-  "replays": "Neueste Replays"
+  "replays": "Neueste Replays",
+  "opponent": "Gegner",
+  "opp": {
+    "live": "Echter Spieler",
+    "cpu": "Computer",
+    "friend": "Freund"
+  },
+  "oppNote": {
+    "live": "Du wirst mit einem echten Trainer gepaart, der online ist.",
+    "cpu": "Du kämpfst gegen den Computer, nicht gegen einen Menschen.",
+    "friend": "Erstellt einen privaten Link für einen Freund.",
+    "custom": "Eigene Regeln werden per Einladung gespielt."
+  },
+  "allRooms": "Alle Räume"
 }
