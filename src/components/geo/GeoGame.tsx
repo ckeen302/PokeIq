@@ -1328,7 +1328,7 @@ function GeoGameInner({
             footer={
               <PrimaryAction onClick={() => void start({ kind: format })} disabled={loading || !filterOk} testId="geo-solo-start" {...warmProps({ kind: format })}>
                 {loading ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <MapPinIcon className="h-5 w-5" aria-hidden />}
-                {format === "game" ? t("hub.mode.game", { n: playRounds }) : t("hub.mode.streak")}
+                {t("hub.play.title")}
               </PrimaryAction>
             }
           >
