@@ -173,20 +173,17 @@ const MOTION = `
   linear-gradient(to bottom, #c2b2f6 0%, #d9cffc 28%, #e7e0ff 60%, #efe9ff 100%) }
 .gh-vig { background: radial-gradient(118% 100% at 50% 52%, transparent 38%, rgb(0 0 4 / .78) 100%) }
 .light .gh-vig { background: radial-gradient(116% 100% at 50% 50%, transparent 36%, rgb(76 50 164 / .38) 100%) }
-/* A bright star: a soft core, a bloom and a faint four-point cross, shimmering slowly. */
-.gh-hero { border-radius: 9999px; background: #fff; box-shadow: 0 0 calc(var(--s) * 3.2) rgb(208 216 255 / .55); animation: gh-shimmer var(--p) ease-in-out var(--d) infinite both }
-.gh-hero::before, .gh-hero::after { content: ""; position: absolute; left: 50%; top: 50%; opacity: .7 }
-.gh-hero::before { width: calc(var(--a) * 2); height: 1px; margin-left: calc(var(--a) * -1); background: linear-gradient(90deg, transparent, #fff 42%, #fff 58%, transparent) }
-.gh-hero::after { height: calc(var(--a) * 1.5); width: 1px; margin-top: calc(var(--a) * -.75); background: linear-gradient(180deg, transparent, #fff 42%, #fff 58%, transparent) }
-.light .gh-hero { box-shadow: 0 0 calc(var(--s) * 3) rgb(255 255 255 / .95) }
+/* A bright star: a soft core inside a wide bloom, shimmering slowly. No rays: a glow, not a lens effect. */
+.gh-hero { border-radius: 9999px; background: #fff; box-shadow: 0 0 calc(var(--s) * 1.4) rgb(255 255 255 / .9), 0 0 calc(var(--s) * 4) rgb(196 206 255 / .6), 0 0 calc(var(--s) * 9) rgb(150 130 255 / .28); animation: gh-shimmer var(--p) ease-in-out var(--d) infinite both }
+.light .gh-hero { box-shadow: 0 0 calc(var(--s) * 1.6) #fff, 0 0 calc(var(--s) * 5) rgb(255 255 255 / .8), 0 0 calc(var(--s) * 10) rgb(255 244 224 / .5) }
 /* The planet lights the sky: a bloom peaking on its limb, a thin hot rim, brightest on the lit upper left and
    falling into shadow on the lower right. Anchored to the planet's own --gd/--gt/--gx, so it follows it at any size. */
 .gh-air { --R: calc(var(--gd) / 2); --CY: calc(var(--gt) + var(--R));
   --lit: conic-gradient(from 0deg at var(--gx) var(--CY), rgb(0 0 0 / .5) 0deg, rgb(0 0 0 / .12) 64deg, rgb(0 0 0 / .03) 116deg, rgb(0 0 0 / .1) 180deg, rgb(0 0 0 / .56) 250deg, #000 312deg, rgb(0 0 0 / .5) 360deg) }
 .gh-air i { position: absolute; inset: 0 }
 .gh-air .shade { background: radial-gradient(circle calc(var(--R) * 2) at calc(var(--gx) + var(--R) * .92) calc(var(--CY) + var(--R) * .66), rgb(0 0 6 / .72) 0%, rgb(0 0 6 / .34) 40%, transparent 72%) }
-.gh-air .bloom { background: radial-gradient(circle calc(var(--R) * 2.7) at var(--gx) var(--CY), transparent 30%, rgb(170 116 255 / .78) 35%, rgb(136 88 250 / .4) 44%, rgb(96 62 205 / .15) 58%, transparent 80%); -webkit-mask-image: var(--lit); mask-image: var(--lit) }
-.gh-air .rim { background: radial-gradient(circle calc(var(--R) * 1.46) at var(--gx) var(--CY), transparent 63%, rgb(244 228 255 / .7) 68.5%, rgb(188 140 255 / .42) 72%, rgb(140 92 240 / .14) 80%, transparent 92%); -webkit-mask-image: var(--lit); mask-image: var(--lit) }
+.gh-air .bloom { background: radial-gradient(circle calc(var(--R) * 2.7) at var(--gx) var(--CY), transparent 29%, rgb(160 112 255 / .5) 35.5%, rgb(132 90 246 / .3) 46%, rgb(98 66 210 / .13) 62%, transparent 88%); -webkit-mask-image: var(--lit); mask-image: var(--lit) }
+.gh-air .rim { background: radial-gradient(circle calc(var(--R) * 1.46) at var(--gx) var(--CY), transparent 65%, rgb(236 220 255 / .3) 68.5%, rgb(188 140 255 / .2) 71.5%, rgb(140 92 240 / .07) 78%, transparent 88%); -webkit-mask-image: var(--lit); mask-image: var(--lit) }
 .gh-air .warm { background: radial-gradient(circle calc(var(--R) * 1.05) at calc(var(--gx) - var(--R) * .7) calc(var(--CY) - var(--R) * .58), rgb(255 236 255 / .6) 0%, rgb(214 152 255 / .3) 32%, rgb(160 96 246 / .09) 56%, transparent 76%) }
 .gh-air .cool { background: radial-gradient(circle calc(var(--R) * 1.5) at calc(var(--gx) + var(--R) * .74) calc(var(--CY) + var(--R) * .3), rgb(40 92 205 / .3) 0%, rgb(34 64 160 / .12) 44%, transparent 74%) }
 .light .gh-air .shade { background: radial-gradient(circle calc(var(--R) * 2) at calc(var(--gx) + var(--R) * .92) calc(var(--CY) + var(--R) * .66), rgb(96 76 172 / .3) 0%, rgb(96 76 172 / .13) 40%, transparent 72%) }
@@ -206,13 +203,13 @@ const MOTION = `
 
 /** The few bright stars (where, % across and down; core and cross arm, px; shimmer cycle and head start, s). */
 const HEROES = [
-  { l: 76.9, t: 21, s: 2.9, a: 18, p: 6.6, d: 3.8 },
-  { l: 8.5, t: 27, s: 3.2, a: 18, p: 6.1, d: 7.7 },
-  { l: 93.4, t: 38.8, s: 3.5, a: 18, p: 6.5, d: 3.7 },
-  { l: 59, t: 9.5, s: 3.1, a: 17, p: 8.8, d: 1 },
-  { l: 72.6, t: 47.7, s: 3.2, a: 13, p: 8.4, d: 5.9 },
-  { l: 90.3, t: 8.5, s: 3.2, a: 11, p: 7.8, d: 7.9 },
-  { l: 31.8, t: 10.9, s: 3.6, a: 18, p: 10.6, d: 6 },
+  { l: 76.9, t: 21, s: 4.2, a: 18, p: 6.6, d: 3.8 },
+  { l: 8.5, t: 27, s: 4.5, a: 18, p: 6.1, d: 7.7 },
+  { l: 93.4, t: 38.8, s: 4.8, a: 18, p: 6.5, d: 3.7 },
+  { l: 59, t: 9.5, s: 4.4, a: 17, p: 8.8, d: 1 },
+  { l: 72.6, t: 47.7, s: 4.5, a: 13, p: 8.4, d: 5.9 },
+  { l: 90.3, t: 8.5, s: 4.5, a: 11, p: 7.8, d: 7.9 },
+  { l: 31.8, t: 10.9, s: 4.9, a: 18, p: 10.6, d: 6 },
 ];
 
 function Space({ children }: { children: React.ReactNode }) {
