@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "framer-motion";
 import { track } from "@vercel/analytics";
-import { BarChart3, CircleHelp, Infinity as InfinityIcon, Lightbulb, PencilLine, RefreshCw, Settings, Shuffle, Swords, Timer, WifiOff, X } from "lucide-react";
+import { BarChart3, CircleHelp, Infinity as InfinityIcon, PencilLine, RefreshCw, Settings, Shuffle, Swords, Timer, WifiOff, X } from "lucide-react";
 import { connBlock, getProgress, recordConnGame, saveConn, setTrainerName, useProgress, type BadgeDef, type ConnRecord } from "@/lib/progress";
 import { parsePracticeSeed } from "@/lib/connections/pack-seed";
 import { useToday } from "@/lib/use-today";
@@ -30,7 +30,7 @@ import {
   type ConnResultResponse,
   type ConnTile,
 } from "@/lib/connections/types";
-import type { ConnChallenge, ConnGroupStats, ConnHintResponse, ConnScore } from "@/lib/connections/social";
+import type { ConnChallenge, ConnGroupStats, ConnScore } from "@/lib/connections/social";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Popover } from "@/components/ui/popover";
@@ -181,11 +181,6 @@ export function Connections({ customId, initial }: { customId?: string; initial?
   /** Confetti for a game won just now (not one restored on a reload). */
   const [celebrate, setCelebrate] = useState<"perfect" | "solved" | null>(null);
   const [announce, setAnnounce] = useState("");
-  /** The one hint: a Pokémon of the easiest group not found yet (the server keeps the record). */
-  const [hint, setHint] = useState<{ id: number; level: ConnLevel } | null>(null);
-  const [hintBusy, setHintBusy] = useState(false);
-  /** The game used the hint (so the results screen and share card say so). */
-  const [usedHint, setUsedHint] = useState(false);
   const [groupStats, setGroupStats] = useState<ConnGroupStats | null>(null);
   const [mine, setMine] = useState<ConnScore | null>(null);
   /** A friend's "Beat my time" link. */
@@ -256,8 +251,6 @@ export function Connections({ customId, initial }: { customId?: string; initial?
     setSummary(null);
     setBoard(null);
     setBoardRows(null);
-    setHint(null);
-    setUsedHint(false);
     setGroupStats(null);
     setMine(null);
     setFresh([]);
@@ -267,7 +260,6 @@ export function Connections({ customId, initial }: { customId?: string; initial?
     const saved = t.kind === "practice" ? undefined : t.kind === "daily" ? connBlock(getProgress()).results[t.date] : (connArchive()[t.date] ?? connBlock(getProgress()).results[t.date]);
     const list = saved?.guesses ?? [];
     setGuesses(list);
-    setUsedHint(!!saved?.hinted);
     setElapsed({ banked: saved?.ms ?? 0, since: null });
     try {
       // Today's tiles came with the page (and Unlimited's next board may be dealt already): no wait. Only a daily's start token (which times the game for the leaderboard) is fetched, in the background.
@@ -299,12 +291,6 @@ export function Connections({ customId, initial }: { customId?: string; initial?
         if (id !== reqRef.current) return;
         setState(restored as ConnGuessResponse);
         setRevealed(5);
-      }
-      // A hint taken before a reload: the server hands back the same Pokémon.
-      if (t.kind === "daily" && saved?.hinted && !saved.over) {
-        const h = await fetch("/api/connections/hint", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: t.date, player: dlePlayerId(), guesses: list, ...(locale !== "en" && { lang: locale }) }) });
-        const hb = h.ok ? ((await h.json()) as ConnHintResponse) : null;
-        if (id === reqRef.current && hb?.available) setHint(hb.hint);
       }
     } catch (err) {
       if (id === reqRef.current) {
@@ -451,7 +437,6 @@ export function Connections({ customId, initial }: { customId?: string; initial?
         if (!body) return;
         if (body.available) setSummary(body.summary);
         setGroupStats(body.groups ?? null);
-        if (body.hinted) setUsedHint(true);
         setMine(body.mine ?? null);
         setBoard(body.board ?? null);
         if (body.board && !("unranked" in body.board && body.board.unranked === "off")) {
@@ -489,28 +474,6 @@ export function Connections({ customId, initial }: { customId?: string; initial?
       .then((c) => c && setChallenge(c))
       .catch(() => undefined);
   }, []);
-
-  /** The optional hint (today's daily only, one per puzzle): the server picks the Pokémon and remembers it. */
-  async function takeHint() {
-    if (!target || target.kind !== "daily" || !puzzle || over || busy || hintBusy || usedHint) return;
-    setHintBusy(true);
-    setError(null);
-    try {
-      const r = await fetch("/api/connections/hint", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: target.date, player: dlePlayerId(), guesses, ...(locale !== "en" && { lang: locale }) }) });
-      const body = (await r.json()) as ConnHintResponse & { error?: string };
-      if (!r.ok) throw new Error(body.error ?? t("error.hint"));
-      if (!body.available) return showToast(t("toast.noHints"));
-      setHint(body.hint);
-      setUsedHint(true);
-      save(target, { guesses, solved: false, over: false, mistakes: state?.mistakes ?? 0, ms: Math.round(ms), hinted: true });
-      const hinted = tilesById.get(body.hint.id);
-      setAnnounce(t("announce.hint", { name: hinted ? nameOf(hinted) : t("announce.hintSomeone") }));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t("error.hint"));
-    } finally {
-      setHintBusy(false);
-    }
-  }
 
   function showToast(text: string) {
     window.clearTimeout(toastTimer.current);
@@ -556,7 +519,7 @@ export function Connections({ customId, initial }: { customId?: string; initial?
       const result = body as ConnGuessResponse;
       const last = result.results.at(-1);
       const elapsedMs = elapsed.banked + (elapsed.since !== null ? Date.now() - elapsed.since : 0);
-      const earned = save(target, { guesses: next, solved: result.won, over: result.over, mistakes: result.mistakes, ms: Math.round(elapsedMs), ...(usedHint && { hinted: true }) });
+      const earned = save(target, { guesses: next, solved: result.won, over: result.over, mistakes: result.mistakes, ms: Math.round(elapsedMs) });
       setGuesses(next);
       if (result.over && !state?.over) {
         endedHereRef.current = true;
@@ -681,7 +644,6 @@ export function Connections({ customId, initial }: { customId?: string; initial?
       rows: historyRows.map((r) => r.join("")),
       ...(ms >= 1000 && { seconds: Math.round(ms / 1000) }),
       ...(daily?.kind === "daily" && streak > 0 && { streak }),
-      ...(usedHint && { hinted: true }),
     };
     return connectionsShareText(result, shareUrl(result, ts.locale), ts);
   }
@@ -905,7 +867,6 @@ export function Connections({ customId, initial }: { customId?: string; initial?
                         order={tileMotion ? tileMotion.ids.indexOf(t.id) : 0}
                         onToggle={() => toggle(t.id)}
                         onKeyDown={(e) => onTileKey(e, i)}
-                        hinted={hint?.id === t.id}
                         compact={size === 5}
                       />
                     ))}
@@ -944,19 +905,6 @@ export function Connections({ customId, initial }: { customId?: string; initial?
               <Button onClick={() => void submit()} disabled={busy || selected.length !== size} className="min-w-[5.25rem] rounded-full px-3.5 sm:min-w-28 sm:px-4" data-testid="conn-submit">
                 {t("controls.submit")}
               </Button>
-              {mode === "daily" && (
-                <Button
-                  variant="outline"
-                  onClick={() => void takeHint()}
-                  disabled={busy || hintBusy || usedHint || !puzzle}
-                  className="tap w-10 rounded-full px-0 sm:w-auto sm:min-w-28 sm:px-4"
-                  title={t("controls.hintTitle")}
-                  aria-label={usedHint ? t("controls.hintUsed") : t("controls.hint")}
-                  data-testid="conn-hint"
-                >
-                  <Lightbulb className="h-4 w-4" aria-hidden /> <span className="hidden sm:inline">{usedHint ? t("controls.hintUsed") : t("controls.hint")}</span>
-                </Button>
-              )}
             </div>
             {challenge && daily?.kind === "daily" && challenge.date === daily.date && <ChallengeBanner challenge={challenge} />}
             <KeyHints />
@@ -1027,14 +975,9 @@ export function Connections({ customId, initial }: { customId?: string; initial?
                 {mode === "daily" && daily && <DailyEmailNudge />}
                 {mode === "daily" && stats && <StreakFlame streak={streak} best={Math.max(stats.bestPlayStreak, streak)} />}
                 <NewBadges badges={fresh} />
-                {usedHint && mode === "daily" && (
-                  <p className="rounded-md border border-warning/40 bg-warning/[0.08] px-3 py-2 text-sm" data-testid="conn-hinted">
-                    <Lightbulb className="mr-1 inline h-4 w-4" aria-hidden /> {t("result.hinted")}
-                  </p>
-                )}
                 {mode === "daily" && <GroupStats stats={groupStats} />}
                 {mode === "daily" && challenge && daily && challenge.date === daily.date && (
-                  <ChallengeResult challenge={challenge} mine={mine ?? (won ? { mistakes: state.mistakes, ms, hinted: usedHint } : null)} />
+                  <ChallengeResult challenge={challenge} mine={mine ?? (won ? { mistakes: state.mistakes, ms } : null)} />
                 )}
                 {mode === "daily" && summary && summary.players > 0 && (
                   <p className="rounded-md border bg-shade/30 px-3 py-2 text-sm" data-testid="conn-community">
