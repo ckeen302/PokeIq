@@ -154,7 +154,7 @@ export function RoundsPicker({
  * The round timer for a practice game: Off, 1:00, 1:30 (GeoGuessr's, the default) or 3:00. The Daily and the
  * Weekly always play 1:30.
  */
-export function TimerPicker({ value, onChange }: { value: GeoTimer; onChange: (next: GeoTimer) => void }) {
+export function TimerPicker({ value, onChange, testId = "geo-timer" }: { value: GeoTimer; onChange: (next: GeoTimer) => void; testId?: string }) {
   const t = useT(geoSolo);
   return (
     <SetupSection label={t("settings.timer")} className="min-w-0">
@@ -162,7 +162,7 @@ export function TimerPicker({ value, onChange }: { value: GeoTimer; onChange: (n
         label={t("settings.timer")}
         value={value}
         onChange={onChange}
-        testId="geo-timer"
+        testId={testId}
         columns={4}
         options={GEO_TIMERS.map((s) => ({ value: s, label: s ? timerLabel(s) : t("settings.off") }))}
       />

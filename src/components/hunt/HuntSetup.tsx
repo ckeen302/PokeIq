@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils";
 import { CARD } from "@/components/geo/HubTop";
 import { PrimaryAction, Segmented, SetupSection } from "@/components/geo/SetupModal";
 import { MapTiles } from "@/components/geo/MapTiles";
+import { RoundsPicker, TimerPicker } from "@/components/geo/GeoSettings";
+import type { HuntRounds, HuntTimer } from "@/lib/hunt/types";
 import { useT } from "@/i18n/client";
 import { formatNumber } from "@/i18n/format";
 import huntNs from "@/messages/hunt";
@@ -93,6 +95,10 @@ export function HuntSetup({
   board,
   error,
   flat,
+  rounds,
+  onRounds,
+  timer,
+  onTimer,
 }: {
   id?: string;
   /** The world, then the regions a hunt can be played on. */
@@ -112,6 +118,11 @@ export function HuntSetup({
   error?: string | null;
   /** Inside a modal: the modal's face is the card, and its footer holds the action (so neither is drawn here). */
   flat?: boolean;
+  /** A free hunt's game length and round clock: Classic's own pickers. */
+  rounds: HuntRounds;
+  onRounds: (n: HuntRounds) => void;
+  timer: HuntTimer;
+  onTimer: (s: HuntTimer) => void;
 }) {
   const t = useT(huntNs);
   const fmt = (n: number) => formatNumber(n, t.locale);
@@ -155,6 +166,11 @@ export function HuntSetup({
             <MapTiles maps={maps} value={picked.id} onChange={onMap} label={t("setup.map")} tilePrefix="hunt-map" testId="hunt-map-picker" pictures={HUNT_TILE_PICTURES} />
             {best !== undefined && <p className="text-xs font-semibold text-[#ffd27a] [.light_&]:text-[#8a5a00]">{t("setup.best", { score: fmt(best) })}</p>}
           </SetupSection>
+          {/* How long, how many: the same choices as Classic. */}
+          <div className="grid gap-x-6 gap-y-7 sm:grid-cols-2">
+            <RoundsPicker value={rounds} onChange={onRounds} testId="hunt-rounds" />
+            <TimerPicker value={timer} onChange={onTimer} testId="hunt-timer" />
+          </div>
         </div>
       )}
 

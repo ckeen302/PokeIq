@@ -14,7 +14,13 @@ import type { MapPin } from "@/components/geo/GeoMap";
 import { ConfirmExit, GameShell } from "@/components/geo/GameShell";
 import {
   HUNT_DAILY_FROM,
+  HUNT_ROUNDS,
+  HUNT_ROUND_OPTIONS,
+  HUNT_TIMERS,
+  HUNT_TIMER_S,
   isHuntMapRegion,
+  type HuntRounds,
+  type HuntTimer,
   type HuntDifficulty,
   type HuntGuessResponse,
   type HuntHint,
@@ -100,8 +106,18 @@ interface DailyRecord {
   score: number;
 }
 
-/** The best totals kept on this device: the Daily, and each map and difficulty ("world:normal"). */
-const bestKey = (mode: HuntMode, map: string, difficulty: HuntDifficulty) => (mode === "daily" ? "daily" : `${map}:${difficulty}`);
+/**
+ * The best totals kept on this device: the Daily, and each map and difficulty ("world:normal"). A game of another
+ * length than 5 rounds keeps its own best ("world:normal:10"): totals of different lengths don't compare.
+ */
+const bestKey = (mode: HuntMode, map: string, difficulty: HuntDifficulty, rounds: number = HUNT_ROUNDS) =>
+  mode === "daily" ? "daily" : `${map}:${difficulty}${rounds === HUNT_ROUNDS ? "" : `:${rounds}`}`;
+
+interface SetupMemory {
+  map?: string;
+  rounds?: number;
+  timer?: number;
+}
 
 const pokemonOf = (r: HuntRoundPublic): HuntPokemonView => ({ id: r.id, name: r.name, dex: r.dex, art: r.art });
 
@@ -147,6 +163,9 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
   const [now, setNow] = useState(() => Date.now());
   const [confirmExit, setConfirmExit] = useState(false);
   const [map, setMap] = useState<string>(WORLD_REGION);
+  /** A free hunt's game length and round clock (the Daily is always 5 rounds at 1:30). */
+  const [rounds, setRounds] = useState<HuntRounds>(HUNT_ROUNDS);
+  const [timer, setTimer] = useState<HuntTimer>(HUNT_TIMER_S);
   /** The setup's choice: today's Daily Hunt, or a free hunt. */
   const [mode, setMode] = useState<HuntPlay>("free");
   const [today, setToday] = useState<string | null>(null);
@@ -166,12 +185,24 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
     const rec = read<DailyRecord | null>(DAILY_KEY, null);
     setDaily(rec?.date === date ? rec : null);
     setBest(read(BEST_KEY, {}));
-    const setup = read<{ map?: string }>(SETUP_KEY, {});
+    const setup = read<SetupMemory>(SETUP_KEY, {});
     if (setup.map && (setup.map === WORLD_REGION || isHuntMapRegion(setup.map))) setMap(setup.map);
+    if ((HUNT_ROUND_OPTIONS as readonly number[]).includes(setup.rounds ?? -1)) setRounds(setup.rounds as HuntRounds);
+    if ((HUNT_TIMERS as readonly number[]).includes(setup.timer ?? -1)) setTimer(setup.timer as HuntTimer);
   }, []);
+  // The last setup is kept on this device: map, game length and round clock.
+  const remember = (patch: SetupMemory) => write(SETUP_KEY, { ...read<SetupMemory>(SETUP_KEY, {}), ...patch });
   const chooseMap = (id: string) => {
     setMap(id);
-    write(SETUP_KEY, { map: id });
+    remember({ map: id });
+  };
+  const chooseRounds = (n: HuntRounds) => {
+    setRounds(n);
+    remember({ rounds: n });
+  };
+  const chooseTimer = (s: HuntTimer) => {
+    setTimer(s);
+    remember({ timer: s });
   };
 
   const active = phase !== "setup";
@@ -191,7 +222,8 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
     setPin(null);
     setHints({});
     setHintFailed(null);
-    setDeadline(Date.now() + timer * 1000);
+    // No clock (timer 0): no deadline, so the round waits for the pin.
+    setDeadline(timer > 0 ? Date.now() + timer * 1000 : null);
   };
 
   const start = async (what: HuntPlay) => {
@@ -206,7 +238,7 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
       const body = await post<HuntStartResponse>("/api/geo/hunt", {
         mode: !free ? "daily" : region ? "region" : "classic",
         ...(region ? { region } : {}),
-        ...(free ? { recent: read<string[]>(RECENT_KEY, []) } : { date: localDateString() }),
+        ...(free ? { recent: read<string[]>(RECENT_KEY, []), rounds, timer } : { date: localDateString() }),
       });
       setGame({ token: body.token, mode: body.mode, map: mapOf(body.map), rounds: body.rounds, timer: body.timer, daily: body.daily, difficulty: body.difficulty, practice: body.practice, round: body.round });
       setPlayed([]);
@@ -259,7 +291,7 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
         const recent = read<string[]>(RECENT_KEY, []);
         write(RECENT_KEY, [body.reveal.id, ...recent.filter((id) => id !== body.reveal.id)].slice(0, RECENT_MAX));
         if (body.done && body.result) {
-          const key = bestKey(game.mode, game.map.id, game.difficulty);
+          const key = bestKey(game.mode, game.map.id, game.difficulty, game.rounds);
           const prev = read<Record<string, number>>(BEST_KEY, {});
           setNewBest(!!prev[key] && body.result.score > prev[key]);
           if (body.result.score > (prev[key] ?? 0)) {
@@ -342,7 +374,11 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
     onPlay: (what: HuntPlay) => void start(what),
     busy,
     daily: dailyInfo,
-    best: best[bestKey("classic", map, "normal")],
+    best: best[bestKey("classic", map, "normal", rounds)],
+    rounds,
+    onRounds: chooseRounds,
+    timer,
+    onTimer: chooseTimer,
     board,
     error: phase === "setup" ? error : null,
   };

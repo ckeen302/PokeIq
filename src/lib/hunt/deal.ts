@@ -10,7 +10,8 @@ import { HUNT_REGION_OF_GEO, HUNT_ROUNDS, type HuntDifficulty, type HuntEntry, t
  * spot that isn't famous.
  *
  * Normal (and the Daily): one famous (else from the easiest third), two from the middle third, one from
- * the hardest third, one from anywhere. Easy: famous Pokémon in their home region (on a region's map,
+ * the hardest third, one from anywhere. A game of another length keeps that ramp: a famous one first, then
+ * the rest spread from the easiest third to the hardest. Easy: famous Pokémon in their home region (on a region's map,
  * that region's own). Hard: any of them, at random. Every game is played easy → hard, one form of a
  * species at most.
  */
@@ -95,7 +96,13 @@ export function dealHunt(entries: readonly HuntEntry[], seed: string, opts: Deal
         Array.from({ length: rounds }, () => easyPool(entries, opts.mode, opts.region).sort((a, b) => diff(a) - diff(b) || a.id.localeCompare(b.id)))
       : opts.difficulty === "hard"
         ? Array.from({ length: rounds }, () => sorted)
-        : [famous.length ? famous : easy, middle, middle, hard, sorted];
+        : rounds === 5
+          ? [famous.length ? famous : easy, middle, middle, hard, sorted]
+          : Array.from({ length: rounds }, (_, i) => {
+              if (i === 0) return famous.length ? famous : easy;
+              const at = i / Math.max(1, rounds - 1);
+              return at < 1 / 3 ? easy : at < 2 / 3 ? middle : hard;
+            });
   for (let i = 0; i < rounds; i++) {
     const want = plan[i] ?? sorted;
     if (!take(want) && !(opts.difficulty === "easy" && take(easy))) take(sorted);

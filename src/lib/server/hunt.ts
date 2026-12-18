@@ -23,13 +23,16 @@ import {
   HUNT_REGIONS,
   HUNT_REGION_OF_GEO,
   HUNT_ROUNDS,
-  HUNT_TIMER_S,
+  huntRoundsOf,
+  huntTimerOf,
   huntAfterHints,
   huntScales,
   isHuntMapRegion,
   type HuntAnswerFile,
   type HuntDailyResult,
   type HuntDifficulty,
+  type HuntRounds,
+  type HuntTimer,
   type HuntEntry,
   type HuntGuessResponse,
   type HuntHint,
@@ -195,11 +198,11 @@ export const isHuntDailyDate = (date: unknown, now = Date.now()): date is string
 /** Whether a spec can be played (a region with enough Pokémon, a valid daily). */
 export function isHuntPlayable(spec: HuntSpec): boolean {
   if (spec.mode === "region" && !isHuntMapRegion(spec.region)) return false;
-  return dealFor(spec, "check").length >= HUNT_ROUNDS;
+  return dealFor(spec, "check").length >= huntRoundsOf(spec);
 }
 
 function dealFor(spec: HuntSpec, seed: string, recent?: readonly string[]): HuntEntry[] {
-  return dealHunt(TABLE.entries, seed, { mode: spec.mode, region: spec.region, difficulty: spec.difficulty ?? "normal", rounds: HUNT_ROUNDS, recent });
+  return dealHunt(TABLE.entries, seed, { mode: spec.mode, region: spec.region, difficulty: spec.difficulty ?? "normal", rounds: huntRoundsOf(spec), recent });
 }
 
 /** The hints a spec offers: none on Hard. */
@@ -219,6 +222,9 @@ export interface HuntStartInput {
   region?: HuntMapRegionId;
   difficulty?: HuntDifficulty;
   date?: string;
+  /** Free hunts: the game length and round clock picked (the Daily always plays HUNT_ROUNDS at HUNT_TIMER_S). */
+  rounds?: HuntRounds;
+  timer?: HuntTimer;
   recent?: string[];
   name?: string;
   /** This device already started that Daily (its cookie): it plays, but never goes on the board. */
@@ -236,12 +242,16 @@ export function startHunt(input: HuntStartInput, now = Date.now()): HuntStartOut
     if (!isHuntDailyDate(date, now)) return { ok: false, status: 400, error: "That Daily Hunt isn't open." };
     spec.daily = date;
     if (input.repeat) spec.practice = "repeat-daily";
+  } else {
+    // Only what differs from the Daily's 5 rounds at 1:30 goes in the token.
+    if (input.rounds !== undefined && input.rounds !== HUNT_ROUNDS) spec.rounds = input.rounds;
+    if (input.timer !== undefined && input.timer !== huntTimerOf({})) spec.timer = input.timer;
   }
   // One difficulty: every hunt runs from a famous Pokémon to the hardest (the old Normal). An Easy or Hard asked for
   // by an older page is played the same way; a game started as one before keeps its own (its token carries it).
   const seed = spec.daily ? `hunt-daily:${spec.daily}` : randomId();
   const dealt = dealFor(spec, seed, spec.daily ? undefined : input.recent);
-  if (dealt.length < HUNT_ROUNDS) return { ok: false, status: 409, error: "Not enough Pokémon to hunt on that map yet." };
+  if (dealt.length < huntRoundsOf(spec)) return { ok: false, status: 409, error: spec.rounds ? "Not enough Pokémon on that map for that many rounds. Pick fewer." : "Not enough Pokémon to hunt on that map yet." };
   const state: HuntState = { v: 2, sid: randomId(), spec, plan: seal(dealt.map((e) => e.id)), startedAt: now, roundAt: now, hints: [], log: [], ...(input.name ? { name: input.name } : {}) };
   const first = TABLE.byId.get(dealt[0].id)!;
   return {
@@ -250,8 +260,8 @@ export function startHunt(input: HuntStartInput, now = Date.now()): HuntStartOut
       token: signToken("hunt", state),
       mode: spec.mode,
       map: mapOf(spec).id,
-      rounds: HUNT_ROUNDS,
-      timer: HUNT_TIMER_S,
+      rounds: huntRoundsOf(spec),
+      timer: huntTimerOf(spec),
       difficulty: spec.difficulty ?? "normal",
       ...(spec.daily ? { daily: { date: spec.daily, number: huntDailyNumber(spec.daily) } } : {}),
       ...(spec.practice ? { practice: true } : {}),
@@ -373,7 +383,9 @@ export function gradeHunt(state: HuntState, guess: { pins: HuntPin[]; timeout?: 
   const round = publicRound(spec, index, loaded);
   const spots = spotsFor(spec, loaded);
   const elapsed = now - state.roundAt;
-  const late = elapsed > HUNT_TIMER_S * 1000 + HUNT_TIMER_GRACE_MS;
+  // A hunt with no clock is never late (the token's own lifetime still ends it).
+  const clock = huntTimerOf(spec);
+  const late = clock > 0 && elapsed > clock * 1000 + HUNT_TIMER_GRACE_MS;
   const pins = (late ? [] : guess.pins).slice(0, 1).filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y) && p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1);
   const point = pins[0] ? mapToPx(map.box, pins[0]) : null;
   // On the whole world's map too, a pin is scored straight across the one map, never over the join (lib/geo-one-map).

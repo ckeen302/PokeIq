@@ -136,8 +136,14 @@ export type HuntMode = (typeof HUNT_MODES)[number];
 export const isHuntMode = (v: unknown): v is HuntMode => HUNT_MODES.includes(v as HuntMode);
 
 export const HUNT_ROUNDS = 5;
+/** The game lengths a free hunt can be played at (Classic's): the Daily is always HUNT_ROUNDS. */
+export const HUNT_ROUND_OPTIONS = [3, 5, 10] as const;
+export type HuntRounds = (typeof HUNT_ROUND_OPTIONS)[number];
+/** The round clocks a free hunt can be played with (seconds; 0 is no clock), Classic's: the Daily is always HUNT_TIMER_S. */
+export const HUNT_TIMERS = [0, 60, 90, 180] as const;
+export type HuntTimer = (typeof HUNT_TIMERS)[number];
 export const HUNT_MAX_ROUND_SCORE = 5000;
-/** Every round is timed: PokéGuessr's 1:30. */
+/** The Daily's clock, and a free hunt's unless another is picked: PokéGuessr's 1:30. */
 export const HUNT_TIMER_S = 90;
 /** The first Daily Hunt (its number counts from here). */
 export const HUNT_DAILY_FROM = "2026-11-23";
@@ -193,7 +199,15 @@ export interface HuntSpec {
   difficulty?: Exclude<HuntDifficulty, "normal">;
   /** A Daily played again on this device: never ranked. */
   practice?: "repeat-daily";
+  /** Free hunts: how many rounds (HUNT_ROUNDS when left out). */
+  rounds?: HuntRounds;
+  /** Free hunts: seconds per round, 0 for no clock (HUNT_TIMER_S when left out). */
+  timer?: HuntTimer;
 }
+
+/** A spec's game length and round clock. */
+export const huntRoundsOf = (spec: Pick<HuntSpec, "rounds">): number => spec.rounds ?? HUNT_ROUNDS;
+export const huntTimerOf = (spec: Pick<HuntSpec, "timer">): number => spec.timer ?? HUNT_TIMER_S;
 
 // ---------------------------------------------------------------------------
 // The API: POST /api/geo/hunt (start) and POST /api/geo/hunt/guess
@@ -229,7 +243,7 @@ export interface HuntStartResponse {
   /** The map played: "world", or the region's id. */
   map: "world" | HuntMapRegionId;
   rounds: number;
-  /** Seconds per round. */
+  /** Seconds per round (0: no clock). */
   timer: number;
   daily?: { date: string; number: number };
   difficulty: HuntDifficulty;

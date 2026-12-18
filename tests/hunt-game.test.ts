@@ -237,6 +237,48 @@ describe("Pokémon Hunt on the server", () => {
     expect(first.famous && first.home).toBeTruthy();
   });
 
+  it("plays a free hunt at the length and clock picked: 3 or 10 rounds, no clock or a short one", () => {
+    for (const rounds of [3, 10] as const) {
+      const start = startHunt({ mode: "classic", rounds });
+      if (!start.ok) throw new Error(start.error);
+      expect(start.body.rounds).toBe(rounds);
+      let token = start.body.token;
+      const seen = new Set<string>([start.body.round.id]);
+      for (let i = 0; i < rounds; i++) {
+        const g = gradeHunt(readHunt(token)!, { pins: [{ x: 0.5, y: 0.5 }] });
+        if (!g.ok) throw new Error(g.error);
+        token = g.body.token;
+        if (g.body.next) seen.add(g.body.next.id);
+        expect(g.body.done).toBe(i === rounds - 1);
+        if (g.body.done) expect(g.body.result).toMatchObject({ max: rounds * 5000, rounds: expect.any(Array) });
+      }
+      expect(seen.size).toBe(rounds);
+    }
+    // No clock: a pin put down long after the usual 1:30 (and its grace) still counts.
+    const untimed = startHunt({ mode: "classic", timer: 0 }, 0);
+    if (!untimed.ok) throw new Error(untimed.error);
+    expect(untimed.body.timer).toBe(0);
+    const e = huntEntries().find((x) => x.id === untimed.body.round.id)!;
+    const pin = { x: e.places[0].pin[0], y: e.places[0].pin[1] };
+    const late = 30 * 60_000;
+    const slow = gradeHunt(readHunt(untimed.body.token, late)!, { pins: [pin] }, late);
+    if (!slow.ok) throw new Error(slow.error);
+    expect(slow.body.score).toBe(5000);
+    // A 1:00 clock: past it (and the grace), the pin doesn't count.
+    const timed = startHunt({ mode: "classic", timer: 60 }, 0);
+    if (!timed.ok) throw new Error(timed.error);
+    expect(timed.body.timer).toBe(60);
+    const e2 = huntEntries().find((x) => x.id === timed.body.round.id)!;
+    const over = 60_000 + 3 * 60_000 + 1;
+    const t = gradeHunt(readHunt(timed.body.token, over)!, { pins: [{ x: e2.places[0].pin[0], y: e2.places[0].pin[1] }] }, over);
+    if (!t.ok) throw new Error(t.error);
+    expect(t.body.score).toBe(0);
+    // The Daily ignores both: always 5 rounds at 1:30.
+    const daily = startHunt({ mode: "daily", date: new Date().toISOString().slice(0, 10), rounds: 10, timer: 0 });
+    if (!daily.ok) throw new Error(daily.error);
+    expect(daily.body).toMatchObject({ rounds: HUNT_ROUNDS, timer: 90 });
+  });
+
   it("signs a first Daily for the board, never one played again", () => {
     const date = new Date().toISOString().slice(0, 10);
     const play = (repeat: boolean) => {

@@ -3,10 +3,11 @@ import { z } from "zod";
 import { clientIp, rateLimit } from "@/lib/server/rate-limit";
 import { optionalName } from "@/lib/name-filter";
 import { startHunt } from "@/lib/server/hunt";
-import { HUNT_DIFFICULTIES, HUNT_MAP_REGIONS, HUNT_MODES } from "@/lib/hunt/types";
+import { HUNT_DIFFICULTIES, HUNT_MAP_REGIONS, HUNT_MODES, HUNT_ROUND_OPTIONS, HUNT_TIMERS, type HuntRounds, type HuntTimer } from "@/lib/hunt/types";
 
 /**
- * POST /api/geo/hunt — start a Pokémon Hunt: { mode, region?, difficulty?, date?, recent?, name? }.
+ * POST /api/geo/hunt — start a Pokémon Hunt: { mode, region?, difficulty?, rounds?, timer?, date?, recent?, name? }.
+ * `rounds` (3, 5 or 10) and `timer` (seconds; 0, 60, 90 or 180, 0 for no clock) are a free hunt's; the Daily ignores them.
  * Returns the game's token and the first Pokémon. Where it lives stays on the server until a round is
  * graded. A Daily this device has already started plays again as practice (never on the board).
  */
@@ -15,6 +16,8 @@ const bodySchema = z.object({
   mode: z.enum(HUNT_MODES),
   region: z.enum(HUNT_MAP_REGIONS).optional(),
   difficulty: z.enum(HUNT_DIFFICULTIES).optional(),
+  rounds: z.number().refine((n): n is HuntRounds => (HUNT_ROUND_OPTIONS as readonly number[]).includes(n), "Pick 3, 5 or 10 rounds.").optional(),
+  timer: z.number().refine((n): n is HuntTimer => (HUNT_TIMERS as readonly number[]).includes(n), "Pick a round timer.").optional(),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   recent: z.array(z.string().max(40)).max(200).optional(),
   name: z.string().trim().max(24).optional(),
