@@ -184,31 +184,6 @@ const MOTION = `
 .gh-air { --R: calc(var(--gd) / 2); --CY: calc(var(--gt) + var(--R));
   --lit: conic-gradient(from 0deg at var(--gx) var(--CY), rgb(0 0 0 / .5) 0deg, rgb(0 0 0 / .12) 64deg, rgb(0 0 0 / .03) 116deg, rgb(0 0 0 / .1) 180deg, rgb(0 0 0 / .56) 250deg, #000 312deg, rgb(0 0 0 / .5) 360deg) }
 .gh-air i { position: absolute; inset: 0 }
-/* Sunrise on the limb: the star behind the planet's lit edge, cut in half by it, with a starburst. */
-.gh-air { --SX: calc(var(--gx) - var(--R) * .76); --SY: calc(var(--CY) - var(--R) * .70) }
-.gh-air .sun { background:
-  radial-gradient(circle calc(var(--R) * .13) at var(--SX) var(--SY), #fff 0%, rgb(255 250 240 / .96) 34%, transparent 100%),
-  radial-gradient(circle calc(var(--R) * .62) at var(--SX) var(--SY), rgb(255 232 248 / .85) 0%, rgb(236 170 255 / .42) 18%, rgb(170 112 255 / .16) 46%, transparent 78%),
-  radial-gradient(circle calc(var(--R) * 1.7) at var(--SX) var(--SY), rgb(150 110 255 / .2) 0%, rgb(110 90 230 / .07) 45%, transparent 75%);
-  animation: gh-sun 7s ease-in-out infinite }
-.gh-wrap b { position: absolute; left: var(--SX); top: var(--SY); height: 2px; width: calc(var(--R) * var(--w)); margin: -1px 0 0 calc(var(--R) * var(--w) / -2); border-radius: 2px; rotate: var(--r); opacity: var(--o); filter: blur(.5px);
-  background: linear-gradient(90deg, transparent, rgb(214 190 255 / .5) 30%, #fff 50%, rgb(214 190 255 / .5) 70%, transparent) }
-@keyframes gh-sun { 0%, 100% { opacity: .88 } 50% { opacity: 1 } }
-/* A little of the sunlight wraps over the planet's edge, in front of it. */
-.gh-wrap { --R: calc(var(--gd) / 2); --CY: calc(var(--gt) + var(--R)); --SX: calc(var(--gx) - var(--R) * .76); --SY: calc(var(--CY) - var(--R) * .70); animation: gh-sun 7s ease-in-out infinite }
-.gh-wrap i { position: absolute; inset: 0; mix-blend-mode: screen; background:
-  radial-gradient(circle calc(var(--R) * .075) at var(--SX) var(--SY), #fff 0%, #fff 38%, rgb(255 244 250 / .7) 62%, transparent 100%),
-  radial-gradient(circle calc(var(--R) * .3) at var(--SX) var(--SY), rgb(255 236 250 / .8) 0%, rgb(226 170 255 / .34) 36%, transparent 100%),
-  radial-gradient(circle calc(var(--R) * .75) at var(--SX) var(--SY), rgb(190 140 255 / .26) 0%, transparent 100%) }
-.light .gh-air .sun { background:
-  radial-gradient(circle calc(var(--R) * .13) at var(--SX) var(--SY), #fff 0%, rgb(255 252 240 / .98) 40%, transparent 100%),
-  radial-gradient(circle calc(var(--R) * .7) at var(--SX) var(--SY), rgb(255 246 214 / .95) 0%, rgb(255 222 190 / .5) 20%, rgb(255 204 226 / .2) 48%, transparent 80%),
-  radial-gradient(circle calc(var(--R) * 1.8) at var(--SX) var(--SY), rgb(255 236 200 / .34) 0%, rgb(255 226 220 / .1) 45%, transparent 75%) }
-.light .gh-wrap b { background: linear-gradient(90deg, transparent, rgb(255 240 210 / .6) 30%, #fff 50%, rgb(255 240 210 / .6) 70%, transparent) }
-.light .gh-wrap i { mix-blend-mode: normal; background:
-  radial-gradient(circle calc(var(--R) * .08) at var(--SX) var(--SY), #fff 0%, #fff 40%, rgb(255 250 230 / .8) 64%, transparent 100%),
-  radial-gradient(circle calc(var(--R) * .36) at var(--SX) var(--SY), rgb(255 248 220 / .92) 0%, rgb(255 228 200 / .4) 38%, transparent 100%),
-  radial-gradient(circle calc(var(--R) * .9) at var(--SX) var(--SY), rgb(255 232 196 / .4) 0%, transparent 100%) }
 .gh-air .shade { background: radial-gradient(circle calc(var(--R) * 2) at calc(var(--gx) + var(--R) * .92) calc(var(--CY) + var(--R) * .66), rgb(0 0 6 / .72) 0%, rgb(0 0 6 / .34) 40%, transparent 72%) }
 .gh-air .bloom { background: radial-gradient(circle calc(var(--R) * 2.7) at var(--gx) var(--CY), transparent 30%, rgb(170 116 255 / .78) 35%, rgb(136 88 250 / .4) 44%, rgb(96 62 205 / .15) 58%, transparent 80%); -webkit-mask-image: var(--lit); mask-image: var(--lit) }
 .gh-air .rim { background: radial-gradient(circle calc(var(--R) * 1.46) at var(--gx) var(--CY), transparent 63%, rgb(244 228 255 / .7) 68.5%, rgb(188 140 255 / .42) 72%, rgb(140 92 240 / .14) 80%, transparent 92%); -webkit-mask-image: var(--lit); mask-image: var(--lit) }
@@ -426,7 +401,6 @@ function WorldRise({
         <i className="rim" />
         <i className="warm" />
         <i className="cool" />
-        <i className="sun" />
       </div>
       <div
         className="absolute aspect-square -translate-x-1/2"
@@ -445,13 +419,6 @@ function WorldRise({
             label={(n) => names.region(n)}
           />
         </div>
-      </div>
-      <div className="gh-wrap absolute inset-0 max-md:hidden" aria-hidden>
-        <i />
-        <b style={{ "--w": 1.7, "--r": "0deg", "--o": 0.85 } as React.CSSProperties} />
-        <b style={{ "--w": 1.05, "--r": "90deg", "--o": 0.7 } as React.CSSProperties} />
-        <b style={{ "--w": 0.7, "--r": "42deg", "--o": 0.4 } as React.CSSProperties} />
-        <b style={{ "--w": 0.7, "--r": "-42deg", "--o": 0.4 } as React.CSSProperties} />
       </div>
       {/* Their own 3D trainer, else a stand-in, the creator's first look (until everyone can make one). */}
       <div
