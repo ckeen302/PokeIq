@@ -155,6 +155,11 @@ const MOTION = `
 .gh-px-mid { transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -6px), 0) }
 .gh-px-near { transform: translate3d(calc(var(--px, 0) * 4px), calc(var(--py, 0) * 3px), 0) }
 .gh-stars { animation: gh-drift 300s linear infinite; will-change: transform }
+/* The stars are white points by night. By day the same points are cut out of deep violet ink (white would vanish on a pale sky). */
+.gh-far { background: url(/geo/hub-stars-far.svg) 0 0 / 720px 720px }
+.gh-near { background: url(/geo/hub-stars-near.svg) center / cover no-repeat }
+.light .gh-far { background: #3f2fae; -webkit-mask: url(/geo/hub-stars-far.svg) 0 0 / 720px 720px; mask: url(/geo/hub-stars-far.svg) 0 0 / 720px 720px; opacity: .8 }
+.light .gh-near { background: #3f2fae; -webkit-mask: url(/geo/hub-stars-near.svg) center / cover no-repeat; mask: url(/geo/hub-stars-near.svg) center / cover no-repeat; opacity: .85 }
 .gh-stars-near { animation: gh-sway 220s ease-in-out infinite alternate; will-change: transform }
 @keyframes gh-sway { to { transform: translate3d(-2.6%, 1%, 0) } }
 @keyframes gh-shimmer { 0%, 100% { opacity: var(--lo, .7) } 50% { opacity: 1 } }
@@ -173,9 +178,9 @@ const MOTION = `
   linear-gradient(to bottom, #c2b2f6 0%, #d9cffc 28%, #e7e0ff 60%, #efe9ff 100%) }
 .gh-vig { background: radial-gradient(118% 100% at 50% 52%, transparent 38%, rgb(0 0 4 / .78) 100%) }
 .light .gh-vig { background: radial-gradient(116% 100% at 50% 50%, transparent 36%, rgb(76 50 164 / .38) 100%) }
-/* A bright star: a soft core inside a wide bloom, shimmering slowly. No rays: a glow, not a lens effect. */
-.gh-hero { border-radius: 9999px; background: #fff; box-shadow: 0 0 calc(var(--s) * 1.4) rgb(255 255 255 / .9), 0 0 calc(var(--s) * 4) rgb(196 206 255 / .6), 0 0 calc(var(--s) * 9) rgb(150 130 255 / .28); animation: gh-shimmer var(--p) ease-in-out var(--d) infinite both }
-.light .gh-hero { box-shadow: 0 0 calc(var(--s) * 1.6) #fff, 0 0 calc(var(--s) * 5) rgb(255 255 255 / .8), 0 0 calc(var(--s) * 10) rgb(255 244 224 / .5) }
+/* A bright star: still a point, with a tight halo, shimmering slowly. Never big enough to read as a disc. */
+.gh-hero { border-radius: 9999px; background: #fff; box-shadow: 0 0 calc(var(--s) * 1.2) rgb(255 255 255 / .85), 0 0 calc(var(--s) * 3.5) rgb(190 204 255 / .4); animation: gh-shimmer var(--p) ease-in-out var(--d) infinite both }
+.light .gh-hero { background: #3a2aa6; box-shadow: 0 0 calc(var(--s) * 1.6) rgb(90 70 200 / .45) }
 /* The planet lights the sky: a bloom peaking on its limb, a thin hot rim, brightest on the lit upper left and
    falling into shadow on the lower right. Anchored to the planet's own --gd/--gt/--gx, so it follows it at any size. */
 .gh-air { --R: calc(var(--gd) / 2); --CY: calc(var(--gt) + var(--R));
@@ -203,13 +208,13 @@ const MOTION = `
 
 /** The few bright stars (where, % across and down; core and cross arm, px; shimmer cycle and head start, s). */
 const HEROES = [
-  { l: 76.9, t: 21, s: 4.2, a: 18, p: 6.6, d: 3.8 },
-  { l: 8.5, t: 27, s: 4.5, a: 18, p: 6.1, d: 7.7 },
-  { l: 93.4, t: 38.8, s: 4.8, a: 18, p: 6.5, d: 3.7 },
-  { l: 59, t: 9.5, s: 4.4, a: 17, p: 8.8, d: 1 },
-  { l: 72.6, t: 47.7, s: 4.5, a: 13, p: 8.4, d: 5.9 },
-  { l: 90.3, t: 8.5, s: 4.5, a: 11, p: 7.8, d: 7.9 },
-  { l: 31.8, t: 10.9, s: 4.9, a: 18, p: 10.6, d: 6 },
+  { l: 76.9, t: 21, s: 1.8, a: 18, p: 6.6, d: 3.8 },
+  { l: 8.5, t: 27, s: 2.0, a: 18, p: 6.1, d: 7.7 },
+  { l: 93.4, t: 38.8, s: 2.2, a: 18, p: 6.5, d: 3.7 },
+  { l: 59, t: 9.5, s: 1.9, a: 17, p: 8.8, d: 1 },
+  { l: 72.6, t: 47.7, s: 2.0, a: 13, p: 8.4, d: 5.9 },
+  { l: 90.3, t: 8.5, s: 2.0, a: 11, p: 7.8, d: 7.9 },
+  { l: 31.8, t: 10.9, s: 2.2, a: 18, p: 10.6, d: 6 },
 ];
 
 function Space({ children }: { children: React.ReactNode }) {
@@ -257,8 +262,8 @@ function Space({ children }: { children: React.ReactNode }) {
         {/* The sky itself: a smooth field, no texture (by night and by day, in MOTION). */}
         <div className="gh-sky absolute inset-0" />
         {/* Few stars, each soft and glowing: a far tile that drifts, and a nearer field that sways more (the depth). */}
-        <div className="gh-stars absolute inset-y-0 left-0 w-[calc(100%+720px)] [--dx:-720px] [background-image:url(/geo/hub-stars-far.svg)] [background-size:720px_720px] [.light_&]:opacity-80" />
-        <div className="gh-stars-near absolute -inset-[5%] bg-cover bg-center [background-image:url(/geo/hub-stars-near.svg)]" />
+        <div className="gh-stars absolute inset-y-0 left-0 w-[calc(100%+720px)] gh-far [--dx:-720px]" />
+        <div className="gh-stars-near absolute -inset-[5%] gh-near" />
         {HEROES.map((h, i) => (
           <span
             key={i}
