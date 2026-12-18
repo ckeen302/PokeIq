@@ -122,8 +122,6 @@ export const GridTile = forwardRef<
     order: number;
     onToggle: () => void;
     onKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => void;
-    /** The hint: this Pokémon belongs to the easiest group not found yet. */
-    hinted?: boolean;
     /** A 5×5 board: smaller tiles, so five fit across. */
     compact?: boolean;
     /**
@@ -133,7 +131,7 @@ export const GridTile = forwardRef<
      */
     pre?: boolean;
   }
->(function GridTile({ tile, index, selected, disabled, motionKind, order, onToggle, onKeyDown, hinted, compact, pre }, ref) {
+>(function GridTile({ tile, index, selected, disabled, motionKind, order, onToggle, onKeyDown, compact, pre }, ref) {
   const t = useT(board);
   const name = useTileName()(tile);
   // The name always fits on one line: its size shrinks with its length against the tile's width (a container query).
@@ -147,9 +145,8 @@ export const GridTile = forwardRef<
       data-testid={pre ? "conn-pre-tile" : "conn-tile"}
       tabIndex={pre ? -1 : undefined}
       data-id={tile.id}
-      data-hinted={hinted ? "true" : undefined}
       aria-pressed={selected}
-      aria-label={`${tile.kind ? `${tileKindLabel(tile, t)} ` : ""}${name}${hinted ? t("tile.hinted") : ""}${selected ? t("tile.selected") : ""}`}
+      aria-label={`${tile.kind ? `${tileKindLabel(tile, t)} ` : ""}${name}${selected ? t("tile.selected") : ""}`}
       disabled={disabled}
       onClick={onToggle}
       onKeyDown={onKeyDown}
@@ -169,15 +166,9 @@ export const GridTile = forwardRef<
         selected
           ? "border-screen bg-screen text-background shadow-[0_3px_0_hsl(var(--screen)/0.45)]"
           : "border-foreground/10 bg-card text-foreground shadow-[0_3px_0_hsl(var(--border))] hover:border-screen/60 hover:bg-screen/[0.07]",
-        hinted && !selected && "ring-2 ring-warning ring-offset-1 ring-offset-background",
         disabled && !selected && "cursor-default"
       )}
     >
-      {hinted && (
-        <span aria-hidden className="absolute right-1 top-1 text-xs">
-          💡
-        </span>
-      )}
       <TileArt
         tile={tile}
         size={76}
