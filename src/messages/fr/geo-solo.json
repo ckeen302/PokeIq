@@ -37,7 +37,7 @@
     "solo": {
       "label": "Solo · {map}",
       "title": "Partie classique",
-      "blurb": "Choisis ta carte, tes manches et ta difficulté.",
+      "blurb": "Choisis ta carte et tes manches.",
       "setup": "Préparer une partie",
       "heading": "Partie solo",
       "map": "Carte",

@@ -987,7 +987,7 @@ export function Connections({ customId, initial }: { customId?: string; initial?
                 <NewBadges badges={fresh} />
                 {mode === "daily" && <GroupStats stats={groupStats} />}
                 {mode === "daily" && challenge && daily && challenge.date === daily.date && (
-                  <ChallengeResult challenge={challenge} mine={mine ?? (won ? { mistakes: state.mistakes, ms } : null)} />
+                  <ChallengeResult challenge={challenge} mine={mine ?? (won ? { mistakes: state.mistakes, ms, hinted: false } : null)} />
                 )}
                 {mode === "daily" && summary && summary.players > 0 && (
                   <p className="rounded-md border bg-shade/30 px-3 py-2 text-sm" data-testid="conn-community">

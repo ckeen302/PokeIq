@@ -37,7 +37,7 @@
     "solo": {
       "label": "En solitario · {map}",
       "title": "Partida clásica",
-      "blurb": "Elige mapa, rondas y dificultad.",
+      "blurb": "Elige mapa y rondas.",
       "setup": "Preparar partida",
       "heading": "Partida en solitario",
       "map": "Mapa",

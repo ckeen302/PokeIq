@@ -37,7 +37,7 @@
     "solo": {
       "label": "Singolo · {map}",
       "title": "Partita classica",
-      "blurb": "Scegli mappa, round e difficoltà.",
+      "blurb": "Scegli mappa e round.",
       "setup": "Prepara una partita",
       "heading": "Partita singola",
       "map": "Mappa",

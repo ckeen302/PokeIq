@@ -37,7 +37,7 @@
     "solo": {
       "label": "Solo · {map}",
       "title": "Classic game",
-      "blurb": "Pick your map, rounds and difficulty.",
+      "blurb": "Pick your map and rounds.",
       "setup": "Set up a game",
       "heading": "Solo game",
       "map": "Map",

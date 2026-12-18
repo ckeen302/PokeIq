@@ -13,7 +13,6 @@ import { recordGeoGame, useProgress, type BadgeDef } from "@/lib/progress";
 import { play, unlockAudio } from "@/lib/sound";
 import { useGuessrMusic } from "@/lib/use-guessr-music";
 import { guessrSquare } from "@/lib/share";
-import type { GeoDifficulty } from "@/lib/geo-difficulty";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { mapReady } from "@/components/atlas/atlas-engine";
@@ -89,7 +88,7 @@ const WARM_AFTER_LOAD_MS = 2000;
 import { ShotCarousel, shotFit } from "./ShotCarousel";
 import { BAR_BTN, ConfirmExit, CountdownPill, ExitButton, FullscreenButton, GameShell, GuessButton, HudDials, MapDock, Notch, RESULT_BAR_GRID, RESULT_BAR_VERDICT, ResultNextButton, RoundBadge, RoundReadout, ScoreTracker, TimerDial, usePhone } from "./GameShell";
 import { roundViewsOf } from "@/lib/geo-look";
-import { DifficultyPicker, GeoSettingsButton, RoundsPicker, TimerPicker } from "./GeoSettings";
+import { GeoSettingsButton, RoundsPicker, TimerPicker } from "./GeoSettings";
 import { DEFAULT_GEO_SETTINGS, GEO_DEFAULT_TIMER, GEO_ZOOM, readGeoSettings, rememberGeoSettings, visibleViews, zoomOrigin, type GeoPlaySettings, type GeoTimer } from "@/lib/geo-settings";
 import { GameFilter, GameGuessPicker, type FilterChoice, filterPlaces, gameGuessOptions } from "./GameFilter";
 import { GEO_GAME_BONUS, geoFamily, type GeoEra, type GeoFamilyId } from "@/lib/geo-families";
@@ -476,9 +475,8 @@ function GeoGameInner({
   const [filter, setFilter] = useState<FilterChoice>({ era: undefined, families: [] });
   const [gamePick, setGamePick] = useState<string | null>(null);
   const [rounds, setRounds] = useState<GeoRounds>(5);
-  const [difficulty, setDifficulty] = useState<GeoDifficulty>("normal");
   const [duelQueue, setDuelQueue] = useState<DuelQueue>("casual");
-  /** The solo game's setup (maps, games, rounds, difficulty): folded away under "Set up a game" until asked for. */
+  /** The solo game's setup (maps, games, rounds): folded away under "Set up a game" until asked for. */
   const [soloOpen, setSoloOpen] = useState(false);
   /** The solo setup's format: a five-round game, or a streak. */
   const [format, setFormat] = useState<"game" | "streak">("game");
@@ -486,7 +484,6 @@ function GeoGameInner({
   const [partyRoom, setPartyRoom] = useState<string | null>(null);
   /** A team duel's room (a party room), whose lobby the Duels modal shows once it is created. */
   const [teamRoom, setTeamRoom] = useState<string | null>(null);
-  const chosenMode = difficulty === "normal" ? undefined : difficulty;
 
   const region = byId(regionId) ?? regions[0];
   const places = filterPlaces(region, filter);
@@ -842,8 +839,8 @@ function GeoGameInner({
   function startBody(opts: StartOpts) {
     const bonus: { guessGame?: boolean } = {};
     const picked = { era: filter.era, families: filter.families.length ? filter.families : undefined };
-    // Free play takes the picked difficulty; a challenge plays its own, the Daily always Normal.
-    const mode = opts.challenge ? challenge?.difficulty : opts.daily || opts.weekly ? undefined : chosenMode;
+    // Free play, the Daily and the Weekly are always Normal; only an older challenge link can carry its own difficulty.
+    const mode = opts.challenge ? challenge?.difficulty : undefined;
     const body = opts.weekly
       ? { weekly: true, name: progress?.name || undefined }
       : opts.challenge
@@ -1229,8 +1226,8 @@ function GeoGameInner({
     const dailyPlayed = dailyDone !== undefined || (!!today && refused.daily === today && !dailySave);
     const dailyResume = !dailyPlayed && dailySave ? dailySave : null;
     const dailyMap = today ? byId(geoDailyRegion(today, playable(byId(WORLD_REGION)))) : undefined;
-    const bestGame = progress?.best[`geo:${boardOf({ region, kind: "game", filter, rounds: playRounds, difficulty: chosenMode })}`];
-    const bestStreak = progress?.best[`geo:${boardOf({ region, kind: "streak", filter, difficulty: chosenMode })}`];
+    const bestGame = progress?.best[`geo:${boardOf({ region, kind: "game", filter, rounds: playRounds })}`];
+    const bestStreak = progress?.best[`geo:${boardOf({ region, kind: "streak", filter })}`];
     const challengeMap = challenge ? byId(challenge.region) : undefined;
     const loading = phase === "loading";
     const isWorld = isWorldwide(region.id);
@@ -1386,13 +1383,10 @@ function GeoGameInner({
                 )}
               </div>
 
-              {/* Rules: how long, how many, how hard. */}
+              {/* Rules: how long, how many. */}
               <div className="grid gap-x-6 gap-y-7 sm:grid-cols-2">
                 <RoundsPicker value={playRounds} onChange={setRounds} max={places} label={t("hub.solo.rounds")} />
                 <TimerPicker value={settings.timer} onChange={(timer) => chooseSettings({ ...settings, timer })} />
-                <div className="sm:col-span-2">
-                  <DifficultyPicker value={difficulty} onChange={setDifficulty} />
-                </div>
               </div>
 
               {/* Games and options: which games the map draws from, and the zoom and music settings. */}

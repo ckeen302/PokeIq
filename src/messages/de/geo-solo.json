@@ -37,7 +37,7 @@
     "solo": {
       "label": "Solo · {map}",
       "title": "Klassisches Spiel",
-      "blurb": "Wähle Karte, Runden und Schwierigkeit.",
+      "blurb": "Wähle Karte und Runden.",
       "setup": "Spiel einrichten",
       "heading": "Solo-Spiel",
       "map": "Karte",
