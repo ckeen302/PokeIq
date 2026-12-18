@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Crosshair, Loader2 } from "lucide-react";
+import { CalendarDays, Crosshair, Loader2, MapPin } from "lucide-react";
 import { WORLD_REGION, type GeoRegionInfo } from "@/lib/geo-types";
 import { cn } from "@/lib/utils";
 import { CARD } from "@/components/geo/HubTop";
@@ -60,14 +60,14 @@ export function HuntPlayAction({
     const played = daily?.score !== undefined;
     return (
       <PrimaryAction onClick={() => onPlay("daily")} disabled={!daily || !!busy} testId="hunt-play-daily">
-        {busy === "daily" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <CalendarDays className="h-5 w-5" aria-hidden />}
+        {busy === "daily" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <MapPin className="h-5 w-5" aria-hidden />}
         {played ? t("setup.daily.again") : t("setup.daily.play")}
       </PrimaryAction>
     );
   }
   return (
     <PrimaryAction onClick={() => onPlay("free")} disabled={!!busy} testId="hunt-play">
-      {busy === "free" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Crosshair className="h-5 w-5" aria-hidden />}
+      {busy === "free" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <MapPin className="h-5 w-5" aria-hidden />}
       {picked.id === WORLD_REGION ? t("setup.play") : t("setup.playOn", { map: names.map(picked) })}
     </PrimaryAction>
   );
