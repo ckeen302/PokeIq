@@ -93,6 +93,12 @@
       "step4": "Comprueba enfrentamientos con la calculadora de daño o simula miles de combates en el Laboratorio de combate.",
       "labQ": "¿Qué es el Laboratorio de combate?",
       "labA": "Te permite preparar cualquier enfrentamiento y hacer que el motor lo juegue miles de veces para estimar las probabilidades de victoria."
+    },
+    "toolsTitle": "Herramientas",
+    "tile": {
+      "ladder": "Clasificación por formato.",
+      "tournaments": "Torneos a los que puedes unirte.",
+      "watch": "Mira combates en curso."
     }
   },
   "play": {

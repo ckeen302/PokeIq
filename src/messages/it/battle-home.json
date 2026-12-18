@@ -77,5 +77,18 @@
   "moreOptions": "Altre opzioni",
   "leaving": "Se lasci questa pagina, la ricerca termina.",
   "moreNav": "Altro sulle lotte",
-  "replays": "Replay recenti"
+  "replays": "Replay recenti",
+  "opponent": "Avversario",
+  "opp": {
+    "live": "Giocatore online",
+    "cpu": "Computer",
+    "friend": "Amico"
+  },
+  "oppNote": {
+    "live": "Verrai abbinato a un vero allenatore online.",
+    "cpu": "Lotterai contro il computer, non contro una persona.",
+    "friend": "Crea un link privato da inviare a un amico.",
+    "custom": "Le regole personalizzate si giocano su invito."
+  },
+  "allRooms": "Tutte le stanze"
 }

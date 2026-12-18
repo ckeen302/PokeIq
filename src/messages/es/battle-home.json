@@ -77,5 +77,18 @@
   "moreOptions": "Más opciones",
   "leaving": "Si sales de esta página, se cancela la búsqueda.",
   "moreNav": "Más combates",
-  "replays": "Repeticiones recientes"
+  "replays": "Repeticiones recientes",
+  "opponent": "Rival",
+  "opp": {
+    "live": "Jugador en línea",
+    "cpu": "CPU",
+    "friend": "Amigo"
+  },
+  "oppNote": {
+    "live": "Se te emparejará con un entrenador real que esté en línea.",
+    "cpu": "Combatirás contra la CPU, no contra una persona.",
+    "friend": "Crea un enlace privado para enviar a un amigo.",
+    "custom": "Las reglas personalizadas se juegan por invitación."
+  },
+  "allRooms": "Todas las salas"
 }

@@ -93,6 +93,12 @@
       "step4": "Verifica gli scontri con il calcolatore di danni o simula migliaia di lotte nel Laboratorio lotta.",
       "labQ": "Che cos’è il Laboratorio lotta?",
       "labA": "Ti permette di impostare qualsiasi scontro e di farlo giocare al motore migliaia di volte per stimare le probabilità di vittoria."
+    },
+    "toolsTitle": "Strumenti",
+    "tile": {
+      "ladder": "Classifica per formato.",
+      "tournaments": "Tornei a cui partecipare.",
+      "watch": "Guarda le lotte in corso."
     }
   },
   "play": {

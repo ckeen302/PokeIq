@@ -93,6 +93,12 @@
       "step4": "Check matchups with the damage calculator or simulate thousands of battles in the Battle Lab.",
       "labQ": "What is the Battle Lab?",
       "labA": "It lets you set up any matchup and have the engine play it thousands of times to estimate win odds."
+    },
+    "toolsTitle": "Tools",
+    "tile": {
+      "ladder": "Ranked standings by format.",
+      "tournaments": "Brackets you can join.",
+      "watch": "Spectate battles in progress."
     }
   },
   "play": {

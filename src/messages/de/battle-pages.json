@@ -93,6 +93,12 @@
       "step4": "Prüfe Duelle mit dem Schadensrechner oder simuliere tausende Kämpfe im Kampflabor.",
       "labQ": "Was ist das Kampflabor?",
       "labA": "Damit stellst du ein beliebiges Duell ein und lässt es von der Engine tausendfach spielen, um die Siegchancen zu schätzen."
+    },
+    "toolsTitle": "Tools",
+    "tile": {
+      "ladder": "Rangliste nach Format.",
+      "tournaments": "Turniere zum Mitmachen.",
+      "watch": "Laufende Kämpfe ansehen."
     }
   },
   "play": {

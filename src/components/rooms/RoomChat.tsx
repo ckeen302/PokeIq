@@ -37,7 +37,8 @@ function readList(key: string): string[] {
 
 const time = (at: number) => new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
-export function RoomChat({ room, rules }: { room: string; rules?: React.ReactNode }) {
+/** `compact`: just the messages and the box to post in, filling its parent's height (a panel beside something else, e.g. the battle hub). */
+export function RoomChat({ room, rules, compact }: { room: string; rules?: React.ReactNode; compact?: boolean }) {
   const t = useT(roomChat);
   const account = useAccount();
   const me = account.user?.username ?? null;
@@ -186,8 +187,8 @@ export function RoomChat({ room, rules }: { room: string; rules?: React.ReactNod
   if (state === "off") return <p className="rounded-lg border border-dashed p-6 text-center text-muted-foreground">{t("soon")}</p>;
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
-      <div className="hud flex flex-col rounded-lg border bg-card" data-testid="room-chat">
+    <div className={compact ? "flex h-full min-h-0 flex-col" : "grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]"}>
+      <div className={compact ? "flex min-h-0 flex-1 flex-col" : "hud flex flex-col rounded-lg border bg-card"} data-testid="room-chat">
         <div className="flex items-center gap-2 border-b px-3 py-2 text-xs text-muted-foreground">
           {slow > 0 && (
             <span className="flex items-center gap-1 text-warning" data-testid="slow-mode">
@@ -203,7 +204,7 @@ export function RoomChat({ room, rules }: { room: string; rules?: React.ReactNod
           <p className="flex-1 px-3 py-8 text-center text-sm text-muted-foreground">{t("off")}</p>
         ) : (
           <>
-            <div ref={list} className="min-h-[12rem] max-h-[min(26rem,65svh)] space-y-1 overflow-y-auto px-3 py-2 text-sm lg:max-h-none lg:min-h-[520px] lg:flex-1" aria-live="polite" data-testid="room-messages">
+            <div ref={list} className={cn("space-y-1 overflow-y-auto px-3 py-2 text-sm", compact ? "min-h-0 flex-1" : "min-h-[12rem] max-h-[min(26rem,65svh)] lg:max-h-none lg:min-h-[520px] lg:flex-1")} aria-live="polite" data-testid="room-messages">
               {state === "loading" && <Loader2 className="mx-auto h-5 w-5 animate-spin text-muted-foreground" aria-hidden />}
               {state === "ready" && shown.length === 0 && <p className="py-6 text-center text-xs text-muted-foreground">{t("empty")}</p>}
               {shown.map((m) => (
@@ -271,7 +272,7 @@ export function RoomChat({ room, rules }: { room: string; rules?: React.ReactNod
           </>
         )}
       </div>
-      <aside className="space-y-3 text-sm max-lg:order-first">
+      {!compact && <aside className="space-y-3 text-sm max-lg:order-first">
         {rules}
         <section className="hud space-y-2 rounded-lg border bg-card p-3">
         <p className="hud-label flex items-center gap-1.5">
@@ -293,7 +294,7 @@ export function RoomChat({ room, rules }: { room: string; rules?: React.ReactNod
         </ul>
         {muted.length > 0 && <p className="text-xs text-muted-foreground">{t("muted", { names: muted.join(", ") })}</p>}
         </section>
-      </aside>
+      </aside>}
     </div>
   );
 }

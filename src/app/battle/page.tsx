@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "@/components/ui/Link";
-import { ArrowRight, Bot, Calculator, Castle, Factory, FlaskConical, UserSearch, Users, type LucideIcon } from "lucide-react";
+import { Calculator, Castle, Crown, Eye, Factory, FlaskConical, Hammer, Trophy, type LucideIcon } from "lucide-react";
 import { GameInfo } from "@/components/seo/GameInfo";
-import { HudHeading } from "@/components/game/HudHeading";
-import { BATTLE_FORMATS, BATTLE_FORMAT_IDS } from "@/lib/battle/formats";
 import { BattleHome } from "@/components/battle/BattleHome";
-import { FormatsPicker } from "@/components/battle/FormatsPicker";
+import { BattleLobby } from "@/components/battle/BattleLobby";
 import { ClientMessages } from "@/i18n/ClientMessages";
 import { serverT } from "@/i18n/server";
 import pagesNs from "@/messages/battle-pages";
@@ -20,6 +18,8 @@ import battleTeams from "@/messages/battle-teams";
 import battleTeamInsights from "@/messages/battle-team-insights";
 import battleTerms from "@/messages/battle-terms";
 import battleInputs from "@/messages/battle-inputs";
+import roomsNs from "@/messages/rooms";
+import roomChatNs from "@/messages/room-chat";
 
 export function generateMetadata(): Metadata {
   const t = serverT(pagesNs);
@@ -30,117 +30,84 @@ export function generateMetadata(): Metadata {
   });
 }
 
-type LiveKey = keyof typeof pagesNs.en.hub.live;
-type FrontierKey = keyof typeof pagesNs.en.hub.frontier;
-
-/** `phone: false`: left off on a phone, where the battle box above already has the button (Vs computer, Find an opponent, Team builder). */
-const LIVE: { href: string; icon: LucideIcon; key: LiveKey; wide?: boolean; phone?: false }[] = [
-  { href: "/battle/play", icon: Bot, key: "cpu", phone: false },
-  { href: "/battle/play?vs=anyone", icon: UserSearch, key: "online", phone: false },
-  { href: "/battle/teams", icon: Users, key: "teams", phone: false },
-  { href: "/battle/calc", icon: Calculator, key: "calc" },
-  { href: "/battle/lab", icon: FlaskConical, key: "lab", wide: true },
+/**
+ * The tools beside the battle box: each its own colour, a name and one line saying what it is. `blurb`: where the line
+ * comes from (the hub's older card text, or the tile's own).
+ */
+const TOOLS: { href: string; icon: LucideIcon; name: "teams" | "ladder" | "tournaments" | "watch" | "calc" | "lab"; color: string }[] = [
+  { href: "/battle/teams", icon: Hammer, name: "teams", color: "#a78bfa" },
+  { href: "/battle/ladder", icon: Trophy, name: "ladder", color: "#f59e0b" },
+  { href: "/battle/tournaments", icon: Crown, name: "tournaments", color: "#fb7185" },
+  { href: "/battle/watch", icon: Eye, name: "watch", color: "#10b981" },
+  { href: "/battle/calc", icon: Calculator, name: "calc", color: "#60a5fa" },
+  { href: "/battle/lab", icon: FlaskConical, name: "lab", color: "#f472b6" },
 ];
 
-/** The Battle Frontier: runs against the computer. `href` null: not open yet. */
-const FRONTIER: { href: string | null; icon: LucideIcon; key: FrontierKey }[] = [
+/** The Battle Frontier: runs against the computer. */
+const FRONTIER: { href: string; icon: LucideIcon; key: "factory" | "tower" }[] = [
   { href: "/battle/factory", icon: Factory, key: "factory" },
   { href: "/battle/tower", icon: Castle, key: "tower" },
 ];
 
-const POINTS = ["p1", "p2", "p3"] as const;
+function Tile({ href, icon: Icon, title, blurb, color, testId }: { href: string; icon: LucideIcon; title: string; blurb: string; color: string; testId?: string }) {
+  return (
+    <Link
+      href={href}
+      className="group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-xl border bg-card px-3.5 py-3 transition hover:-translate-y-0.5 hover:border-[color:var(--c)]"
+      style={{ "--c": color } as React.CSSProperties}
+      data-testid={testId}
+    >
+      <span className="pointer-events-none absolute inset-0 [background:radial-gradient(120%_140%_at_0%_0%,color-mix(in_srgb,var(--c)_14%,transparent),transparent_55%)]" aria-hidden />
+      <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border [background:color-mix(in_srgb,var(--c)_16%,transparent)] [border-color:color-mix(in_srgb,var(--c)_38%,transparent)]">
+        <Icon className="h-[19px] w-[19px] text-[color:var(--c)]" aria-hidden />
+      </span>
+      <span className="relative min-w-0">
+        <span className="block font-display text-sm font-bold uppercase leading-tight tracking-wide">{title}</span>
+        <span className="mt-0.5 block text-xs leading-snug text-muted-foreground max-sm:hidden">{blurb}</span>
+      </span>
+    </Link>
+  );
+}
+
+function ColumnLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="hud-label flex items-center gap-3 after:h-px after:flex-1 after:bg-foreground/10">{children}</h2>
+  );
+}
 
 export default function BattlePage() {
   const t = serverT(pagesNs);
-  const live = LIVE.map((c) => ({ ...c, title: t(`hub.live.${c.key}.title`), blurb: t(`hub.live.${c.key}.blurb`), points: POINTS.map((p) => t(`hub.live.${c.key}.${p}`)) }));
-  const frontier = FRONTIER.map((c) => ({ ...c, title: t(`hub.frontier.${c.key}.title`), blurb: t(`hub.frontier.${c.key}.blurb`), points: POINTS.map((p) => t(`hub.frontier.${c.key}.${p}`)) }));
+  const h = serverT(homeNs);
+  const toolText = {
+    teams: [h("secondary.teams"), t("hub.live.teams.blurb"), "home-teambuilder"],
+    ladder: [h("secondary.ladder"), t("hub.tile.ladder"), "home-ladder"],
+    tournaments: [h("secondary.tournaments"), t("hub.tile.tournaments"), "home-tournaments"],
+    watch: [h("secondary.watch"), t("hub.tile.watch"), "home-watch"],
+    calc: [t("hub.live.calc.title"), t("hub.live.calc.blurb"), undefined],
+    lab: [t("hub.live.lab.title"), t("hub.live.lab.blurb"), undefined],
+  } as const;
+  const tools = (
+    <div className="flex h-full flex-col gap-3">
+      <ColumnLabel>{t("hub.toolsTitle")}</ColumnLabel>
+      <div className="grid flex-1 grid-cols-2 gap-2.5">
+        {TOOLS.map(({ href, icon, name, color }) => (
+          <Tile key={name} href={href} icon={icon} color={color} title={toolText[name][0]} blurb={toolText[name][1]} testId={toolText[name][2]} />
+        ))}
+      </div>
+      <ColumnLabel>{t("hub.frontierTitle")}</ColumnLabel>
+      <div className="grid grid-cols-2 gap-2.5" data-testid="battle-frontier">
+        {FRONTIER.map(({ href, icon, key }) => (
+          <Tile key={key} href={href} icon={icon} color="#8b5cf6" title={t(`hub.frontier.${key}.title`)} blurb={t(`hub.frontier.${key}.blurb`)} />
+        ))}
+      </div>
+    </div>
+  );
   return (
-    <div className="mx-auto max-w-6xl space-y-12">
+    <div className="mx-auto max-w-[84rem] space-y-12">
       {/* The team picker, custom rules and pickers load with a format that needs them: their words come along. */}
-      <ClientMessages namespaces={[homeNs, formatsNs, teamPickNs, rulesNs, pickersNs, battleGlicko, battleTeams, battleTeamInsights, battleTerms, battleInputs]}>
-        <BattleHome />
+      <ClientMessages namespaces={[homeNs, formatsNs, teamPickNs, rulesNs, pickersNs, battleGlicko, battleTeams, battleTeamInsights, battleTerms, battleInputs, roomsNs, roomChatNs]}>
+        <BattleHome tools={tools} chat={<BattleLobby />} />
       </ClientMessages>
-
-      <section className="space-y-5">
-        <HudHeading index={1} title={t("hub.tools")} aside={<span className="max-md:hidden">{t("hub.liveTag")}</span>} />
-        <div className="grid gap-4 md:grid-cols-2">
-          {live.map(({ href, icon: Icon, title, blurb, points, wide, phone }) => (
-            <Link key={href} href={href} className={`menu-item group relative block rounded-lg border bg-card p-6 hover:border-screen/50 max-md:p-4${wide ? " md:col-span-2" : ""}${phone === false ? " max-md:hidden" : ""}`}>
-              <div className="flex items-start gap-4 max-md:gap-3">
-                <span className="screen icon-well flex h-14 w-14 shrink-0 items-center justify-center rounded-md text-screen max-md:h-11 max-md:w-11">
-                  <Icon className="relative z-[3] h-6 w-6" aria-hidden />
-                </span>
-                <div className="min-w-0 flex-1 space-y-2">
-                  <div className="flex items-center gap-2 max-md:flex-wrap max-md:gap-y-0.5">
-                    <span className="font-display text-xl font-bold uppercase tracking-wide max-md:text-lg max-md:leading-tight">{title}</span>
-                    <span className="hud-label flex items-center gap-1.5 text-success max-md:hidden">
-                      <span className="led h-1.5 w-1.5 text-success" /> {t("hub.liveTag")}
-                    </span>
-                  </div>
-                  <p className="text-sm text-muted-foreground">{blurb}</p>
-                  <ul className="space-y-1 pt-1 text-sm max-md:hidden">
-                    {points.map((p) => (
-                      <li key={p} className="flex items-center gap-2 max-md:items-baseline">
-                        <span className="font-pixel text-[9px] text-primary">▶</span> {p}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground max-md:h-4 max-md:w-4 max-md:self-center" aria-hidden />
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="space-y-5">
-        <HudHeading index={2} title={t("hub.frontierTitle")} aside={<span className="max-md:hidden">{t("hub.frontierAside")}</span>} />
-        <div className="grid gap-4 md:grid-cols-2" data-testid="battle-frontier">
-          {frontier.map(({ href, icon: Icon, title, blurb, points }) =>
-            href ? (
-              <Link key={title} href={href} className="menu-item group relative block rounded-lg border bg-card p-6 hover:border-screen/50 max-md:p-4">
-                <div className="flex items-start gap-4 max-md:gap-3">
-                  <span className="screen icon-well flex h-14 w-14 shrink-0 items-center justify-center rounded-md text-screen max-md:h-11 max-md:w-11">
-                    <Icon className="relative z-[3] h-6 w-6" aria-hidden />
-                  </span>
-                  <div className="min-w-0 flex-1 space-y-2">
-                    <span className="font-display text-xl font-bold uppercase tracking-wide max-md:block max-md:text-lg max-md:leading-tight">{title}</span>
-                    <p className="text-sm text-muted-foreground">{blurb}</p>
-                    <ul className="space-y-1 pt-1 text-sm max-md:hidden">
-                      {points.map((p) => (
-                        <li key={p} className="flex items-center gap-2 max-md:items-baseline">
-                          <span className="font-pixel text-[9px] text-primary">▶</span> {p}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground max-md:h-4 max-md:w-4 max-md:self-center" aria-hidden />
-                </div>
-              </Link>
-            ) : (
-              <div key={title} className="relative space-y-2 rounded-lg border border-dashed border-foreground/15 bg-card/50 p-5">
-                <span className="hud-label absolute right-3 top-3 rounded-sm border border-warning/40 px-1.5 py-1 text-warning">{t("hub.soon")}</span>
-                <Icon className="h-6 w-6 text-muted-foreground" aria-hidden />
-                <h3 className="font-display text-base font-bold uppercase tracking-wide">{title}</h3>
-                <p className="text-sm text-muted-foreground">{blurb}</p>
-              </div>
-            )
-          )}
-        </div>
-      </section>
-
-      <section className="space-y-5 max-md:hidden">
-        <HudHeading index={3} title={t("hub.formats")} aside={t("hub.formatsAside")} />
-        <FormatsPicker
-          label={t("hub.formats")}
-          formats={BATTLE_FORMAT_IDS.map((id) => ({
-            id,
-            name: BATTLE_FORMATS[id].name,
-            type: t(`hub.gameType.${BATTLE_FORMATS[id].gameType}`),
-            blurb: t(`hub.formatBlurb.${id}`),
-          }))}
-        />
-      </section>
       <GameInfo
         path="/battle"
         hidden
