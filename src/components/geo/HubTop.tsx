@@ -155,11 +155,12 @@ const MOTION = `
 .gh-px-mid { transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -6px), 0) }
 .gh-px-near { transform: translate3d(calc(var(--px, 0) * 4px), calc(var(--py, 0) * 3px), 0) }
 .gh-stars { animation: gh-drift 300s linear infinite; will-change: transform }
-/* The stars are white points by night. By day the same points are cut out of deep violet ink (white would vanish on a pale sky). */
+/* Stars are pin-sharp white points by night. By day they are soft white glints, gathered high where the sky is deepest
+   (dark points on a pale sky read as dust, and sharp white ones vanish). */
 .gh-far { background: url(/geo/hub-stars-far.svg) 0 0 / 720px 720px }
 .gh-near { background: url(/geo/hub-stars-near.svg) center / cover no-repeat }
-.light .gh-far { background: #3f2fae; -webkit-mask: url(/geo/hub-stars-far.svg) 0 0 / 720px 720px; mask: url(/geo/hub-stars-far.svg) 0 0 / 720px 720px; opacity: .8 }
-.light .gh-near { background: #3f2fae; -webkit-mask: url(/geo/hub-stars-near.svg) center / cover no-repeat; mask: url(/geo/hub-stars-near.svg) center / cover no-repeat; opacity: .85 }
+.light .gh-far { display: none }
+.light .gh-near { background-image: url(/geo/hub-stars-day.svg) }
 .gh-stars-near { animation: gh-sway 220s ease-in-out infinite alternate; will-change: transform }
 @keyframes gh-sway { to { transform: translate3d(-2.6%, 1%, 0) } }
 @keyframes gh-shimmer { 0%, 100% { opacity: var(--lo, .7) } 50% { opacity: 1 } }
@@ -175,12 +176,12 @@ const MOTION = `
   radial-gradient(44% 40% at 6% 82%, rgb(255 164 214 / .6) 0%, transparent 72%),
   radial-gradient(40% 38% at 99% 76%, rgb(126 214 236 / .52) 0%, transparent 74%),
   radial-gradient(86% 66% at 50% 112%, rgb(198 150 255 / .92) 0%, transparent 64%),
-  linear-gradient(to bottom, #c2b2f6 0%, #d9cffc 28%, #e7e0ff 60%, #efe9ff 100%) }
+  linear-gradient(to bottom, #ab98f1 0%, #c6b8f8 24%, #e2dafe 58%, #efe9ff 100%) }
 .gh-vig { background: radial-gradient(118% 100% at 50% 52%, transparent 38%, rgb(0 0 4 / .78) 100%) }
 .light .gh-vig { background: radial-gradient(116% 100% at 50% 50%, transparent 36%, rgb(76 50 164 / .38) 100%) }
 /* A bright star: still a point, with a tight halo, shimmering slowly. Never big enough to read as a disc. */
 .gh-hero { border-radius: 9999px; background: #fff; box-shadow: 0 0 calc(var(--s) * 1.2) rgb(255 255 255 / .85), 0 0 calc(var(--s) * 3.5) rgb(190 204 255 / .4); animation: gh-shimmer var(--p) ease-in-out var(--d) infinite both }
-.light .gh-hero { background: #3a2aa6; box-shadow: 0 0 calc(var(--s) * 1.6) rgb(90 70 200 / .45) }
+.light .gh-hero { box-shadow: 0 0 calc(var(--s) * 2) #fff, 0 0 calc(var(--s) * 6) rgb(255 255 255 / .85) }
 /* The planet lights the sky: a bloom peaking on its limb, a thin hot rim, brightest on the lit upper left and
    falling into shadow on the lower right. Anchored to the planet's own --gd/--gt/--gx, so it follows it at any size. */
 .gh-air { --R: calc(var(--gd) / 2); --CY: calc(var(--gt) + var(--R));
