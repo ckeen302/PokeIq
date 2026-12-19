@@ -15,21 +15,19 @@ import { ModeIcon } from "@/components/game/ModeIcon";
 /** Each tile slides in a beat after the one before. In CSS, so the tiles paint with the page instead of waiting for the scripts. */
 const ENTER = "animate-in fade-in-0 slide-in-from-left-3 fill-mode-both duration-300 ease-out";
 
-interface Tile { key: string; href: string; title: string; description: string; accent: string; icon: ReactNode; best?: number; testId?: string }
+interface Tile { key: string; href: string; title: string; description: string; icon: ReactNode; best?: number; testId?: string }
 
 /** Quizzes outside the mode list, shown as the same tiles at its end (their words: the "quiz-setup" namespace's grid). */
 const EXTRAS: Omit<Tile, "title" | "description">[] = [
   {
     key: "name-em-all",
     href: "/quiz/name-em-all",
-    accent: "170 80% 50%",
     icon: <ListChecks className="relative z-[3] h-6 w-6" aria-hidden />,
     testId: "play-name-em-all",
   },
   {
     key: "which-pokemon",
     href: QUIZ_PATH,
-    accent: "290 80% 66%",
     icon: <Fingerprint className="relative z-[3] h-6 w-6" aria-hidden />,
     testId: "play-which-pokemon-tile",
   },
@@ -60,7 +58,14 @@ const rank = (key: string) => {
   return i < 0 ? ORDER.length : i;
 };
 
-/** Game-menu list of modes: ▶ cursor on hover, accent stripe per mode. */
+/**
+ * One colour a row (the two tiles side by side), down the rainbow: seven rows, seven distinct hues. On a phone
+ * (one column) that's two tiles of each colour in turn. Light mode darkens the icon's colour to read on white.
+ */
+const ROW_HUES = ["350 84% 60%", "24 95% 56%", "45 96% 52%", "145 63% 45%", "176 75% 42%", "212 90% 60%", "266 85% 68%"];
+const rowHue = (i: number) => ROW_HUES[Math.floor(i / 2) % ROW_HUES.length];
+
+/** Game-menu list of modes: ▶ cursor on hover, a colour stripe per row. */
 export function ModeGrid() {
   const progress = useProgress();
   const t = useT(setupNs);
@@ -75,7 +80,6 @@ export function ModeGrid() {
             href: moduleHref(id),
             title: mt(`modules.${id}.title`),
             description: mt(`modules.${id}.description`),
-            accent: info.accent,
             icon: <ModeIcon module={id} className="relative z-[3] h-6 w-6" />,
             best: progress?.best[`${id}:${info.defaultFormat}`],
           };
@@ -94,10 +98,10 @@ export function ModeGrid() {
             className="menu-item group flex h-full items-center gap-4 overflow-hidden rounded-lg border bg-card p-4 hover:border-screen/50 hover:bg-accent/40 max-md:gap-3"
             data-testid={tile.testId}
           >
-            <span className="absolute inset-y-0 left-0 w-1" style={{ background: `hsl(${tile.accent})` }} aria-hidden />
+            <span className="absolute inset-y-0 left-0 w-1" style={{ background: `hsl(${rowHue(i)})` }} aria-hidden />
             <span
-              className="screen icon-well flex h-14 w-14 shrink-0 items-center justify-center rounded-md max-md:h-11 max-md:w-11"
-              style={{ color: `hsl(${tile.accent})` }}
+              className="screen icon-well flex h-14 w-14 shrink-0 items-center justify-center rounded-md max-md:h-11 max-md:w-11 [color:hsl(var(--row))] [.light_&]:[color:color-mix(in_oklab,hsl(var(--row))_62%,black)]"
+              style={{ "--row": rowHue(i) } as React.CSSProperties}
             >
               {tile.icon}
             </span>
