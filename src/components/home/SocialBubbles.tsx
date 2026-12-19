@@ -41,13 +41,13 @@ const COFFEE_LOOK: CSSProperties = {
 };
 
 const BUBBLE =
-  "flex h-12 w-12 max-[389px]:h-11 max-[389px]:w-11 items-center justify-center rounded-full transition-[transform,filter] duration-200 hover:-translate-y-1 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#09081a] motion-reduce:transition-none md:h-11 md:w-11";
+  "flex h-12 w-12 max-[389px]:h-11 max-[389px]:w-11 items-center justify-center rounded-full transition-[transform,filter] duration-200 hover:-translate-y-1 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-transparent motion-reduce:transition-none md:h-11 md:w-11";
 
-/** PokéIQ's socials as a row of bubbles, one per network, then Buy Me a Coffee: the hub's bottom-right corner, or under the modes on a phone. */
-export function HubSocials({ className }: { className?: string }) {
+/** PokéIQ's socials as a row of bubbles, one per network, then Buy Me a Coffee. On the home page under Today, and on the PokéGuessr hub. */
+export function SocialBubbles({ className }: { className?: string }) {
   const t = useT(home);
   return (
-    <ul className={cn("flex items-center gap-3.5 max-[389px]:gap-2 md:gap-2.5", className)} aria-label={t("socials")} data-testid="geo-socials">
+    <ul className={cn("flex items-center gap-3.5 max-[389px]:gap-2 md:gap-2.5", className)} aria-label={t("socials")} data-testid="socials">
       {SOCIALS.map((s) => (
         <li key={s.id}>
           <a
@@ -56,7 +56,7 @@ export function HubSocials({ className }: { className?: string }) {
             rel="noopener noreferrer"
             aria-label={t("socialOn", { name: s.name })}
             title={s.name}
-            data-testid={`geo-social-${s.id}`}
+            data-testid={`social-${s.id}`}
             style={LOOK[s.id]}
             className={cn(BUBBLE, "text-white")}
           >
@@ -73,7 +73,7 @@ export function HubSocials({ className }: { className?: string }) {
           rel="noopener noreferrer"
           aria-label={t("coffee")}
           title={t("coffee")}
-          data-testid="geo-social-coffee"
+          data-testid="social-coffee"
           style={COFFEE_LOOK}
           className={cn(BUBBLE, "text-[#0d0c22]")}
         >
