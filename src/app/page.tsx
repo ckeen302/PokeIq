@@ -51,9 +51,14 @@ export default function HomePage() {
           <TodaySection />
         </ClientMessages>
       </div>
-      <ClientMessages namespaces={[home]}>
-        <SocialBubbles className="justify-center" />
-      </ClientMessages>
+      {/* The row sits on its own, framed by a hairline either side. */}
+      <div className="flex items-center justify-center gap-5 pb-1 lg:pt-2">
+        <span className="h-px w-full max-w-[9rem] bg-gradient-to-r max-sm:hidden from-transparent to-foreground/15" aria-hidden />
+        <ClientMessages namespaces={[home]}>
+          <SocialBubbles className="shrink-0" />
+        </ClientMessages>
+        <span className="h-px w-full max-w-[9rem] bg-gradient-to-l max-sm:hidden from-transparent to-foreground/15" aria-hidden />
+      </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(t.locale === "en" ? websiteWithSearch() : websiteWithSearch(t.locale, serverT(site)("description"))) }} />
     </div>
   );
