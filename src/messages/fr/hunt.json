@@ -25,7 +25,20 @@
     "play": "Jouer",
     "playOn": "Jouer sur {map}",
     "best": "Record : {score}",
-    "back": "PokéGuessr"
+    "back": "PokéGuessr",
+    "theme": {
+      "label": "Pokémon",
+      "all": "Tous les Pokémon",
+      "legendary": "Légendaires",
+      "rare": "Raretés",
+      "type": "Un seul type",
+      "typeLabel": "Type",
+      "blurb": {
+        "legendary": "Pokémon légendaires et fabuleux. Épinglez le seul endroit où chacun attend.",
+        "rare": "Uniquement des Pokémon qui vivent dans un ou deux endroits.",
+        "type": "Chaque manche est un Pokémon de type {type}."
+      }
+    }
   },
   "board": {
     "title": "Les meilleurs chasseurs du jour",
@@ -76,7 +89,8 @@
   "hud": {
     "daily": "Chasse du jour nº {n}",
     "world": "Monde",
-    "mode": "Chasse aux Pokémon"
+    "mode": "Chasse aux Pokémon",
+    "type": "Type {type}"
   },
   "reveal": {
     "timeUp": "Temps écoulé !",
@@ -113,5 +127,25 @@
     "retry": "Réessayer",
     "back": "Retour aux chasses",
     "artFailed": "L'image ne s'est pas chargée, mais le nom est bien là."
+  },
+  "types": {
+    "normal": "Normal",
+    "fire": "Feu",
+    "water": "Eau",
+    "electric": "Électrik",
+    "grass": "Plante",
+    "ice": "Glace",
+    "fighting": "Combat",
+    "poison": "Poison",
+    "ground": "Sol",
+    "flying": "Vol",
+    "psychic": "Psy",
+    "bug": "Insecte",
+    "rock": "Roche",
+    "ghost": "Spectre",
+    "dragon": "Dragon",
+    "dark": "Ténèbres",
+    "steel": "Acier",
+    "fairy": "Fée"
   }
 }

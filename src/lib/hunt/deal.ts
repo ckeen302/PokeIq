@@ -1,5 +1,5 @@
 import { Rng } from "@/lib/rng";
-import { HUNT_REGION_OF_GEO, HUNT_ROUNDS, type HuntDifficulty, type HuntEntry, type HuntMapRegionId, type HuntMode } from "./types";
+import { HUNT_RARE_MAX_PLACES, HUNT_REGION_OF_GEO, HUNT_ROUNDS, huntThemeType, type HuntDifficulty, type HuntEntry, type HuntMapRegionId, type HuntMode, type HuntTheme } from "./types";
 
 /**
  * Which Pokémon a game deals: pure (the seed decides), so the Daily is the same for everyone and a test
@@ -27,6 +27,8 @@ export interface DealOptions {
   mode: HuntMode;
   region?: HuntMapRegionId;
   difficulty?: HuntDifficulty;
+  /** A themed hunt (world map): only that kind of Pokémon. */
+  theme?: HuntTheme;
   rounds?: number;
   /** Entry ids the player saw lately (most recent first): dealt only when nothing fresher is left. */
   recent?: readonly string[];
@@ -63,10 +65,23 @@ export function easyPool(entries: readonly HuntEntry[], mode: HuntMode, region?:
   return entries.filter((e) => e.famous && e.home);
 }
 
+/**
+ * A themed hunt's Pokémon (world map). `entries` is the table the theme reads: the legendary table for
+ * "legendary" (every one is dealt, one spot or many), the main table for the rest. "rare" is the Pokémon
+ * that live in one or two places (a single spot is the point, famous or not); a type theme is the usual
+ * world pool cut down to that type.
+ */
+export function themePool(entries: readonly HuntEntry[], theme: HuntTheme): HuntEntry[] {
+  if (theme === "legendary") return [...entries];
+  if (theme === "rare") return entries.filter((e) => !e.everywhere && e.places.length <= HUNT_RARE_MAX_PLACES);
+  const type = huntThemeType(theme);
+  return eligible(entries, "classic").filter((e) => !!type && e.types.includes(type));
+}
+
 export function dealHunt(entries: readonly HuntEntry[], seed: string, opts: DealOptions): HuntEntry[] {
   const rounds = opts.rounds ?? HUNT_ROUNDS;
   const rng = new Rng(`hunt:${seed}`);
-  const pool = eligible(entries, opts.mode, opts.region);
+  const pool = opts.theme ? themePool(entries, opts.theme) : eligible(entries, opts.mode, opts.region);
   const diff = (e: HuntEntry) => difficultyFor(e, opts.mode, opts.region);
   const sorted = [...pool].sort((a, b) => diff(a) - diff(b) || a.id.localeCompare(b.id));
   const third = Math.max(1, Math.ceil(sorted.length / 3));

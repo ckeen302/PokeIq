@@ -25,7 +25,20 @@
     "play": "プレイ",
     "playOn": "{map}でプレイ",
     "best": "ベスト：{score}",
-    "back": "PokéGuessr"
+    "back": "PokéGuessr",
+    "theme": {
+      "label": "ポケモン",
+      "all": "すべてのポケモン",
+      "legendary": "伝説のポケモン",
+      "rare": "レアなポケモン",
+      "type": "タイプをえらぶ",
+      "typeLabel": "タイプ",
+      "blurb": {
+        "legendary": "伝説と幻のポケモンだけ。それぞれが待つ場所にピンを立てよう。",
+        "rare": "1〜2か所にしかいないポケモンだけ。",
+        "type": "毎ラウンド{type}タイプのポケモン。"
+      }
+    }
   },
   "board": {
     "title": "今日のトップハンター",
@@ -76,7 +89,8 @@
   "hud": {
     "daily": "デイリーハント #{n}",
     "world": "世界",
-    "mode": "ポケモンハント"
+    "mode": "ポケモンハント",
+    "type": "{type}タイプ"
   },
   "reveal": {
     "timeUp": "時間切れ！",
@@ -113,5 +127,25 @@
     "retry": "もう一度",
     "back": "ハント一覧へ",
     "artFailed": "画像を読み込めませんでしたが、名前は表示されています。"
+  },
+  "types": {
+    "normal": "ノーマル",
+    "fire": "ほのお",
+    "water": "みず",
+    "electric": "でんき",
+    "grass": "くさ",
+    "ice": "こおり",
+    "fighting": "かくとう",
+    "poison": "どく",
+    "ground": "じめん",
+    "flying": "ひこう",
+    "psychic": "エスパー",
+    "bug": "むし",
+    "rock": "いわ",
+    "ghost": "ゴースト",
+    "dragon": "ドラゴン",
+    "dark": "あく",
+    "steel": "はがね",
+    "fairy": "フェアリー"
   }
 }

@@ -25,7 +25,20 @@
     "play": "Play",
     "playOn": "Play on {map}",
     "best": "Best: {score}",
-    "back": "Back to PokéGuessr"
+    "back": "Back to PokéGuessr",
+    "theme": {
+      "label": "Pokémon",
+      "all": "All Pokémon",
+      "legendary": "Legendaries",
+      "rare": "Rare finds",
+      "type": "One type",
+      "typeLabel": "Type",
+      "blurb": {
+        "legendary": "Legendary and mythical Pokémon. Pin the one place each waits.",
+        "rare": "Only Pokémon that live in one or two places.",
+        "type": "Every round is a {type}-type Pokémon."
+      }
+    }
   },
   "board": {
     "title": "Today's best hunters",
@@ -76,7 +89,8 @@
   "hud": {
     "daily": "Daily Hunt #{n}",
     "world": "World",
-    "mode": "Pokémon Hunt"
+    "mode": "Pokémon Hunt",
+    "type": "{type} type"
   },
   "reveal": {
     "timeUp": "Time's up!",
@@ -113,5 +127,25 @@
     "retry": "Try again",
     "back": "Back to the hunts",
     "artFailed": "The picture didn't load, but the name's right there."
+  },
+  "types": {
+    "normal": "Normal",
+    "fire": "Fire",
+    "water": "Water",
+    "electric": "Electric",
+    "grass": "Grass",
+    "ice": "Ice",
+    "fighting": "Fighting",
+    "poison": "Poison",
+    "ground": "Ground",
+    "flying": "Flying",
+    "psychic": "Psychic",
+    "bug": "Bug",
+    "rock": "Rock",
+    "ghost": "Ghost",
+    "dragon": "Dragon",
+    "dark": "Dark",
+    "steel": "Steel",
+    "fairy": "Fairy"
   }
 }

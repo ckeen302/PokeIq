@@ -18,8 +18,11 @@ import {
   HUNT_ROUND_OPTIONS,
   HUNT_TIMERS,
   HUNT_TIMER_S,
+  huntThemeType,
   isHuntMapRegion,
+  isHuntTheme,
   type HuntRounds,
+  type HuntTheme,
   type HuntTimer,
   type HuntDifficulty,
   type HuntGuessResponse,
@@ -59,6 +62,7 @@ interface Game {
   timer: number;
   daily?: { date: string; number: number };
   difficulty: HuntDifficulty;
+  theme?: HuntTheme;
   practice?: boolean;
   round: HuntRoundPublic;
 }
@@ -110,13 +114,14 @@ interface DailyRecord {
  * The best totals kept on this device: the Daily, and each map and difficulty ("world:normal"). A game of another
  * length than 5 rounds keeps its own best ("world:normal:10"): totals of different lengths don't compare.
  */
-const bestKey = (mode: HuntMode, map: string, difficulty: HuntDifficulty, rounds: number = HUNT_ROUNDS) =>
-  mode === "daily" ? "daily" : `${map}:${difficulty}${rounds === HUNT_ROUNDS ? "" : `:${rounds}`}`;
+const bestKey = (mode: HuntMode, map: string, difficulty: HuntDifficulty, rounds: number = HUNT_ROUNDS, theme?: HuntTheme | null) =>
+  mode === "daily" ? "daily" : `${map}:${difficulty}${rounds === HUNT_ROUNDS ? "" : `:${rounds}`}${theme ? `:${theme}` : ""}`;
 
 interface SetupMemory {
   map?: string;
   rounds?: number;
   timer?: number;
+  theme?: string | null;
 }
 
 const pokemonOf = (r: HuntRoundPublic): HuntPokemonView => ({ id: r.id, name: r.name, dex: r.dex, art: r.art });
@@ -167,6 +172,8 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
   const [rounds, setRounds] = useState<HuntRounds>(HUNT_ROUNDS);
   const [timer, setTimer] = useState<HuntTimer>(HUNT_TIMER_S);
   /** The setup's choice: today's Daily Hunt, or a free hunt. */
+  /** A themed hunt (world map only): null is the usual mix. */
+  const [theme, setTheme] = useState<HuntTheme | null>(null);
   const [mode, setMode] = useState<HuntPlay>("free");
   const [today, setToday] = useState<string | null>(null);
   const [daily, setDaily] = useState<DailyRecord | null>(null);
@@ -189,12 +196,20 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
     if (setup.map && (setup.map === WORLD_REGION || isHuntMapRegion(setup.map))) setMap(setup.map);
     if ((HUNT_ROUND_OPTIONS as readonly number[]).includes(setup.rounds ?? -1)) setRounds(setup.rounds as HuntRounds);
     if ((HUNT_TIMERS as readonly number[]).includes(setup.timer ?? -1)) setTimer(setup.timer as HuntTimer);
+    if (isHuntTheme(setup.theme) && (setup.map ?? WORLD_REGION) === WORLD_REGION) setTheme(setup.theme);
   }, []);
   // The last setup is kept on this device: map, game length and round clock.
   const remember = (patch: SetupMemory) => write(SETUP_KEY, { ...read<SetupMemory>(SETUP_KEY, {}), ...patch });
+  // A themed hunt is played on the whole world's map: picking a region ends the theme, picking a theme goes to the world.
   const chooseMap = (id: string) => {
     setMap(id);
-    remember({ map: id });
+    if (id !== WORLD_REGION) setTheme(null);
+    remember({ map: id, ...(id !== WORLD_REGION ? { theme: null } : {}) });
+  };
+  const chooseTheme = (next: HuntTheme | null) => {
+    setTheme(next);
+    if (next) setMap(WORLD_REGION);
+    remember({ theme: next, ...(next ? { map: WORLD_REGION } : {}) });
   };
   const chooseRounds = (n: HuntRounds) => {
     setRounds(n);
@@ -238,9 +253,10 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
       const body = await post<HuntStartResponse>("/api/geo/hunt", {
         mode: !free ? "daily" : region ? "region" : "classic",
         ...(region ? { region } : {}),
+        ...(free && !region && theme ? { theme } : {}),
         ...(free ? { recent: read<string[]>(RECENT_KEY, []), rounds, timer } : { date: localDateString() }),
       });
-      setGame({ token: body.token, mode: body.mode, map: mapOf(body.map), rounds: body.rounds, timer: body.timer, daily: body.daily, difficulty: body.difficulty, practice: body.practice, round: body.round });
+      setGame({ token: body.token, mode: body.mode, map: mapOf(body.map), rounds: body.rounds, timer: body.timer, daily: body.daily, difficulty: body.difficulty, theme: body.theme, practice: body.practice, round: body.round });
       setPlayed([]);
       beginRound(body.timer);
       setPhase("playing");
@@ -291,7 +307,7 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
         const recent = read<string[]>(RECENT_KEY, []);
         write(RECENT_KEY, [body.reveal.id, ...recent.filter((id) => id !== body.reveal.id)].slice(0, RECENT_MAX));
         if (body.done && body.result) {
-          const key = bestKey(game.mode, game.map.id, game.difficulty, game.rounds);
+          const key = bestKey(game.mode, game.map.id, game.difficulty, game.rounds, game.theme);
           const prev = read<Record<string, number>>(BEST_KEY, {});
           setNewBest(!!prev[key] && body.result.score > prev[key]);
           if (body.result.score > (prev[key] ?? 0)) {
@@ -374,7 +390,9 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
     onPlay: (what: HuntPlay) => void start(what),
     busy,
     daily: dailyInfo,
-    best: best[bestKey("classic", map, "normal", rounds)],
+    best: best[bestKey("classic", map, "normal", rounds, map === WORLD_REGION ? theme : null)],
+    theme,
+    onTheme: chooseTheme,
     rounds,
     onRounds: chooseRounds,
     timer,
@@ -401,8 +419,13 @@ export function HuntGame({ maps, inline = false, open = true, onClose, onActive 
 
   let screen: React.ReactNode = null;
   if (game && phase !== "setup" && phase !== "starting") {
+    const themeLabel = (th?: HuntTheme) => {
+      if (!th) return null;
+      const ty = huntThemeType(th);
+      return ty ? t("hud.type", { type: t(`types.${ty}`) }) : t(`setup.theme.${th as "legendary" | "rare"}`);
+    };
     const mapLabel = game.mode === "region" ? regionName(game.map.id) : t("hud.world");
-    const modeLine = [game.daily ? t("hud.daily", { n: game.daily.number }) : t("hud.mode"), mapLabel, game.difficulty !== "normal" ? t(`setup.level.${game.difficulty}`) : null].filter(Boolean).join(" · ");
+    const modeLine = [game.daily ? t("hud.daily", { n: game.daily.number }) : t("hud.mode"), mapLabel, themeLabel(game.theme), game.difficulty !== "normal" ? t(`setup.level.${game.difficulty}`) : null].filter(Boolean).join(" · ");
     const scores = played.map((p) => p.body.score);
     if (phase === "results") {
       const rounds: HuntResultRound[] = played.map((p) => ({ pokemon: pokemonOf(p.round), score: p.body.score, hintCost: p.body.reveal.hintCost, ...revealView(p.body.reveal, regionName) }));

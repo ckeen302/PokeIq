@@ -1,6 +1,7 @@
 import "server-only";
 import geo from "@/data/geo.json";
 import answers from "@/data/hunt/answers.json";
+import legendary from "@/data/hunt/legendary.json";
 import TYPES_JA from "@/data/i18n/ja/types.json";
 import TYPES_ES from "@/data/i18n/es/types.json";
 import TYPES_FR from "@/data/i18n/fr/types.json";
@@ -27,7 +28,9 @@ import {
   huntTimerOf,
   huntAfterHints,
   huntScales,
+  huntThemeType,
   isHuntMapRegion,
+  isHuntTheme,
   type HuntAnswerFile,
   type HuntDailyResult,
   type HuntDifficulty,
@@ -47,6 +50,7 @@ import {
   type HuntSpec,
   type HuntSpot,
   type HuntStartResponse,
+  type HuntTheme,
 } from "@/lib/hunt/types";
 
 /**
@@ -141,8 +145,13 @@ function load(file: HuntAnswerFile): { entries: HuntEntry[]; byId: Map<string, L
 }
 
 const TABLE = load(answers as unknown as HuntAnswerFile);
-/** Places in the table that aren't on the map (tests read this: it must be empty). */
-export const huntTableProblems = (): readonly string[] => TABLE.problems;
+/** The Legendaries theme's own table (the main one is normal wild encounters only). No id is in both. */
+const LEGENDARY = load(legendary as unknown as HuntAnswerFile);
+/** A dealt Pokémon, from whichever table holds it. */
+const loadedOf = (id: string): Loaded | undefined => TABLE.byId.get(id) ?? LEGENDARY.byId.get(id);
+/** Places in the tables that aren't on the map (tests read this: it must be empty). */
+export const huntTableProblems = (): readonly string[] => [...TABLE.problems, ...LEGENDARY.problems];
+export const huntLegendaryEntries = (): readonly HuntEntry[] => LEGENDARY.entries;
 export const huntEntries = (): readonly HuntEntry[] => TABLE.entries;
 export const huntIsSample = () => !!(answers as unknown as HuntAnswerFile).sample;
 
@@ -202,11 +211,16 @@ export function isHuntPlayable(spec: HuntSpec): boolean {
 }
 
 function dealFor(spec: HuntSpec, seed: string, recent?: readonly string[]): HuntEntry[] {
-  return dealHunt(TABLE.entries, seed, { mode: spec.mode, region: spec.region, difficulty: spec.difficulty ?? "normal", rounds: huntRoundsOf(spec), recent });
+  const table = spec.theme === "legendary" ? LEGENDARY : TABLE;
+  return dealHunt(table.entries, seed, { mode: spec.mode, region: spec.region, difficulty: spec.difficulty ?? "normal", theme: spec.theme, rounds: huntRoundsOf(spec), recent });
 }
 
-/** The hints a spec offers: none on Hard. */
-const hintsOf = (spec: HuntSpec): HuntHintKind[] => (spec.difficulty === "hard" ? [] : [...HUNT_HINTS]);
+/**
+ * The hints a spec offers: none on Hard. A type hunt has no type hint (the type is the theme), and a
+ * legendary hunt no place hint (a fixed encounter isn't grass, cave or water).
+ */
+const hintsOf = (spec: HuntSpec): HuntHintKind[] =>
+  spec.difficulty === "hard" ? [] : HUNT_HINTS.filter((h) => !(h === "type" && huntThemeType(spec.theme)) && !(h === "place" && spec.theme === "legendary"));
 
 function publicRound(spec: HuntSpec, index: number, loaded: Loaded): HuntRoundPublic {
   return { index, id: loaded.entry.id, dex: loaded.entry.dex, name: loaded.entry.name, art: artUrl(loaded.entry.art, 400), hints: hintsOf(spec) };
@@ -222,6 +236,8 @@ export interface HuntStartInput {
   region?: HuntMapRegionId;
   difficulty?: HuntDifficulty;
   date?: string;
+  /** Classic only: a themed hunt. */
+  theme?: HuntTheme;
   /** Free hunts: the game length and round clock picked (the Daily always plays HUNT_ROUNDS at HUNT_TIMER_S). */
   rounds?: HuntRounds;
   timer?: HuntTimer;
@@ -236,6 +252,10 @@ export function startHunt(input: HuntStartInput, now = Date.now()): HuntStartOut
   if (input.mode === "region") {
     if (!isHuntMapRegion(input.region)) return { ok: false, status: 400, error: "Pick a region." };
     spec.region = input.region;
+  }
+  if (input.theme !== undefined) {
+    if (input.mode !== "classic" || !isHuntTheme(input.theme)) return { ok: false, status: 400, error: "Themed hunts are played on the world map." };
+    spec.theme = input.theme;
   }
   if (input.mode === "daily") {
     const date = input.date ?? new Date(now).toISOString().slice(0, 10);
@@ -253,7 +273,7 @@ export function startHunt(input: HuntStartInput, now = Date.now()): HuntStartOut
   const dealt = dealFor(spec, seed, spec.daily ? undefined : input.recent);
   if (dealt.length < huntRoundsOf(spec)) return { ok: false, status: 409, error: spec.rounds ? "Not enough Pokémon on that map for that many rounds. Pick fewer." : "Not enough Pokémon to hunt on that map yet." };
   const state: HuntState = { v: 2, sid: randomId(), spec, plan: seal(dealt.map((e) => e.id)), startedAt: now, roundAt: now, hints: [], log: [], ...(input.name ? { name: input.name } : {}) };
-  const first = TABLE.byId.get(dealt[0].id)!;
+  const first = loadedOf(dealt[0].id)!;
   return {
     ok: true,
     body: {
@@ -263,6 +283,7 @@ export function startHunt(input: HuntStartInput, now = Date.now()): HuntStartOut
       rounds: huntRoundsOf(spec),
       timer: huntTimerOf(spec),
       difficulty: spec.difficulty ?? "normal",
+      ...(spec.theme ? { theme: spec.theme } : {}),
       ...(spec.daily ? { daily: { date: spec.daily, number: huntDailyNumber(spec.daily) } } : {}),
       ...(spec.practice ? { practice: true } : {}),
       round: publicRound(spec, 0, first),
@@ -295,7 +316,7 @@ function current(state: HuntState, now: number): { ok: true; ids: string[]; inde
   if (!ids) return { ok: false, status: 401, error: "Game expired or invalid. Start a new one." };
   const index = state.log.length;
   if (index >= ids.length) return { ok: false, status: 409, error: "This game is already over." };
-  const loaded = TABLE.byId.get(ids[index]);
+  const loaded = loadedOf(ids[index]);
   if (!loaded) return { ok: false, status: 409, error: "Pokémon Hunt was just updated. Start a new game." };
   return { ok: true, ids, index, loaded };
 }
@@ -438,7 +459,7 @@ export function gradeHunt(state: HuntState, guess: { pins: HuntPin[]; timeout?: 
       score: total,
       max: ids.length * HUNT_MAX_ROUND_SCORE,
       rounds: next.log.map(([s, h], i) => {
-        const e = TABLE.byId.get(ids[i])?.entry;
+        const e = loadedOf(ids[i])?.entry;
         return { id: ids[i], name: e?.name ?? "", art: e ? artUrl(e.art, 160) : "", score: s, hints: h };
       }),
       durationMs,
@@ -449,7 +470,7 @@ export function gradeHunt(state: HuntState, guess: { pins: HuntPin[]; timeout?: 
       result.resultToken = signToken("hunt-result", signed);
     }
   }
-  const nextLoaded = done ? undefined : TABLE.byId.get(ids[index + 1]);
+  const nextLoaded = done ? undefined : loadedOf(ids[index + 1]);
   return {
     ok: true,
     claimKey: huntRoundKey(state),

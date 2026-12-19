@@ -25,7 +25,20 @@
     "play": "Jugar",
     "playOn": "Jugar en {map}",
     "best": "Mejor: {score}",
-    "back": "PokéGuessr"
+    "back": "PokéGuessr",
+    "theme": {
+      "label": "Pokémon",
+      "all": "Todos los Pokémon",
+      "legendary": "Legendarios",
+      "rare": "Hallazgos raros",
+      "type": "Un tipo",
+      "typeLabel": "Tipo",
+      "blurb": {
+        "legendary": "Pokémon legendarios y singulares. Marca el único lugar donde espera cada uno.",
+        "rare": "Solo Pokémon que viven en uno o dos lugares.",
+        "type": "Cada ronda es un Pokémon de tipo {type}."
+      }
+    }
   },
   "board": {
     "title": "Los mejores cazadores de hoy",
@@ -76,7 +89,8 @@
   "hud": {
     "daily": "Caza diaria n.º {n}",
     "world": "Mundo",
-    "mode": "Caza Pokémon"
+    "mode": "Caza Pokémon",
+    "type": "Tipo {type}"
   },
   "reveal": {
     "timeUp": "¡Se acabó el tiempo!",
@@ -113,5 +127,25 @@
     "retry": "Reintentar",
     "back": "Volver a las cazas",
     "artFailed": "La imagen no ha cargado, pero ahí tienes el nombre."
+  },
+  "types": {
+    "normal": "Normal",
+    "fire": "Fuego",
+    "water": "Agua",
+    "electric": "Eléctrico",
+    "grass": "Planta",
+    "ice": "Hielo",
+    "fighting": "Lucha",
+    "poison": "Veneno",
+    "ground": "Tierra",
+    "flying": "Volador",
+    "psychic": "Psíquico",
+    "bug": "Bicho",
+    "rock": "Roca",
+    "ghost": "Fantasma",
+    "dragon": "Dragón",
+    "dark": "Siniestro",
+    "steel": "Acero",
+    "fairy": "Hada"
   }
 }

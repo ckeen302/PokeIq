@@ -25,7 +25,20 @@
     "play": "Gioca",
     "playOn": "Gioca a {map}",
     "best": "Record: {score}",
-    "back": "PokéGuessr"
+    "back": "PokéGuessr",
+    "theme": {
+      "label": "Pokémon",
+      "all": "Tutti i Pokémon",
+      "legendary": "Leggendari",
+      "rare": "Rarità",
+      "type": "Un solo tipo",
+      "typeLabel": "Tipo",
+      "blurb": {
+        "legendary": "Pokémon leggendari e misteriosi. Metti il segnaposto nell'unico luogo in cui ognuno aspetta.",
+        "rare": "Solo Pokémon che vivono in uno o due luoghi.",
+        "type": "Ogni round è un Pokémon di tipo {type}."
+      }
+    }
   },
   "board": {
     "title": "I migliori cacciatori di oggi",
@@ -76,7 +89,8 @@
   "hud": {
     "daily": "Caccia del giorno n. {n}",
     "world": "Mondo",
-    "mode": "Caccia ai Pokémon"
+    "mode": "Caccia ai Pokémon",
+    "type": "Tipo {type}"
   },
   "reveal": {
     "timeUp": "Tempo scaduto!",
@@ -113,5 +127,25 @@
     "retry": "Riprova",
     "back": "Torna alle cacce",
     "artFailed": "L'immagine non si è caricata, ma il nome è lì."
+  },
+  "types": {
+    "normal": "Normale",
+    "fire": "Fuoco",
+    "water": "Acqua",
+    "electric": "Elettro",
+    "grass": "Erba",
+    "ice": "Ghiaccio",
+    "fighting": "Lotta",
+    "poison": "Veleno",
+    "ground": "Terra",
+    "flying": "Volante",
+    "psychic": "Psico",
+    "bug": "Coleottero",
+    "rock": "Roccia",
+    "ghost": "Spettro",
+    "dragon": "Drago",
+    "dark": "Buio",
+    "steel": "Acciaio",
+    "fairy": "Folletto"
   }
 }

@@ -25,7 +25,20 @@
     "play": "Spielen",
     "playOn": "In {map} spielen",
     "best": "Bestwert: {score}",
-    "back": "PokéGuessr"
+    "back": "PokéGuessr",
+    "theme": {
+      "label": "Pokémon",
+      "all": "Alle Pokémon",
+      "legendary": "Legendäre",
+      "rare": "Seltene Funde",
+      "type": "Ein Typ",
+      "typeLabel": "Typ",
+      "blurb": {
+        "legendary": "Legendäre und mysteriöse Pokémon. Setze die Nadel dort, wo jedes wartet.",
+        "rare": "Nur Pokémon, die an ein oder zwei Orten leben.",
+        "type": "Jede Runde ein Pokémon vom Typ {type}."
+      }
+    }
   },
   "board": {
     "title": "Die besten Jäger von heute",
@@ -76,7 +89,8 @@
   "hud": {
     "daily": "Tagesjagd Nr. {n}",
     "world": "Welt",
-    "mode": "Pokémon-Jagd"
+    "mode": "Pokémon-Jagd",
+    "type": "Typ {type}"
   },
   "reveal": {
     "timeUp": "Zeit um!",
@@ -113,5 +127,25 @@
     "retry": "Nochmal versuchen",
     "back": "Zurück zu den Jagden",
     "artFailed": "Das Bild wurde nicht geladen, aber der Name steht da."
+  },
+  "types": {
+    "normal": "Normal",
+    "fire": "Feuer",
+    "water": "Wasser",
+    "electric": "Elektro",
+    "grass": "Pflanze",
+    "ice": "Eis",
+    "fighting": "Kampf",
+    "poison": "Gift",
+    "ground": "Boden",
+    "flying": "Flug",
+    "psychic": "Psycho",
+    "bug": "Käfer",
+    "rock": "Gestein",
+    "ghost": "Geist",
+    "dragon": "Drache",
+    "dark": "Unlicht",
+    "steel": "Stahl",
+    "fairy": "Fee"
   }
 }

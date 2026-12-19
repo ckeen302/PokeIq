@@ -188,6 +188,24 @@ export type HuntHint =
   | { kind: "place"; kinds: HuntPlaceKind[] }
   | { kind: "games"; /** Each game it's found in on this map, as the reveal labels games ("Diamond / Pearl"). */ games: string[] };
 
+/**
+ * Themed hunts: a free hunt on the world map that deals from one kind of Pokémon only.
+ * "legendary": legendary and mythical Pokémon at their one-off encounter (a table of its own,
+ * src/data/hunt/legendary.json: the main table is normal wild encounters only).
+ * "rare": Pokémon found in one or two places. "type-<type>": one type only.
+ */
+export const HUNT_TYPES = ["normal", "fire", "water", "electric", "grass", "ice", "fighting", "poison", "ground", "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"] as const;
+export type HuntType = (typeof HUNT_TYPES)[number];
+export type HuntTheme = "legendary" | "rare" | `type-${HuntType}`;
+export const HUNT_THEMES: readonly HuntTheme[] = ["legendary", "rare", ...HUNT_TYPES.map((t) => `type-${t}` as const)];
+export const isHuntTheme = (v: unknown): v is HuntTheme => HUNT_THEMES.includes(v as HuntTheme);
+/** A type theme's type ("type-fire" → "fire"). */
+export const huntThemeType = (theme: HuntTheme | undefined): HuntType | null => (theme?.startsWith("type-") ? (theme.slice(5) as HuntType) : null);
+/** The most places a "rare" Pokémon lives in. */
+export const HUNT_RARE_MAX_PLACES = 2;
+/** How the reveal labels a legendary's one-off encounter. */
+export const HUNT_FIXED_METHOD = "Fixed encounter";
+
 /** A game as the client asks for it. */
 export interface HuntSpec {
   mode: HuntMode;
@@ -199,6 +217,8 @@ export interface HuntSpec {
   difficulty?: Exclude<HuntDifficulty, "normal">;
   /** A Daily played again on this device: never ranked. */
   practice?: "repeat-daily";
+  /** Classic only: a themed hunt (the usual mix when left out). */
+  theme?: HuntTheme;
   /** Free hunts: how many rounds (HUNT_ROUNDS when left out). */
   rounds?: HuntRounds;
   /** Free hunts: seconds per round, 0 for no clock (HUNT_TIMER_S when left out). */
@@ -230,6 +250,8 @@ export interface HuntStartRequest {
   mode: HuntMode;
   region?: HuntMapRegionId;
   difficulty?: HuntDifficulty;
+  /** Classic only: a themed hunt. */
+  theme?: HuntTheme;
   /** Daily: the player's local date (YYYY-MM-DD), like every daily on the site (the server allows a day either side of UTC). */
   date?: string;
   /** Entry ids the player saw lately, most recent first (free play deals fresh ones first). */
@@ -247,6 +269,7 @@ export interface HuntStartResponse {
   timer: number;
   daily?: { date: string; number: number };
   difficulty: HuntDifficulty;
+  theme?: HuntTheme;
   /** A Daily played again on this device: it can't go on the board. */
   practice?: boolean;
   round: HuntRoundPublic;

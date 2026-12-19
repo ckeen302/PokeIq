@@ -7,7 +7,8 @@ import { CARD } from "@/components/geo/HubTop";
 import { PrimaryAction, Segmented, SetupSection } from "@/components/geo/SetupModal";
 import { MapTiles } from "@/components/geo/MapTiles";
 import { RoundsPicker, TimerPicker } from "@/components/geo/GeoSettings";
-import type { HuntRounds, HuntTimer } from "@/lib/hunt/types";
+import { HUNT_TYPES, huntThemeType, type HuntRounds, type HuntTheme, type HuntTimer, type HuntType } from "@/lib/hunt/types";
+import { TYPE_COLORS } from "@/lib/pokemon/type-colors";
 import { useT } from "@/i18n/client";
 import { formatNumber } from "@/i18n/format";
 import huntNs from "@/messages/hunt";
@@ -31,6 +32,10 @@ const HUNT_TILES = new Set(["kanto", "johto", "hoenn", "sinnoh", "unova", "kalos
 const HUNT_TILE_PICTURES: Record<string, string> = Object.fromEntries(
   ["world", "kanto", "johto", "hoenn", "sinnoh", "unova", "kalos", "alola", "galar", "paldea"].map((id) => [id, `/geo/${HUNT_TILES.has(id) ? "hunt" : "classic"}-tiles/${id}.webp`]),
 );
+
+/** The setup's themed-hunt choice: the usual mix, the two fixed themes, or one type. */
+type ThemeChoice = "all" | "legendary" | "rare" | "type";
+const choiceOf = (theme: HuntTheme | null): ThemeChoice => (!theme ? "all" : huntThemeType(theme) ? "type" : (theme as "legendary" | "rare"));
 
 /** The map a free hunt is played on: the picked one (the world if it's gone). */
 export function huntPicked(maps: GeoRegionInfo[], map: string): GeoRegionInfo {
@@ -99,6 +104,8 @@ export function HuntSetup({
   onRounds,
   timer,
   onTimer,
+  theme,
+  onTheme,
 }: {
   id?: string;
   /** The world, then the regions a hunt can be played on. */
@@ -123,8 +130,13 @@ export function HuntSetup({
   onRounds: (n: HuntRounds) => void;
   timer: HuntTimer;
   onTimer: (s: HuntTimer) => void;
+  /** A themed hunt (played on the world map): null is the usual mix. */
+  theme: HuntTheme | null;
+  onTheme: (theme: HuntTheme | null) => void;
 }) {
   const t = useT(huntNs);
+  const choice = choiceOf(theme);
+  const type = huntThemeType(theme ?? undefined);
   const fmt = (n: number) => formatNumber(n, t.locale);
   const picked = huntPicked(maps, map);
   const played = daily?.score !== undefined;
@@ -165,6 +177,48 @@ export function HuntSetup({
           <SetupSection label={t("setup.map")}>
             <MapTiles maps={maps} value={picked.id} onChange={onMap} label={t("setup.map")} tilePrefix="hunt-map" testId="hunt-map-picker" pictures={HUNT_TILE_PICTURES} />
             {best !== undefined && <p className="text-xs font-semibold text-[#ffd27a] [.light_&]:text-[#8a5a00]">{t("setup.best", { score: fmt(best) })}</p>}
+          </SetupSection>
+          {/* Themed hunts: one kind of Pokémon only, on the whole world's map. */}
+          <SetupSection label={t("setup.theme.label")}>
+            <Segmented<ThemeChoice>
+              label={t("setup.theme.label")}
+              value={choice}
+              onChange={(c) => onTheme(c === "all" ? null : c === "type" ? `type-${type ?? "fire"}` : c)}
+              testId="hunt-theme"
+              columns={4}
+              options={(["all", "legendary", "rare", "type"] as const).map((c) => ({ value: c, label: t(`setup.theme.${c}`), testId: `hunt-theme-${c}` }))}
+            />
+            {choice === "type" && (
+              <div role="radiogroup" aria-label={t("setup.theme.typeLabel")} className="grid grid-cols-3 gap-2 sm:grid-cols-6" data-testid="hunt-types">
+                {HUNT_TYPES.map((ty: HuntType) => {
+                  const on = ty === type;
+                  return (
+                    <button
+                      key={ty}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => onTheme(`type-${ty}`)}
+                      data-testid={`hunt-type-${ty}`}
+                      className={cn(
+                        "flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2 text-sm font-semibold ring-1 ring-inset transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd27a]",
+                        on
+                          ? "bg-white text-[#1d1552] ring-white [.light_&]:bg-[#3b2a9c] [.light_&]:text-white [.light_&]:ring-[#3b2a9c]"
+                          : "bg-white/[0.06] text-white ring-white/15 hover:bg-white/[0.12] [.light_&]:bg-white [.light_&]:text-[#1d1552] [.light_&]:ring-[#d4c9ff] [.light_&]:hover:bg-[#f1edff]",
+                      )}
+                    >
+                      <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-black/20" style={{ backgroundColor: TYPE_COLORS[ty] }} />
+                      <span className="truncate">{t(`types.${ty}`)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            {choice !== "all" && (
+              <p className="text-sm text-[#d9d2ff]/85 [.light_&]:text-[#5a4fa0]" data-testid="hunt-theme-blurb">
+                {choice === "type" ? t("setup.theme.blurb.type", { type: t(`types.${type ?? "fire"}`) }) : t(`setup.theme.blurb.${choice}`)}
+              </p>
+            )}
           </SetupSection>
           {/* How long, how many: the same choices as Classic. */}
           <div className="grid gap-x-6 gap-y-7 sm:grid-cols-2">
