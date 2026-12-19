@@ -200,6 +200,48 @@ export function HowToCards({ cards }: { cards: HowToCard[] }) {
   );
 }
 
+export interface HowToRule {
+  icon: React.ReactNode;
+  title: string;
+  body: React.ReactNode;
+}
+
+function HowToRuleList({ rules }: { rules: HowToRule[] }) {
+  return (
+    <ul className="divide-y divide-foreground/10 overflow-hidden rounded-lg border border-foreground/10 bg-shade/20">
+      {rules.map((r) => (
+        <li key={r.title} className="flex items-start gap-3 px-3 py-2">
+          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-screen/15 text-screen [&>svg]:h-4 [&>svg]:w-4" aria-hidden>
+            {r.icon}
+          </span>
+          <div className="min-w-0">
+            <p className="font-display text-sm font-bold uppercase leading-tight tracking-wide">{r.title}</p>
+            <p className="mt-0.5 text-[13px] leading-snug text-muted-foreground">{r.body}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * The rules as one list: an icon, a name and a line each (PokéGuessr's). Folded under the demo on a phone, as the rule cards
+ * are and for the same reasons; open from 640px up.
+ */
+export function HowToRules({ rules }: { rules: HowToRule[] }) {
+  const wide = useMediaQuery("(min-width: 640px)", true);
+  const t = useT(howto);
+  if (wide) return <HowToRuleList rules={rules} />;
+  return (
+    <details className="rounded-lg border border-foreground/10 bg-shade/20 px-3 py-1.5" data-testid="howto-cards">
+      <summary className="tap cursor-pointer py-1.5 font-display text-sm font-bold uppercase tracking-wide">{t("rules")}</summary>
+      <div className="mb-1.5 mt-2">
+        <HowToRuleList rules={rules} />
+      </div>
+    </details>
+  );
+}
+
 /** "Let's play!" closes; "Don't show again" closes and stops the automatic first-visit pop-up on this device. In HowToDialog's footer. */
 export function HowToActions({ onClose, onNever }: { onClose: () => void; onNever?: () => void }) {
   const t = useT(howto);

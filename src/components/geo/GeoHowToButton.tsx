@@ -1,7 +1,7 @@
 "use client";
 
 import { preloadImage } from "@/lib/preload";
-import { GUESSR_DEMO_MAP, GUESSR_DEMO_SHOT } from "@/components/howto/guessr-demo-assets";
+import { GUESSR_DEMO_SHOT, GUESSR_DEMO_WORLD } from "@/components/howto/guessr-demo-assets";
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { CircleHelp } from "lucide-react";
@@ -61,7 +61,7 @@ export function GeoHowToLoader() {
     if (!seenDemo())
       raf = requestAnimationFrame(() => {
         raf = requestAnimationFrame(() => {
-          void Promise.all([preloadImage(GUESSR_DEMO_SHOT), preloadImage(GUESSR_DEMO_MAP)]).then(() => !off && setWanted((w) => w ?? "auto"));
+          void Promise.all([preloadImage(GUESSR_DEMO_SHOT), preloadImage(GUESSR_DEMO_WORLD)]).then(() => !off && setWanted((w) => w ?? "auto"));
         });
       });
     const ask = () => setWanted((w) => w ?? "asked");
