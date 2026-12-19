@@ -1,61 +1,97 @@
 import Link from "@/components/ui/Link";
-import { cn } from "@/lib/utils";
+import { LAB_CSS } from "@/components/lab/lab-css";
 import type { HubData, HubTool } from "./data";
-import { HubHeading, OpenPill } from "./parts";
 
 type Vars = React.CSSProperties & Record<`--${string}`, string>;
 
 /**
- * A tool's card, the 3D Lab's card in a smaller size: its picture on top (beside it, as a list row, on a phone), then just its name and Open (the tools explain
- * themselves). A plain card face, so it sits on the page in either theme. Pointing at it lights its border in the tool's
- * colour and eases the picture in.
+ * /tools: laid out like the 3D Lab (components/lab/LabPage.tsx), with its styles: a hero, then one row of equal cards (two to a row
+ * below lg), sized so a desktop shows the whole page without scrolling. Every picture is pre-sized (plain <img>, no optimiser).
  */
-function ToolCard({ tool, open, priority }: { tool: HubTool; open: string; priority?: boolean }) {
+
+/** The hero's picture: Tinkaton, Rotom and Klefki in the Tools workshop, by night and by day. Phones take a 16:9 copy (public/tools/phone). */
+const HERO_ART = { dark: "/tools/hero-dark.webp", light: "/tools/hero-light.webp" } as const;
+const PHONE = "(max-width: 639px)";
+
+function ToolsHero({ title }: { title: string }) {
   return (
-    <Link
-      href={tool.href}
-      className="group flex h-full flex-col overflow-hidden rounded-lg border bg-card max-sm:flex-row max-sm:items-center transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-[hsl(var(--ac)/0.6)] hover:shadow-[0_18px_44px_-14px_hsl(var(--ac)/0.45)] focus-visible:border-[hsl(var(--ac)/0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-      style={{ "--ac": tool.accent } as Vars}
-      data-testid={tool.testId}
+    <section
+      className="lab-hero dark-scope relative -mx-4 -mt-8 overflow-hidden border-b border-screen/25 sm:mx-0 sm:mt-0 sm:rounded-2xl sm:border lg:h-[var(--lab-h)]"
+      data-testid="tools-hero"
     >
-      <div className="relative aspect-[4/3] shrink-0 overflow-hidden bg-[hsl(250_40%_7%)] max-sm:w-28">
-        {/* By night and by day, as the theme is. */}
-        {(["", "-light"] as const).map((v) => {
-          const src = tool.image.replace(".webp", `${v}.webp`);
-          return (
-            // eslint-disable-next-line @next/next/no-img-element -- pre-sized pictures, no optimiser needed
+      {/* As on the Lab: the picture above the title on a phone or tablet; from lg, on the hero's right, its left edge feathering into the title's side. */}
+      <div className="lab-hero-art relative w-full max-sm:aspect-video sm:max-lg:aspect-[2.2/1] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[max(68%,calc(var(--lab-h)*2.2))]" aria-hidden>
+        {(["dark", "light"] as const).map((m) => (
+          <picture key={m} className={m === "dark" ? "contents [.light_&]:hidden" : "hidden [.light_&]:contents"}>
+            <source media={PHONE} srcSet={HERO_ART[m].replace("/tools/", "/tools/phone/")} />
             <img
-              key={v}
-              src={src.replace(".webp", "-800.webp")}
-              srcSet={`${src.replace(".webp", "-800.webp")} 640w, ${src} 1200w`}
-              sizes="(min-width: 1152px) 370px, (min-width: 1024px) 31vw, 48vw"
+              src={HERO_ART[m]}
               alt=""
               decoding="async"
-              loading={priority && !v ? undefined : "lazy"}
-              fetchPriority={priority && !v ? "high" : undefined}
-              className={cn("h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none", v ? "hidden [.light_&]:block" : "[.light_&]:hidden")}
+              fetchPriority={m === "dark" ? "high" : undefined}
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
-          );
-        })}
+          </picture>
+        ))}
       </div>
-      <div className="flex flex-1 flex-col justify-between gap-4 p-5 max-sm:gap-0 max-sm:px-4 max-sm:py-3 lg:p-6">
-        <h2 className="font-display text-xl font-bold uppercase leading-[0.95] tracking-tight [overflow-wrap:anywhere] max-sm:text-base lg:text-2xl">{tool.title}</h2>
-        <OpenPill label={open} className="max-sm:hidden" />
+      <div className="relative z-10 flex h-full items-center px-5 pb-10 pt-6 max-sm:px-4 max-sm:pb-5 max-sm:pt-4 sm:px-10 sm:pb-12 sm:pt-8 lg:py-0 lg:pl-14">
+        <div className="space-y-4 max-sm:space-y-3">
+          <p className="hud-label flex items-center gap-2 text-screen max-sm:hidden">
+            <span className="led h-1.5 w-1.5 text-success" aria-hidden /> PokéIQ // {title}
+          </p>
+          <h1 className="lab-title font-display text-[2.6rem] font-bold uppercase leading-[0.9] tracking-tight sm:text-8xl">{title}</h1>
+        </div>
       </div>
-    </Link>
+    </section>
   );
 }
 
-/** /tools: the tools as cards under the page's title: three wide on a wide screen, two wide on a tablet; a list on a phone (picture beside the name). */
+/** A tool's card, the Lab's card: its 16:9 picture (by night and by day), its name and its line. The name's link covers the whole card. */
+function ToolCard({ tool, priority }: { tool: HubTool; priority?: boolean }) {
+  return (
+    <article className="lab-card group relative" style={{ "--lab-accent": "var(--screen)" } as Vars} data-testid={tool.testId}>
+      <div className="lab-glow flex h-full flex-col overflow-hidden rounded-lg border bg-card max-sm:overflow-visible max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:!shadow-none">
+        <div className="screen dark-scope relative block aspect-video shrink-0 overflow-hidden max-sm:rounded-xl" aria-hidden>
+          {(["", "-light"] as const).map((v) => {
+            const src = tool.image.replace(".webp", `${v}.webp`);
+            return (
+              // eslint-disable-next-line @next/next/no-img-element -- pre-sized pictures, no optimiser needed
+              <img
+                key={v}
+                src={src.replace(".webp", "-800.webp")}
+                srcSet={`${src.replace(".webp", "-800.webp")} 800w, ${src} 1200w`}
+                sizes="(min-width: 1344px) 322px, (min-width: 1024px) 25vw, 50vw"
+                alt=""
+                decoding="async"
+                loading={priority && !v ? undefined : "lazy"}
+                fetchPriority={priority && !v ? "high" : undefined}
+                className={v ? "lab-kb absolute inset-0 hidden h-full w-full object-cover [.light_&]:block" : "lab-kb absolute inset-0 h-full w-full object-cover [.light_&]:hidden"}
+              />
+            );
+          })}
+        </div>
+        <div className="lab-card-text flex flex-1 flex-col gap-2 px-5 pb-5 pt-[1.15rem] max-sm:gap-1 max-sm:px-1 max-sm:pb-0 max-sm:pt-2">
+          <h2 className="lab-card-title font-display text-[1.32rem] font-bold uppercase tracking-tight max-sm:text-base">
+            <Link href={tool.href} className="group-hover:text-[color:hsl(var(--lab-accent))] after:absolute after:inset-0 after:z-[4]">{tool.title}</Link>
+          </h2>
+          <p className="lab-card-pitch text-sm leading-[1.4rem] text-muted-foreground max-sm:text-xs max-sm:leading-snug">{tool.subtitle}</p>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function ToolsHub({ data }: { data: HubData }) {
   return (
-    <div className="mx-auto max-w-6xl" data-testid="tools-page">
-      <HubHeading title={data.title} free={data.free} className="mb-5 sm:mb-6" />
-      <div className="grid grid-cols-2 gap-3 max-sm:grid-cols-1 max-sm:gap-2.5 sm:gap-5 lg:grid-cols-3">
+    <div className="mx-auto max-w-[84rem] space-y-7 max-sm:space-y-5" data-testid="tools-page">
+      <ToolsHero title={data.title} />
+      <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-[1.1rem] lg:grid-cols-4" data-testid="tools-grid">
         {data.tools.map((tool, i) => (
-          <ToolCard key={tool.href} tool={tool} open={data.open} priority={i < 3} />
+          <ToolCard key={tool.href} tool={tool} priority={i < 2} />
         ))}
       </div>
+      {/* Last, so the page's spacing doesn't push the hero down. */}
+      <style>{LAB_CSS}</style>
     </div>
   );
 }

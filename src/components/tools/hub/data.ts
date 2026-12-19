@@ -4,9 +4,8 @@ import tools from "@/messages/tools";
 import tierList from "@/messages/tier-list";
 import ballPage from "@/messages/pokeball-maker-page";
 import catchRatePage from "@/messages/catch-rate-page";
-import home from "@/messages/home";
 
-/** The Tools hub's cards: each tool's name and line (existing strings only), its accent and its card art. The Favorite Pokémon Picker is a list in the Tier List Maker now, not a card of its own. */
+/** The Tools hub's cards: each tool's name, its line (existing strings only) and its card art. The Favorite Pokémon Picker is a list in the Tier List Maker now, not a card of its own. */
 
 export interface HubTool {
   href: string;
@@ -14,14 +13,10 @@ export interface HubTool {
   subtitle: string;
   /** The tool's card art (public/tools/hub), by night; `<name>-light.webp` beside it is the same scene by day. */
   image: string;
-  /** An HSL triplet: the card's border and glow on hover. */
-  accent: string;
   testId: string;
 }
 export interface HubData {
   title: string;
-  free: string;
-  open: string;
   tools: HubTool[];
 }
 
@@ -30,16 +25,13 @@ export async function hubData(): Promise<HubData> {
   const tl = serverT(tierList);
   const pb = serverT(ballPage);
   const cr = serverT(catchRatePage);
-  const h = serverT(home);
   return {
     title: t("hub.title"),
-    free: h("free"),
-    open: t("hub.open"),
     tools: [
-      { href: "/tools/shiny-maker", title: t("maker.title"), subtitle: t("maker.subtitle"), image: "/tools/hub/shiny.webp", accent: "190 90% 56%", testId: "tool-card-shiny-maker" },
-      { href: "/tools/catch-rate-calculator", title: cr("title"), subtitle: cr("cardSubtitle"), image: "/tools/hub/catch.webp", accent: "150 72% 52%", testId: "tool-card-catch-rate" },
-      { href: "/tools/pokeball-maker", title: pb("cardTitle"), subtitle: pb("cardSubtitle"), image: "/tools/hub/ball.webp", accent: "356 86% 60%", testId: "tool-card-pokeball-maker" },
-      { href: "/tools/tier-list", title: tl("card.title"), subtitle: tl("card.subtitle"), image: "/tools/hub/tier.webp", accent: "258 94% 74%", testId: "tool-card-tier-list" },
+      { href: "/tools/shiny-maker", title: t("maker.title"), subtitle: t("maker.subtitle"), image: "/tools/hub/shiny.webp", testId: "tool-card-shiny-maker" },
+      { href: "/tools/catch-rate-calculator", title: cr("title"), subtitle: cr("cardSubtitle"), image: "/tools/hub/catch.webp", testId: "tool-card-catch-rate" },
+      { href: "/tools/pokeball-maker", title: pb("cardTitle"), subtitle: pb("cardSubtitle"), image: "/tools/hub/ball.webp", testId: "tool-card-pokeball-maker" },
+      { href: "/tools/tier-list", title: tl("card.title"), subtitle: tl("card.subtitle"), image: "/tools/hub/tier.webp", testId: "tool-card-tier-list" },
     ],
   };
 }
