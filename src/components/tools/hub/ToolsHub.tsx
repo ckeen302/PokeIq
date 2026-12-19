@@ -19,8 +19,8 @@ function ToolsHero({ title }: { title: string }) {
       className="lab-hero dark-scope relative -mx-4 -mt-8 overflow-hidden border-b border-screen/25 sm:mx-0 sm:mt-0 sm:rounded-2xl sm:border lg:h-[var(--lab-h)]"
       data-testid="tools-hero"
     >
-      {/* As on the Lab: the picture above the title on a phone or tablet; from lg, on the hero's right, its left edge feathering into the title's side. */}
-      <div className="lab-hero-art relative w-full max-sm:aspect-video sm:max-lg:aspect-[2.2/1] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[max(68%,calc(var(--lab-h)*2.2))]" aria-hidden>
+      {/* As on the Lab: the picture above the title on a phone or tablet; from lg, the hero's full width, faded softly behind the title. */}
+      <div className="lab-hero-art relative w-full max-sm:aspect-video sm:max-lg:aspect-[2.2/1] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[min(100%,calc(var(--lab-h)*3.2))]" aria-hidden>
         {(["dark", "light"] as const).map((m) => (
           <picture key={m} className={m === "dark" ? "contents [.light_&]:hidden" : "hidden [.light_&]:contents"}>
             <source media={PHONE} srcSet={HERO_ART[m].replace("/tools/", "/tools/phone/")} />
@@ -29,7 +29,7 @@ function ToolsHero({ title }: { title: string }) {
               alt=""
               decoding="async"
               fetchPriority={m === "dark" ? "high" : undefined}
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              className="absolute inset-0 h-full w-full object-cover object-center lg:object-[center_38%]"
             />
           </picture>
         ))}

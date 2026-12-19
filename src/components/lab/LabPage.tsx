@@ -56,14 +56,13 @@ function LabHero() {
       className="lab-hero dark-scope relative -mx-4 -mt-8 overflow-hidden border-b border-screen/25 sm:mx-0 sm:mt-0 sm:rounded-2xl sm:border lg:h-[var(--lab-h)]"
       data-testid="lab-hero"
     >
-      {/* The scene: on a phone or tablet its own picture above the title; from lg, the whole picture at the card's height on its right
-          (never narrower than two thirds of the card: a short window trims its top and bottom a little), its left edge feathering into
-          the card beside the title. Night or day, as the theme is. */}
-      <div className="lab-hero-art relative w-full max-sm:aspect-video sm:max-lg:aspect-[2.2/1] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[max(68%,calc(var(--lab-h)*2.2))]" aria-hidden>
+      {/* The scene: on a phone or tablet its own picture above the title; from lg, the card's full width (its top and bottom trimmed a
+          little; on a short window it stops at about 3.2 times the card's height, on the right, so nothing more is cut), faded softly behind the title. Night or day, as the theme is. */}
+      <div className="lab-hero-art relative w-full max-sm:aspect-video sm:max-lg:aspect-[2.2/1] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[min(100%,calc(var(--lab-h)*3.2))]" aria-hidden>
         {(["dark", "light"] as const).map((m) => (
           <picture key={m} className={m === "dark" ? "contents [.light_&]:hidden" : "hidden [.light_&]:contents"}>
             <source media={PHONE} srcSet={phoneImage(HERO_ART[m])} />
-            <Image src={HERO_ART[m]} alt="" fill priority={m === "dark"} loading="eager" sizes="(min-width: 1184px) 1152px, 100vw" className="object-cover object-center" />
+            <Image src={HERO_ART[m]} alt="" fill priority={m === "dark"} loading="eager" sizes="(min-width: 1184px) 1152px, 100vw" className="object-cover object-center lg:object-[center_38%]" />
           </picture>
         ))}
       </div>

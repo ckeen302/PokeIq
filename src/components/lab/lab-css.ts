@@ -7,11 +7,11 @@
 export const LAB_CSS = `
 .lab-hero{background:#070a17}
 /* From lg the page fits one screen: the hero takes the height the header and the row of cards leave it (never taller than its picture
-   wants), its title grows with it, and the scene's left edge feathers into the card's own colour (the picture's). */
+   wants), its title grows with it (small enough to stay clear of the scene's Pokémon), and the full-width scene fades softly behind the title. */
 @media (min-width:1024px){
   .lab-hero{--lab-h:clamp(190px,calc(100dvh - 465px),385px)}
-  .lab-hero .lab-title{font-size:calc(var(--lab-h) * .3)}
-  .lab-hero-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}
+  .lab-hero .lab-title{font-size:calc(var(--lab-h) * .2)}
+  .lab-hero-art{-webkit-mask-image:linear-gradient(90deg,rgb(0 0 0/.18),rgb(0 0 0/.55) 22%,#000 46%);mask-image:linear-gradient(90deg,rgb(0 0 0/.18),rgb(0 0 0/.55) 22%,#000 46%)}
 }
 .lab-floor{position:absolute;left:-60%;right:-60%;bottom:-1px;height:34%;transform-origin:50% 100%;transform:perspective(420px) rotateX(64deg);
   background-image:linear-gradient(hsl(var(--screen) / .42) 1.5px,transparent 1.5px),linear-gradient(90deg,hsl(var(--screen) / .32) 1.5px,transparent 1.5px);
