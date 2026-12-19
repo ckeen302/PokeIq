@@ -131,6 +131,19 @@ function dockView(w: number, h: number): View {
 }
 /** The phone's map card: the world's own height fills the card, on the middle of the land (measured on the game). */
 const cardView = (w: number, h: number): View => centred(2924, WORLD.h / 2, h / WORLD.h, w, h);
+/** Zoomed in on the answer's region to place the pin, as a player does: the region nearly fills the map's width, drawn at its own shape. */
+const zoomView = (w: number, h: number): View => centred(CROP.x + CROP.w / 2, CROP.y + CROP.h / 2, (w * 0.92) / CROP.w, w, h);
+const ZOOM_MS = 700;
+/** Between two views: the scale on a log curve, the stretch and the centre in a straight line (the engine's glide). */
+function mixView(a: View, b: View, t: number, w: number, h: number): View {
+  if (t <= 0) return a;
+  if (t >= 1) return b;
+  const s = Math.exp(Math.log(a.s) + (Math.log(b.s) - Math.log(a.s)) * t);
+  const k = a.k + (b.k - a.k) * t;
+  const ac = [(w / 2 - a.tx) / a.s, (h / 2 - a.ty) / (a.s * a.k)];
+  const bc = [(w / 2 - b.tx) / b.s, (h / 2 - b.ty) / (b.s * b.k)];
+  return { s, k, tx: w / 2 - (ac[0] + (bc[0] - ac[0]) * t) * s, ty: h / 2 - (ac[1] + (bc[1] - ac[1]) * t) * s * k };
+}
 /** A result opens on the whole land, then its camera moves to the guess and the flag, at least REVEAL_MIN_BOX across (the engine's fitBox). */
 const wholeView = (w: number, h: number): View => fitTo(LAND, w, h);
 function revealView(w: number, h: number): View {
@@ -205,6 +218,8 @@ function labelsFor(view: View, w: number, h: number, names: GeoLocal, quiet = fa
     // GeoGuessr's small, thin names: they label a region without covering it.
     const size = Math.min(12, Math.max(9, w / 32));
     for (const [name, x, y] of REGIONS) label(names.region(name).toUpperCase(), x, y, `${display}, ${sans}, sans-serif`, 500, size, size / 3, "#ffffff", 0.5);
+    // Zoomed in, the towns' names come in, as on the game's map.
+    if (f >= 2.2) for (const [kind, name, x, y] of PLACES) if (kind === "t") label(names.place(name), x + CROP.x, y + CROP.y, `${sans}, system-ui`, 600, 9, -9, "#ffffff");
     return out;
   }
   if (f < 4.5) {
@@ -249,7 +264,7 @@ function useLayoutSize<T extends HTMLElement>(): [React.RefObject<T | null>, { w
  * line drawing itself, the flag and the camera moving in on both, with the
  * atlas's town markers and names. It fills its box.
  */
-function DemoMap({ mode, pin, reduced }: { mode: "dock" | "card" | "reveal"; pin?: boolean; reduced: boolean }) {
+function DemoMap({ mode, pin, zoom = false, reduced }: { mode: "dock" | "card" | "reveal"; pin?: boolean; zoom?: boolean; reduced: boolean }) {
   const [ref, { w, h }] = useLayoutSize<HTMLDivElement>();
   const maskId = useId();
   const names = useGeoNames();
@@ -273,11 +288,26 @@ function DemoMap({ mode, pin, reduced }: { mode: "dock" | "card" | "reveal"; pin
       cancelAnimationFrame(raf);
     };
   }, [reveal, reduced]);
+  /** The player's zoom before the pin: 0 the map as it opens, 1 zoomed in on the region. */
+  const [z, setZ] = useState(0);
+  useEffect(() => {
+    if (!zoom) return setZ(0);
+    if (reduced) return setZ(1);
+    let raf = 0;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / ZOOM_MS);
+      setZ(1 - Math.pow(1 - k, 3));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [zoom, reduced]);
   const ready = w > 0 && h > 0;
   let view: View = { s: 0, k: 1, tx: 0, ty: 0 };
   if (ready) {
-    if (mode === "dock") view = dockView(w, h);
-    else if (mode === "card") view = cardView(w, h);
+    if (mode === "dock") view = mixView(dockView(w, h), zoomView(w, h), z, w, h);
+    else if (mode === "card") view = mixView(cardView(w, h), zoomView(w, h), z, w, h);
     else {
       // The engine's glide: the scale on a log curve, the centre in a straight line.
       const a = wholeView(w, h);
@@ -302,18 +332,17 @@ function DemoMap({ mode, pin, reduced }: { mode: "dock" | "card" | "reveal"; pin
           {/* The whole world (a small copy of it), and once the camera is close the answer's region at full size over it. */}
           {/* eslint-disable-next-line @next/next/no-img-element -- the game's own map */}
           <img src={WORLD.src} alt="" className="absolute max-w-none" style={{ left: tx, top: ty, width: WORLD.w * s, height: WORLD.h * s * k }} draggable={false} />
-          {reveal && f > 1 && (
+          {f > 1 && (
             // eslint-disable-next-line @next/next/no-img-element -- the game's own map crop
             <img src={CROP.src} alt="" className="absolute max-w-none" style={{ left: cx0, top: cy0, width: CROP.w * s, height: CROP.h * s * k, opacity: Math.min(1, (f - 1) / 1.5) }} draggable={false} />
           )}
           <svg className="absolute inset-0 h-full w-full" aria-hidden>
             {/* Town markers come in once the camera is close, as on the game's world map. */}
-            {reveal &&
-              f >= 1.6 &&
+            {f >= 1.6 &&
               MARKERS.map(([x, y, kind], i) => {
                 const city = kind === "c";
-                const px = f < 3 ? (city ? 8 : 6) : city ? 10 : 8;
-                const m = Math.max(9 * s, px);
+                const px = reveal ? (f < 3 ? (city ? 8 : 6) : city ? 10 : 8) : city ? 6 : 5;
+                const m = reveal ? Math.max(9 * s, px) : px;
                 const [cx, cy] = at(x + CROP.x, y + CROP.y);
                 return (
                   <g key={i}>
@@ -399,7 +428,7 @@ function WorldLine() {
 }
 
 /** The desktop round, as GeoGame lays it out: exit and full screen, the notch with its 01:30 pill, the score tracker, the corner map with Guess under it. */
-function DesktopRound({ open, pinned, pressed, reduced }: { open: boolean; pinned: boolean; pressed: boolean; reduced: boolean }) {
+function DesktopRound({ open, zoomed, pinned, pressed, reduced }: { open: boolean; zoomed: boolean; pinned: boolean; pressed: boolean; reduced: boolean }) {
   const t = useT(geoHowto);
   const box = open ? DOCK.open : DOCK.rest;
   const grow = reduced ? "" : "duration-[250ms] ease-out";
@@ -428,7 +457,7 @@ function DesktopRound({ open, pinned, pressed, reduced }: { open: boolean; pinne
       <div className={cn("absolute z-10 flex flex-col transition-[width]", grow)} style={{ width: box.w, right: DOCK.right, bottom: DOCK.bottom, gap: DOCK.gap }}>
         <div className={cn("relative transition-[height]", grow)} style={{ height: box.h }}>
           <div className="h-full overflow-hidden rounded-md border-2 border-foreground/20 shadow-2xl">
-            <DemoMap mode="dock" pin={pinned} reduced={reduced} />
+            <DemoMap mode="dock" pin={pinned} zoom={zoomed} reduced={reduced} />
           </div>
           <div className={cn("absolute left-1 top-1 z-[2] flex flex-col gap-[3px] transition-opacity duration-200", open ? "opacity-100" : "opacity-0")}>
             {[<Plus key="in" />, <Minus key="out" />, <Maximize2 key="all" />].map((icon) => (
@@ -454,7 +483,7 @@ function DesktopRound({ open, pinned, pressed, reduced }: { open: boolean; pinne
 }
 
 /** The phone round, GeoGame's phone layout: the dials and round badge, the bottom bar, and the map opening as a large card. */
-function PhoneRound({ open, pinned, pressed, reduced }: { open: boolean; pinned: boolean; pressed: boolean; reduced: boolean }) {
+function PhoneRound({ open, zoomed, pinned, pressed, reduced }: { open: boolean; zoomed: boolean; pinned: boolean; pressed: boolean; reduced: boolean }) {
   const t = useT(geoHowto);
   const names = useGeoNames();
   return (
@@ -477,7 +506,7 @@ function PhoneRound({ open, pinned, pressed, reduced }: { open: boolean; pinned:
         style={{ top: "6.5rem", bottom: "calc(var(--geo-bar) + 0.75rem)" }}
       >
         <div className="relative h-full overflow-hidden rounded-[1.75rem] bg-[#165c96] shadow-[0_12px_40px_rgba(0,0,0,0.55)] ring-4 ring-[#a99cff]/80">
-          <DemoMap mode="card" pin={pinned} reduced={reduced} />
+          <DemoMap mode="card" pin={pinned} zoom={zoomed} reduced={reduced} />
           <ZoomButtons />
           <span className="absolute left-2.5 top-2.5 z-[3] flex h-9 w-9 items-center justify-center rounded-full bg-[#1e1a3f]/90 text-white shadow-lg ring-1 ring-white/20">
             <X className="h-4 w-4" />
@@ -620,10 +649,12 @@ function Reveal({ reduced }: { reduced: boolean }) {
 const DESKTOP = { w: 1024, h: 640 };
 const PHONE = { w: 375, h: 667, maxH: 340 };
 
-/** Desktop: 0 the round, the pointer on the picture; 1 it glides to the map; 2 the map grows, the pointer aims; 3 click: the pin drops; 4 to Guess; 5 pressed; 6 the result (held). */
-const DESKTOP_MS = [1300, 900, 1000, 900, 800, 400, 5200];
-/** Phone: 0 the round; 1 tap the map button; 2 the map card opens; 3 tap: the pin drops; 4 to the check; 5 pressed; 6 the result (held). */
-const PHONE_MS = [1300, 350, 1100, 900, 800, 400, 5200];
+/** Desktop: 0 the round, the pointer on the picture; 1 it glides to the map; 2 the map grows on the whole world; 3 it zooms in on a region, the pointer aiming; 4 click: the pin drops; 5 to Guess; 6 pressed; 7 the result (held). */
+const DESKTOP_MS = [1300, 900, 1100, 1300, 900, 800, 400, 5200];
+/** Phone: 0 the round; 1 tap the map button; 2 the map card opens; 3 it zooms in on a region; 4 tap: the pin drops; 5 to the check; 6 pressed; 7 the result (held). */
+const PHONE_MS = [1300, 350, 1100, 1300, 900, 800, 400, 5200];
+/** The frame the result shows on (both). */
+const RESULT = 7;
 
 const subscribePhone = (on: () => void) => {
   const mq = window.matchMedia(PHONE_QUERY);
@@ -638,19 +669,23 @@ function desktopPointer(f: number): { x: number; y: number } {
   const rest = { x: W - DOCK.right - DOCK.rest.w / 2, y: mapBottom - DOCK.rest.h / 2 };
   const left = W - DOCK.right - DOCK.open.w + DOCK.border;
   const top = mapBottom - DOCK.open.h + DOCK.border;
-  const v = dockOpenView(DOCK.open.w - 2 * DOCK.border, DOCK.open.h - 2 * DOCK.border);
-  const guess = { x: left + v.tx + GUESS.x * v.s, y: top + v.ty + GUESS.y * v.s * v.k };
+  const [w, h] = [DOCK.open.w - 2 * DOCK.border, DOCK.open.h - 2 * DOCK.border];
+  const on = (v: View, x: number, y: number) => ({ x: left + v.tx + x * v.s, y: top + v.ty + y * v.s * v.k });
   if (f === 0) return { x: W * 0.42, y: H * 0.46 };
   if (f === 1) return rest;
-  if (f === 2 || f === 3) return guess;
+  // Over the region on the whole world (where the wheel zooms in), then on the spot once it's close.
+  if (f === 2) return on(dockOpenView(w, h), CROP.x + CROP.w / 2, CROP.y + CROP.h / 2);
+  if (f === 3 || f === 4) return on(zoomView(w, h), GUESS.x, GUESS.y);
   return { x: W - DOCK.right - DOCK.open.w / 2 + 20, y: H - DOCK.bottom - DOCK.button / 2 };
 }
 function phonePointer(f: number): { x: number; y: number } {
   const { w: W, h: H } = PHONE;
   const button = { x: W - 16 - 32, y: H - 40 };
-  if (f <= 1 || f >= 4) return button;
-  const v = cardView(W - 24, H - 104 - 92);
-  return { x: 12 + v.tx + GUESS.x * v.s, y: 104 + v.ty + GUESS.y * v.s };
+  if (f <= 1 || f >= 5) return button;
+  const [w, h] = [W - 24, H - 104 - 92];
+  const v = f === 2 ? cardView(w, h) : zoomView(w, h);
+  const [x, y] = f === 2 ? [CROP.x + CROP.w / 2, CROP.y + CROP.h / 2] : [GUESS.x, GUESS.y];
+  return { x: 12 + v.tx + x * v.s, y: 104 + v.ty + y * v.s };
 }
 
 export function GuessrDemo() {
@@ -662,12 +697,12 @@ export function GuessrDemo() {
   const screen = phone ? PHONE : DESKTOP;
   const [ref, { w: room }] = useLayoutSize<HTMLDivElement>();
   const scale = room ? Math.min(room / screen.w, phone ? PHONE.maxH / PHONE.h : Infinity) : 0;
-  const result = f >= 6;
-  const pressed = f === 5;
+  const result = f >= RESULT;
+  const pressed = f === 6;
   const point = phone ? phonePointer(f) : desktopPointer(f);
-  const tapping = phone ? f === 1 || f === 3 || f === 5 : f === 3 || f === 5;
+  const tapping = phone ? f === 1 || f === 4 || f === 6 : f === 4 || f === 6;
   /** Which of the three steps the demo is on: the screenshot, the pin, the result. */
-  const step = f === 0 ? 0 : f < 6 ? 1 : 2;
+  const step = f === 0 ? 0 : f < RESULT ? 1 : 2;
   return (
     <div className="space-y-3">
       <div data-testid="howto-demo" role="group" aria-label={t(phone ? "demo.labelPhone" : "demo.labelDesktop", { score: fmt(SCORE), max: fmt(GEO_MAX_ROUND_SCORE) })}>
@@ -688,9 +723,9 @@ export function GuessrDemo() {
               {result ? (
                 <Reveal key="result" reduced={reduced} />
               ) : phone ? (
-                <PhoneRound open={f >= 2} pinned={f >= 3} pressed={pressed} reduced={reduced} />
+                <PhoneRound open={f >= 2} zoomed={f >= 3} pinned={f >= 4} pressed={pressed} reduced={reduced} />
               ) : (
-                <DesktopRound open={f >= 2} pinned={f >= 3} pressed={pressed} reduced={reduced} />
+                <DesktopRound open={f >= 2} zoomed={f >= 3} pinned={f >= 4} pressed={pressed} reduced={reduced} />
               )}
             </div>
             {!reduced && !result && (
