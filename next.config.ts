@@ -132,8 +132,6 @@ const nextConfig: NextConfig = {
     ),
     // The Catch Rate Calculator's card draws the Pokémon from the site's own pictures.
     "/tools/catch-rate-calculator/og": ["./src/assets/fonts/*.ttf", "./public/sizes/art/256/*.webp"],
-    // The Shiny Hunt Counter's cards draw with the site's fonts.
-    "/tools/shiny-hunt-counter/og": ["./src/assets/fonts/*.ttf"],
     // A shared PokéGuessr result's card draws the map that was played, by a computed path.
     "/pokeguessr/r/**": ["./public/geo/maps/*.webp"],
     "/[locale]/pokeguessr/r/**": ["./public/geo/maps/*.webp"],
@@ -172,8 +170,6 @@ const nextConfig: NextConfig = {
         { source: "/tools/favorite-pokemon-picker", has: [{ type: "query" as const, key: "d" }], destination: "/tools/favorite-pokemon-picker/shared" },
         // A Catch Rate Calculator encounter (?p=… and the rest of its inputs).
         { source: "/tools/catch-rate-calculator", has: [{ type: "query" as const, key: "p" }], destination: "/tools/catch-rate-calculator/shared" },
-        // A shared Shiny Hunt Counter hunt (?d=…).
-        { source: "/tools/shiny-hunt-counter", has: [{ type: "query" as const, key: "d" }], destination: "/tools/shiny-hunt-counter/shared" },
         ...["b", "ask", "v"].map((key) => ({ source: "/lab/mass-battle", has: [{ type: "query" as const, key }], destination: "/lab/mass-battle/shared" })),
       ].flatMap(withLocales),
       afterFiles: [],
@@ -199,6 +195,9 @@ const nextConfig: NextConfig = {
         // The Pokédex rankings pages are gone (the Pokédex's own filters and sort do the same job): old links land on the Pokédex.
         { source: "/pokedex/rankings", destination: "/pokedex", permanent: true },
         { source: "/pokedex/rankings/:path*", destination: "/pokedex", permanent: true },
+        // The Shiny Hunt Counter is gone: old links (shared hunts included) land on the Tools page.
+        { source: "/tools/shiny-hunt-counter", destination: "/tools", permanent: true },
+        { source: "/tools/shiny-hunt-counter/:path*", destination: "/tools", permanent: true },
       ].flatMap(withLocales),
       // The old address forwards to playpokeiq.com, path and query kept. /api stays put so
       // webhooks, crons and OAuth callbacks registered on the old host keep working.
