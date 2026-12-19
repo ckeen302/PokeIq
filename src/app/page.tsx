@@ -37,8 +37,8 @@ export default function HomePage() {
   const t = serverT(home);
   return (
     // A phone's title screen starts under the header's bottom edge; the structured data goes last so it takes no space.
-    // On a desktop the first screen is filled: the hero grows with the window so the row of social bubbles sits just above its bottom edge.
-    <div className="mx-auto -mt-4 max-w-6xl space-y-12 sm:mt-0 sm:space-y-4 max-sm:-mt-8 max-sm:space-y-9 lg:flex lg:min-h-[calc(100svh-7rem)] lg:flex-col lg:space-y-5">
+    // On a desktop the first screen is filled: the hero grows with the window so the row of social bubbles sits just above its bottom edge, where the coffee button was.
+    <div className="mx-auto -mt-4 max-w-6xl space-y-12 sm:mt-0 sm:space-y-4 max-sm:-mt-8 max-sm:space-y-9 lg:flex lg:min-h-[calc(100svh-7rem)] lg:flex-col lg:space-y-8">
       {/* Soft colour drifting behind the page: the brand's pink, violet and green, very faint. Still for reduced motion. */}
       <span className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
         <span className="absolute -left-[25vw] -top-[20vh] block h-[80vh] w-[80vw] rounded-full bg-[radial-gradient(closest-side,hsl(var(--primary)/0.13),transparent)] motion-safe:animate-glow-a" />
@@ -51,13 +51,10 @@ export default function HomePage() {
           <TodaySection />
         </ClientMessages>
       </div>
-      {/* The row sits on its own, framed by a hairline either side. */}
-      <div className="flex items-center justify-center gap-5 pb-1 lg:pt-2">
-        <span className="h-px w-full max-w-[9rem] bg-gradient-to-r max-sm:hidden from-transparent to-foreground/15" aria-hidden />
+      <div className="flex flex-col items-center pb-2">
         <ClientMessages namespaces={[home]}>
-          <SocialBubbles className="shrink-0" />
+          <SocialBubbles />
         </ClientMessages>
-        <span className="h-px w-full max-w-[9rem] bg-gradient-to-l max-sm:hidden from-transparent to-foreground/15" aria-hidden />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(t.locale === "en" ? websiteWithSearch() : websiteWithSearch(t.locale, serverT(site)("description"))) }} />
     </div>

@@ -52,7 +52,7 @@ export function Hero() {
   const t = serverT(home);
   return (
     <section
-      className="relative isolate overflow-hidden bg-[rgb(var(--hero-base))] [--hero-base:22_15_27] max-sm:-mx-4 max-sm:h-[466px] sm:flex sm:h-[420px] sm:items-center sm:rounded-2xl sm:shadow-[0_30px_70px_-30px_rgb(60_20_90/0.55),0_0_0_1px_rgb(255_255_255/0.06)] lg:h-auto lg:max-h-[580px] lg:min-h-[300px] lg:flex-1 [.light_&]:[--hero-base:242_237_251] [.light_&]:sm:shadow-[0_30px_70px_-30px_rgb(120_80_170/0.35),0_0_0_1px_rgb(80_50_120/0.08)]"
+      className="relative isolate overflow-hidden bg-[rgb(var(--hero-base))] [--hero-base:22_15_27] max-sm:-mx-4 max-sm:h-[466px] sm:flex sm:h-[420px] sm:items-center sm:rounded-2xl sm:shadow-[0_30px_70px_-30px_rgb(60_20_90/0.55),0_0_0_1px_rgb(255_255_255/0.06)] lg:h-auto lg:max-h-[580px] lg:min-h-[470px] lg:flex-1 [.light_&]:[--hero-base:242_237_251] [.light_&]:sm:shadow-[0_30px_70px_-30px_rgb(120_80_170/0.35),0_0_0_1px_rgb(80_50_120/0.08)]"
       data-testid="home-hero"
     >
       <h1 className="sr-only">{t("h1")}</h1>
