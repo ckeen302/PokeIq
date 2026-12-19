@@ -92,12 +92,12 @@ function LabCard({ experience: e, priority, lone }: { experience: LabExperience;
   return (
     <article className={cn("lab-card group relative", lone && "max-lg:col-span-2 max-lg:mx-auto max-lg:w-[calc(50%-0.55rem)]")} style={{ "--lab-accent": "var(--screen)" } as Vars} data-testid={`lab-card-${e.id}`}>
       <div className="lab-glow flex h-full flex-col overflow-hidden rounded-lg border bg-card max-sm:overflow-visible max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:!shadow-none">
-        {/* From sm the picture is the card's bottom two thirds (4:3, growing to fill the row; the 16:9 screenshots lose a little at each side), under its text. On a phone, a 3:2 picture above it. */}
+        {/* Every card's picture is the same 3:2 box (a little taller than the 16:9 screenshots, which lose a sliver at each side), so the picture fills more of the card. */}
         <Link
           href={e.href}
           tabIndex={-1}
           aria-hidden
-          className="screen dark-scope relative block aspect-[3/2] shrink-0 overflow-hidden max-sm:rounded-xl sm:order-last sm:flex-auto sm:aspect-[4/3]"
+          className="screen dark-scope relative block aspect-[3/2] shrink-0 overflow-hidden max-sm:rounded-xl"
           data-testid={`lab-art-${e.id}`}
         >
           {e.image ? (
@@ -129,13 +129,13 @@ function LabCard({ experience: e, priority, lone }: { experience: LabExperience;
           ) : null}
         </Link>
         {/* Its small line, its name and one short sentence. The name's link covers the whole card. */}
-        <div className="lab-card-text flex flex-none flex-col gap-1.5 px-[1.1rem] pb-[0.95rem] pt-[0.85rem] max-sm:flex-1 max-sm:gap-1 max-sm:px-1 max-sm:pb-0 max-sm:pt-2">
-          <p className="hud-label lab-accent truncate text-[9px] tracking-[0.1em] max-sm:order-2 max-sm:font-sans max-sm:text-xs max-sm:normal-case max-sm:leading-snug max-sm:tracking-normal max-sm:!text-muted-foreground">{t(`cards.${e.id}.kicker`)}</p>
-          <div className="flex flex-col gap-1 max-sm:order-1">
-            <h2 className="lab-card-title font-display text-[1.15rem] font-bold uppercase tracking-tight max-sm:text-base">
+        <div className="lab-card-text flex flex-1 flex-col gap-2.5 px-5 pb-5 pt-[1.15rem] max-sm:gap-1 max-sm:px-1 max-sm:pb-0 max-sm:pt-2">
+          <p className="hud-label lab-accent truncate text-[9.5px] tracking-[0.1em] max-sm:order-2 max-sm:font-sans max-sm:text-xs max-sm:normal-case max-sm:leading-snug max-sm:tracking-normal max-sm:!text-muted-foreground">{t(`cards.${e.id}.kicker`)}</p>
+          <div className="flex flex-col gap-2 max-sm:order-1">
+            <h2 className="lab-card-title font-display text-[1.32rem] font-bold uppercase tracking-tight max-sm:text-base">
               <Link href={e.href} className="group-hover:text-[color:hsl(var(--lab-accent))] after:absolute after:inset-0 after:z-[4]" data-testid={`lab-open-${e.id}`}>{title}</Link>
             </h2>
-            <p className="lab-card-pitch min-h-10 text-[0.8125rem] leading-5 text-muted-foreground max-sm:hidden">{t(`cards.${e.id}.short`)}</p>
+            <p className="lab-card-pitch text-sm leading-[1.4rem] text-muted-foreground max-sm:hidden">{t(`cards.${e.id}.short`)}</p>
           </div>
         </div>
       </div>
