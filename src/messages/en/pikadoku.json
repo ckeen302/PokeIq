@@ -68,7 +68,6 @@
   },
   "weeklyNote": "<b>{theme}</b>: {blurb} Live until Sunday {sunday}. Doesn't count toward your daily streak.",
   "archiveNote": "Archive: #{n} ({date}), {diff}. For fun: it never counts toward the daily board or your streak.",
-  "unlimitedNote": "Unlimited: your own board, never counted toward your streak.",
   "time": "Time",
   "master": "Master Puzzle by {name}",
   "bar": {

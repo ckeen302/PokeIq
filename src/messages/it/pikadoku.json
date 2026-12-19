@@ -68,7 +68,6 @@
   },
   "weeklyNote": "<b>{theme}</b>: {blurb} Disponibile fino a domenica {sunday}. Non conta per la tua serie giornaliera.",
   "archiveNote": "Archivio: n. {n} ({date}), {diff}. Per divertimento: non conta mai per la classifica giornaliera né per la tua serie.",
-  "unlimitedNote": "Illimitata: la tua griglia, non conta mai per la tua serie.",
   "time": "Tempo",
   "master": "Puzzle maestro di {name}",
   "bar": {

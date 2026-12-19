@@ -68,7 +68,6 @@
   },
   "weeklyNote": "<b>{theme}</b>: {blurb} Disponible hasta el domingo {sunday}. No cuenta para tu racha diaria.",
   "archiveNote": "Archivo: n.º {n} ({date}), {diff}. Por diversión: nunca cuenta para la clasificación diaria ni para tu racha.",
-  "unlimitedNote": "Ilimitado: tu propia cuadrícula, nunca cuenta para tu racha.",
   "time": "Tiempo",
   "master": "Puzle maestro de {name}",
   "bar": {

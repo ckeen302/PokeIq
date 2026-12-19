@@ -68,7 +68,6 @@
   },
   "weeklyNote": "<b>{theme}</b> : {blurb} Disponible jusqu’au dimanche {sunday}. Ne compte pas pour ta série quotidienne.",
   "archiveNote": "Archive : n° {n} ({date}), {diff}. Pour le plaisir : ne compte jamais pour le classement du jour ni pour ta série.",
-  "unlimitedNote": "Illimité : ta propre grille, qui ne compte jamais pour ta série.",
   "time": "Temps",
   "master": "Grille de maître par {name}",
   "bar": {

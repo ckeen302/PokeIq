@@ -686,14 +686,12 @@ function Game({ initial }: { initial?: PdkPublicDays }) {
             {t("challenge.banner", { label: beatLabel })}
           </p>
         )}
-        {mode === "practice" && (
-          <p className="mx-auto max-w-md rounded-md border border-screen/40 bg-screen/[0.06] px-3 py-2 text-center text-sm" data-testid="pdk-unlimited">
-            {t("unlimitedNote")}
-            {settings.timer && (
-              <b className="ml-2 inline-flex items-center rounded bg-foreground/10 px-1.5 font-display tabular-nums" data-testid="pdk-clock" aria-label={t("time")}>
-                {clockText(elapsed)}
-              </b>
-            )}
+        {/* Unlimited with a timer: the game's clock. */}
+        {mode === "practice" && settings.timer && (
+          <p className="mx-auto w-fit rounded-md border border-screen/40 bg-screen/[0.06] px-3 py-2 text-center text-sm" data-testid="pdk-unlimited">
+            <b className="inline-flex items-center rounded bg-foreground/10 px-1.5 font-display tabular-nums" data-testid="pdk-clock" aria-label={t("time")}>
+              {clockText(elapsed)}
+            </b>
           </p>
         )}
 

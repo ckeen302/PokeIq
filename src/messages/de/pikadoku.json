@@ -68,7 +68,6 @@
   },
   "weeklyNote": "<b>{theme}</b>: {blurb} Läuft bis Sonntag, {sunday}. Zählt nicht für deine Tagesserie.",
   "archiveNote": "Archiv: Nr. {n} ({date}), {diff}. Nur zum Spaß: zählt nie für die Tagesrangliste oder deine Serie.",
-  "unlimitedNote": "Unbegrenzt: dein eigenes Raster, zählt nie für deine Serie.",
   "time": "Zeit",
   "master": "Meisterrätsel von {name}",
   "bar": {
