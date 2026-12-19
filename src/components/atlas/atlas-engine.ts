@@ -3,7 +3,8 @@
  * world map (with pre-shrunk copies so zoomed-out frames stay cheap), crisp
  * town markers, and labels that appear as you zoom in and never overlap. Pan
  * with a drag, zoom with the wheel or a pinch. A game can lock the view to one
- * region's box (it starts there and the rest is dimmed) and take clicks as guesses.
+ * region's box (that box is the whole map: nothing outside it is drawn, and the view never zooms out past it or pans off it)
+ * and take clicks as guesses.
  */
 
 export interface AtlasPlace {
@@ -119,7 +120,7 @@ export function zoomedAbout(v: AtlasView, s2: number, cx: number, cy: number, st
 }
 
 export interface AtlasOptions {
-  /** A region's map: the view starts framed on it and the rest of the world is dimmed. Default: the whole world. */
+  /** A region's map: the view is that box and nothing else (the rest of the world is open sea, never shown). Default: the whole world. */
   bounds?: Box;
   /** Atlas page: a click on a place, on a region's area, or on empty sea (null). */
   onPick?: (pick: { place: AtlasPlace } | { region: AtlasRegion } | null) => void;
@@ -205,6 +206,8 @@ export interface AtlasEngine {
 }
 
 const SEA = "#165c96";
+/** The sea, clear: what a region's edges fade from. */
+const SEA_CLEAR = "rgba(22, 92, 150, 0)";
 /** A wrapping map's loop line (Google Maps' dashed boundaries): dark navy, faint, 6 px dashes with 5 px gaps. */
 const SEAM_COLOR = "rgba(8, 20, 44, 0.4)";
 const SEAM_DASH = [6, 5];
@@ -351,7 +354,16 @@ export function createAtlas(canvas: HTMLCanvasElement, stage: HTMLElement, atlas
    */
   const fillHeight = wrap && !!opts.home && !opts.home.floor;
   /** The box the view stays on: the stretch box while stretched, else the dock's floor (the phone card's: the whole map). */
-  const floorBox = (): Box | undefined => (stretch ? opts.home?.stretch : opts.home?.floor) ?? (fillHeight ? [0, 0, atlas.W, atlas.H] : undefined);
+  /** Room a fit keeps clear at the top and bottom (CSS px, see fitBox): a locked map may pan that far past its box, so what it frames clears them. */
+  let fitPad: [number, number] = [0, 0];
+  const floorBox = (): Box | undefined => {
+    // A region's own map: the view stays on the region.
+    if (locked) {
+      const vs = vsc(view.s) || 1;
+      return [bounds[0], bounds[1] - fitPad[0] / vs, bounds[2], bounds[3] + fitPad[1] / vs];
+    }
+    return (stretch ? opts.home?.stretch : opts.home?.floor) ?? (fillHeight ? [0, 0, atlas.W, atlas.H] : undefined);
+  };
   let selected: AtlasPlace | null = null;
   let anim = 0;
   let touched = false;
@@ -434,13 +446,14 @@ export function createAtlas(canvas: HTMLCanvasElement, stage: HTMLElement, atlas
   }
   const fitWorld = () => fitTo([0, 0, atlas.W, atlas.H]);
   const whole = (): AtlasView => {
-    const v = fitTo(bounds, locked ? 1.04 : 1);
+    const v = fitTo(bounds);
     if (!fillHeight || v.s >= minS) return v;
     // The phone card's whole map is its whole height (the floor), about the map's middle.
     return { s: minS, tx: W / 2 - ((bounds[0] + bounds[2]) / 2) * minS, ty: H / 2 - ((bounds[1] + bounds[3]) / 2) * vsc(minS) };
   };
   /** Region names in the order they claim room: the map's own first (a locked region's), then main regions, side areas, islands. */
-  const inBounds = (r: AtlasRegion) => r.x >= bounds[0] && r.x <= bounds[2] && r.y >= bounds[1] && r.y <= bounds[3];
+  const within = (x: number, y: number) => x >= bounds[0] && x <= bounds[2] && y >= bounds[1] && y <= bounds[3];
+  const inBounds = (r: AtlasRegion) => within(r.x, r.y);
   const regionOrder = [...atlas.regions].sort((a, b) => Number(inBounds(b)) - Number(inBounds(a)) || a.tier - b.tier);
   /** The view to frame until the viewer moves: the start box, or the whole map once they've asked for it. */
   let framing: "start" | "whole" = opts.home ? "start" : "whole";
@@ -499,7 +512,8 @@ export function createAtlas(canvas: HTMLCanvasElement, stage: HTMLElement, atlas
     open = !!opts.home?.open?.(W, H);
     stretch = stretchOf(opts.home, W, H);
     // Zoomed right out: the stretched whole world fills the canvas; else the floor box fits it (or a little past the whole map).
-    minS = stretch ? stretch.s0 : opts.home?.floor ? fitTo(opts.home.floor).s * (opts.home.floorZoom ?? 1) : Math.min(fitWorld().s * 0.8, fitFloor);
+    // A region's own map never zooms out past the region: fitted to the canvas is as far as it goes.
+    minS = locked ? Math.min(fitTo(bounds).s, fitFloor) : stretch ? stretch.s0 : opts.home?.floor ? fitTo(opts.home.floor).s * (opts.home.floorZoom ?? 1) : Math.min(fitWorld().s * 0.8, fitFloor);
     // The phone's card is never zoomed out past the map's own top and bottom (GeoGuessr's): its width would let the world shrink
     // to a strip in a sea of nothing, so the map's height is the floor, and the rest of the world is a pan away.
     if (fillHeight) minS = Math.min(Math.max(minS, H / atlas.H), fitFloor);
@@ -594,6 +608,33 @@ export function createAtlas(canvas: HTMLCanvasElement, stage: HTMLElement, atlas
       ctx.restore();
     }
 
+    if (locked) {
+      // A region's map is the region and nothing else: the world around it is painted over with open sea (the map's own sea
+      // colour, so the region sits in it with no frame), and the region's edges fade into it over a few pixels, so land that
+      // runs on into the next region (Paldea's bridge to Kalos) thins out instead of ending on a straight line.
+      const [x0, y0, x1, y1] = bounds;
+      const [bx, by, bw, bh] = [x0 * s + tx, y0 * vs + ty, (x1 - x0) * s, (y1 - y0) * vs];
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = SEA;
+      ctx.beginPath();
+      ctx.rect(-1, -1, W + 2, H + 2);
+      ctx.rect(bx, by, bw, bh);
+      ctx.fill("evenodd");
+      const e = Math.max(4, Math.min(bw, bh) * 0.035);
+      const fade = (gx0: number, gy0: number, gx1: number, gy1: number, rx: number, ry: number, rw: number, rh: number) => {
+        const g = ctx.createLinearGradient(gx0, gy0, gx1, gy1);
+        g.addColorStop(0, SEA);
+        g.addColorStop(1, SEA_CLEAR);
+        ctx.fillStyle = g;
+        ctx.fillRect(rx, ry, rw, rh);
+      };
+      fade(bx, 0, bx + e, 0, bx - 1, by - 1, e + 1, bh + 2);
+      fade(bx + bw, 0, bx + bw - e, 0, bx + bw - e, by - 1, e + 1, bh + 2);
+      fade(0, by, 0, by + e, bx - 1, by - 1, bw + 2, e + 1);
+      fade(0, by + bh, 0, by + bh - e, bx - 1, by + bh - e, bw + 2, e + 1);
+      ctx.setTransform(dpr * s, 0, 0, dpr * vs, dpr * tx, dpr * ty);
+    }
+
     const f = s / REF_SCALE;
     const now = performance.now();
     const dt = lastDraw ? now - lastDraw : DOT_FADE_MS;
@@ -605,6 +646,8 @@ export function createAtlas(canvas: HTMLCanvasElement, stage: HTMLElement, atlas
     if (nearest) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     for (let i = 0; i < atlas.markers.length; i++) {
       const m = atlas.markers[i];
+      // A region's map shows its own towns only.
+      if (locked && !within(m.x, m.y)) continue;
       const city = m.kind === "city";
       if (nearest) {
         const goal = dotsAllowed && dotShows(nearest[i], s) ? 1 : 0;
@@ -663,16 +706,6 @@ export function createAtlas(canvas: HTMLCanvasElement, stage: HTMLElement, atlas
       }
     }
     drawLabels(f, offs);
-    if (locked) {
-      // Everything outside the region's map is dimmed.
-      const [x0, y0, x1, y1] = bounds;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "rgba(6, 14, 28, 0.6)";
-      ctx.beginPath();
-      ctx.rect(0, 0, W, H);
-      ctx.rect(x0 * s + tx, y0 * vs + ty, (x1 - x0) * s, (y1 - y0) * vs);
-      ctx.fill("evenodd");
-    }
     opts.onZoom?.(s < fitWorld().s * 2.2 ? "World" : s < 0.9 ? "Region" : s < 1.6 ? "Towns + routes" : "Close up");
     // Before the first sizing the view is a placeholder: overlays wait for the real one.
     if (sized()) opts.onView?.({ ...view, k: vs / s });
@@ -744,6 +777,8 @@ export function createAtlas(canvas: HTMLCanvasElement, stage: HTMLElement, atlas
     if (selected) for (const off of offs) label(nm(selected.name), selected.x + off, selected.y, `700 SIZE ${sans}, system-ui`, 15, -20, "#ffe08a");
     if (f < 4.5) {
       for (const r of regionOrder) {
+        // A region's map names what's on it only.
+        if (locked && !inBounds(r)) continue;
         const quiet = opts.quietLabels;
         // Quiet names scale with the map's width (9 px on a 300 px map, up to 12 on a wide one) and grow a little zoomed in, up to
         // 3 px more; the open dock's whole world starts them 1 px smaller (8 px hovered in a 1000×578 window), with the same cap.
@@ -781,17 +816,18 @@ export function createAtlas(canvas: HTMLCanvasElement, stage: HTMLElement, atlas
           );
       }
     }
-    if (f >= 2.2) for (const p of atlas.places) if (p.kind === "town") for (const off of offs) label(nm(p.name), p.x + off, p.y, `600 SIZE ${sans}, system-ui`, f > 4 ? 13 : 11, -12, "#ffffff");
+    const places = locked ? atlas.places.filter((p) => within(p.x, p.y)) : atlas.places;
+    if (f >= 2.2) for (const p of places) if (p.kind === "town") for (const off of offs) label(nm(p.name), p.x + off, p.y, `600 SIZE ${sans}, system-ui`, f > 4 ? 13 : 11, -12, "#ffffff");
     // Routes before landmarks: where both can't fit, the route keeps its name.
     if (f >= 3.6) {
-      for (const p of atlas.places) {
+      for (const p of places) {
         if (p.kind !== "route") continue;
         for (const off of offs) ROUTE_SPOTS.some(([dx, dy]) => label(routeText(nm(p.name)), p.x + off, p.y, `SIZE ${pixel}, monospace`, 10, dy, "#ffe2b5", 0, dx));
       }
     }
-    if (f >= 3.6) for (const p of atlas.places) if (p.kind === "landmark") for (const off of offs) label(nm(p.name), p.x + off, p.y, `600 SIZE ${sans}, system-ui`, 11, -10, "#cfe0ff");
+    if (f >= 3.6) for (const p of places) if (p.kind === "landmark") for (const off of offs) label(nm(p.name), p.x + off, p.y, `600 SIZE ${sans}, system-ui`, 11, -10, "#cfe0ff");
     if (f >= 6)
-      for (const p of atlas.places)
+      for (const p of places)
         for (const off of offs) p.inside?.forEach((b, i) => label(nm(b), p.x + off, p.y, `500 SIZE ${sans}, system-ui`, 11, 18 + i * 14, "#c9f2dc"));
   }
 
@@ -894,6 +930,7 @@ export function createAtlas(canvas: HTMLCanvasElement, stage: HTMLElement, atlas
     const my = (y0 + y1) / 2;
     // Room kept clear at the top and bottom: the box grows into them, so it sits in what's left between.
     const [top, bottom] = pad && H > pad.top + pad.bottom + 80 ? [pad.top, pad.bottom] : [0, 0];
+    fitPad = [top, bottom];
     const free = H - top - bottom;
     const grown = (h * H) / free;
     let cx = mx;

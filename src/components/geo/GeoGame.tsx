@@ -16,7 +16,7 @@ import { guessrSquare } from "@/lib/share";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { mapReady } from "@/components/atlas/atlas-engine";
-import { GeoMap, LINE_DRAW_MS, WORLD_MAP as WORLD_MAP_SRC, mapAspect, type MapPin } from "./GeoMap";
+import { GeoMap, LINE_DRAW_MS, WORLD_MAP as WORLD_MAP_SRC, mapAspect, regionShape, type MapPin } from "./GeoMap";
 import { MapTiles } from "./MapTiles";
 import { useAccount } from "@/lib/account";
 import { avatarSrc } from "@/lib/avatar";
@@ -1639,7 +1639,7 @@ function GeoGameInner({
       )}
 
       {/* GeoGuessr-style mini-map (the atlas): docked bottom-right, grows on hover; a bottom sheet on phones. */}
-      <MapDock aspect={mapAspect(game.region)}
+      <MapDock aspect={mapAspect(game.region)} shape={regionShape(game.region)}
         resetKey={game.round.index}
         hasPin={!!pick}
         map={({ fill, land }) => (
