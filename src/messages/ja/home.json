@@ -23,26 +23,11 @@
     "streakMany": "{games}で{days}日連続"
   },
   "games": {
-    "daily": {
-      "name": "デイリーチャレンジ",
-      "line": "今日のポケモンクイズ"
-    },
-    "pokedle": {
-      "name": "Pokédle",
-      "line": "なぞのポケモンを当てよう"
-    },
-    "guessr": {
-      "name": "PokéGuessr",
-      "line": "今日の場所にピンを立てよう"
-    },
-    "connections": {
-      "name": "Connections",
-      "line": "隠れたグループを見つけよう"
-    },
-    "pikadoku": {
-      "name": "Pikadoku",
-      "line": "ポケモン数独"
-    }
+    "daily": { "name": "デイリーチャレンジ", "line": "今日のポケモンクイズ" },
+    "pokedle": { "name": "Pokédle", "line": "なぞのポケモンを当てよう" },
+    "guessr": { "name": "PokéGuessr", "line": "今日の場所にピンを立てよう" },
+    "connections": { "name": "Connections", "line": "隠れたグループを見つけよう" },
+    "pikadoku": { "name": "Pikadoku", "line": "ポケモン数独" }
   },
   "results": {
     "right": "{total}問中{correct}問正解",

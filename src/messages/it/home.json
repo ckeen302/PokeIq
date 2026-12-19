@@ -23,26 +23,11 @@
     "streakMany": "{days, plural, one {Serie di # giorno in {games}} other {Serie di # giorni in {games}}}"
   },
   "games": {
-    "daily": {
-      "name": "Sfida del giorno",
-      "line": "Il quiz Pokémon di oggi"
-    },
-    "pokedle": {
-      "name": "Pokédle",
-      "line": "Indovina il Pokémon misterioso"
-    },
-    "guessr": {
-      "name": "PokéGuessr",
-      "line": "Segna sulla mappa i luoghi di oggi"
-    },
-    "connections": {
-      "name": "Connections",
-      "line": "Trova i gruppi nascosti"
-    },
-    "pikadoku": {
-      "name": "Pikadoku",
-      "line": "Il sudoku dei Pokémon"
-    }
+    "daily": { "name": "Sfida del giorno", "line": "Il quiz Pokémon di oggi" },
+    "pokedle": { "name": "Pokédle", "line": "Indovina il Pokémon misterioso" },
+    "guessr": { "name": "PokéGuessr", "line": "Segna sulla mappa i luoghi di oggi" },
+    "connections": { "name": "Connections", "line": "Trova i gruppi nascosti" },
+    "pikadoku": { "name": "Pikadoku", "line": "Il sudoku dei Pokémon" }
   },
   "results": {
     "right": "{correct}/{total} giuste",

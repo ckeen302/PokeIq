@@ -23,26 +23,11 @@
     "streakMany": "{days}-day streaks in {games}"
   },
   "games": {
-    "daily": {
-      "name": "Daily Challenge",
-      "line": "Today's Pokémon trivia quiz"
-    },
-    "pokedle": {
-      "name": "Pokédle",
-      "line": "Name the mystery Pokémon"
-    },
-    "guessr": {
-      "name": "PokéGuessr",
-      "line": "Drop a pin on today's places"
-    },
-    "connections": {
-      "name": "Connections",
-      "line": "Find the hidden groups"
-    },
-    "pikadoku": {
-      "name": "Pikadoku",
-      "line": "Pokémon Sudoku"
-    }
+    "daily": { "name": "Daily Challenge", "line": "Today's Pokémon trivia quiz" },
+    "pokedle": { "name": "Pokédle", "line": "Name the mystery Pokémon" },
+    "guessr": { "name": "PokéGuessr", "line": "Drop a pin on today's places" },
+    "connections": { "name": "Connections", "line": "Find the hidden groups" },
+    "pikadoku": { "name": "Pikadoku", "line": "Pokémon Sudoku" }
   },
   "results": {
     "right": "{correct}/{total} right",
