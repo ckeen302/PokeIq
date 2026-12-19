@@ -6,7 +6,7 @@
  */
 import { WORLD_REGION } from "./geo-types";
 
-export const GEO_THEME_IDS = ["gyms", "towns", "routes", "landmarks", "interiors", "caves", "coasts"] as const;
+export const GEO_THEME_IDS = ["gyms", "towns", "routes", "landmarks", "interiors", "caves", "coasts", "legendary", "forests"] as const;
 export type GeoThemeId = (typeof GEO_THEME_IDS)[number];
 
 export interface GeoTheme {
@@ -24,6 +24,8 @@ export const GEO_THEMES: GeoTheme[] = [
   { id: "interiors", name: "Interiors", blurb: "Indoors only: houses, Gyms, labs, towers and hideouts." },
   { id: "caves", name: "Caves", blurb: "Inside the caves, tunnels and mines. The hardest map." },
   { id: "coasts", name: "Coasts and Islands", blurb: "Sea routes, beaches, lakes, harbours and islands." },
+  { id: "legendary", name: "Legendary Spots", blurb: "Only the places where a legendary or mythical Pokémon is found." },
+  { id: "forests", name: "Forests and Wilds", blurb: "Forests, meadows, marshes and Safari Zones." },
 ];
 
 /** A theme's map id: "theme-towns". */

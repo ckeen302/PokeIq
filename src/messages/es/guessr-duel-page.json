@@ -37,7 +37,9 @@
     "theme-landmarks": "Lugares emblemáticos",
     "theme-interiors": "Interiores",
     "theme-caves": "Cuevas",
-    "theme-coasts": "Costas e islas"
+    "theme-coasts": "Costas e islas",
+    "theme-legendary": "Lugares legendarios",
+    "theme-forests": "Bosques y naturaleza"
   },
   "gameSep": " / "
 }

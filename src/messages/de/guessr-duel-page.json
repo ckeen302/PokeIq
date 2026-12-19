@@ -37,7 +37,9 @@
     "theme-landmarks": "Wahrzeichen",
     "theme-interiors": "Innenräume",
     "theme-caves": "Höhlen",
-    "theme-coasts": "Küsten und Inseln"
+    "theme-coasts": "Küsten und Inseln",
+    "theme-legendary": "Legendäre Orte",
+    "theme-forests": "Wälder und Wildnis"
   },
   "gameSep": " / "
 }

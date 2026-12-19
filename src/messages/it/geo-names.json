@@ -28,6 +28,14 @@
     "coasts": {
       "name": "Coste e isole",
       "blurb": "Percorsi marini, spiagge, laghi, porti e isole."
+    },
+    "legendary": {
+      "name": "Luoghi leggendari",
+      "blurb": "Solo i luoghi dove si incontra un Pokémon leggendario o misterioso."
+    },
+    "forests": {
+      "name": "Foreste e natura",
+      "blurb": "Foreste, prati, paludi e Zone Safari."
     }
   },
   "eras": {

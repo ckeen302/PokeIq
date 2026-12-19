@@ -37,7 +37,9 @@
     "theme-landmarks": "Landmarks",
     "theme-interiors": "Interiors",
     "theme-caves": "Caves",
-    "theme-coasts": "Coasts and Islands"
+    "theme-coasts": "Coasts and Islands",
+    "theme-legendary": "Legendary Spots",
+    "theme-forests": "Forests and Wilds"
   },
   "gameSep": " / "
 }

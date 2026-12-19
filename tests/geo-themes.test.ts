@@ -52,6 +52,15 @@ describe("themed maps: the tags", () => {
     expect(tags.caves.shots!.filter((id) => tags.interiors.shots!.includes(id))).toEqual([]);
   });
 
+  it("legendary spots are where a legendary waits, and forests are woods and wilds, not towns", () => {
+    const legendary = new Set([...tags.legendary.places!, ...tags.legendary.buildings!]);
+    for (const k of ["Kanto|Cerulean Cave", "Johto|Whirl Islands", "Hoenn|Sky Pillar", "Sinnoh|Spear Pillar", "Unova|Giant Chasm", "Crown Tundra|Crown Shrine", "Hoenn|Cave of Origin"]) expect(legendary.has(k)).toBe(true);
+    for (const k of ["Kanto|Mt. Moon", "Kanto|Pallet Town", "Johto|Sprout Tower", "Galar|Rolling Fields"]) expect(legendary.has(k)).toBe(false);
+    const forests = new Set(tags.forests.places);
+    for (const k of ["Kanto|Viridian Forest", "Johto|Ilex Forest", "Sinnoh|Eterna Forest", "Sinnoh|Great Marsh", "Galar|Glimwood Tangle"]) expect(forests.has(k)).toBe(true);
+    for (const k of ["Kanto|Viridian City", "Kanto|Route 2", "Kanto|Mt. Moon", "Galar|Dusty Bowl"]) expect(forests.has(k)).toBe(false);
+  });
+
   it("coasts are the sea routes, harbours, lakes and islands: no inland town", () => {
     const coasts = new Set(tags.coasts.places);
     for (const k of ["Kanto|Cinnabar Island", "Kanto|Route 20", "Hoenn|Pacifidlog Town", "Johto|Whirl Islands", "Sinnoh|Lake Verity", "Isle of Armor|Workout Sea"]) expect(coasts.has(k)).toBe(true);
@@ -96,8 +105,8 @@ describe("themed maps: playing them", () => {
           // Outdoors only (the coasts): never a screenshot listed as an interior or a cave.
           if (tags[t.id].outdoors) expect([...tags.interiors.shots!, ...tags.caves.shots!]).not.toContain(round.shot);
           if (shots.size) expect(shots.has(round.shot)).toBe(true);
-          else if (gyms.size) expect(gyms.has(key(round))).toBe(true);
-          else expect(allowed.has(`${answer.region}|${answer.parent ?? answer.name}`)).toBe(true);
+          // A place of the theme (with its buildings), or one of the theme's own buildings (the Gyms; a legendary's lair in a town).
+          else expect(gyms.has(key(round)) || allowed.has(`${answer.region}|${answer.parent ?? answer.name}`)).toBe(true);
         }
       }
     }

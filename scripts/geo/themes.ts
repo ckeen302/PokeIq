@@ -2,7 +2,7 @@
  * PokéGuessr's themed maps: which places each theme plays, written to
  * src/data/geo-themes.json. Towns and routes come from the atlas's own kinds;
  * Gyms are the Gym buildings (and Galar's Gym stadiums); landmarks are a list
- * and coasts are lists kept here by hand; interiors and caves are screenshots,
+ * coasts, legendary spots and forests are lists kept here by hand; interiors and caves are screenshots,
  * each looked at and listed in scripts/geo/interior-shots.json and
  * scripts/geo/cave-shots.json.
  *
@@ -138,6 +138,43 @@ const COASTS: Record<string, string[]> = {
   Paldea: ["Cabo Poco", "Casseroya Lake", "East Paldean Sea", "Levincia", "Poco Path", "Porto Marinada"],
 };
 
+/**
+ * Legendary spots: only where a legendary or mythical Pokémon is met in the games (the place it waits, not where its story
+ * passes through). Kept by hand. LEGENDARY_BUILDINGS are the ones that are a building of a town or route, played on their own.
+ */
+const LEGENDARY: Record<string, string[]> = {
+  Kanto: ["Cerulean Cave", "Power Plant", "Seafoam Islands", "Victory Road"],
+  "Sevii Islands": ["Birth Island", "Mt. Ember", "Navel Rock"],
+  Johto: ["Bell Tower", "Burned Tower", "Ilex Forest", "Mt. Silver", "Whirl Islands"],
+  Hoenn: ["Ancient Tomb", "Desert Ruins", "Island Cave", "Scorched Slab", "Sea Mauville", "Seafloor Cavern", "Sky Pillar", "Southern Island"],
+  Sinnoh: [
+    "Distortion World", "Flower Paradise", "Fullmoon Island", "Lake Acuity", "Lake Valor", "Lake Verity", "Newmoon Island", "Snowpoint Temple", "Spear Pillar", "Stark Mountain", "Turnback Cave",
+  ],
+  Unova: ["Abundant Shrine", "Dragonspiral Tower", "Dreamyard", "Giant Chasm", "Liberty Garden", "Mistralton Cave", "N's Castle", "Pinwheel Forest", "Reversal Mountain", "Twist Mountain"],
+  Kalos: ["Sea Spirit's Den", "Terminus Cave"],
+  Alola: ["Altar of the Sunne / Moone", "Lake of the Sunne / Moone", "Mount Lanakila", "Resolution Cave", "Ruins of Conflict", "Ruins of Hope", "Ruins of Life", "Ten Carat Hill"],
+  Galar: ["Slumbering Weald"],
+  "Crown Tundra": ["Crown Shrine", "Dyna Tree Hill", "Iron Ruins", "Max Lair", "Split-Decision Ruins"],
+  Paldea: ["Great Crater of Paldea"],
+};
+const LEGENDARY_BUILDINGS = ["Hoenn|Cave of Origin", "Johto|Embedded Tower", "Unova|Underground Ruins", "Galar|Energy Plant", "Galar|Tower summit", "Kitakami|Dreaded Den"];
+
+/** Forests and wilds: the forests, woods, meadows, marshes, gardens and Safari Zones. Kept by hand. */
+const FORESTS: Record<string, string[]> = {
+  Kanto: ["Safari Zone / Pal Park", "Viridian Forest"],
+  "Sevii Islands": ["Berry Forest", "Pattern Bush"],
+  Johto: ["Ilex Forest", "National Park", "Safari Zone"],
+  Hoenn: ["Petalburg Woods", "Safari Zone"],
+  Sinnoh: ["Eterna Forest", "Floaroma Meadow", "Great Marsh"],
+  Unova: ["Lostlorn Forest", "Moor of Icirrus", "Pinwheel Forest"],
+  Kalos: ["Santalune Forest"],
+  Alola: ["Lush Jungle", "Malie Garden", "Melemele Meadow", "Poni Meadow", "Ula'ula Meadow"],
+  Galar: ["Dappled Grove", "Glimwood Tangle", "Slumbering Weald"],
+  "Isle of Armor": ["Forest of Focus", "Soothing Wetlands"],
+  Paldea: ["Tagtree Thicket"],
+  Kitakami: ["Timeless Woods"],
+};
+
 /** The screenshot lists (each a file of ids, looked at one by one). */
 export interface ShotLists {
   interiors: string[];
@@ -168,6 +205,12 @@ export function buildThemes(places: Place[], located: Located[], lists: ShotList
     new Set(places.map(key)),
     "coasts"
   );
+  const keysOf = (list: Record<string, string[]>) => Object.entries(list).flatMap(([region, names]) => names.map((name) => `${region}|${name}`));
+  const legendary = check(keysOf(LEGENDARY), new Set(places.map(key)), "legendary");
+  const noBuilding = LEGENDARY_BUILDINGS.filter((k) => !buildings.has(k));
+  if (noBuilding.length) throw new Error(`legendary buildings: not in the data: ${noBuilding.join(", ")}`);
+  const legendaryBuildings = LEGENDARY_BUILDINGS.filter((k) => located.some((l) => key(l) === k && l.shots.length)).sort();
+  const forests = check(keysOf(FORESTS), new Set(places.map(key)), "forests");
   // Every listed screenshot is one the game has, listed once, and no screenshot is both indoors and in a cave.
   const known = new Set(located.flatMap((l) => l.shots.map((s) => s.id)));
   const shotList = (ids: string[], what: string) => {
@@ -187,6 +230,8 @@ export function buildThemes(places: Place[], located: Located[], lists: ShotList
     interiors: { shots: interiors, preview: INTERIORS_PREVIEW },
     caves: { shots: caves, preview: CAVES_PREVIEW },
     coasts: { places: coasts, outdoors: true, preview: "Hoenn|Slateport City" },
+    legendary: { places: legendary, buildings: legendaryBuildings, preview: "Sinnoh|Spear Pillar" },
+    forests: { places: forests, outdoors: true, preview: "Kanto|Viridian Forest" },
   };
 }
 

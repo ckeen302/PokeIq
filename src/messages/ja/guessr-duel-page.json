@@ -37,7 +37,9 @@
     "theme-landmarks": "名所",
     "theme-interiors": "屋内",
     "theme-caves": "洞窟",
-    "theme-coasts": "海辺と島"
+    "theme-coasts": "海辺と島",
+    "theme-legendary": "伝説の地",
+    "theme-forests": "森と自然"
   },
   "gameSep": "・"
 }

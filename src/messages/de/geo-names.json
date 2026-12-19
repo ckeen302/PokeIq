@@ -28,6 +28,14 @@
     "coasts": {
       "name": "Küsten und Inseln",
       "blurb": "Seerouten, Strände, Seen, Häfen und Inseln."
+    },
+    "legendary": {
+      "name": "Legendäre Orte",
+      "blurb": "Nur die Orte, an denen ein legendäres oder mysteriöses Pokémon wartet."
+    },
+    "forests": {
+      "name": "Wälder und Wildnis",
+      "blurb": "Wälder, Wiesen, Sümpfe und Safari-Zonen."
     }
   },
   "eras": {
