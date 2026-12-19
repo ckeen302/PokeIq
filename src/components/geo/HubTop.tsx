@@ -934,7 +934,7 @@ export function HubTop({ d }: { d: HubTopData }) {
         className="pointer-events-none absolute inset-x-0 bottom-0 top-[11.5rem] bg-[linear-gradient(180deg,transparent,#09081a_4rem)] md:hidden [.light_&]:bg-[linear-gradient(180deg,transparent,#e4ddff_4rem)]"
         aria-hidden
       />
-      <HowToHelpButton className="gh-fade absolute right-2 top-2 z-10 text-white max-md:scale-90 md:right-5 md:top-4 [.light_&]:text-[#2a1f6e]" />
+      <HowToHelpButton className="gh-fade absolute right-2 top-4 z-10 text-white max-md:scale-90 md:right-5 md:top-4 [.light_&]:text-[#2a1f6e]" />
 
       {/*
         Phone: a column (the title, the trainer on the top of the world, the Daily, then each section as a dropdown that
@@ -943,16 +943,16 @@ export function HubTop({ d }: { d: HubTopData }) {
       */}
       <div
         className={cn(
-          `gh-px-near pointer-events-none relative z-[1] flex h-full flex-col px-4 pt-3 [&_button]:pointer-events-auto [&_a]:pointer-events-auto ${LAYOUT} [--gap:clamp(0.45rem,0.6vw,0.85rem)]`,
+          `gh-px-near pointer-events-none relative z-[1] flex h-full flex-col px-4 pt-5 [&_button]:pointer-events-auto [&_a]:pointer-events-auto ${LAYOUT} [--gap:clamp(0.45rem,0.6vw,0.85rem)]`,
           "md:grid md:grid-cols-[var(--cw)_1fr_var(--cw)] md:grid-rows-[minmax(0,0.55fr)_auto_auto_1fr] md:gap-x-6",
           "md:px-[var(--side)] md:pb-[clamp(1rem,4vh,2.5rem)] md:pt-[clamp(0.75rem,3vh,2rem)]",
         )}
       >
-        <div className="md:absolute md:left-1/2 md:top-[clamp(0.75rem,3vh,2rem)] md:-translate-x-1/2">
+        <div className="md:absolute md:left-1/2 md:top-[clamp(1.5rem,5vh,3rem)] md:-translate-x-1/2">
           <Title />
         </div>
         {/* Phone: the trainer and the top of the world get this room, clear of every card. */}
-        <div className="h-[11.25rem] shrink-0 md:hidden" aria-hidden />
+        <div className="h-[10.75rem] shrink-0 md:hidden" aria-hidden />
         <div
           className="gh-in-s pointer-events-auto mt-3 md:col-start-1 md:row-start-2 md:mb-[calc(var(--gap)*1.6)] md:mt-0"
           style={delay(1)}
