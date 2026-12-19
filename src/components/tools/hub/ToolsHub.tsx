@@ -46,12 +46,12 @@ function ToolsHero({ title }: { title: string }) {
   );
 }
 
-/** A tool's card, the Lab's card: its 16:9 picture (by night and by day), its name and its line. The name's link covers the whole card. */
+/** A tool's card, the Lab's card: its 3:2 picture (by night and by day), its name and its line. The name's link covers the whole card. */
 function ToolCard({ tool, priority }: { tool: HubTool; priority?: boolean }) {
   return (
     <article className="lab-card group relative" style={{ "--lab-accent": "var(--screen)" } as Vars} data-testid={tool.testId}>
       <div className="lab-glow flex h-full flex-col overflow-hidden rounded-lg border bg-card max-sm:overflow-visible max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:!shadow-none">
-        <div className="screen dark-scope relative block aspect-video shrink-0 overflow-hidden max-sm:rounded-xl" aria-hidden>
+        <div className="screen dark-scope relative block aspect-[3/2] shrink-0 overflow-hidden max-sm:rounded-xl" aria-hidden>
           {(["", "-light"] as const).map((v) => {
             const src = tool.image.replace(".webp", `${v}.webp`);
             return (

@@ -92,12 +92,12 @@ function LabCard({ experience: e, priority, lone }: { experience: LabExperience;
   return (
     <article className={cn("lab-card group relative", lone && "max-lg:col-span-2 max-lg:mx-auto max-lg:w-[calc(50%-0.55rem)]")} style={{ "--lab-accent": "var(--screen)" } as Vars} data-testid={`lab-card-${e.id}`}>
       <div className="lab-glow flex h-full flex-col overflow-hidden rounded-lg border bg-card max-sm:overflow-visible max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:!shadow-none">
-        {/* Every card's picture is the same 16:9 box, the screenshots' own shape: nothing is cropped or letterboxed. */}
+        {/* Every card's picture is the same 3:2 box (a little taller than the 16:9 screenshots, which lose a sliver at each side), so the picture fills more of the card. */}
         <Link
           href={e.href}
           tabIndex={-1}
           aria-hidden
-          className="screen dark-scope relative block aspect-video shrink-0 overflow-hidden max-sm:rounded-xl"
+          className="screen dark-scope relative block aspect-[3/2] shrink-0 overflow-hidden max-sm:rounded-xl"
           data-testid={`lab-art-${e.id}`}
         >
           {e.image ? (
@@ -112,14 +112,15 @@ function LabCard({ experience: e, priority, lone }: { experience: LabExperience;
                   sizes={CARD_IMAGE_SIZES}
                   loading={priority ? "eager" : undefined}
                   fetchPriority={priority ? "high" : undefined}
-                  className="object-cover lab-kb"
+                  className={cn("lab-kb", e.whole ? "object-contain" : "object-cover")}
+                  style={e.whole && { backgroundColor: e.whole.dark }}
                 />
               </picture>
               {/* In light mode, an experience with a light look of its own shows that instead. */}
               {e.imageLight && (
                 <picture className="hidden [.light_&]:contents">
                   <source media={PHONE} srcSet={phoneImage(e.imageLight)} />
-                  <Image src={e.imageLight} alt="" fill sizes={CARD_IMAGE_SIZES} className="object-cover lab-kb" />
+                  <Image src={e.imageLight} alt="" fill sizes={CARD_IMAGE_SIZES} className={cn("lab-kb", e.whole ? "object-contain" : "object-cover")} style={e.whole && { backgroundColor: e.whole.light }} />
                 </picture>
               )}
             </>

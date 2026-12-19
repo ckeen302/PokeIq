@@ -60,10 +60,13 @@ export interface LabExperience {
   pitch: string;
   /** Short feature chips under the pitch. */
   tags: string[];
-  /** Card art in /public, 16:9: a picture of the experience (the World Globe's is a screenshot). Without it the card draws an animated preview. */
+  /** Card art in /public, 16:9: a picture of the experience (the World Globe's is a screenshot). Without it the card draws an animated preview.
+   *  The card's box is 3:2, so a picture loses a sliver at each side. */
   image?: string;
   /** The same picture in light mode (a day version of the card's art, or the World Globe's own light look). */
   imageLight?: string;
+  /** For a screenshot whose text reaches its edges: drawn whole, on its own flat background colour (by night, by day), instead of cropped to the card. */
+  whole?: { dark: string; light: string };
   /** Accent colour, as an HSL triplet ("258 94% 74%"). */
   accent: string;
   live: boolean;
@@ -136,6 +139,7 @@ export const LAB_EXPERIENCES: LabExperience[] = [
     tags: ["Generation by generation", "Real screenshots", "From PokéGuessr"],
     image: "/lab/globe.webp",
     imageLight: "/lab/globe-light.webp",
+    whole: { dark: "#090713", light: "#f6f5fb" },
     accent: "195 92% 64%",
     live: true,
   },
