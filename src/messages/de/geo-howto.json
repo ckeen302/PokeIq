@@ -1,20 +1,23 @@
 {
   "open": "So wird gespielt",
-  "goal": {
-    "title": "Das Ziel",
-    "body": "Du landest irgendwo in der Pokémon-Welt und siehst nur einen Screenshot. Finde heraus, wo das ist, setz eine Nadel auf die Karte und drück auf Tippen."
+  "steps": {
+    "look": "Sieh dir den Screenshot an",
+    "pin": "Setz deine Nadel auf die Karte",
+    "score": "Sieh deine Punkte"
   },
-  "scoring": {
-    "title": "Punkte",
-    "body": "Bis zu {max} Punkte pro Runde: Je näher deine Nadel, desto mehr Punkte. Ein Spiel hat {lengths} Runden; das Tagesspiel immer {daily}."
-  },
-  "modes": {
-    "title": "Modi",
-    "body": "Tagesspiel: dieselben {daily} Orte für alle. Serie: Errate Orte, bis eine Nadel danebenliegt. Spiel auf der ganzen Welt, in einer Region oder auf einer Themenkarte, mit klassischen 2D- oder modernen 3D-Spielen."
-  },
-  "duels": {
-    "title": "Duelle",
-    "body": "Tritt live gegen Freunde an. KP-Kampf: Ihr startet beide mit {hp} KP, und die nähere Nadel fügt der anderen Schaden zu. Punkterennen: Die beste Gesamtpunktzahl über alle Runden gewinnt."
+  "rules": {
+    "points": {
+      "title": "Bis zu {max} Punkte pro Runde",
+      "body": "Je näher deine Nadel, desto mehr Punkte."
+    },
+    "modes": {
+      "title": "Tagesspiel und Serie",
+      "body": "Tagesspiel: dieselben {daily} Orte für alle. Serie: Rate weiter, bis eine Nadel danebenliegt."
+    },
+    "duels": {
+      "title": "Duelle",
+      "body": "Tritt live gegen Freunde an: Die nähere Nadel fügt der anderen Schaden zu."
+    }
   },
   "demo": {
     "labelDesktop": "Demo einer Runde: Ein Pokémon-Screenshot füllt den Bildschirm, die Karte in der Ecke wird größer, eine Nadel wird gesetzt und „Tippen“ gedrückt; das Ergebnis zieht eine Linie zum echten Ort und bringt {score} von {max}",

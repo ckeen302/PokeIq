@@ -24,6 +24,7 @@
       "title": "Chronologie Pokémon",
       "kicker": "L’histoire en 3D",
       "pitch": "Traverse l’histoire de Pokémon dans un tunnel temporel, de Rouge et Vert en 1996 à aujourd’hui : les jeux, l’anime, les films et le jeu de cartes.",
+      "short": "Traverse l’histoire de Pokémon dans un tunnel temporel, de 1996 à aujourd’hui.",
       "tags": {
         "0": "Visite guidée",
         "1": "Passages d’une époque à l’autre",
@@ -34,6 +35,7 @@
       "title": "L’histoire de Pokémon",
       "kicker": "La vraie histoire, en 3D",
       "pitch": "Un film cinématique sur les vrais débuts de Pokémon, d’un garçon qui collectionnait les insectes à Machida à trente ans de jeux, de cartes et de séries. Fais défiler ou appuie sur Lecture : chaque phrase a sa source.",
+      "short": "Un film cinématique sur les vrais débuts de Pokémon.",
       "tags": {
         "0": "La vraie histoire",
         "1": "Chaque phrase sourcée",
@@ -44,6 +46,7 @@
       "title": "Tailles des Pokémon",
       "kicker": "Chaque Pokémon à l’échelle",
       "pitch": "Passe devant chaque Pokémon à sa taille réelle dans une Illumis en 3D, puis appuie sur Faire une vidéo pour une comparaison de tailles prête pour TikTok, Reels et Shorts.",
+      "short": "Passe devant chaque Pokémon à sa taille réelle dans une Illumis en 3D.",
       "tags": {
         "0": "Fais une vidéo",
         "1": "Compare n’importe quel Pokémon",
@@ -54,6 +57,7 @@
       "title": "Globe du monde",
       "kicker": "Le monde Pokémon",
       "pitch": "Fais tourner un globe holographique de tout le monde Pokémon et zoome de ses régions jusqu’à chaque ville, route et lieu emblématique.",
+      "short": "Fais tourner un globe holographique de tout le monde Pokémon.",
       "tags": {
         "0": "Génération par génération",
         "1": "Vraies captures",
@@ -64,6 +68,7 @@
       "title": "Course Pokémon",
       "kicker": "Qui est le plus rapide ?",
       "pitch": "Aligne des Pokémon dans un stade 3D de nuit et regarde-les sprinter, avec des vitesses tirées de leurs stats de base.",
+      "short": "Aligne des Pokémon dans un stade 3D et regarde-les sprinter.",
       "tags": {
         "0": "Photo-finish",
         "1": "Choisis ta course",
@@ -74,6 +79,7 @@
       "title": "Bataille géante Pokémon",
       "kicker": "Les vrais calculs de dégâts, en masse",
       "pitch": "Des milliers de Pokémon s’affrontent sur un champ de bataille 3D avec les vrais calculs de dégâts des jeux. Combien de Magicarpe faut-il pour battre Arceus ? Découvre-le, puis fais-en une vidéo.",
+      "short": "Des milliers de Pokémon s’affrontent avec les vrais calculs de dégâts des jeux.",
       "tags": {
         "0": "Combien ?",
         "1": "Armée contre armée",
@@ -84,6 +90,7 @@
       "title": "Les Jeux PokéIQ",
       "kicker": "Chaque Pokémon, du vrai sport",
       "pitch": "Athlétisme, haltérophilie, natation et lutte pour chaque Pokémon, notés à partir de leurs vraies stats avec une vraie physique, puis joués en 3D avec ralentis, médailles et tableau des médailles.",
+      "short": "Du vrai sport pour chaque Pokémon, noté à partir de ses vraies stats.",
       "tags": {
         "0": "Athlétisme et plus",
         "1": "Records de chaque Pokémon",
@@ -94,6 +101,7 @@
       "title": "L’histoire du monde Pokémon",
       "kicker": "L’histoire, telle que les jeux la racontent",
       "pitch": "Un musée cinématique de l’histoire du monde Pokémon dans son propre univers, du mythe de la création de Sinnoh à la machine à remonter le temps de la Zone Zéro. Fais défiler ou appuie sur Lecture : chaque phrase renvoie aux jeux.",
+      "short": "Un musée cinématique de l’histoire du monde Pokémon.",
       "tags": {
         "0": "Racontée par les jeux",
         "1": "Chaque phrase sourcée",
@@ -104,6 +112,7 @@
       "title": "Labo du Professeur",
       "kicker": "Un Pokédex en 3D",
       "pitch": "Fais tourner un anneau de capsules du labo et amène n’importe quel Pokémon sur la table holographique en 3D, avec ses statistiques de base, ses rôles en combat, son entrée du Pokédex, ses évolutions et ses affinités de type.",
+      "short": "Amène n’importe quel Pokémon sur la table holographique en 3D, avec ses stats.",
       "tags": {
         "0": "Tous les Pokémon en 3D",
         "1": "Rôles en combat",

@@ -1,20 +1,23 @@
 {
   "open": "Cómo se juega",
-  "goal": {
-    "title": "El objetivo",
-    "body": "Apareces en algún lugar del mundo Pokémon y solo ves una captura. Averigua dónde es, pon una chincheta en el mapa y pulsa Adivinar."
+  "steps": {
+    "look": "Observa la captura",
+    "pin": "Pon tu chincheta en el mapa",
+    "score": "Mira tu puntuación"
   },
-  "scoring": {
-    "title": "Puntuación",
-    "body": "Hasta {max} puntos por ronda: cuanto más cerca tu chincheta, más puntos. Una partida tiene {lengths} rondas; la Diaria siempre tiene {daily}."
-  },
-  "modes": {
-    "title": "Modos",
-    "body": "Diaria: los mismos {daily} lugares para todos. Racha: sigue acertando lugares hasta que falles una chincheta. Juega en el mundo, en una región o en un mapa temático, con juegos 2D clásicos o 3D modernos."
-  },
-  "duels": {
-    "title": "Duelos",
-    "body": "Enfréntate a un amigo en directo. Combate de PS: los dos empezáis con {hp} PS y la chincheta más cercana daña a la otra. Carrera de puntos: gana el mejor total de todas las rondas."
+  "rules": {
+    "points": {
+      "title": "Hasta {max} puntos por ronda",
+      "body": "Cuanto más cerca tu chincheta, más puntos."
+    },
+    "modes": {
+      "title": "Diaria y Racha",
+      "body": "Diaria: los mismos {daily} lugares para todos. Racha: sigue hasta que falles una chincheta."
+    },
+    "duels": {
+      "title": "Duelos",
+      "body": "Juega en directo con un amigo: la chincheta más cercana daña a la otra."
+    }
   },
   "demo": {
     "labelDesktop": "Demostración de una ronda: una captura de Pokémon ocupa la pantalla, el mapa de la esquina se amplía, se coloca una chincheta y se pulsa Adivinar; el resultado traza una línea hasta el lugar real y puntúa {score} de {max}",

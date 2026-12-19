@@ -349,6 +349,7 @@ export function MapDock({
   extra,
   hasPin,
   tools,
+  shape,
   testId = "geo-dock",
   resetKey,
   hint,
@@ -357,6 +358,8 @@ export function MapDock({
   map: (o: { fill: boolean; land: boolean | "fit" }) => React.ReactNode;
   /** The map's width over its height (unused on desktop now: the dock is GeoGuessr's size and the map fills it). */
   aspect?: number;
+  /** A region's own map (GeoMap's regionShape): the desktop dock keeps its height and takes this width over height, so the region fills it. */
+  shape?: number;
   /** The Guess button (full width). */
   button: React.ReactNode;
   /** Anything between the map and the button (the game picker). */
@@ -424,7 +427,7 @@ export function MapDock({
       data-sticky={sticky ? "true" : undefined}
       // Its margins, the gap and the guess button scale with the window like GeoGuessr's (32, 16, 14 and 38 px in a 1710×987 window).
       className="geo-dock absolute z-10 flex flex-col transition-[width] duration-[250ms] ease-out [&_[data-testid=geo-guess]]:h-[3.85vh] [&_[data-testid=geo-guess]]:whitespace-nowrap [&_[data-testid=geo-guess]]:text-[1.62vh]"
-      style={{ width: boxWidth(box.w), right: "1.87vw", bottom: "1.62vh", gap: "1.42vh" }}
+      style={{ width: shape ? `min(calc(${boxHeight(box.h)} * ${shape}), calc(100vw - 4rem))` : boxWidth(box.w), right: "1.87vw", bottom: "1.62vh", gap: "1.42vh" }}
       onPointerOver={enter}
       onPointerLeave={leave}
       onFocusCapture={warm}

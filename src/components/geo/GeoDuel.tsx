@@ -16,7 +16,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { useDuel } from "@/components/duel/use-duel";
 import { DuelGone, DuelLoading, DuelLobby, DuelNotice, DuelVisitor, MatchedNote, SEAT_COLORS, SeatDot, seconds } from "@/components/duel/DuelParts";
 import { DuelChat, DuelTools, EmoteFeed } from "@/components/duel/DuelReactions";
-import { GeoMap, LINE_DRAW_MS, mapAspect, type MapPin, type RevealedRound } from "./GeoMap";
+import { GeoMap, LINE_DRAW_MS, mapAspect, regionShape, type MapPin, type RevealedRound } from "./GeoMap";
 import { ReportShot } from "./ReportShot";
 import { LiveShot, shotFit } from "./ShotCarousel";
 import { CountdownPill, FullscreenButton, GameShell, GuessButton, MapDock } from "./GameShell";
@@ -359,7 +359,7 @@ export function GeoDuel({ code, regions, names }: GeoDuelProps) {
                   </button>
                 </div>
                 {emoteButton}
-                <MapDock aspect={mapAspect(map)}
+                <MapDock aspect={mapAspect(map)} shape={regionShape(map)}
                   hasPin={!!pick && !locked}
                   map={({ fill, land }) => (
                     <GeoMap

@@ -37,7 +37,7 @@ import { Avatar } from "@/components/avatar/Avatar";
 import { useDuel } from "@/components/duel/use-duel";
 import { DuelGone, DuelLoading, DuelNotice, seconds } from "@/components/duel/DuelParts";
 import { CopyFallback } from "@/components/quiz/CopyFallback";
-import { GeoMap, LINE_DRAW_MS, mapAspect, type MapPin, type RevealedRound } from "./GeoMap";
+import { GeoMap, LINE_DRAW_MS, mapAspect, regionShape, type MapPin, type RevealedRound } from "./GeoMap";
 import { CountdownPill, FullscreenButton, GameShell, GuessButton, MapDock } from "./GameShell";
 import { EmoteButton, LivePill, fmtIn, multIn } from "./DuelHud";
 import { useDuelLive } from "./use-duel-live";
@@ -302,6 +302,7 @@ export function GeoParty({ code, regions, names }: { code: string; regions: GeoR
                 {playingNow ? (
                   <MapDock
                     aspect={mapAspect(map)}
+                    shape={regionShape(map)}
                     hasPin={!!pick && !locked}
                     map={({ fill, land }) => (
                       <GeoMap

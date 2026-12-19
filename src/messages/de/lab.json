@@ -24,6 +24,7 @@
       "title": "Pokémon-Zeitleiste",
       "kicker": "Geschichte in 3D",
       "pitch": "Flieg durch einen Zeittunnel durch die Geschichte von Pokémon, von Rot und Grün 1996 bis heute: die Spiele, der Anime, die Filme und das Sammelkartenspiel.",
+      "short": "Flieg durch einen Zeittunnel durch die Geschichte von Pokémon, von 1996 bis heute.",
       "tags": {
         "0": "Geführte Tour",
         "1": "Epochenwechsel",
@@ -34,6 +35,7 @@
       "title": "Die Geschichte von Pokémon",
       "kicker": "Die wahre Geschichte, in 3D",
       "pitch": "Ein filmreifer Film darüber, wie Pokémon wirklich begann: von einem Jungen, der in Machida Insekten sammelte, bis zu dreißig Jahren Spiele, Karten und Serien. Scroll hindurch oder drück auf Abspielen, jede Zeile mit Quelle.",
+      "short": "Ein filmreifer Film darüber, wie Pokémon wirklich begann.",
       "tags": {
         "0": "Die wahre Geschichte",
         "1": "Jede Zeile mit Quelle",
@@ -44,6 +46,7 @@
       "title": "Pokémon-Größen",
       "kicker": "Jedes Pokémon maßstabsgetreu",
       "pitch": "Gleite in einem 3D-Illumina City an jedem Pokémon in echter Größe vorbei und tipp dann auf „Video erstellen“ für einen Größenvergleich, fertig für TikTok, Reels und Shorts.",
+      "short": "Gleite in einem 3D-Illumina City an jedem Pokémon in echter Größe vorbei.",
       "tags": {
         "0": "Video erstellen",
         "1": "Beliebige Pokémon vergleichen",
@@ -54,6 +57,7 @@
       "title": "Weltglobus",
       "kicker": "Die Pokémon-Welt",
       "pitch": "Dreh einen holografischen Globus der ganzen Pokémon-Welt und zoom von den Regionen bis zu jeder Stadt, jeder Route und jedem Wahrzeichen.",
+      "short": "Dreh einen holografischen Globus der ganzen Pokémon-Welt.",
       "tags": {
         "0": "Generation für Generation",
         "1": "Echte Screenshots",
@@ -64,6 +68,7 @@
       "title": "Pokémon-Rennen",
       "kicker": "Wer ist am schnellsten?",
       "pitch": "Stell Pokémon nachts in einem 3D-Stadion auf und sieh zu, wie sie sprinten, mit Tempo aus ihren Basiswerten.",
+      "short": "Stell Pokémon in einem 3D-Stadion auf und sieh zu, wie sie sprinten.",
       "tags": {
         "0": "Fotofinish",
         "1": "Eigenes Rennen",
@@ -74,6 +79,7 @@
       "title": "Pokémon-Massenschlacht",
       "kicker": "Echte Kampfformeln, im großen Stil",
       "pitch": "Tausende Pokémon prallen auf einem 3D-Schlachtfeld aufeinander, mit der echten Schadensformel der Spiele. Wie viele Karpador braucht es, um Arceus zu besiegen? Finde es heraus und mach ein Video daraus.",
+      "short": "Tausende Pokémon prallen aufeinander, mit der echten Schadensformel der Spiele.",
       "tags": {
         "0": "Wie viele?",
         "1": "Armee gegen Armee",
@@ -84,6 +90,7 @@
       "title": "Die PokéIQ-Spiele",
       "kicker": "Jedes Pokémon, echter Sport",
       "pitch": "Leichtathletik, Gewichtheben, Schwimmen und Ringen für jedes Pokémon, bewertet nach ihren echten Werten mit echter Physik, dann in 3D gespielt mit Wiederholungen, Medaillen und Medaillenspiegel.",
+      "short": "Echter Sport für jedes Pokémon, bewertet nach seinen echten Werten.",
       "tags": {
         "0": "Leichtathletik und mehr",
         "1": "Rekorde für jedes Pokémon",
@@ -94,6 +101,7 @@
       "title": "Die Geschichte der Pokémon-Welt",
       "kicker": "Die Geschichte, wie die Spiele sie erzählen",
       "pitch": "Ein filmreifes Museum der Geschichte der Pokémon-Welt innerhalb ihres Universums, vom Schöpfungsmythos Sinnohs bis zur Zeitmaschine in Zone Null. Scroll hindurch oder drück auf Abspielen, jede Zeile mit Quelle aus den Spielen.",
+      "short": "Ein filmreifes Museum der Geschichte der Pokémon-Welt.",
       "tags": {
         "0": "Von den Spielen erzählt",
         "1": "Jede Zeile mit Quelle",
@@ -104,6 +112,7 @@
       "title": "Labor des Professors",
       "kicker": "Ein 3D-Pokédex",
       "pitch": "Dreh einen Ring aus Laborkapseln und hol jedes Pokémon in 3D auf den Holotisch – mit Basiswerten, Kampfrollen, Pokédex-Eintrag, Entwicklungen und Typ-Effektivität.",
+      "short": "Hol jedes Pokémon in 3D auf den Holotisch, mit seinen Basiswerten.",
       "tags": {
         "0": "Jedes Pokémon in 3D",
         "1": "Kampfrollen",

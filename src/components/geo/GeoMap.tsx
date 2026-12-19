@@ -119,8 +119,6 @@ export const WORLD_THUMB = "/geo/maps/world-thumb.webp";
 let worldMapReady = false;
 /** How long the first paint waits for the region's crop before the map goes on without it. */
 const CROP_WAIT_MS = 1500;
-/** The engine frames a locked region with this much room around it (atlas-engine's home view). */
-const LOCKED_ROOM = 1.04;
 /** A reveal never zooms closer than this many world pixels across (a handful of towns). */
 const REVEAL_MIN_BOX = 260;
 /** The line draws itself over this long before the camera moves (globals.css's .geo-line: 0.05 s, then 0.45 s). */
@@ -151,8 +149,19 @@ export function mapAspect(region: Pick<GeoRegionInfo, "map">): number {
 }
 
 /**
- * The guess map is the world atlas, labels and all: the whole world, or framed
- * on one region (the rest dimmed). Scroll or the buttons to zoom, drag to pan,
+ * A region's own map (not the world, nor a themed map drawn on it): its width over its height, for the corner map to take its
+ * shape so the region fills it edge to edge. Very tall or wide regions (Galar) keep to sensible proportions, and sit in open
+ * sea. Undefined for a whole-world map: the corner map keeps GeoGuessr's size.
+ */
+export function regionShape(region: Pick<GeoRegionInfo, "id" | "map">): number | undefined {
+  if (region.id === WORLD_REGION || region.map.src === WORLD_MAP) return undefined;
+  const [x0, y0, x1, y1] = region.map.box;
+  return Math.min(2.4, Math.max(0.75, (x1 - x0) / (y1 - y0)));
+}
+
+/**
+ * The guess map is the world atlas, labels and all: the whole world, or one
+ * region and nothing else (the rest of the world is never shown). Scroll or the buttons to zoom, drag to pan,
  * click to drop the pin. Pins are normalised to the map's box; a revealed
  * round draws a dashed line from the guess to the answer, then zooms to fit
  * them both.
@@ -383,11 +392,11 @@ export function GeoMap({ region, pick, pinImage, revealed = [], fit, onPick, con
         !defer &&
         // A wrapping map's first paint covers the copies beside it too.
         (drawnBox ? copies : [0]).map((off) => (
-          // Before the engine reports a view, the crop sits where the engine will frame the region (centred, with its room around it).
+          // Before the engine reports a view, the crop sits where the engine will frame the region (centred, filling the box).
           <div
             key={off}
             className={cn("pointer-events-none absolute transition-opacity duration-300", cover === "fading" ? "opacity-0" : "opacity-100")}
-            style={drawnBox ? { left: drawnBox[0] + off * (view?.s ?? 0), top: drawnBox[1], width: drawnBox[2] - drawnBox[0], height: drawnBox[3] - drawnBox[1] } : { inset: locked ? `${((1 - 1 / LOCKED_ROOM) / 2) * 100}%` : 0 }}
+            style={drawnBox ? { left: drawnBox[0] + off * (view?.s ?? 0), top: drawnBox[1], width: drawnBox[2] - drawnBox[0], height: drawnBox[3] - drawnBox[1] } : { inset: 0 }}
             data-testid={off ? undefined : "geo-map-cover"}
             aria-hidden
           >

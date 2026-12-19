@@ -1,20 +1,23 @@
 {
   "open": "Come si gioca",
-  "goal": {
-    "title": "L'obiettivo",
-    "body": "Ti ritrovi da qualche parte nel mondo Pokémon e vedi solo uno screenshot. Capisci dov'è, metti una puntina sulla mappa e premi Indovina."
+  "steps": {
+    "look": "Osserva lo screenshot",
+    "pin": "Metti la puntina sulla mappa",
+    "score": "Scopri il punteggio"
   },
-  "scoring": {
-    "title": "Punteggio",
-    "body": "Fino a {max} punti per round: più la puntina è vicina, più punti fai. Una partita dura {lengths} round; la Giornaliera sempre {daily}."
-  },
-  "modes": {
-    "title": "Modalità",
-    "body": "Giornaliera: gli stessi {daily} luoghi per tutti. Serie: continua a indovinare luoghi finché una puntina non sbaglia. Gioca sul mondo, su una regione o su una mappa a tema, con giochi in 2D classico o 3D moderno."
-  },
-  "duels": {
-    "title": "Duelli",
-    "body": "Sfida un amico in diretta. Lotta a PS: partite entrambi con {hp} PS e la puntina più vicina infligge danni all'altra. Gara a punti: vince il totale migliore su tutti i round."
+  "rules": {
+    "points": {
+      "title": "Fino a {max} punti per round",
+      "body": "Più la puntina è vicina, più punti fai."
+    },
+    "modes": {
+      "title": "Giornaliera e Serie",
+      "body": "Giornaliera: gli stessi {daily} luoghi per tutti. Serie: continua finché una puntina non sbaglia."
+    },
+    "duels": {
+      "title": "Duelli",
+      "body": "Sfida un amico in diretta: la puntina più vicina infligge danni all'altra."
+    }
   },
   "demo": {
     "labelDesktop": "Demo di un round: uno screenshot Pokémon riempie lo schermo, la mappa nell’angolo si allarga, si piazza una puntina e si preme Indovina; il risultato traccia una linea fino al punto reale e vale {score} su {max}",

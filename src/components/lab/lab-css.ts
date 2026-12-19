@@ -6,8 +6,13 @@
  */
 export const LAB_CSS = `
 .lab-hero{background:#070a17}
-/* From lg the scene sits a little right of the card's edge: its left edge feathers into the card's own colour (the picture's). */
-@media (min-width:1024px){.lab-hero-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}}
+/* From lg the page fits one screen: the hero takes the height the header and the row of cards leave it (never taller than its picture
+   wants), its title grows with it, and the scene's left edge feathers into the card's own colour (the picture's). */
+@media (min-width:1024px){
+  .lab-hero{--lab-h:clamp(190px,calc(100dvh - 465px),385px)}
+  .lab-hero .lab-title{font-size:calc(var(--lab-h) * .3)}
+  .lab-hero-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}
+}
 .lab-floor{position:absolute;left:-60%;right:-60%;bottom:-1px;height:34%;transform-origin:50% 100%;transform:perspective(420px) rotateX(64deg);
   background-image:linear-gradient(hsl(var(--screen) / .42) 1.5px,transparent 1.5px),linear-gradient(90deg,hsl(var(--screen) / .32) 1.5px,transparent 1.5px);
   background-size:64px 64px;animation:lab-floor 2.6s linear infinite;
@@ -44,16 +49,13 @@ export const LAB_CSS = `
 .light .lab-accent{color:color-mix(in oklab,hsl(var(--lab-accent)) 55%,black)}
 .lab-led{color:hsl(var(--lab-accent))}
 
-/* Every card the same height: the title (two lines at most) and the pitch (four at most) share a room the
-   size of both at their longest, so a one-line title or a short pitch leaves the room's spare space at its foot. */
+/* A card's name is two lines at most and its sentence (from sm; phones show none) three; the grid's rows make every card as tall as the tallest. */
 .lab-card-title{line-height:1.15;padding-top:.06em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* From sm a card is outlined in the lab's violet, brighter along its top, so the row reads apart from the hero above it. */
 @media (min-width:640px){
-  .lab-card-pitch{line-height:1.5rem;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
-  .lab-card-copy{min-height:calc(2.36 * 1.5rem + .75rem + 6rem + 2px)}
+  .lab-card-pitch{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .lab-glow{border-color:hsl(var(--lab-accent) / .38);border-top:2px solid hsl(var(--lab-accent) / .85)}
 }
-@media (min-width:1024px){.lab-card-copy{min-height:calc(2.36 * 1.875rem + .75rem + 6rem + 2px)}}
-/* Phones show no pitch: a title, then its kicker, in the room of a two-line title and the kicker. */
-@media (max-width:639px){.lab-card-text{min-height:calc(.75rem + 2.36 * 1.5rem + .25rem + 15px * 1.375 + 2px)}}
 
 /* A night race track: lanes running into the distance, runners streaking to the line. */
 .lab-track{background:radial-gradient(60% 45% at 20% 0%,rgb(255 244 214 / .28),transparent 70%),radial-gradient(60% 45% at 80% 0%,rgb(255 244 214 / .22),transparent 70%),linear-gradient(180deg,#0a0820,#140c2a 45%,#0b0718)}

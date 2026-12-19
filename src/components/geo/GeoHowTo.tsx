@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { HowToActions, HowToCards, HowToDialog } from "@/components/howto/shared";
+import { CalendarDays, Swords, Target } from "lucide-react";
+import { HowToActions, HowToDialog, HowToRules } from "@/components/howto/shared";
 import { GuessrDemo } from "@/components/howto/GuessrDemo";
-import { GEO_MAX_ROUND_SCORE, GEO_ROUND_OPTIONS, GEO_ROUNDS } from "@/lib/geo-types";
-import { DUEL_HP } from "@/lib/duel-types";
+import { GEO_MAX_ROUND_SCORE, GEO_ROUNDS } from "@/lib/geo-types";
 import { PREFS_KEY, seenDemo } from "./GeoHowToButton";
 import { useT } from "@/i18n/client";
 import { formatNumber } from "@/i18n/format";
@@ -44,21 +44,11 @@ export function GeoHowTo({ defaultOpen = false }: { defaultOpen?: boolean } = {}
   return (
     <HowToDialog onClose={close} testId="howto-sheet" footer={<HowToActions onClose={close} onNever={never} />}>
       <GuessrDemo />
-      <HowToCards
-        cards={[
-          { title: t("goal.title"), body: <p>{t("goal.body")}</p> },
-          {
-            title: t("scoring.title"),
-            body: <p>{t("scoring.body", { max: fmt(GEO_MAX_ROUND_SCORE), lengths: GEO_ROUND_OPTIONS.join(", "), daily: GEO_ROUNDS })}</p>,
-          },
-          {
-            title: t("modes.title"),
-            body: <p>{t("modes.body", { daily: GEO_ROUNDS })}</p>,
-          },
-          {
-            title: t("duels.title"),
-            body: <p>{t("duels.body", { hp: fmt(DUEL_HP) })}</p>,
-          },
+      <HowToRules
+        rules={[
+          { icon: <Target />, title: t("rules.points.title", { max: fmt(GEO_MAX_ROUND_SCORE) }), body: t("rules.points.body") },
+          { icon: <CalendarDays />, title: t("rules.modes.title"), body: t("rules.modes.body", { daily: GEO_ROUNDS }) },
+          { icon: <Swords />, title: t("rules.duels.title"), body: t("rules.duels.body") },
         ]}
       />
     </HowToDialog>
