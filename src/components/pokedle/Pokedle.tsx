@@ -288,7 +288,7 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
     const prev = seenTodayRef.current;
     if (prev === today) return;
     seenTodayRef.current = today;
-    if (prev === null) loadDate(today, "daily", getDlePrefs().dailyFormat);
+    if (prev === null) loadDate(today, "daily");
     else if (mode === "daily" && (guesses.length === 0 || over)) loadDate(today, "daily", format);
   }, [today, progress, mode, format, guesses.length, over, loadDate]);
 
@@ -373,12 +373,6 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
     if (guesses.length > 0) return;
     setDlePrefs({ settings: next });
     setState(null);
-  }
-
-  function pickFormat(f: DleDailyFormat) {
-    if (!today) return;
-    setDlePrefs({ dailyFormat: f });
-    loadDate(today, "daily", f);
   }
 
   /** A new practice puzzle; `openSettings` shows its settings (from the toolbar, where the player is choosing one). */
@@ -481,29 +475,6 @@ function PokedleGame({ names, community }: { names: NameEntry[]; community?: Com
           <div className={cn("space-y-2", gameHeader.titles)}>
             <p className={cn("hud-label text-screen", gameHeader.kicker)}>{title}</p>
             <h1 className={cn("font-display text-[1.75rem] leading-9 font-bold uppercase tracking-tight sm:text-5xl", gameHeader.h1)}>Pokédle</h1>
-          </div>
-          <div className={cn("flex justify-center", gameHeader.modesRow)}>
-            <div className={cn("flex rounded-md border border-foreground/15 bg-card p-0.5", gameHeader.modes)} role="radiogroup" aria-label={t("formats.label")}>
-              {(["classic", "squirdle"] as const).map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  role="radio"
-                  aria-checked={mode === "daily" && format === f}
-                  aria-label={f === "classic" ? t("formats.classicAria") : t("formats.squirdleAria")}
-                  title={f === "classic" ? t("formats.classicTitle") : t("formats.squirdleTitle")}
-                  onClick={() => pickFormat(f)}
-                  disabled={!today || (f === "squirdle" && !!today && today < DLE_SQUIRDLE_FROM)}
-                  className={cn(
-                    "min-w-24 rounded px-4 py-1.5 font-display text-sm font-semibold uppercase tracking-wider transition-colors",
-                    gameHeader.mode,
-                    mode === "daily" && format === f ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {bt(`format.${f}`)}
-                </button>
-              ))}
-            </div>
           </div>
           <div className={cn("flex items-center justify-center gap-1", gameHeader.tools)} role="toolbar" aria-label={t("toolbar.label")}>
             <button type="button" className={iconButton} onClick={() => setSheet("howto")} aria-label={t("toolbar.howTo")} title={t("toolbar.howTo")}>

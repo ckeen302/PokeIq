@@ -19,6 +19,8 @@ import { DLE_COLUMNS, DLE_MAX_GUESSES, type CellStatus, type DleColumn } from ".
  */
 
 export const DLE_FORMATS = ["classic", "squirdle", "custom"] as const;
+/** The formats a player can pick: the Stats (squirdle) format is retired, kept only so older games and duels still play. */
+export const DLE_PICKABLE_FORMATS = ["classic", "custom"] as const;
 export type DleFormat = (typeof DLE_FORMATS)[number];
 export const DLE_DAILY_FORMATS = ["classic", "squirdle"] as const;
 export type DleDailyFormat = (typeof DLE_DAILY_FORMATS)[number];

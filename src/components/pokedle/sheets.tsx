@@ -3,7 +3,7 @@
 import { dailyNumber, LAUNCH_DATE, previousDate } from "@/lib/daily";
 import { DLE_FREEZE_EVERY, DLE_MAX_FREEZES, type DleResultLike, type DleStats } from "@/lib/dle-stats";
 import { DLE_COLUMNS, DLE_GUESS_COST, DLE_HINT_COST, DLE_HINT_KINDS, DLE_MAX_GUESSES, DLE_MIN_SOLVE_POINTS, dleBasePoints } from "@/lib/dle-types";
-import { DLE_COLUMN_BONUS, DLE_MAX_BONUS, DLE_STRICT_BONUS, dailyRules, rulesBonus } from "@/lib/dle-format";
+import { DLE_COLUMN_BONUS, DLE_MAX_BONUS, DLE_STRICT_BONUS } from "@/lib/dle-format";
 import { Board } from "./parts";
 import { DLE_EXAMPLE_MONS, exampleRow } from "./examples";
 import { DLE_ASSISTS, DLE_ASSIST_INFO } from "@/lib/dle-assist";
@@ -71,7 +71,6 @@ export function HowToSheet({ onClose, onNever }: { onClose: () => void; onNever?
         <p className="font-semibold">{t("howto.formats")}</p>
         <ul className="space-y-1">
           <li>{t.rich("howto.classic", { b: B })}</li>
-          <li>{t.rich("howto.squirdle", { b: B })}</li>
           <li>{t.rich("howto.custom", { b: B })}</li>
         </ul>
         <p>{t("howto.dailyFormats")}</p>
@@ -84,7 +83,6 @@ export function HowToSheet({ onClose, onNever }: { onClose: () => void; onNever?
             column: Math.round(DLE_COLUMN_BONUS * 100),
             strict: Math.round(DLE_STRICT_BONUS * 100),
             max: Math.round(DLE_MAX_BONUS * 100),
-            stats: Math.round(rulesBonus(dailyRules("squirdle")) * 100),
           })}
         </p>
         <p>{t("howto.hintList", { list: DLE_HINT_KINDS.map((h) => `${hintWord[h]} −${DLE_HINT_COST[h]}`).join(", ") })}</p>

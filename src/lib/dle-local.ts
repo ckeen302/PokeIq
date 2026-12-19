@@ -72,8 +72,9 @@ export function getDlePrefs(): DlePrefs {
     prefs = {
       ...loaded,
       assist: loaded.assistPicked ? loaded.assist : "off",
-      settings: cleanSettings(loaded.settings),
-      dailyFormat: loaded.dailyFormat === "squirdle" ? "squirdle" : "classic",
+      // The Stats format is gone: a game set to it (or a Stats daily picked before) plays Classic.
+      settings: ((s) => (s.format === "squirdle" ? { ...s, format: "classic" as const } : s))(cleanSettings(loaded.settings)),
+      dailyFormat: "classic",
     };
   }
   return prefs;

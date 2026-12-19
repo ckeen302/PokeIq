@@ -2,7 +2,7 @@
 
 import { SlidersHorizontal } from "lucide-react";
 import { DLE_COLUMNS } from "@/lib/dle-types";
-import { DLE_FORMATS, DLE_GEN_COUNT, DLE_GUESS_CHOICES, DLE_MIN_COLUMNS, DLE_TIMERS, dleRules, type DleRules, type DleSettings } from "@/lib/dle-format";
+import { DLE_PICKABLE_FORMATS, DLE_GEN_COUNT, DLE_GUESS_CHOICES, DLE_MIN_COLUMNS, DLE_TIMERS, dleRules, type DleRules, type DleSettings } from "@/lib/dle-format";
 import { localBonusText, localRulesTags } from "@/lib/dle-i18n";
 import { useT } from "@/i18n/client";
 import board from "@/messages/pokedle-board";
@@ -91,7 +91,7 @@ export function SettingsPanel({
   return (
     <section className="mx-auto max-w-xl space-y-2 rounded-lg border bg-card/60 p-3 text-left" aria-label={t("settings.label")}>
       <Row label={t("settings.format")}>
-        {DLE_FORMATS.map((f) => (
+        {DLE_PICKABLE_FORMATS.map((f) => (
           <Choice key={f} active={value.format === f} disabled={disabled} onClick={() => set("format", f)} title={t(`formatBlurb.${f}`)}>
             {t(`format.${f}`)}
           </Choice>
