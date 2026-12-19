@@ -59,6 +59,9 @@
     "nameEmAll": "Nomme-les tous",
     "nameEmAllLine": "Nomme tous les Pokémon que tu peux.",
     "whichPokemon": "Quel Pokémon es-tu ?",
-    "whichPokemonLine": "Trouve le Pokémon qui te ressemble le plus."
+    "whichPokemonLine": "Trouve le Pokémon qui te ressemble le plus.",
+    "more": "Plus de quiz",
+    "play": "Jouer",
+    "pick": "Choisis un quiz"
   }
 }

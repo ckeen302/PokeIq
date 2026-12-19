@@ -59,6 +59,9 @@
     "nameEmAll": "ポケモン言えるかな？",
     "nameEmAllLine": "思いつくポケモンをぜんぶ答えよう。",
     "whichPokemon": "あなたはどのポケモン？",
-    "whichPokemonLine": "あなたにいちばん近いポケモンを見つけよう。"
+    "whichPokemonLine": "あなたにいちばん近いポケモンを見つけよう。",
+    "more": "ほかのクイズ",
+    "play": "プレイ",
+    "pick": "クイズを選ぶ"
   }
 }

@@ -59,6 +59,9 @@
     "nameEmAll": "Nenn sie alle",
     "nameEmAllLine": "Nenn so viele Pokémon, wie du kannst.",
     "whichPokemon": "Welches Pokémon bist du?",
-    "whichPokemonLine": "Finde das Pokémon, das dir am ähnlichsten ist."
+    "whichPokemonLine": "Finde das Pokémon, das dir am ähnlichsten ist.",
+    "more": "Weitere Quizze",
+    "play": "Spielen",
+    "pick": "Quiz auswählen"
   }
 }

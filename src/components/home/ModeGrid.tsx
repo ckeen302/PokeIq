@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "@/components/ui/Link";
-import { ChevronRight, Fingerprint, ListChecks } from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowRight, Check, ChevronDown, ChevronRight, Fingerprint, ListChecks } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { buttonVariants } from "@/components/ui/button";
 import { QUIZ_PATH } from "@/lib/which-pokemon/path";
 import { MODULE_INFO, PLAY_MODULES, moduleHref } from "@/lib/modes";
 import { useT } from "@/i18n/client";
@@ -70,9 +71,7 @@ export function ModeGrid() {
   const progress = useProgress();
   const t = useT(setupNs);
   const mt = useT(modesNs);
-  return (
-    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-      {[
+  const tiles = [
         ...PLAY_MODULES.map((id): Tile => {
           const info = MODULE_INFO[id];
           return {
@@ -90,8 +89,12 @@ export function ModeGrid() {
           description: x.key === "name-em-all" ? t("grid.nameEmAllLine") : t("grid.whichPokemonLine"),
         })),
       ]
-        .sort((a, b) => rank(a.key) - rank(b.key))
-        .map((tile, i) => (
+        .sort((a, b) => rank(a.key) - rank(b.key));
+  return (
+    <>
+    <QuizPicker tiles={tiles} />
+    <div className="grid grid-cols-1 gap-3 max-md:hidden md:grid-cols-2">
+      {tiles.map((tile, i) => (
         <div key={tile.key} className={ENTER} style={{ animationDelay: `${50 + i * 50}ms` }}>
           <Link
             href={tile.href}
@@ -123,5 +126,77 @@ export function ModeGrid() {
         </div>
       ))}
     </div>
+    </>
+  );
+}
+
+const hueVars = (i: number) => ({ "--row": rowHue(i) }) as React.CSSProperties;
+const HUE_TEXT = "[color:hsl(var(--row))] [.light_&]:[color:color-mix(in_oklab,hsl(var(--row))_62%,black)]";
+
+/** Phone: one card. A dropdown picks the quiz, the card shows it, Play starts it. */
+function QuizPicker({ tiles }: { tiles: Tile[] }) {
+  const t = useT(setupNs);
+  const [sel, setSel] = useState(0);
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  const tile = tiles[sel];
+  return (
+    <section className="relative rounded-lg border bg-card p-5 md:hidden" style={hueVars(sel)} aria-label={t("grid.more")}>
+      <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden>
+        <span className="absolute inset-x-0 top-0 h-1 bg-[hsl(var(--row))] transition-colors" />
+        <span className="absolute -right-8 -top-10 h-40 w-40 rounded-full bg-[hsl(var(--row)/0.14)] blur-2xl" />
+      </span>
+      <div className="flex items-baseline justify-between">
+        <span className="hud-label">{t("grid.more")}</span>
+        <span className="hud-label text-muted-foreground">{num(sel + 1, t.locale)} / {num(tiles.length, t.locale)}</span>
+      </div>
+      <div ref={box} className="relative mt-2.5">
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          className="flex w-full items-center gap-3 rounded-lg border bg-background/60 p-2.5 pr-3 text-left transition-colors [border-color:hsl(var(--row)/0.55)]"
+          data-testid="quiz-picker"
+        >
+          <span className={`screen icon-well flex h-11 w-11 shrink-0 items-center justify-center rounded-md ${HUE_TEXT}`}>{tile.icon}</span>
+          <span className="min-w-0 flex-1 font-display text-lg font-bold uppercase leading-tight tracking-wide">{tile.title}</span>
+          <ChevronDown className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
+        </button>
+        {open ? (
+          <ul role="listbox" aria-label={t("grid.pick")} className="absolute inset-x-0 top-[calc(100%+6px)] z-30 max-h-[min(62vh,30rem)] overflow-y-auto rounded-lg border bg-card p-1.5 shadow-2xl shadow-black/40 [.light_&]:shadow-black/15">
+            {tiles.map((x, i) => (
+              <li key={x.key} role="option" aria-selected={i === sel}>
+                <button
+                  type="button"
+                  onClick={() => { setSel(i); setOpen(false); }}
+                  className={`flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left ${i === sel ? "bg-[hsl(var(--row)/0.14)]" : "active:bg-accent"}`}
+                  style={hueVars(i)}
+                >
+                  <span className={`screen icon-well flex h-8 w-8 shrink-0 items-center justify-center rounded-md [&_svg]:h-4 [&_svg]:w-4 ${HUE_TEXT}`}>{x.icon}</span>
+                  <span className="min-w-0 flex-1 truncate text-[0.95rem] font-semibold">{x.title}</span>
+                  {i === sel ? <Check className={`h-4 w-4 ${HUE_TEXT}`} aria-hidden /> : null}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+      <p className="mt-3 min-h-[2.5rem] text-sm text-muted-foreground">{tile.description}</p>
+      <div className="mt-4 flex items-center gap-3">
+        <Link href={tile.href} className={buttonVariants({ variant: "default" })} data-testid="quiz-picker-play">
+          {t("grid.play")} <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
+        {tile.best ? <span className="hud-label text-screen">{t("grid.best", { score: num(tile.best, t.locale) })}</span> : null}
+      </div>
+    </section>
   );
 }
