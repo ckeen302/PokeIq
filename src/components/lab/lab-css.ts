@@ -49,11 +49,11 @@ export const LAB_CSS = `
 .light .lab-accent{color:color-mix(in oklab,hsl(var(--lab-accent)) 55%,black)}
 .lab-led{color:hsl(var(--lab-accent))}
 
-/* A card's name is two lines at most and its sentence (from sm; phones show none) three; the grid's rows make every card as tall as the tallest. */
+/* A card's name is two lines at most and its sentence (from sm; phones show none) two; the grid's rows make every card as tall as the tallest. */
 .lab-card-title{line-height:1.15;padding-top:.06em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 /* From sm a card is outlined in the lab's violet, brighter along its top, so the row reads apart from the hero above it. */
 @media (min-width:640px){
-  .lab-card-pitch{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .lab-card-pitch{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
   .lab-glow{border-color:hsl(var(--lab-accent) / .38);border-top:2px solid hsl(var(--lab-accent) / .85)}
 }
 

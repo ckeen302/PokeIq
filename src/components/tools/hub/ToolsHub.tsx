@@ -46,12 +46,12 @@ function ToolsHero({ title }: { title: string }) {
   );
 }
 
-/** A tool's card, the Lab's card: its 3:2 picture (by night and by day), its name and its line. The name's link covers the whole card. */
+/** A tool's card, the Lab's card: its name and line on top, its picture (by night and by day) the bottom two thirds; on a phone, the picture above. The name's link covers the whole card. */
 function ToolCard({ tool, priority }: { tool: HubTool; priority?: boolean }) {
   return (
     <article className="lab-card group relative" style={{ "--lab-accent": "var(--screen)" } as Vars} data-testid={tool.testId}>
       <div className="lab-glow flex h-full flex-col overflow-hidden rounded-lg border bg-card max-sm:overflow-visible max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:!shadow-none">
-        <div className="screen dark-scope relative block aspect-[3/2] shrink-0 overflow-hidden max-sm:rounded-xl" aria-hidden>
+        <div className="screen dark-scope relative block aspect-[3/2] shrink-0 overflow-hidden max-sm:rounded-xl sm:order-last sm:flex-auto sm:aspect-[4/3]" aria-hidden>
           {(["", "-light"] as const).map((v) => {
             const src = tool.image.replace(".webp", `${v}.webp`);
             return (
@@ -70,11 +70,11 @@ function ToolCard({ tool, priority }: { tool: HubTool; priority?: boolean }) {
             );
           })}
         </div>
-        <div className="lab-card-text flex flex-1 flex-col gap-2 px-5 pb-5 pt-[1.15rem] max-sm:gap-1 max-sm:px-1 max-sm:pb-0 max-sm:pt-2">
-          <h2 className="lab-card-title font-display text-[1.32rem] font-bold uppercase tracking-tight max-sm:text-base">
+        <div className="lab-card-text flex flex-none flex-col gap-1 px-[1.1rem] pb-[0.95rem] pt-[0.85rem] max-sm:flex-1 max-sm:gap-1 max-sm:px-1 max-sm:pb-0 max-sm:pt-2">
+          <h2 className="lab-card-title font-display text-[1.15rem] font-bold uppercase tracking-tight max-sm:text-base">
             <Link href={tool.href} className="group-hover:text-[color:hsl(var(--lab-accent))] after:absolute after:inset-0 after:z-[4]">{tool.title}</Link>
           </h2>
-          <p className="lab-card-pitch text-sm leading-[1.4rem] text-muted-foreground max-sm:text-xs max-sm:leading-snug">{tool.subtitle}</p>
+          <p className="lab-card-pitch text-[0.8125rem] leading-5 text-muted-foreground sm:min-h-10 max-sm:text-xs max-sm:leading-snug">{tool.subtitle}</p>
         </div>
       </div>
     </article>
