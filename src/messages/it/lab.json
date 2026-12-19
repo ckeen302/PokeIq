@@ -24,6 +24,7 @@
       "title": "Cronologia Pokémon",
       "kicker": "La storia in 3D",
       "pitch": "Attraversa la storia dei Pokémon in un tunnel del tempo, da Rosso e Verde nel 1996 a oggi: i giochi, l’anime, i film e il gioco di carte.",
+      "short": "Attraversa la storia dei Pokémon in un tunnel del tempo, dal 1996 a oggi.",
       "tags": {
         "0": "Visita guidata",
         "1": "Passaggi d’epoca",
@@ -34,6 +35,7 @@
       "title": "La storia dei Pokémon",
       "kicker": "La vera storia, in 3D",
       "pitch": "Un film cinematografico su come sono nati davvero i Pokémon, da un bambino che collezionava insetti a Machida a trent’anni di giochi, carte e serie. Scorrilo o premi Riproduci: ogni frase ha la sua fonte.",
+      "short": "Un film cinematografico su come sono nati davvero i Pokémon.",
       "tags": {
         "0": "La vera storia",
         "1": "Ogni frase con la fonte",
@@ -44,6 +46,7 @@
       "title": "Dimensioni Pokémon",
       "kicker": "Ogni Pokémon in scala",
       "pitch": "Scivola accanto a ogni Pokémon nelle sue dimensioni reali in una Luminopoli in 3D, poi premi Crea un video per un confronto di dimensioni pronto per TikTok, Reels e Shorts.",
+      "short": "Scivola accanto a ogni Pokémon nelle sue dimensioni reali in una Luminopoli in 3D.",
       "tags": {
         "0": "Crea un video",
         "1": "Confronta qualsiasi Pokémon",
@@ -54,6 +57,7 @@
       "title": "Globo del mondo",
       "kicker": "Il mondo Pokémon",
       "pitch": "Fai girare un globo olografico di tutto il mondo Pokémon e zooma dalle regioni fino a ogni città, percorso e luogo simbolo.",
+      "short": "Fai girare un globo olografico di tutto il mondo Pokémon.",
       "tags": {
         "0": "Generazione per generazione",
         "1": "Screenshot veri",
@@ -64,6 +68,7 @@
       "title": "Corsa Pokémon",
       "kicker": "Chi è il più veloce?",
       "pitch": "Schiera i Pokémon in uno stadio 3D di notte e guardali scattare, con velocità ricavate dalle loro statistiche base.",
+      "short": "Schiera i Pokémon in uno stadio 3D e guardali scattare.",
       "tags": {
         "0": "Fotofinish",
         "1": "Scegli la tua corsa",
@@ -74,6 +79,7 @@
       "title": "Battaglia di massa Pokémon",
       "kicker": "I veri calcoli dei danni, in grande",
       "pitch": "Migliaia di Pokémon si scontrano su un campo di battaglia 3D con i veri calcoli dei danni dei giochi. Quanti Magikarp servono per battere Arceus? Scoprilo, poi fanne un video.",
+      "short": "Migliaia di Pokémon si scontrano con i veri calcoli dei danni dei giochi.",
       "tags": {
         "0": "Quanti?",
         "1": "Esercito contro esercito",
@@ -84,6 +90,7 @@
       "title": "I Giochi di PokéIQ",
       "kicker": "Ogni Pokémon, sport vero",
       "pitch": "Atletica, sollevamento pesi, nuoto e lotta per ogni Pokémon, con punteggi dalle loro vere statistiche e fisica reale, poi giocati in 3D con replay, medaglie e medagliere.",
+      "short": "Vero sport per ogni Pokémon, con punteggi dalle sue vere statistiche.",
       "tags": {
         "0": "Atletica e altro",
         "1": "Record di ogni Pokémon",
@@ -94,6 +101,7 @@
       "title": "La storia del mondo Pokémon",
       "kicker": "La storia, come la raccontano i giochi",
       "pitch": "Un museo cinematografico della storia del mondo Pokémon all’interno del suo universo, dal mito della creazione di Sinnoh alla macchina del tempo dell’Area Zero. Scorrilo o premi Riproduci: ogni frase ha la sua fonte nei giochi.",
+      "short": "Un museo cinematografico della storia del mondo Pokémon.",
       "tags": {
         "0": "Raccontata dai giochi",
         "1": "Ogni frase con la fonte",
@@ -104,6 +112,7 @@
       "title": "Laboratorio del Professore",
       "kicker": "Un Pokédex in 3D",
       "pitch": "Fai girare un anello di capsule del laboratorio e porta qualsiasi Pokémon sul tavolo olografico in 3D, con statistiche base, ruoli in lotta, voce del Pokédex, evoluzioni ed efficacia dei tipi.",
+      "short": "Porta qualsiasi Pokémon sul tavolo olografico in 3D, con le sue statistiche.",
       "tags": {
         "0": "Tutti i Pokémon in 3D",
         "1": "Ruoli in lotta",
