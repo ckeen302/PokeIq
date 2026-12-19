@@ -33,7 +33,9 @@
     "paldea": "Paldea",
     "theme-gyms": "Palestre",
     "theme-towns": "Città e paesi",
-    "theme-routes": "Percorsi"
+    "theme-routes": "Percorsi",
+    "theme-landmarks": "Luoghi famosi",
+    "theme-interiors": "Interni"
   },
   "gameSep": " / "
 }

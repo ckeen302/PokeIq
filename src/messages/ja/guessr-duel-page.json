@@ -33,7 +33,9 @@
     "paldea": "パルデア",
     "theme-gyms": "ジム",
     "theme-towns": "タウン・シティ",
-    "theme-routes": "道路"
+    "theme-routes": "道路",
+    "theme-landmarks": "名所",
+    "theme-interiors": "屋内"
   },
   "gameSep": "・"
 }

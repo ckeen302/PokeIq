@@ -12,6 +12,14 @@
     "routes": {
       "name": "Routes",
       "blurb": "Les routes numérotées qui les relient."
+    },
+    "landmarks": {
+      "name": "Lieux emblématiques",
+      "blurb": "Tours, ruines, grottes et les lieux où attendent les Pokémon légendaires."
+    },
+    "interiors": {
+      "name": "Intérieurs",
+      "blurb": "En intérieur uniquement : maisons, Arènes, laboratoires, tours et repaires."
     }
   },
   "eras": {

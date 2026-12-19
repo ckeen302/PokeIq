@@ -12,6 +12,14 @@
     "routes": {
       "name": "Percorsi",
       "blurb": "I percorsi numerati che li collegano."
+    },
+    "landmarks": {
+      "name": "Luoghi famosi",
+      "blurb": "Torri, rovine, grotte e i luoghi dove attendono i Pokémon leggendari."
+    },
+    "interiors": {
+      "name": "Interni",
+      "blurb": "Solo al chiuso: case, Palestre, laboratori, torri e covi."
     }
   },
   "eras": {

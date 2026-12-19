@@ -12,6 +12,14 @@
     "routes": {
       "name": "Routen",
       "blurb": "Die nummerierten Routen dazwischen."
+    },
+    "landmarks": {
+      "name": "Wahrzeichen",
+      "blurb": "Türme, Ruinen, Höhlen und die Orte, an denen legendäre Pokémon warten."
+    },
+    "interiors": {
+      "name": "Innenräume",
+      "blurb": "Nur drinnen: Häuser, Arenen, Labore, Türme und Verstecke."
     }
   },
   "eras": {

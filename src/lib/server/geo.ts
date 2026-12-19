@@ -177,16 +177,25 @@ function cropRegion(world: Region, id: string, crop: WorldData["crops"][string])
   return { ...world, id, name: crop.name, map: { src: crop.src, width: x1 - x0, height: y1 - y0, box: crop.box }, locations };
 }
 
-type ThemeTags = { places?: string[]; buildings?: string[]; preview: string };
+type ThemeTags = { places?: string[]; buildings?: string[]; shots?: string[]; preview: string };
 const THEME_TAGS = themeTags as Record<string, ThemeTags>;
 const placeKey = (l: Pick<Location, "region" | "name">) => `${l.region}|${l.name}`;
 
 /**
  * A themed map: the whole world map, with only the theme's places (a town or
  * route with its buildings), or only its buildings (the Gyms, each on its
- * own, at its town's pin).
+ * own, at its town's pin), or only its screenshots (the interiors: every
+ * place that has one, with just those).
  */
 function themeRegion(world: Region, id: string, name: string, tags: ThemeTags): Region {
+  if (tags.shots) {
+    const ids = new Set(tags.shots);
+    const locations = world.locations.flatMap((l) => {
+      const shots = l.shots.filter((s) => ids.has(s.id));
+      return shots.length ? [{ ...l, shots }] : [];
+    });
+    return { ...world, id, name, locations };
+  }
   const places = new Set(tags.places ?? []);
   const buildings = new Set(tags.buildings ?? []);
   const locations = world.locations.filter((l) =>

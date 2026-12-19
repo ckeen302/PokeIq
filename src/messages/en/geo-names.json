@@ -12,6 +12,14 @@
     "routes": {
       "name": "Routes",
       "blurb": "The numbered routes between them."
+    },
+    "landmarks": {
+      "name": "Landmarks",
+      "blurb": "Towers, ruins, caves and where the legendary Pokémon wait."
+    },
+    "interiors": {
+      "name": "Interiors",
+      "blurb": "Indoors only: houses, Gyms, labs, towers and hideouts."
     }
   },
   "eras": {

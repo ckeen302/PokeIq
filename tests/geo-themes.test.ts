@@ -6,19 +6,20 @@ import { answerFor, geoRegions, gradeGeo, isGeoSpec, planRounds, readGeo, startG
 import { GEO_THEMES, GEO_THEME_IDS, isWorldwide, themeMapId, themeOf } from "@/lib/geo-themes";
 import { GEO_KINDS, WORLD_REGION, geoBoardKey, geoMapRank, type GeoSpec } from "@/lib/geo-types";
 
-const tags = themes as Record<string, { places?: string[]; buildings?: string[]; preview: string }>;
+const tags = themes as Record<string, { places?: string[]; buildings?: string[]; shots?: string[]; preview: string }>;
 const key = (r: { region?: string; location: string }) => `${r.region}|${r.location}`;
 
 describe("themed maps: the tags", () => {
   it("are what scripts/geo/themes.ts makes of the data (run it after changing either)", () => {
     const places = JSON.parse(readFileSync("scripts/geo/world-places.json", "utf8")).places;
     const located = JSON.parse(readFileSync("src/data/geo.json", "utf8")).world.locations;
-    expect(buildThemes(places, located)).toEqual(themes);
+    const interiors = JSON.parse(readFileSync("scripts/geo/interior-shots.json", "utf8"));
+    expect(buildThemes(places, located, interiors)).toEqual(themes);
   });
 
   it("cover every theme, each with enough places for a game", () => {
     expect(Object.keys(tags).sort()).toEqual([...GEO_THEME_IDS].sort());
-    for (const id of GEO_THEME_IDS) expect((tags[id].places ?? tags[id].buildings ?? []).length).toBeGreaterThanOrEqual(10);
+    for (const id of GEO_THEME_IDS) expect((tags[id].places ?? tags[id].buildings ?? tags[id].shots ?? []).length).toBeGreaterThanOrEqual(10);
   });
 
   it("keep out what isn't that kind of place", () => {
@@ -29,6 +30,23 @@ describe("themed maps: the tags", () => {
     expect(tags.gyms.buildings).not.toContain("Alola|Kantonian Gym");
     const both = tags.towns.places!.filter((k) => tags.routes.places!.includes(k));
     expect(both).toEqual([]);
+  });
+
+  it("landmarks are the famous places only: no town, no numbered route, no patch of the Wild Area", () => {
+    const landmarks = new Set(tags.landmarks.places);
+    for (const k of ["Johto|Bell Tower", "Hoenn|Sky Pillar", "Sinnoh|Spear Pillar", "Kanto|Cerulean Cave", "Unova|Dragonspiral Tower", "Paldea|Great Crater of Paldea"]) expect(landmarks.has(k)).toBe(true);
+    for (const k of ["Galar|Rolling Fields", "Galar|Dusty Bowl", "Isle of Armor|Workout Sea", "Kanto|Pallet Town", "Kanto|Route 1"]) expect(landmarks.has(k)).toBe(false);
+    for (const k of landmarks) expect(k).not.toMatch(/\|Route \d+$/);
+    expect(tags.landmarks.places!.filter((k) => tags.towns.places!.includes(k))).toEqual([]);
+  });
+
+  it("interiors are screenshots, each one in the game's data and listed once", () => {
+    const located: { shots: { id: string }[] }[] = JSON.parse(readFileSync("src/data/geo.json", "utf8")).world.locations;
+    const known = new Set(located.flatMap((l) => l.shots.map((s) => s.id)));
+    const shots = tags.interiors.shots!;
+    expect(new Set(shots).size).toBe(shots.length);
+    for (const id of shots) expect(known.has(id)).toBe(true);
+    expect(tags.interiors.places ?? tags.interiors.buildings).toBeUndefined();
   });
 });
 
@@ -57,15 +75,17 @@ describe("themed maps: playing them", () => {
     expect(isWorldwide("kanto")).toBe(false);
   });
 
-  it("deal only the theme's places (Gyms: only the Gym buildings)", () => {
+  it("deal only the theme's places (Gyms: only the Gym buildings; interiors: only the indoor screenshots)", () => {
     for (const t of GEO_THEMES) {
       const spec: GeoSpec = { region: themeMapId(t.id), kind: "game" };
       const allowed = new Set(tags[t.id].places ?? []);
       const gyms = new Set(tags[t.id].buildings ?? []);
+      const shots = new Set(tags[t.id].shots ?? []);
       for (let i = 0; i < 25; i++) {
         for (const round of planRounds(spec, `theme-${t.id}-${i}`)) {
           const answer = answerFor(spec, round);
-          if (gyms.size) expect(gyms.has(key(round))).toBe(true);
+          if (shots.size) expect(shots.has(round.shot)).toBe(true);
+          else if (gyms.size) expect(gyms.has(key(round))).toBe(true);
           else expect(allowed.has(`${answer.region}|${answer.parent ?? answer.name}`)).toBe(true);
         }
       }

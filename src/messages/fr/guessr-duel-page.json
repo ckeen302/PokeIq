@@ -33,7 +33,9 @@
     "paldea": "Paldea",
     "theme-gyms": "Arènes",
     "theme-towns": "Villes et villages",
-    "theme-routes": "Routes"
+    "theme-routes": "Routes",
+    "theme-landmarks": "Lieux emblématiques",
+    "theme-interiors": "Intérieurs"
   },
   "gameSep": " / "
 }
