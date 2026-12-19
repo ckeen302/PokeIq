@@ -3,7 +3,7 @@
   "socialDescription": "PokéGuessr avec de vraies captures de chaque région, un Pokédle quotidien avec des duels en direct, des combats fidèles à Showdown et un Labo de combat qui en simule des milliers. Gratuit, sans inscription.",
   "h1": "PokéIQ : jeux, quiz et combats Pokémon",
   "free": "Gratuit · sans inscription",
-  "pitch": "Des énigmes Pokémon quotidiennes, un GeoGuessr Pokémon avec de vraies vues des jeux, des combats Showdown et des Pokémon en 3D.",
+  "pitch": "Des énigmes Pokémon, PokéGuessr et plus encore.",
   "play": "Jouer aux jeux du jour",
   "coffee": "Offre-moi un café",
   "socials": "PokéIQ sur les réseaux sociaux",
@@ -23,11 +23,26 @@
     "streakMany": "{days, plural, one {Séries de # jour sur {games}} other {Séries de # jours sur {games}}}"
   },
   "games": {
-    "daily": { "name": "Défi du jour", "line": "Le quiz Pokémon du jour" },
-    "pokedle": { "name": "Pokédle", "line": "Trouve le Pokémon mystère" },
-    "guessr": { "name": "PokéGuessr", "line": "Place les lieux du jour sur la carte" },
-    "connections": { "name": "Connections", "line": "Trouve les groupes cachés" },
-    "pikadoku": { "name": "Pikadoku", "line": "Le sudoku Pokémon" }
+    "daily": {
+      "name": "Défi du jour",
+      "line": "Le quiz Pokémon du jour"
+    },
+    "pokedle": {
+      "name": "Pokédle",
+      "line": "Trouve le Pokémon mystère"
+    },
+    "guessr": {
+      "name": "PokéGuessr",
+      "line": "Place les lieux du jour sur la carte"
+    },
+    "connections": {
+      "name": "Connections",
+      "line": "Trouve les groupes cachés"
+    },
+    "pikadoku": {
+      "name": "Pikadoku",
+      "line": "Le sudoku Pokémon"
+    }
   },
   "results": {
     "right": "{correct}/{total} bonnes réponses",

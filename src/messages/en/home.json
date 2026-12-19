@@ -3,7 +3,7 @@
   "socialDescription": "PokéGuessr with real in-game screenshots of every region, a daily Pokédle with live duels, Showdown-accurate battles and a Battle Lab that simulates thousands of them. Free, no sign-up.",
   "h1": "PokéIQ: Pokémon games, quizzes and battles",
   "free": "Free · no sign-up",
-  "pitch": "Daily Pokémon puzzles, a Pokémon GeoGuessr with real in-game views, Showdown battles and Pokémon in 3D.",
+  "pitch": "Pokémon puzzles, PokéGuessr and more.",
   "play": "Play today's games",
   "coffee": "Buy me a coffee",
   "socials": "PokéIQ on social media",
@@ -23,11 +23,26 @@
     "streakMany": "{days}-day streaks in {games}"
   },
   "games": {
-    "daily": { "name": "Daily Challenge", "line": "Today's Pokémon trivia quiz" },
-    "pokedle": { "name": "Pokédle", "line": "Name the mystery Pokémon" },
-    "guessr": { "name": "PokéGuessr", "line": "Drop a pin on today's places" },
-    "connections": { "name": "Connections", "line": "Find the hidden groups" },
-    "pikadoku": { "name": "Pikadoku", "line": "Pokémon Sudoku" }
+    "daily": {
+      "name": "Daily Challenge",
+      "line": "Today's Pokémon trivia quiz"
+    },
+    "pokedle": {
+      "name": "Pokédle",
+      "line": "Name the mystery Pokémon"
+    },
+    "guessr": {
+      "name": "PokéGuessr",
+      "line": "Drop a pin on today's places"
+    },
+    "connections": {
+      "name": "Connections",
+      "line": "Find the hidden groups"
+    },
+    "pikadoku": {
+      "name": "Pikadoku",
+      "line": "Pokémon Sudoku"
+    }
   },
   "results": {
     "right": "{correct}/{total} right",
