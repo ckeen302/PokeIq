@@ -35,7 +35,9 @@
     "theme-towns": "Towns and Cities",
     "theme-routes": "Routes",
     "theme-landmarks": "Landmarks",
-    "theme-interiors": "Interiors"
+    "theme-interiors": "Interiors",
+    "theme-caves": "Caves",
+    "theme-coasts": "Coasts and Islands"
   },
   "gameSep": " / "
 }

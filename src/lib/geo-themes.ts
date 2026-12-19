@@ -1,12 +1,12 @@
 /**
  * PokéGuessr's themed maps: the whole world, played on one kind of place
- * (Gyms, towns, routes, landmarks) or one kind of picture (interiors). Each is a map of its own, with its own boards
+ * (Gyms, towns, routes, landmarks, coasts) or one kind of picture (interiors, caves). Each is a map of its own, with its own boards
  * (its id is the board key's map part). Which places each plays is in
  * src/data/geo-themes.json (scripts/geo/themes.ts writes it).
  */
 import { WORLD_REGION } from "./geo-types";
 
-export const GEO_THEME_IDS = ["gyms", "towns", "routes", "landmarks", "interiors"] as const;
+export const GEO_THEME_IDS = ["gyms", "towns", "routes", "landmarks", "interiors", "caves", "coasts"] as const;
 export type GeoThemeId = (typeof GEO_THEME_IDS)[number];
 
 export interface GeoTheme {
@@ -22,6 +22,8 @@ export const GEO_THEMES: GeoTheme[] = [
   { id: "routes", name: "Routes", blurb: "The numbered routes between them." },
   { id: "landmarks", name: "Landmarks", blurb: "Towers, ruins, caves and where the legendary Pokémon wait." },
   { id: "interiors", name: "Interiors", blurb: "Indoors only: houses, Gyms, labs, towers and hideouts." },
+  { id: "caves", name: "Caves", blurb: "Inside the caves, tunnels and mines. The hardest map." },
+  { id: "coasts", name: "Coasts and Islands", blurb: "Sea routes, beaches, lakes, harbours and islands." },
 ];
 
 /** A theme's map id: "theme-towns". */

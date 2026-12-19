@@ -33,7 +33,7 @@ export const GEO_MAP_ORDER = [
   "alola",
   "galar",
   "paldea",
-  ...["gyms", "towns", "routes", "landmarks", "interiors"].map((t) => `theme-${t}`),
+  ...["gyms", "towns", "routes", "landmarks", "interiors", "caves", "coasts"].map((t) => `theme-${t}`),
 ];
 export const geoMapRank = (id: string) => (GEO_MAP_ORDER.includes(id) ? GEO_MAP_ORDER.indexOf(id) : GEO_MAP_ORDER.length);
 /** The daily game is played on the world map from this date (Kanto before it). */

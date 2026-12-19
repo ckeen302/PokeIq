@@ -20,6 +20,14 @@
     "interiors": {
       "name": "Interni",
       "blurb": "Solo al chiuso: case, Palestre, laboratori, torri e covi."
+    },
+    "caves": {
+      "name": "Grotte",
+      "blurb": "Dentro grotte, tunnel e miniere. La mappa più difficile."
+    },
+    "coasts": {
+      "name": "Coste e isole",
+      "blurb": "Percorsi marini, spiagge, laghi, porti e isole."
     }
   },
   "eras": {

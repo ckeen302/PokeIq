@@ -6,15 +6,15 @@ import { answerFor, geoRegions, gradeGeo, isGeoSpec, planRounds, readGeo, startG
 import { GEO_THEMES, GEO_THEME_IDS, isWorldwide, themeMapId, themeOf } from "@/lib/geo-themes";
 import { GEO_KINDS, WORLD_REGION, geoBoardKey, geoMapRank, type GeoSpec } from "@/lib/geo-types";
 
-const tags = themes as Record<string, { places?: string[]; buildings?: string[]; shots?: string[]; preview: string }>;
+const tags = themes as Record<string, { places?: string[]; buildings?: string[]; shots?: string[]; outdoors?: true; preview: string }>;
 const key = (r: { region?: string; location: string }) => `${r.region}|${r.location}`;
 
 describe("themed maps: the tags", () => {
   it("are what scripts/geo/themes.ts makes of the data (run it after changing either)", () => {
     const places = JSON.parse(readFileSync("scripts/geo/world-places.json", "utf8")).places;
     const located = JSON.parse(readFileSync("src/data/geo.json", "utf8")).world.locations;
-    const interiors = JSON.parse(readFileSync("scripts/geo/interior-shots.json", "utf8"));
-    expect(buildThemes(places, located, interiors)).toEqual(themes);
+    const lists = { interiors: JSON.parse(readFileSync("scripts/geo/interior-shots.json", "utf8")), caves: JSON.parse(readFileSync("scripts/geo/cave-shots.json", "utf8")) };
+    expect(buildThemes(places, located, lists)).toEqual(themes);
   });
 
   it("cover every theme, each with enough places for a game", () => {
@@ -40,13 +40,22 @@ describe("themed maps: the tags", () => {
     expect(tags.landmarks.places!.filter((k) => tags.towns.places!.includes(k))).toEqual([]);
   });
 
-  it("interiors are screenshots, each one in the game's data and listed once", () => {
+  it("interiors and caves are screenshots, each one in the game's data and listed once, and none is both", () => {
     const located: { shots: { id: string }[] }[] = JSON.parse(readFileSync("src/data/geo.json", "utf8")).world.locations;
     const known = new Set(located.flatMap((l) => l.shots.map((s) => s.id)));
-    const shots = tags.interiors.shots!;
-    expect(new Set(shots).size).toBe(shots.length);
-    for (const id of shots) expect(known.has(id)).toBe(true);
-    expect(tags.interiors.places ?? tags.interiors.buildings).toBeUndefined();
+    for (const theme of [tags.interiors, tags.caves]) {
+      const shots = theme.shots!;
+      expect(new Set(shots).size).toBe(shots.length);
+      for (const id of shots) expect(known.has(id)).toBe(true);
+      expect(theme.places ?? theme.buildings).toBeUndefined();
+    }
+    expect(tags.caves.shots!.filter((id) => tags.interiors.shots!.includes(id))).toEqual([]);
+  });
+
+  it("coasts are the sea routes, harbours, lakes and islands: no inland town", () => {
+    const coasts = new Set(tags.coasts.places);
+    for (const k of ["Kanto|Cinnabar Island", "Kanto|Route 20", "Hoenn|Pacifidlog Town", "Johto|Whirl Islands", "Sinnoh|Lake Verity", "Isle of Armor|Workout Sea"]) expect(coasts.has(k)).toBe(true);
+    for (const k of ["Kanto|Saffron City", "Kanto|Route 1", "Hoenn|Lavaridge Town", "Sinnoh|Oreburgh City", "Johto|Bell Tower"]) expect(coasts.has(k)).toBe(false);
   });
 });
 
@@ -84,6 +93,8 @@ describe("themed maps: playing them", () => {
       for (let i = 0; i < 25; i++) {
         for (const round of planRounds(spec, `theme-${t.id}-${i}`)) {
           const answer = answerFor(spec, round);
+          // Outdoors only (the coasts): never a screenshot listed as an interior or a cave.
+          if (tags[t.id].outdoors) expect([...tags.interiors.shots!, ...tags.caves.shots!]).not.toContain(round.shot);
           if (shots.size) expect(shots.has(round.shot)).toBe(true);
           else if (gyms.size) expect(gyms.has(key(round))).toBe(true);
           else expect(allowed.has(`${answer.region}|${answer.parent ?? answer.name}`)).toBe(true);

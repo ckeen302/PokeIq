@@ -2,8 +2,9 @@
  * PokéGuessr's themed maps: which places each theme plays, written to
  * src/data/geo-themes.json. Towns and routes come from the atlas's own kinds;
  * Gyms are the Gym buildings (and Galar's Gym stadiums); landmarks are a list
- * kept here by hand; interiors are the screenshots taken indoors, each looked
- * at and listed in scripts/geo/interior-shots.json.
+ * and coasts are lists kept here by hand; interiors and caves are screenshots,
+ * each looked at and listed in scripts/geo/interior-shots.json and
+ * scripts/geo/cave-shots.json.
  *
  *   npx tsx scripts/geo/themes.ts
  */
@@ -14,6 +15,7 @@ const ROOT = process.cwd();
 const PLACES = path.join(ROOT, "scripts/geo/world-places.json");
 const DATA = path.join(ROOT, "src/data/geo.json");
 const INTERIORS = path.join(ROOT, "scripts/geo/interior-shots.json");
+const CAVES = path.join(ROOT, "scripts/geo/cave-shots.json");
 const OUT = path.join(ROOT, "src/data/geo-themes.json");
 
 type Kind = "town" | "route" | "landmark";
@@ -37,8 +39,10 @@ export interface ThemeTags {
   places?: Key[];
   /** Buildings played on their own (Gyms), as "Region|Name". */
   buildings?: Key[];
-  /** Screenshots played on their own (the interiors), by id, wherever they were taken. */
+  /** Screenshots played on their own (the interiors, the caves), by id, wherever they were taken. */
   shots?: string[];
+  /** Its places are played without their indoor and cave screenshots (the coasts: a harbour town's museum isn't a coast). */
+  outdoors?: true;
   /** The place whose screenshot previews the map. */
   preview: Key;
 }
@@ -62,6 +66,8 @@ const GALAR_GYMS = ["Turffield", "Hulbury", "Motostoke", "Stow-on-Side", "Ballon
 const NOT_GYMS = new Set(["Alola|Kantonian Gym"]);
 /** The place whose indoor screenshot previews the interiors map. */
 const INTERIORS_PREVIEW = "Kanto|Pewter Gym";
+/** The place whose cave screenshot previews the caves map. */
+const CAVES_PREVIEW = "Kanto|Mt. Moon";
 
 /**
  * Landmarks and legendary spots: the famous places that aren't a town or a numbered route. Towers, ruins, shrines, the
@@ -103,7 +109,42 @@ const LANDMARKS: Record<string, string[]> = {
   Kitakami: ["Crystal Pool", "Fellhorn Gorge", "Infernal Pass", "Oni Mountain", "Oni's Maw", "Timeless Woods"],
 };
 
-export function buildThemes(places: Place[], located: Located[], interiorShots: string[]): Record<string, ThemeTags> {
+/**
+ * Coasts and islands: the sea routes, the beaches, the lakes, the harbour towns and the islands. Kept by hand: a route is
+ * here when it is water or shore for most of its length, a town when it is a port or an island.
+ */
+const COASTS: Record<string, string[]> = {
+  Kanto: ["Cinnabar Island", "Route 12", "Route 19", "Route 20", "Route 21", "Seafoam Islands", "Vermilion City"],
+  "Sevii Islands": [
+    "Birth Island", "Bond Bridge", "Cape Brink", "Five Island", "Four Island", "Green Path", "Kindle Road", "Memorial Pillar", "Navel Rock", "One Island", "Resort Gorgeous", "Seven Island",
+    "Six Island", "Three Island", "Three Isle Port", "Treasure Beach", "Two Island", "Water Labyrinth", "Water Path",
+  ],
+  Johto: ["Cherrygrove City", "Cianwood City", "Lake of Rage", "Olivine City", "Olivine Lighthouse", "Route 40", "Route 41", "Route 47", "Whirl Islands"],
+  Hoenn: [
+    "Abandoned Ship", "Battle Frontier", "Dewford Town", "Ever Grande City", "Lilycove City", "Mirage Island", "Mossdeep City", "Pacifidlog Town", "Route 105", "Route 106", "Route 108", "Route 109",
+    "Route 122", "Route 124", "Route 125", "Route 126", "Route 127", "Route 128", "Route 130", "Route 132", "Route 133", "Route 134", "Sea Mauville", "Secret Shore", "Slateport City",
+    "Sootopolis City", "Southern Island",
+  ],
+  Sinnoh: [
+    "Canalave City", "Fullmoon Island", "Hotel Grand Lake", "Iron Island", "Lake Acuity", "Lake Valor", "Lake Verity", "Newmoon Island", "Route 213", "Route 218", "Route 219", "Route 220",
+    "Route 221", "Route 222", "Route 226", "Route 230", "Seabreak Path", "Sunyshore City",
+  ],
+  Unova: ["Castelia City", "Driftveil City", "Humilau City", "Liberty Garden", "Marine Tube", "Route 13", "Route 14", "Route 18", "Route 21", "Undella Bay", "Undella Town", "Virbank City"],
+  Kalos: ["Ambrette Town", "Azure Bay", "Coumarine City", "Cyllage City", "Route 8", "Route 12", "Sea Spirit's Den", "Shalour City"],
+  Alola: ["Hano Beach", "Hano Grand Resort", "Hau'oli City", "Heahea City", "Konikoni City", "Malie City", "Poké Pelago", "Poni Beach", "Route 7", "Route 14", "Route 15", "Seafolk Village"],
+  Galar: ["Axew's Eye", "East Lake Axewell", "Hulbury", "Lake of Outrage", "North Lake Miloch", "Route 9", "South Lake Miloch", "West Lake Axewell"],
+  "Isle of Armor": ["Challenge Beach", "Honeycalm Island", "Honeycalm Sea", "Insular Sea", "Loop Lagoon", "Stepping-Stone Sea", "Workout Sea"],
+  "Crown Tundra": ["Ballimere Lake", "Frigid Sea"],
+  Paldea: ["Cabo Poco", "Casseroya Lake", "East Paldean Sea", "Levincia", "Poco Path", "Porto Marinada"],
+};
+
+/** The screenshot lists (each a file of ids, looked at one by one). */
+export interface ShotLists {
+  interiors: string[];
+  caves: string[];
+}
+
+export function buildThemes(places: Place[], located: Located[], lists: ShotLists): Record<string, ThemeTags> {
   const key = (p: { region: string; name: string }) => `${p.region}|${p.name}`;
   const played = new Set(located.filter((l) => l.shots.length).map((l) => (l.parent ? `${l.region}|${l.parent}` : key(l))));
   const buildings = new Set(located.filter((l) => l.parent).map(key));
@@ -122,25 +163,38 @@ export function buildThemes(places: Place[], located: Located[], interiorShots: 
     new Set(places.map(key)),
     "landmarks"
   );
-  // Every interior is a screenshot the game has, listed once.
+  const coasts = check(
+    Object.entries(COASTS).flatMap(([region, names]) => names.map((name) => `${region}|${name}`)),
+    new Set(places.map(key)),
+    "coasts"
+  );
+  // Every listed screenshot is one the game has, listed once, and no screenshot is both indoors and in a cave.
   const known = new Set(located.flatMap((l) => l.shots.map((s) => s.id)));
-  const gone = interiorShots.filter((id) => !known.has(id));
-  if (gone.length) throw new Error(`interiors: not in the data: ${gone.join(", ")}`);
-  const interiors = [...new Set(interiorShots)].sort();
+  const shotList = (ids: string[], what: string) => {
+    const gone = ids.filter((id) => !known.has(id));
+    if (gone.length) throw new Error(`${what}: not in the data: ${gone.join(", ")}`);
+    return [...new Set(ids)].sort();
+  };
+  const interiors = shotList(lists.interiors, "interiors");
+  const caves = shotList(lists.caves, "caves");
+  const both = caves.filter((id) => interiors.includes(id));
+  if (both.length) throw new Error(`both an interior and a cave: ${both.join(", ")}`);
   return {
     gyms: { buildings: gyms.sort(), preview: "Kanto|Pewter Gym" },
     towns: { places: places.filter((p) => p.kind === "town" && !NOT_TOWNS.has(key(p)) && played.has(key(p))).map(key).sort(), preview: "Kanto|Celadon City" },
     routes: { places: places.filter((p) => p.kind === "route" && /^Route \d+$/.test(p.name) && played.has(key(p))).map(key).sort(), preview: "Kanto|Route 1" },
     landmarks: { places: landmarks, preview: "Johto|Bell Tower" },
     interiors: { shots: interiors, preview: INTERIORS_PREVIEW },
+    caves: { shots: caves, preview: CAVES_PREVIEW },
+    coasts: { places: coasts, outdoors: true, preview: "Hoenn|Slateport City" },
   };
 }
 
 function main() {
   const places = (JSON.parse(readFileSync(PLACES, "utf8")) as { places: Place[] }).places;
   const located = (JSON.parse(readFileSync(DATA, "utf8")) as { world: { locations: Located[] } }).world.locations;
-  const interiorShots = JSON.parse(readFileSync(INTERIORS, "utf8")) as string[];
-  const themes = buildThemes(places, located, interiorShots);
+  const lists: ShotLists = { interiors: JSON.parse(readFileSync(INTERIORS, "utf8")), caves: JSON.parse(readFileSync(CAVES, "utf8")) };
+  const themes = buildThemes(places, located, lists);
   writeFileSync(OUT, JSON.stringify(themes, null, 1) + "\n");
   for (const [id, t] of Object.entries(themes)) console.log(`${id}: ${(t.places ?? t.buildings ?? t.shots ?? []).length}`);
 }

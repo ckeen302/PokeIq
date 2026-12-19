@@ -20,6 +20,14 @@
     "interiors": {
       "name": "Innenräume",
       "blurb": "Nur drinnen: Häuser, Arenen, Labore, Türme und Verstecke."
+    },
+    "caves": {
+      "name": "Höhlen",
+      "blurb": "In Höhlen, Tunneln und Minen. Die schwerste Karte."
+    },
+    "coasts": {
+      "name": "Küsten und Inseln",
+      "blurb": "Seerouten, Strände, Seen, Häfen und Inseln."
     }
   },
   "eras": {

@@ -20,6 +20,14 @@
     "interiors": {
       "name": "Interiors",
       "blurb": "Indoors only: houses, Gyms, labs, towers and hideouts."
+    },
+    "caves": {
+      "name": "Caves",
+      "blurb": "Inside the caves, tunnels and mines. The hardest map."
+    },
+    "coasts": {
+      "name": "Coasts and Islands",
+      "blurb": "Sea routes, beaches, lakes, harbours and islands."
     }
   },
   "eras": {

@@ -20,6 +20,14 @@
     "interiors": {
       "name": "Interiores",
       "blurb": "Solo interiores: casas, gimnasios, laboratorios, torres y guaridas."
+    },
+    "caves": {
+      "name": "Cuevas",
+      "blurb": "Dentro de cuevas, túneles y minas. El mapa más difícil."
+    },
+    "coasts": {
+      "name": "Costas e islas",
+      "blurb": "Rutas marítimas, playas, lagos, puertos e islas."
     }
   },
   "eras": {

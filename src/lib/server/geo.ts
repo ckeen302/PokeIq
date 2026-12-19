@@ -177,15 +177,16 @@ function cropRegion(world: Region, id: string, crop: WorldData["crops"][string])
   return { ...world, id, name: crop.name, map: { src: crop.src, width: x1 - x0, height: y1 - y0, box: crop.box }, locations };
 }
 
-type ThemeTags = { places?: string[]; buildings?: string[]; shots?: string[]; preview: string };
+type ThemeTags = { places?: string[]; buildings?: string[]; shots?: string[]; outdoors?: true; preview: string };
 const THEME_TAGS = themeTags as Record<string, ThemeTags>;
 const placeKey = (l: Pick<Location, "region" | "name">) => `${l.region}|${l.name}`;
 
 /**
  * A themed map: the whole world map, with only the theme's places (a town or
  * route with its buildings), or only its buildings (the Gyms, each on its
- * own, at its town's pin), or only its screenshots (the interiors: every
- * place that has one, with just those).
+ * own, at its town's pin), or only its screenshots (the interiors, the caves:
+ * every place that has one, with just those). A theme marked `outdoors` (the
+ * coasts) plays its places without their indoor and cave screenshots.
  */
 function themeRegion(world: Region, id: string, name: string, tags: ThemeTags): Region {
   if (tags.shots) {
@@ -201,7 +202,14 @@ function themeRegion(world: Region, id: string, name: string, tags: ThemeTags): 
   const locations = world.locations.filter((l) =>
     l.parent ? buildings.has(placeKey(l)) || places.has(`${l.region}|${l.parent}`) : places.has(placeKey(l))
   );
-  return { ...world, id, name, locations };
+  if (!tags.outdoors) return { ...world, id, name, locations };
+  // Outdoors only: those places without the screenshots listed as interiors or caves.
+  const inside = new Set(Object.values(THEME_TAGS).flatMap((t) => t.shots ?? []));
+  const open = locations.flatMap((l) => {
+    const shots = l.shots.filter((s) => !inside.has(s.id));
+    return shots.length ? [{ ...l, shots }] : [];
+  });
+  return { ...world, id, name, locations: open };
 }
 
 /** The world, then each region on its part of the world map, then the themed maps. */

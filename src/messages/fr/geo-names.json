@@ -20,6 +20,14 @@
     "interiors": {
       "name": "Intérieurs",
       "blurb": "En intérieur uniquement : maisons, Arènes, laboratoires, tours et repaires."
+    },
+    "caves": {
+      "name": "Grottes",
+      "blurb": "À l'intérieur des grottes, tunnels et mines. La carte la plus difficile."
+    },
+    "coasts": {
+      "name": "Côtes et îles",
+      "blurb": "Routes maritimes, plages, lacs, ports et îles."
     }
   },
   "eras": {
