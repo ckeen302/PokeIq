@@ -16,6 +16,7 @@ import huntNs from "@/messages/hunt";
 import avatarNs from "@/messages/avatar";
 import creatorNs from "@/messages/trainer-creator";
 import { HowToHelpButton } from "./GeoHowToButton";
+import { HubSocials } from "./HubSocials";
 import { HubGlobe, HUB_GLOBE_FRAC } from "./hub-globe/HubGlobe";
 // Every mode's emblem, one family: modelled and lit in three.js for PokéIQ, rendered to stills.
 import dailyEmblem from "@/assets/guessr/emblems/daily.webp";
@@ -935,6 +936,8 @@ export function HubTop({ d }: { d: HubTopData }) {
         aria-hidden
       />
       <HowToHelpButton className="gh-fade absolute right-2 top-4 z-10 text-white max-md:scale-90 md:right-5 md:top-4 [.light_&]:text-[#2a1f6e]" />
+      {/* Wider than a phone: PokéIQ's socials in the bottom-right corner, clear of the world and the cards. */}
+      <HubSocials className="gh-fade absolute bottom-7 right-7 z-10 max-md:hidden" />
 
       {/*
         Phone: a column (the title, the trainer on the top of the world, the Daily, then each section as a dropdown that
@@ -960,7 +963,7 @@ export function HubTop({ d }: { d: HubTopData }) {
         >
           <StreakCard streak={d.streak} days={d.days} />
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-x-3 pb-16 max-md:pointer-events-auto md:contents">
+        <div className="mt-4 grid grid-cols-2 gap-x-3 max-md:pointer-events-auto md:contents">
           <div
             id="hub-solo-modes"
             className="flex min-w-0 flex-col gap-2.5 md:col-start-1 md:row-start-3 md:gap-[var(--gap)]"
@@ -1021,6 +1024,8 @@ export function HubTop({ d }: { d: HubTopData }) {
             ))}
           </div>
         </div>
+        {/* Phone: the socials in a row under the modes. */}
+        <HubSocials className="pointer-events-auto justify-center pb-16 pt-6 md:hidden" />
       </div>
     </Space>
   );
