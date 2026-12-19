@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "@/components/ui/Link";
-import { Calculator, Castle, Crown, Eye, Factory, FlaskConical, Hammer, Trophy, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Calculator, Castle, Crown, Eye, Factory, FlaskConical, Hammer, Trophy, type LucideIcon } from "lucide-react";
 import { GameInfo } from "@/components/seo/GameInfo";
 import { BattleHome } from "@/components/battle/BattleHome";
 import { BattleLobby } from "@/components/battle/BattleLobby";
@@ -49,20 +49,34 @@ const FRONTIER: { href: string; icon: LucideIcon; key: "factory" | "tower" }[] =
   { href: "/battle/tower", icon: Castle, key: "tower" },
 ];
 
-function Tile({ href, icon: Icon, title, blurb, color, testId }: { href: string; icon: LucideIcon; title: string; blurb: string; color: string; testId?: string }) {
+function Tile({ href, icon: Icon, title, blurb, color, testId, tall }: { href: string; icon: LucideIcon; title: string; blurb: string; color: string; testId?: string; tall?: boolean }) {
   return (
     <Link
       href={href}
-      className="group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-xl border bg-card px-3.5 py-3 transition hover:-translate-y-0.5 hover:border-[color:var(--c)]"
+      className={`group relative flex min-w-0 overflow-hidden rounded-xl border bg-card transition duration-200 [border-color:color-mix(in_srgb,var(--c)_22%,hsl(var(--border)))] hover:-translate-y-0.5 hover:border-[color:var(--c)] hover:shadow-[0_10px_28px_-14px_var(--c)] ${
+        tall ? "min-h-[7.5rem] flex-col justify-between gap-2.5 p-3.5 max-sm:min-h-[6.25rem] max-sm:p-3" : "items-center gap-3 px-4 py-3.5 max-sm:px-3"
+      }`}
       style={{ "--c": color } as React.CSSProperties}
       data-testid={testId}
     >
-      <span className="pointer-events-none absolute inset-0 [background:radial-gradient(120%_140%_at_0%_0%,color-mix(in_srgb,var(--c)_14%,transparent),transparent_55%)]" aria-hidden />
-      <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border [background:color-mix(in_srgb,var(--c)_16%,transparent)] [border-color:color-mix(in_srgb,var(--c)_38%,transparent)]">
-        <Icon className="h-[19px] w-[19px] text-[color:var(--c)]" aria-hidden />
+      {/* The tile's colour: a wash from its top corner, a lit top edge, and its own icon drawn large and faint behind. */}
+      <span className="pointer-events-none absolute inset-0 [background:radial-gradient(130%_120%_at_0%_0%,color-mix(in_srgb,var(--c)_17%,transparent),transparent_60%)]" aria-hidden />
+      <span className="pointer-events-none absolute inset-x-0 top-0 h-px [background:linear-gradient(90deg,color-mix(in_srgb,var(--c)_75%,transparent),transparent_70%)]" aria-hidden />
+      <Icon
+        className={`pointer-events-none absolute text-[color:var(--c)] opacity-[0.09] transition duration-300 group-hover:scale-110 group-hover:opacity-[0.16] ${
+          tall ? "-bottom-5 -right-5 h-28 w-28 -rotate-12 max-sm:h-20 max-sm:w-20" : "-bottom-4 -right-3 h-20 w-20 -rotate-12"
+        }`}
+        strokeWidth={1.25}
+        aria-hidden
+      />
+      <span className="relative flex shrink-0 items-center justify-between">
+        <span className="flex h-10 w-10 items-center justify-center rounded-[11px] border [background:color-mix(in_srgb,var(--c)_18%,transparent)] [border-color:color-mix(in_srgb,var(--c)_42%,transparent)] max-sm:h-9 max-sm:w-9">
+          <Icon className="h-5 w-5 text-[color:var(--c)]" aria-hidden />
+        </span>
+        {tall && <ArrowUpRight className="h-4 w-4 -translate-x-1 translate-y-1 self-start text-[color:var(--c)] opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" aria-hidden />}
       </span>
       <span className="relative min-w-0">
-        <span className="block font-display text-sm font-bold uppercase leading-tight tracking-wide">{title}</span>
+        <span className="block font-display text-[0.95rem] font-bold uppercase leading-tight tracking-wide max-sm:text-sm">{title}</span>
         <span className="mt-0.5 block text-xs leading-snug text-muted-foreground max-sm:hidden">{blurb}</span>
       </span>
     </Link>
@@ -89,9 +103,9 @@ export default function BattlePage() {
   const tools = (
     <div className="flex h-full flex-col gap-3">
       <ColumnLabel>{t("hub.toolsTitle")}</ColumnLabel>
-      <div className="grid flex-1 grid-cols-2 gap-2.5">
+      <div className="grid flex-1 auto-rows-fr grid-cols-2 gap-2.5">
         {TOOLS.map(({ href, icon, name, color }) => (
-          <Tile key={name} href={href} icon={icon} color={color} title={toolText[name][0]} blurb={toolText[name][1]} testId={toolText[name][2]} />
+          <Tile key={name} tall href={href} icon={icon} color={color} title={toolText[name][0]} blurb={toolText[name][1]} testId={toolText[name][2]} />
         ))}
       </div>
       <ColumnLabel>{t("hub.frontierTitle")}</ColumnLabel>

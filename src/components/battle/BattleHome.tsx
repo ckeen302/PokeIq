@@ -534,7 +534,7 @@ export function BattleHome({ tools, chat }: { tools?: React.ReactNode; chat?: Re
         {/* Wide: the tools and the lobby take the battle box's height (they fill the row it sets); narrower, they follow it. */}
         {tools && (
           <div className="relative min-w-0">
-            <div className="lg:absolute lg:inset-0 lg:overflow-y-auto">{tools}</div>
+            <div className="h-full">{tools}</div>
           </div>
         )}
         {chat && (
