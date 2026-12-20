@@ -20,12 +20,14 @@ import { SocialBubbles } from "@/components/home/SocialBubbles";
 import { HubGlobe, HUB_GLOBE_FRAC } from "./hub-globe/HubGlobe";
 // Every mode's emblem, one family: modelled and lit in three.js for PokéIQ, rendered to stills.
 import dailyEmblem from "@/assets/guessr/emblems/daily.webp";
-import classicEmblem from "@/assets/guessr/emblems/classic.webp";
 import streakEmblem from "@/assets/guessr/emblems/streak.webp";
 import huntEmblem from "@/assets/guessr/emblems/hunt.webp";
 import duelsEmblem from "@/assets/guessr/emblems/duels.webp";
 import rankedEmblem from "@/assets/guessr/emblems/ranked.webp";
 import partyEmblem from "@/assets/guessr/emblems/party.webp";
+// A mode drawn as a whole card: its scene and its name in one picture, one for each theme.
+import classicCardDark from "@/assets/guessr/cards/classic-dark.webp";
+import classicCardLight from "@/assets/guessr/cards/classic-light.webp";
 import { MODE_ART, type ModeArt } from "./mode-art";
 
 /** Who stands on the globe until a player makes their own 3D trainer (and for visitors): the creator's first look. */
@@ -697,7 +699,15 @@ const MODE_CARD_CSS = `
 .gm[data-m="duels"] .flash-glow { fill: #ffd76a; opacity: var(--duflash) }
 .gm[data-m="ranked"] .rings { color: var(--route) }
 .gm[data-m="party"] .p { color: var(--pat) }
+/* A mode drawn as a whole card (its name in the picture): the picture fills the face, the theme picks which. */
+.gm[data-pic] .gm-fx::after { display: none }
+.gm-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1) }
+.gm-pic-l, .light .gm-pic-d { display: none }
+.light .gm-pic-l { display: block }
+.gm:hover:not(:disabled) .gm-pic { transform: scale(1.035) }
 @media (prefers-reduced-motion: reduce) {
+  .gm-pic { transition: none }
+  .gm:hover:not(:disabled) .gm-pic { transform: none }
   .gm, .gm-emb, .gm[data-m="daily"] .rays { transition: none }
   .gm:hover:not(:disabled) .gm-emb { transform: none }
   .gm[data-m="daily"]:hover:not(:disabled) .rays { rotate: none }
@@ -727,9 +737,14 @@ function nameLen(title: string): "s" | "m" | "l" | "xl" {
   return n <= 8 ? "m" : n <= 11 ? "l" : "xl";
 }
 
-/** A mode as a card: its name on the left, its drawing across the face, its emblem big on the right, out over the card's top edge. */
+/**
+ * A mode as a card: its name on the left, its drawing across the face, its emblem big on the right, out over the card's
+ * top edge. Or, given a picture, the mode drawn as a whole card: the picture is the face, name included, and the name in
+ * text is kept for screen readers only.
+ */
 function ModeTile({
   emblem,
+  picture,
   mode,
   pulse,
   title,
@@ -740,7 +755,9 @@ function ModeTile({
   disabled,
   button,
 }: {
-  emblem: StaticImageData;
+  emblem?: StaticImageData;
+  /** The whole card as a picture, for dark and light. */
+  picture?: { dark: StaticImageData; light: StaticImageData };
   mode: ModeArt;
   /** The mode's light breathes (the Daily, while today's is still to play). */
   pulse?: boolean;
@@ -756,7 +773,20 @@ function ModeTile({
   const look = MODE_LOOK[mode];
   const art = MODE_ART[mode];
   const mid = `${look.x + look.size / 2} ${look.y + look.size / 2}`;
-  const body = (
+  const body = picture ? (
+    <>
+      <span className="gm-fx" aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized stills, no optimizer */}
+        <img className="gm-pic gm-pic-d" src={picture.dark.src} alt="" draggable={false} />
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized stills, no optimizer */}
+        <img className="gm-pic gm-pic-l" src={picture.light.src} alt="" draggable={false} />
+      </span>
+      <span className="sr-only">
+        {title}
+        {sub && ` ${sub}`}
+      </span>
+    </>
+  ) : (
     <>
       <span className="gm-fx" aria-hidden>
         <svg
@@ -769,7 +799,7 @@ function ModeTile({
         <g transform={`rotate(${look.turn} ${mid})`}>
           <image
             className="gm-emb"
-            href={emblem.src}
+            href={emblem?.src}
             x={look.x}
             y={look.y}
             width={look.size}
@@ -797,6 +827,7 @@ function ModeTile({
     className: "gm",
     "data-m": mode,
     "data-pulse": pulse ? "" : undefined,
+    "data-pic": picture ? "" : undefined,
     "data-testid": testId,
     style: { "--g": look.glow } as React.CSSProperties,
   };
@@ -878,7 +909,7 @@ export function HubTop({ d }: { d: HubTopData }) {
     </div>,
     <div key="classic" data-testid="geo-solo-card">
       <ModeTile
-        emblem={classicEmblem}
+        picture={{ dark: classicCardDark, light: classicCardLight }}
         mode="classic"
         title={t("hub.solo.title")}
         onClick={d.onClassic}
