@@ -699,9 +699,9 @@ const MODE_CARD_CSS = `
 .gm[data-m="duels"] .flash-glow { fill: #ffd76a; opacity: var(--duflash) }
 .gm[data-m="ranked"] .rings { color: var(--route) }
 .gm[data-m="party"] .p { color: var(--pat) }
-/* A mode drawn as a whole card (its name in the picture): the picture fills the face, the theme picks which. */
-.gm[data-pic] .gm-fx::after { display: none }
-.gm-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1) }
+/* A mode drawn as a whole card (its name in the picture): the picture fills the face, the theme picks which. Where the
+   picture is clear, the card's own gradient and grain show through it, so it is the same purple as every other card. */
+.gm-pic { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1) }
 .gm-pic-l, .light .gm-pic-d { display: none }
 .light .gm-pic-l { display: block }
 .gm:hover:not(:disabled) .gm-pic { transform: scale(1.035) }
