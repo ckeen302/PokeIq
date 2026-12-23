@@ -20,10 +20,11 @@ export function generateMetadata(): Metadata {
 export default function GuessrPage() {
   const t = serverT(pokeguessr);
   return (
-    <div className="space-y-10">
+    <div className="space-y-10 max-md:-mb-8">
       <ClientMessages namespaces={GEO_HUB_NAMESPACES}>
         <GeoGame regions={geoRegions()} />
       </ClientMessages>
+      <div className="max-md:hidden">
       <GameInfo
         path="/pokeguessr"
         noFaq
@@ -34,6 +35,7 @@ export default function GuessrPage() {
         steps={[t("hub.info.steps.look"), t("hub.info.steps.pin"), t("hub.info.steps.submit"), t("hub.info.steps.daily")]}
         faqs={[{ q: t("hub.info.faq.q"), a: t("hub.info.faq.a") }]}
       />
+      </div>
     </div>
   );
 }

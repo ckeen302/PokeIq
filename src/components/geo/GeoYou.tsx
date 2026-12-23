@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "@/components/ui/Link";
-import { BarChart3, History, Medal, Trophy } from "lucide-react";
+import { BarChart3, ChevronRight, History, Medal, Target, Trophy, UserRound } from "lucide-react";
+import type { ReactNode } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { GEO_MASTERY_SCORE, masteryPercent } from "@/lib/geo-achievements";
 import { HubSection, HubTile } from "./HubParts";
+import { PhoneGroup as MenuGroup } from "./HubTop";
 import { AchievementGrid, GEO_ACHIEVEMENT_TOTAL, MasteryList, type MyGeoProgress } from "./GeoAchievements";
 import { useT } from "@/i18n/client";
 import { formatNumber } from "@/i18n/format";
@@ -19,7 +21,7 @@ import { useGeoNames } from "@/lib/geo-i18n-client";
  * duel history, the leaderboards, their achievements and their mastery of
  * each region. Everything is read from the server (/api/geo/progress).
  */
-export function GeoYou({ progress }: { progress: MyGeoProgress | null }) {
+export function GeoYou({ progress, className }: { progress: MyGeoProgress | null; className?: string }) {
   const t = useT(geoSolo);
   const r = useT(geoRecord);
   const names = useGeoNames();
@@ -29,7 +31,7 @@ export function GeoYou({ progress }: { progress: MyGeoProgress | null }) {
   const places = progress?.mastery.reduce((s, r) => s + r.places, 0) ?? 0;
   const top = progress ? [...progress.mastery].sort((a, b) => masteryPercent(b) - masteryPercent(a))[0] : undefined;
   return (
-    <HubSection id="you" eyebrow={t("you.eyebrow")} title={t("you.title")}>
+    <HubSection id="you" className={className} eyebrow={t("you.eyebrow")} title={t("you.title")}>
       <div className="grid gap-4 sm:grid-cols-3">
         <HubTile
           testId="geo-you-stats"
@@ -135,5 +137,47 @@ export function GeoYou({ progress }: { progress: MyGeoProgress | null }) {
         </Card>
       </div>
     </HubSection>
+  );
+}
+
+/** One row of the phone menu: a coloured icon chip, its name, a count, a chevron. */
+function MenuRow({ href, icon, tint, label, value, testId }: { href?: string; icon: ReactNode; tint: string; label: string; value?: string; testId?: string }) {
+  const body = (
+    <>
+      <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.6rem] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_2px_6px_rgb(0_0_0/0.25)] [&_svg]:h-[1.1rem] [&_svg]:w-[1.1rem]", tint)}>{icon}</span>
+      <span className="flex h-full min-w-0 flex-1 items-center gap-3 border-t border-white/[.12] pr-3.5 [.light_&]:border-[#5a46d0]/[.14]">
+        <span className="min-w-0 flex-1 truncate text-[0.95rem] font-semibold text-white [.light_&]:text-[#1d1552]">{label}</span>
+        {value && <span className="font-display text-sm font-bold tabular-nums text-[#cfc7ff] [.light_&]:text-[#6b5fb5]">{value}</span>}
+        <ChevronRight className="h-4 w-4 shrink-0 text-white/45 [.light_&]:text-[#8b7fd0]" aria-hidden />
+      </span>
+    </>
+  );
+  const cls = "tap flex h-[3.25rem] w-full items-center gap-3 pl-3.5 text-left first:[&>span:last-child]:border-t-0 active:bg-white/5";
+  return href ? (
+    <Link href={href} className={cls} data-testid={testId}>{body}</Link>
+  ) : (
+    <button type="button" className={cls} data-testid={testId}>{body}</button>
+  );
+}
+
+/** Phone: Explore and You as two short grouped lists, in place of the big cards wider screens show. */
+export function GeoPhoneMenu({ progress }: { progress: MyGeoProgress | null }) {
+  const t = useT(geoSolo);
+  const r = useT(geoRecord);
+  const fmt = (n: number) => formatNumber(n, t.locale);
+  const earned = progress?.achievements.filter((a) => a.earned).length ?? 0;
+  const mastered = progress?.mastery.reduce((s, m) => s + m.mastered, 0) ?? 0;
+  const places = progress?.mastery.reduce((s, m) => s + m.places, 0) ?? 0;
+  const me = progress?.signedIn && progress.username ? progress.username : null;
+  return (
+    <>
+      <MenuGroup tab={t("you.title")}>
+        <MenuRow href={me ? `/u/${encodeURIComponent(me)}` : "/login"} icon={<UserRound />} tint="bg-gradient-to-b from-[#9d8cff] to-[#5b4bd6]" label={me ? t("you.profile") : t("you.signIn")} />
+        <MenuRow icon={<Medal />} tint="bg-gradient-to-b from-[#ffa45c] to-[#ea580c]" label={r("achievements")} value={`${fmt(earned)}/${fmt(GEO_ACHIEVEMENT_TOTAL)}`} />
+        <MenuRow icon={<Target />} tint="bg-gradient-to-b from-[#5ee38f] to-[#16a34a]" label={r("mastery.title")} value={places ? `${fmt(mastered)}/${fmt(places)}` : undefined} />
+        <MenuRow href="/pokeguessr/history" icon={<History />} tint="bg-gradient-to-b from-[#6aa8ff] to-[#2563eb]" label={t("you.history")} />
+        <MenuRow href="/leaderboard?board=geo" icon={<Trophy />} tint="bg-gradient-to-b from-[#ffd84a] to-[#d99a00]" label={t("you.boards")} />
+      </MenuGroup>
+    </>
   );
 }

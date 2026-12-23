@@ -12,8 +12,12 @@ export function Logo({ className }: { className?: string }) {
         height={32}
         className="h-8 w-8 drop-shadow-[0_0_10px_hsl(var(--primary)/0.45)] transition-transform duration-300 group-hover:rotate-[-12deg]"
       />
-      <span className="font-display text-lg font-bold uppercase tracking-[0.08em]">
+      <span className="font-display text-lg font-bold uppercase tracking-[0.08em] max-md:[body:has(#gh-hub)_&]:hidden">
         Poké<span className="text-primary">IQ</span>
+      </span>
+      {/* A phone on PokéGuessr's landing: the header carries the game's own name, so the page doesn't need a title row. */}
+      <span aria-hidden className="hidden font-display text-[1.55rem] font-bold uppercase italic leading-none tracking-tight max-md:[body:has(#gh-hub)_&]:block">
+        Poké<span className="text-primary">Guessr</span>
       </span>
     </span>
   );

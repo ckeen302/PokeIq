@@ -139,6 +139,7 @@ export function DesktopNav() {
           <Trophy className="h-4 w-4" aria-hidden />
         </Link>
         <SoundShortcut />
+        <span id="nav-slot" className="contents" />
         {account.status === "ready" && account.enabled && !account.user && (
           <Link
             href="/login"

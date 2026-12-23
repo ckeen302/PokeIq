@@ -23,7 +23,7 @@ import { avatarSrc } from "@/lib/avatar";
 import { GlobePreview } from "@/components/globe/GlobePreview";
 import { GeoHowToLoader, HowToHelpButton } from "./GeoHowToButton";
 import { HubSection } from "./HubParts";
-import { GeoYou } from "./GeoYou";
+import { GeoPhoneMenu, GeoYou } from "./GeoYou";
 import { HubTop } from "./HubTop";
 import { PrimaryAction, Segmented, SetupModal, SetupSection } from "./SetupModal";
 import classicEmblem from "@/assets/guessr/emblems/classic.webp";
@@ -1275,7 +1275,9 @@ function GeoGameInner({
             streak: progress && today ? geoPlayStreak(progress, today) : 0,
             days: weekDays,
           }}
-        />
+        >
+          <GeoPhoneMenu progress={mine} />
+        </HubTop>
 
         {error && (
           <p role="alert" className="text-center text-sm text-destructive">
@@ -1461,7 +1463,7 @@ function GeoGameInner({
         </section>
 
         {/* ---- Explore: the globe and the atlas (maps are picked in the solo setup) ---- */}
-        <HubSection id="maps" eyebrow={t("hub.explore.eyebrow")} title={t("hub.explore.title")}>
+        <HubSection id="maps" className="max-md:hidden" eyebrow={t("hub.explore.eyebrow")} title={t("hub.explore.title")}>
           <div className="grid gap-4 lg:grid-cols-2">
             <Card className="overflow-hidden border-primary/40" data-testid="globe-card">
               <CardContent className="flex flex-col items-center gap-4 p-5 sm:flex-row">
@@ -1490,7 +1492,7 @@ function GeoGameInner({
         </HubSection>
 
         {/* ---- You ---- */}
-        <GeoYou progress={mine} />
+        <GeoYou progress={mine} className="max-md:hidden" />
       </div>
     );
   };

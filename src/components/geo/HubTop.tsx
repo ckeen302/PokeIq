@@ -2,8 +2,9 @@
 
 import Image, { type StaticImageData } from "next/image";
 import Link from "@/components/ui/Link";
-import { useEffect, useRef, useState } from "react";
-import { Flame, Pencil } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { ArrowRight, Flame, Pencil, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAccount } from "@/lib/account";
 import { useGeoNames } from "@/lib/geo-i18n-client";
@@ -28,7 +29,21 @@ import partyEmblem from "@/assets/guessr/emblems/party.webp";
 // A mode drawn as a whole card: its scene and its name in one picture, one for each theme.
 import classicCardDark from "@/assets/guessr/cards/classic-dark.webp";
 import classicCardLight from "@/assets/guessr/cards/classic-light.webp";
+import duelsCardDark from "@/assets/guessr/cards/duels-dark.webp";
+import duelsCardLight from "@/assets/guessr/cards/duels-light.webp";
+import rankedCardDark from "@/assets/guessr/cards/ranked-dark.webp";
+import rankedCardLight from "@/assets/guessr/cards/ranked-light.webp";
+import explorerDark from "@/assets/guessr/cards/explorer-dark.webp";
+import explorerLight from "@/assets/guessr/cards/explorer-light.webp";
+import dailyCardDark from "@/assets/guessr/cards/daily-dark.webp";
+import dailyCardLight from "@/assets/guessr/cards/daily-light.webp";
+import huntCardDark from "@/assets/guessr/cards/hunt-dark.webp";
+import huntCardLight from "@/assets/guessr/cards/hunt-light.webp";
+import partyCardDark from "@/assets/guessr/cards/party-dark.webp";
+import partyCardLight from "@/assets/guessr/cards/party-light.webp";
 import { MODE_ART, type ModeArt } from "./mode-art";
+
+const DAILY_PIC = { dark: dailyCardDark, light: dailyCardLight };
 
 /** Who stands on the globe until a player makes their own 3D trainer (and for visitors): the creator's first look. */
 const STAND_IN = presetTrainer(TRAINER_PRESETS[0]);
@@ -88,7 +103,7 @@ const FACE = cn(
 );
 export const CARD = cn("rounded-2xl", FACE);
 /** A section's name as a tab on top of its first card. */
-const TAB =
+export const TAB =
   "inline-flex items-center rounded-t-xl bg-[#4a3bb0] px-3.5 pb-1 pt-1.5 font-display text-[11px] font-bold uppercase italic leading-none tracking-[0.08em] text-[#d9d2ff] shadow-[inset_0_2px_0_rgb(255_255_255/0.2)] ring-1 ring-white/10 md:text-xs [.light_&]:bg-white [.light_&]:text-[#4a3bb0] [.light_&]:ring-[#d4c9ff] [.light_&]:shadow-[0_-2px_10px_rgb(70_50_170/0.08)]";
 const TITLE =
   "font-display font-bold uppercase italic leading-none tracking-wide text-white [text-shadow:0_2px_0_#120f24]";
@@ -101,22 +116,35 @@ const MOTION = `
 /*
  * Wider than a phone, the trainer and the world are sized as one: the trainer is 0.44 of the planet's diameter and
  * stands on it (its feet 0.1 of its height into the planet's top), and the planet's glow reaches 0.125 of a diameter
- * past its edge (the globe's box is 1 / HUB_GLOBE_FRAC = 1.25 diameters), so trainer, planet and the glow under it are
- * 1.521 diameters tall. That fits the band from just under the title (--fit-top) to 0.5rem above the landing's foot
- * (the landing is 100svh less 7rem, 4rem from lg), centred in it when the width is what limits the planet.
+ * past its edge (the globe's box is 1 / HUB_GLOBE_FRAC = 1.25 diameters). Trainer and planet
+ * are 1.396 diameters tall, and the slim Explore button (--eh) sits --eg under them. Together they fill the band from
+ * just under the title (--fit-top) to 2.4rem above the landing's foot (the landing is 100svh less 7rem, 4rem from lg),
+ * centred in it when the width is what limits the planet.
  */
 @media (min-width: 768px) {
   .gh-fit {
-    --fit-top: calc(min(3vh, 2rem) + 7.75rem);
-    --fit-band: calc(100svh - 7rem - var(--fit-top) - 0.5rem);
-    --gd: min(44vw, calc(100vw - 2 * (var(--side) + var(--cw) + 3rem)), calc(var(--fit-band) / 1.521));
+    --fit-top: calc(min(3vh, 2rem) + 6rem);
+    --eh: 2.5rem;
+    --eg: 1.25rem;
+    --fit-band: calc(100svh - 7rem - var(--fit-top) - 2.4rem - var(--eh) - var(--eg));
+    --gd: min(44vw, calc(100vw - 2 * (var(--side) + var(--cw) + 3rem)), calc(var(--fit-band) / 1.396));
     --ah: calc(var(--gd) * 0.44);
-    --gt: calc(var(--fit-top) + (var(--fit-band) - var(--gd) * 1.521) / 2 + var(--ah) * 0.9);
+    --gt: calc(var(--fit-top) + (var(--fit-band) - var(--gd) * 1.396) / 2 + var(--ah) * 0.9);
   }
 }
 @media (min-width: 1024px) {
-  .gh-fit { --fit-band: calc(100svh - 4rem - var(--fit-top) - 0.5rem); }
+  .gh-fit { --fit-band: calc(100svh - 4rem - var(--fit-top) - 2.4rem - var(--eh) - var(--eg)); }
 }
+/* The Explore button: slim, no picture, in the cards' own colours by night and by day. */
+.gh-go { display: inline-flex; align-items: center; gap: .5rem; height: var(--eh); padding: 0 1.1rem 3px 1.25rem; border-radius: 999px; white-space: nowrap; color: #fff; font-size: .9rem; font-weight: 700; font-style: italic; letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 1px 0 rgb(16 9 58 / .6); background: linear-gradient(165deg, #7064d4 0%, #5446bd 40%, #3d2f9c 100%);
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .3), inset 0 0 0 1px rgb(255 255 255 / .09), inset 0 -3px 0 #1a1250, 0 0 0 1px #130d3c, 0 8px 16px -8px rgb(0 0 0 / .75); transition: transform .2s ease-out, box-shadow .2s ease-out }
+.light .gh-go { color: #1d1552; text-shadow: none; background: linear-gradient(165deg, #fff 0%, #f8f6fe 40%, #e9e2ff 100%); box-shadow: inset 0 1.5px 0 #fff, inset 0 0 0 1px rgb(124 104 230 / .16), inset 0 -3px 0 #c5b8fb, 0 0 0 1px #b9abf3, 0 8px 16px -8px rgb(70 50 170 / .4) }
+.gh-go svg { width: 1rem; height: 1rem; transition: transform .2s ease-out }
+.gh-go:hover { transform: translateY(-1px); filter: brightness(1.12) }
+.light .gh-go:hover { filter: none; background: #fff }
+.gh-go:hover svg { transform: translateX(3px) }
+.gh-go:active { transform: translateY(1px) }
+.gh-go:focus-visible { outline: 3px solid #ffd23c; outline-offset: 3px }
 @keyframes gh-rise { from { transform: translateY(14%) scale(.94); opacity: 0 } to { transform: none; opacity: 1 } }
 @keyframes gh-drop {
   0% { transform: translateY(-45vh); opacity: 0 }
@@ -190,6 +218,9 @@ const MOTION = `
 .gh-air { --R: calc(var(--gd) / 2); --CY: calc(var(--gt) + var(--R));
   --lit: conic-gradient(from 0deg at var(--gx) var(--CY), rgb(0 0 0 / .5) 0deg, rgb(0 0 0 / .12) 64deg, rgb(0 0 0 / .03) 116deg, rgb(0 0 0 / .1) 180deg, rgb(0 0 0 / .56) 250deg, #000 312deg, rgb(0 0 0 / .5) 360deg) }
 .gh-air i { position: absolute; inset: 0 }
+/* The planet's ring of light, kept slim and soft: whole up to the planet's edge (80% of its box), gone before it reaches
+   the Explore button under it. */
+.gh-world canvas { --ring: radial-gradient(closest-side, #000 80%, rgb(0 0 0 / .72) 82%, rgb(0 0 0 / .34) 85%, transparent 89%); -webkit-mask-image: var(--ring); mask-image: var(--ring) }
 .gh-air .shade { background: radial-gradient(circle calc(var(--R) * 2) at calc(var(--gx) + var(--R) * .92) calc(var(--CY) + var(--R) * .66), rgb(0 0 6 / .72) 0%, rgb(0 0 6 / .34) 40%, transparent 72%) }
 .gh-air .bloom { background: radial-gradient(circle calc(var(--R) * 2.7) at var(--gx) var(--CY), transparent 29%, rgb(160 112 255 / .5) 35.5%, rgb(132 90 246 / .3) 46%, rgb(98 66 210 / .13) 62%, transparent 88%); -webkit-mask-image: var(--lit); mask-image: var(--lit) }
 .gh-air .rim { background: radial-gradient(circle calc(var(--R) * 1.46) at var(--gx) var(--CY), transparent 65%, rgb(236 220 255 / .3) 68.5%, rgb(188 140 255 / .2) 71.5%, rgb(140 92 240 / .07) 78%, transparent 88%); -webkit-mask-image: var(--lit); mask-image: var(--lit) }
@@ -409,7 +440,7 @@ function WorldRise({
         <i className="cool" />
       </div>
       <div
-        className="absolute aspect-square -translate-x-1/2"
+        className="gh-world absolute aspect-square -translate-x-1/2"
         style={{
           left: "var(--gx)",
           width: `calc(var(--gd) / ${HUB_GLOBE_FRAC})`,
@@ -487,7 +518,7 @@ function Title() {
       <h1
         className={cn(
           TITLE,
-          "text-[2.1rem] tracking-tight [text-shadow:0_3px_0_#120f24,0_6px_18px_rgb(0_0_0/0.6)] md:text-[clamp(1.9rem,5.6vh,3.25rem)] [.light_&]:text-[#1d1552] [.light_&]:[text-shadow:0_3px_0_rgb(255_255_255/0.85),0_8px_24px_rgb(120_100_255/0.35)]",
+          "text-[2rem] tracking-tight [text-shadow:0_3px_0_#120f24,0_6px_18px_rgb(0_0_0/0.6)] md:text-[clamp(1.9rem,5.6vh,3.25rem)] [.light_&]:text-[#1d1552] [.light_&]:[text-shadow:0_3px_0_rgb(255_255_255/0.85),0_8px_24px_rgb(120_100_255/0.35)]",
         )}
       >
         <span className="relative inline-block">
@@ -671,11 +702,8 @@ const MODE_CARD_CSS = `
 .gm:hover:not(:disabled) .gm-emb { transform: translateY(-7px) scale(1.06) }
 .gm[data-m="ranked"]:hover:not(:disabled) .gm-emb { transform: translateY(-3px) scale(1.04) }
 .gm-txt { position: relative; display: flex; min-width: 0; max-width: 50%; flex-direction: column; align-items: flex-start; gap: .3rem }
-.gm-name { font-size: 10cqw; line-height: 1.06; letter-spacing: -.012em; overflow-wrap: break-word; max-width: 100%; text-shadow: 0 2px 0 var(--ts), 0 0 14px var(--halo) }
+.gm-name { font-size: var(--name, 10cqw); line-height: 1.06; letter-spacing: -.012em; overflow-wrap: break-word; max-width: 100%; text-shadow: 0 2px 0 var(--ts), 0 0 14px var(--halo) }
 .gm-sub { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--soft); text-shadow: 0 1px 0 var(--ts) }
-.gm-name[data-len="s"] { font-size: 12cqw }
-.gm-name[data-len="l"] { font-size: 8.4cqw }
-.gm-name[data-len="xl"] { font-size: 7.2cqw }
 .gm-sub { font-size: clamp(10px, 5.6cqw, 13px) }
 .gm[data-m="daily"] .rays { transform-origin: 150px 40px; transition: rotate 1.2s cubic-bezier(.16, 1, .3, 1) }
 .gm[data-m="daily"]:hover:not(:disabled) .rays { rotate: 15deg }
@@ -728,13 +756,11 @@ const MODE_LOOK: Record<
   party: { glow: "#ff6fb8", x: 116, y: -10.2, size: 92, turn: 4 },
 };
 
-/** How big a name is set, by its longest word, so a long one in any language stays clear of the emblem. */
-function nameLen(title: string): "s" | "m" | "l" | "xl" {
-  if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(title)) return "l";
-  const n = Math.max(...title.split(/[\s-]+/).map((w) => w.length));
-  const words = title.trim().split(/\s+/).length;
-  if (words === 1 && n <= 6) return "s";
-  return n <= 8 ? "m" : n <= 11 ? "l" : "xl";
+/** One size for every card's name, set by the longest word among them, so no name is bigger than another in any language. */
+function nameSize(titles: string[]): string {
+  if (titles.some((t) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(t))) return "8.4cqw";
+  const n = Math.max(...titles.flatMap((t) => t.split(/[\s-]+/)).map((w) => w.length));
+  return n <= 8 ? "10cqw" : n <= 11 ? "8.4cqw" : "7.2cqw";
 }
 
 /**
@@ -773,6 +799,16 @@ function ModeTile({
   const look = MODE_LOOK[mode];
   const art = MODE_ART[mode];
   const mid = `${look.x + look.size / 2} ${look.y + look.size / 2}`;
+  const name = (
+    <span className={cn("gm-txt", picture && "self-end")}>
+      <span
+        className={picture ? "sr-only" : "gm-name font-display font-bold italic [:lang(en)_&]:capitalize"}
+      >
+        {title}
+      </span>
+      {sub && <span className="gm-sub">{sub}</span>}
+    </span>
+  );
   const body = picture ? (
     <>
       <span className="gm-fx" aria-hidden>
@@ -781,10 +817,7 @@ function ModeTile({
         {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized stills, no optimizer */}
         <img className="gm-pic gm-pic-l" src={picture.light.src} alt="" draggable={false} />
       </span>
-      <span className="sr-only">
-        {title}
-        {sub && ` ${sub}`}
-      </span>
+      {name}
     </>
   ) : (
     <>
@@ -812,15 +845,7 @@ function ModeTile({
           dangerouslySetInnerHTML={{ __html: art.over }}
         />
       </svg>
-      <span className="gm-txt">
-        <span
-          className="gm-name font-display font-bold italic [:lang(en)_&]:capitalize"
-          data-len={nameLen(title)}
-        >
-          {title}
-        </span>
-        {sub && <span className="gm-sub">{sub}</span>}
-      </span>
+      {name}
     </>
   );
   const shared = {
@@ -853,11 +878,98 @@ const LAYOUT =
 /** A mode's slot: a card of its column, GeoGuessr's shape (2.24 wide to 1 tall), on a phone as on a wide screen. */
 const SLOT = "aspect-[2.24/1] w-full";
 
-export function HubTop({ d }: { d: HubTopData }) {
+/** Phone: the surface for everything that isn't a game, quieter than a mode's card so the games stand out. */
+export const QUIET =
+  "rounded-2xl bg-[#17123a]/90 ring-1 ring-inset ring-white/[0.09] [.light_&]:bg-white/75 [.light_&]:ring-[#5a46d0]/[0.14]";
+
+/** Phone: a section as one card under its tab, its rows split by hairlines. */
+export function PhoneGroup({ tab, children }: { tab: string; children: ReactNode }) {
+  return (
+    <div>
+      <p className="mb-2 pl-1 font-display text-xs font-bold uppercase italic tracking-[0.08em] text-[#b9afff] [.light_&]:text-[#5b4bb5]">{tab}</p>
+      <div className={cn(QUIET, "overflow-hidden [&>:first-child>span:last-child]:!border-t-0")}>{children}</div>
+    </div>
+  );
+}
+
+/** The phone's lead card: one mode, bigger than the rest, at the top of its side. */
+const PHONE_CSS = `
+.gm.gp { display: block; padding: 0 }
+.gp-go { margin-left: auto; display: inline-flex; flex: none; align-items: center; gap: .3rem; height: 2.3rem; padding: 0 .95rem 3px .75rem; border-radius: .75rem; color: #fff; font-weight: 700; font-style: italic; font-size: .95rem; text-transform: uppercase; letter-spacing: .03em; background: linear-gradient(180deg, #ff5a92, #e6175f); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .4), inset 0 -3px 0 #a90c46, 0 8px 18px -6px rgb(230 23 95 / .65) }
+.gp-foot { position: absolute; inset: auto 0 7px 0; height: 3.15rem; display: flex; align-items: center; gap: .25rem; padding: 0 .7rem; border-radius: 0 0 .7rem .7rem; background: rgb(17 10 66 / .42); box-shadow: inset 0 1px 0 rgb(255 255 255 / .09) }
+.light .gp-foot { background: rgb(108 86 220 / .1); box-shadow: inset 0 1px 0 rgb(108 86 220 / .14) }
+`;
+
+type PhoneMode = { mode: ModeArt; title: string; onClick?: () => void; disabled?: boolean; button?: React.ButtonHTMLAttributes<HTMLButtonElement> };
+
+/** The mode that leads its side: today's Daily. */
+function PhoneLead({ mode, title, picture, onClick, disabled, button, cta, sub, foot }: PhoneMode & { picture: { dark: StaticImageData; light: StaticImageData }; cta: string | null; sub?: string | null; foot: ReactNode }) {
+  return (
+    <button type="button" className="gm gp" data-m={mode} data-pic="" style={{ height: "calc((100vw - 2rem) / 2.24 + 3.35rem)", "--g": MODE_LOOK[mode].glow } as React.CSSProperties} onClick={onClick} disabled={disabled} {...button}>
+      <span className="absolute inset-x-0 top-0 aspect-[1100/491] overflow-hidden rounded-t-[inherit]" aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized stills, no optimizer */}
+        <img className="gm-pic gm-pic-d" src={picture.dark.src} alt="" draggable={false} />
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized stills, no optimizer */}
+        <img className="gm-pic gm-pic-l" src={picture.light.src} alt="" draggable={false} />
+      </span>
+      <span className="sr-only">{title}</span>
+      <span className="gp-foot">
+        {foot}
+        {cta ? (
+          <span className="gp-go font-display">
+            <Play className="h-3.5 w-3.5 fill-current" aria-hidden />
+            {cta}
+          </span>
+        ) : (
+          sub && <span className="ml-auto pl-2 font-display text-sm font-bold text-[color:var(--soft)]">{sub}</span>
+        )}
+      </span>
+    </button>
+  );
+}
+
+/** This week along the foot of the Daily: a flame on each day played, today ringed, and the streak's length once there is one. */
+function PhoneWeek({ streak, days }: { streak: number; days: HubTopData["days"] }) {
+  const t = useT(geoSolo);
+  const day = new Intl.DateTimeFormat(t.locale, { weekday: "narrow", timeZone: "UTC" });
+  return (
+    <>
+      <span className="sr-only">{t("hub.daily.streak", { n: streak })}</span>
+      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized stills, no optimizer */}
+      <img src={streakEmblem.src} alt="" className={cn("mr-0.5 h-6 w-auto", !streak && "opacity-60 grayscale")} />
+      <span className="font-display text-base font-bold italic tabular-nums" aria-hidden>{streak > 0 && streak}</span>
+      {days.map((d) => (
+        <span
+          key={d.date}
+          aria-hidden
+          className={cn(
+            "flex h-[1.6rem] w-[1.6rem] items-center justify-center rounded-full font-display text-[0.65rem] font-bold uppercase",
+            d.played ? "bg-gradient-to-b from-[#ffb23c] to-[#ff6a1f] text-white" : "bg-white/10 text-white/75 [.light_&]:bg-[#5a46d0]/10 [.light_&]:text-[#4b4280]",
+            d.today && "ring-2 ring-[#ffd23c] [.light_&]:ring-[#f59e0b]",
+            d.future && "opacity-45",
+          )}
+        >
+          {d.played ? <Flame className="h-4 w-4 fill-current" /> : day.format(new Date(d.date + "T12:00:00Z"))}
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** Puts the "?" in the site's header on a phone, beside the avatar. */
+function HeaderHelp() {
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => setSlot(document.getElementById("nav-slot")), []);
+  return slot && createPortal(<HowToHelpButton className="md:hidden" />, slot);
+}
+
+export function HubTop({ d, children }: { d: HubTopData; children?: ReactNode }) {
   const t = useT(geoSolo);
   const h = useT(huntNs);
   const delay = (i: number) => ({ animationDelay: `${0.15 + i * 0.08}s` });
   const [focus, setFocus] = useState<HubFocus>(null);
+  /** Phone: which side the switch shows, single player or multiplayer. */
+  const [side, setSide] = useState<"solo" | "multi">("solo");
   const trainer = useRef<HTMLDivElement>(null);
   /** Pointing at (or tabbing to) a mode lights where it's played on the globe. */
   const points = (at: HubFocus) => ({
@@ -873,9 +985,17 @@ export function HubTop({ d }: { d: HubTopData }) {
   const dailyDone = d.dailyPlayed;
   const tiles = [
     // The Daily: today's game (or picking it up), and once it's played, its result.
-    <div key="daily" data-testid="geo-daily-card">
+    <div key="daily" data-testid="geo-daily-card" className="relative">
+      <span
+        className="pointer-events-none absolute -top-3 left-5 z-10 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-b from-[#ffc24a] to-[#ff7a1f] py-1 pl-1.5 pr-3 font-display text-[0.8rem] font-bold uppercase italic leading-none tracking-wide text-white shadow-[inset_0_1.5px_0_rgb(255_255_255/0.45),0_4px_12px_rgb(255_110_30/0.35)] ring-1 ring-white/25 [text-shadow:0_1px_0_rgb(150_50_0/0.5)] md:hidden"
+        data-testid="geo-streak-ribbon"
+      >
+        <Image src={streakEmblem} alt="" aria-hidden sizes="40px" className="-my-1.5 h-5 w-auto" />
+        {t("hub.daily.streak", { n: d.streak })}
+      </span>
       <ModeTile
         emblem={dailyEmblem}
+        picture={DAILY_PIC}
         mode="daily"
         pulse={!dailyDone && !!d.dailyNum}
         title={t("hub.daily.title")}
@@ -920,6 +1040,7 @@ export function HubTop({ d }: { d: HubTopData }) {
     <div key="hunt">
       <ModeTile
         emblem={huntEmblem}
+        picture={{ dark: huntCardDark, light: huntCardLight }}
         mode="hunt"
         title={h("tile.title")}
         onClick={d.onHunt}
@@ -931,6 +1052,7 @@ export function HubTop({ d }: { d: HubTopData }) {
   const versus = [
     {
       emblem: duelsEmblem,
+      picture: { dark: duelsCardDark, light: duelsCardLight },
       mode: "duels" as const,
       title: t("hub.multi.duels"),
       onClick: d.onDuels,
@@ -938,6 +1060,7 @@ export function HubTop({ d }: { d: HubTopData }) {
     },
     {
       emblem: rankedEmblem,
+      picture: { dark: rankedCardDark, light: rankedCardLight },
       mode: "ranked" as const,
       title: t("hub.multi.ranked"),
       onClick: d.onRanked,
@@ -945,12 +1068,15 @@ export function HubTop({ d }: { d: HubTopData }) {
     },
     {
       emblem: partyEmblem,
+      picture: { dark: partyCardDark, light: partyCardLight },
       mode: "party" as const,
       title: t("hub.multi.party"),
       onClick: d.onParty,
       testId: "geo-home-party",
     },
   ];
+
+  const nameVar = { "--name": nameSize([t("hub.daily.title"), t("hub.solo.title"), h("tile.title"), ...versus.map((v) => v.title)]) } as React.CSSProperties;
 
   return (
     <Space>
@@ -959,50 +1085,117 @@ export function HubTop({ d }: { d: HubTopData }) {
         cheer={d.dailyPlayed}
         covered={d.covered}
         hopRef={trainer}
-        className={`${LAYOUT} gh-fit [--ah:6.5rem] [--gd:min(100vw,26rem)] [--gt:9.5rem] max-md:[--globe-floor:15.5rem]`}
+        className={`${LAYOUT} gh-fit max-md:hidden`}
       />
-      {/* Phone: the trainer stands on the top of the world; the world fades out under them, above the streak (the globe draws nothing below --globe-floor). */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 top-[11.5rem] bg-[linear-gradient(180deg,transparent,#09081a_4rem)] md:hidden [.light_&]:bg-[linear-gradient(180deg,transparent,#e4ddff_4rem)]"
-        aria-hidden
-      />
-      <HowToHelpButton className="gh-fade absolute right-2 top-4 z-10 text-white max-md:scale-90 md:right-5 md:top-4 [.light_&]:text-[#2a1f6e]" />
+      <HowToHelpButton className="gh-fade absolute right-2 top-4 z-10 text-white max-md:hidden md:right-5 md:top-4 [.light_&]:text-[#2a1f6e]" />
       {/* Wider than a phone: PokéIQ's socials in the bottom-right corner, clear of the world and the cards. */}
+      <HeaderHelp />
       <SocialBubbles className="gh-fade absolute bottom-7 right-7 z-10 max-md:hidden" />
+      {/* Wider: the way into the world, a slim button centred under the planet, never over it. */}
+      <div className={`${LAYOUT} gh-fit pointer-events-none absolute inset-0 z-[2] max-md:hidden`}>
+        <div className="gh-in-u absolute inset-x-0 flex justify-center" style={{ top: "calc(var(--gt) + var(--gd) + var(--eg))" }}>
+          <Link href="/atlas" className="gh-go pointer-events-auto font-display" data-testid="geo-explorer-wide" {...points("world")}>
+            Explore the world
+            <ArrowRight aria-hidden strokeWidth={3} />
+          </Link>
+        </div>
+      </div>
 
       {/*
-        Phone: a column (the title, the trainer on the top of the world, the Daily, then each section as a dropdown that
-        opens to its cards). Wider: the Daily and the single-player cards stacked down the left, the world in the middle, the
+        Phone: a column (the title on the nav bar's own colour, the single player / multiplayer strip, then its cards, which
+        are one to a row). Wider: the Daily and the single-player cards stacked down the left, the world in the middle, the
         multiplayer cards down the right; the column's wrapper steps aside (display: contents) so the same cards serve both.
       */}
       <div
+        style={nameVar}
         className={cn(
           `gh-px-near pointer-events-none relative z-[1] flex h-full flex-col px-4 pt-5 [&_button]:pointer-events-auto [&_a]:pointer-events-auto ${LAYOUT} [--gap:clamp(0.45rem,0.6vw,0.85rem)]`,
           "md:grid md:grid-cols-[var(--cw)_1fr_var(--cw)] md:grid-rows-[minmax(0,0.55fr)_auto_auto_1fr] md:gap-x-6",
           "md:px-[var(--side)] md:pb-[clamp(1rem,4vh,2.5rem)] md:pt-[clamp(0.75rem,3vh,2rem)]",
         )}
       >
-        <div className="md:absolute md:left-1/2 md:top-[clamp(1.5rem,5vh,3rem)] md:-translate-x-1/2">
+        <div className="max-md:sr-only md:absolute md:left-1/2 md:top-[clamp(1.5rem,5vh,3rem)] md:-translate-x-1/2">
           <Title />
         </div>
-        {/* Phone: the trainer and the top of the world get this room, clear of every card. */}
-        <div className="h-[10.75rem] shrink-0 md:hidden" aria-hidden />
         <div
-          className="gh-in-s pointer-events-auto mt-3 md:col-start-1 md:row-start-2 md:mb-[calc(var(--gap)*1.6)] md:mt-0"
+          className="gh-in-s pointer-events-auto mt-3 max-md:hidden md:col-start-1 md:row-start-2 md:mb-[calc(var(--gap)*1.6)] md:mt-0"
           style={delay(1)}
           {...points("world")}
         >
           <StreakCard streak={d.streak} days={d.days} />
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-x-3 max-md:pointer-events-auto md:contents">
+        {/* Phone: single player and multiplayer behind a switch, their cards one to a row. */}
+        <div
+          id="gh-hub"
+          role="tablist"
+          className="pointer-events-auto relative -mx-4 -mt-5 grid grid-cols-2 overflow-hidden border-b border-white/10 bg-[#130f2e] shadow-[0_16px_14px_-14px_rgb(0_0_0/0.5)] md:hidden [.light_&]:border-[#c3b5fb] [.light_&]:bg-[#d9d0ff] [.light_&]:shadow-[0_16px_14px_-14px_rgb(70_50_170/0.25)]"
+        >
+          {/* The chosen half: lit, with a pink line under it; it slides across. */}
+          <span
+            aria-hidden
+            className={cn(
+              "absolute inset-y-0 left-0 w-1/2 bg-[linear-gradient(180deg,#6f5ff0,#4a3bc4)] shadow-[inset_0_-3px_0_hsl(var(--primary))] transition-transform duration-300 ease-out motion-reduce:transition-none [.light_&]:bg-[linear-gradient(180deg,#ffffff,#f3efff)]",
+              side === "multi" && "translate-x-full",
+            )}
+          />
+          <span aria-hidden className="absolute inset-y-0 left-1/2 z-[1] w-px -translate-x-1/2 bg-white/25 [.light_&]:bg-[#b3a4f2]" />
+          {(["solo", "multi"] as const).map((s) => (
+            <button
+              key={s}
+              type="button"
+              role="tab"
+              aria-selected={side === s}
+              aria-controls={s === "solo" ? "hub-solo-modes" : "hub-multi-modes"}
+              onClick={() => setSide(s)}
+              className={cn(
+                "relative z-[1] h-12 font-display text-[0.95rem] font-bold uppercase italic tracking-wide transition-colors",
+                side === s
+                  ? "text-white [text-shadow:0_2px_0_#1d1552] [.light_&]:text-[#2a1f7a] [.light_&]:[text-shadow:none]"
+                  : "text-[#b9afff]/70 [.light_&]:text-[#6b5fb5]",
+              )}
+            >
+              {s === "solo" ? t("hub.play.eyebrow") : t("hub.multi.title")}
+            </button>
+          ))}
+        </div>
+        <style>{PHONE_CSS}</style>
+        <div className="pointer-events-auto mt-5 flex flex-col gap-3.5 md:hidden [&>div>div]:h-full">
+          {side === "solo" ? (
+            <>
+              <PhoneLead
+                mode="daily"
+                title={t("hub.daily.title")}
+                cta={dailyDone ? null : d.dailyResume ? t("hub.daily.resume", { num: "" }).trim() : t("hub.play.title")}
+                sub={dailyDone ? (d.dailyScore !== undefined ? `${t("hub.played")} · ${fmt(d.dailyScore)}` : t("hub.played")) : null}
+                onClick={dailyDone ? d.onDailyResult : d.onDaily}
+                disabled={dailyDone ? !d.onDailyResult : d.loading || !d.dailyNum}
+                button={dailyDone ? undefined : d.dailyWarm}
+                foot={<PhoneWeek streak={d.streak} days={d.days} />}
+              
+                picture={DAILY_PIC}
+              />
+              <div className={SLOT}>{tiles[1]}</div>
+              <div className={SLOT}>{tiles[2]}</div>
+            </>
+          ) : (
+            <>
+              {versus.map((v) => (
+                <div key={v.testId} className={SLOT}>
+                  <ModeTile emblem={v.emblem} picture={v.picture} mode={v.mode} title={v.title} onClick={v.onClick} testId={v.testId} />
+                </div>
+              ))}
+            </>
+          )}
+        </div>
+        <div className="mt-7 grid grid-cols-2 gap-x-3 max-md:hidden md:contents">
           <div
             id="hub-solo-modes"
-            className="flex min-w-0 flex-col gap-2.5 md:col-start-1 md:row-start-3 md:gap-[var(--gap)]"
+            className={cn(side === "multi" && "max-md:hidden", "flex min-w-0 flex-col gap-2.5 max-md:gap-5 md:col-start-1 md:row-start-3 md:gap-[var(--gap)]")}
           >
             <span
               className={cn(
                 TAB,
-                "gh-in-s ml-3 -mb-2.5 self-start md:-mb-[var(--gap)]",
+                "gh-in-s ml-3 -mb-2.5 self-start max-md:hidden md:-mb-[var(--gap)]",
               )}
               style={delay(2)}
             >
@@ -1024,12 +1217,12 @@ export function HubTop({ d }: { d: HubTopData }) {
           </div>
           <div
             id="hub-multi-modes"
-            className="flex min-w-0 flex-col gap-2.5 md:col-start-3 md:row-start-3 md:gap-[var(--gap)]"
+            className={cn(side === "solo" && "max-md:hidden", "flex min-w-0 flex-col gap-2.5 max-md:gap-5 md:col-start-3 md:row-start-3 md:gap-[var(--gap)]")}
           >
             <span
               className={cn(
                 TAB,
-                "gh-in-e ml-3 -mb-2.5 self-start md:-mb-[var(--gap)]",
+                "gh-in-e ml-3 -mb-2.5 self-start max-md:hidden md:-mb-[var(--gap)]",
               )}
               style={delay(1)}
             >
@@ -1045,7 +1238,7 @@ export function HubTop({ d }: { d: HubTopData }) {
                 style={delay(2 + i)}
               >
                 <ModeTile
-                  emblem={v.emblem}
+                  emblem={v.emblem} picture={v.picture}
                   mode={v.mode}
                   title={v.title}
                   onClick={v.onClick}
@@ -1055,8 +1248,15 @@ export function HubTop({ d }: { d: HubTopData }) {
             ))}
           </div>
         </div>
+        {/* Phone: the world to explore, under the games on both sides: the same card as theirs. */}
+        <div className="pointer-events-auto mt-3.5 md:hidden [&>*]:h-full"><div className="aspect-[2.24/1] w-full">
+          <ModeTile picture={{ dark: explorerDark, light: explorerLight }} mode="classic" title="Explorer" href="/atlas" testId="geo-explorer" /></div>
+        </div>
         {/* Phone: the socials in a row under the modes. */}
-        <SocialBubbles className="pointer-events-auto justify-center pb-16 pt-6 md:hidden" />
+        <div className="pointer-events-auto mt-8 space-y-6 md:hidden">
+          {children}
+        </div>
+        <SocialBubbles className="pointer-events-auto justify-center pb-2 pt-8 md:hidden" />
       </div>
     </Space>
   );
