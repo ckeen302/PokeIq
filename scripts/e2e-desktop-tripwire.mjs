@@ -13,6 +13,7 @@ import { chromium } from "playwright";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { LAB_LIVE } from "./lab-live.mjs";
 
 const SNAPSHOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "e2e-desktop-tripwire.json");
 
@@ -50,7 +51,7 @@ export const TRIPWIRE_ROUTES = [
   ["/pokedex/trainers", "full"],
   ["/pokedex/tcg", "full"],
   ["/atlas", "x"],
-  ["/lab", "x"],
+  ...(LAB_LIVE ? [["/lab", "x"]] : []),
   ["/privacy", "full"],
   ["/this-page-does-not-exist", "full"],
 ];

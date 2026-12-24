@@ -20,6 +20,7 @@
  */
 import fs from "fs";
 import { inspectMp4 } from "./e2e-sizes.mjs";
+import { LAB_LIVE } from "./lab-live.mjs";
 
 const press = (page, id) => page.getByTestId(id).dispatchEvent("click", undefined, { timeout: 120_000 });
 async function part(errors, name, fn) {
@@ -54,7 +55,7 @@ export async function runRace({ browser, BASE, OUT, errors, step }) {
   const state = () => page.evaluate(() => window.__race?.state());
   const seek = (t) => page.evaluate((x) => window.__race.seek(x), t);
 
-  await part(errors, "3d lab", async () => {
+  if (LAB_LIVE) await part(errors, "3d lab", async () => {
     // The race is off the 3D Lab for now (RACE_LIVE in src/lib/lab.ts): no card on /lab; its page still works by URL, under the 3D Lab tab, and leads back.
     await page.goto(`${BASE}/lab`, { waitUntil: "load" });
     if (await page.getByTestId("lab-card-race").count()) errors.push("race: /lab still shows the Race card");

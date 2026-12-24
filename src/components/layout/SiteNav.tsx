@@ -10,7 +10,7 @@ import {
 import { useAccount } from "@/lib/account";
 import { Avatar } from "@/components/avatar/Avatar";
 import { cn } from "@/lib/utils";
-import { LAB_PATH, isLabPath } from "@/lib/lab";
+import { LAB_LIVE, LAB_PATH, isLabPath } from "@/lib/lab";
 import { AccountMenu } from "./AccountMenu";
 import { SoundShortcut } from "./SoundShortcut";
 import { useT } from "@/i18n/client";
@@ -29,7 +29,7 @@ const DESKTOP_LINKS: { href: string; label: keyof typeof nav.en.links; wideOnly?
   { href: "/pokedex", label: "pokedex" },
   // Only on wide screens, where the leaderboard link was: the row is full at 1024px (the footer links it too).
   // The leaderboard is the trophy among the header's icons.
-  { href: LAB_PATH, label: "lab", wideOnly: true },
+  ...(LAB_LIVE ? [{ href: LAB_PATH, label: "lab" as const, wideOnly: true }] : []),
   // The Tools tab (the Shiny Pokémon Maker): wide screens only, like the 3D Lab (the row is full at 1024px; the phone's More sheet has it).
   { href: "/tools", label: "tools", wideOnly: true },
 ];

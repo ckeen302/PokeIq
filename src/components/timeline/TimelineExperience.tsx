@@ -15,10 +15,11 @@ import type { TimelineAudio } from "./audio";
 import { TimelineDetail } from "./TimelineDetail";
 import { TIMELINE_CSS } from "./timeline-css";
 import { cn } from "@/lib/utils";
-import { LAB_PATH, WORLD_HISTORY_LIVE } from "@/lib/lab";
+import { LAB_LIVE, LAB_PATH, WORLD_HISTORY_LIVE } from "@/lib/lab";
 import { HISTORY_PATH } from "@/lib/world-history/deeplink";
 import { useT } from "@/i18n/client";
 import timelineNs from "@/messages/timeline";
+import nav from "@/messages/nav";
 import stageNs from "@/messages/timeline-stage";
 import { webglProbe } from "@/lib/gl/probe";
 
@@ -59,6 +60,7 @@ const INTRO_FLIGHT_S = 2.1;
  */
 export function TimelineExperience({ entries, eraStarts, initialId = null, children }: { entries: TimelineEntry[]; eraStarts: EraStart[]; initialId?: string | null; children: React.ReactNode }) {
   const t = useT(stageNs);
+  const tn = useT(nav);
   const tl = useT(timelineNs);
   const [mode, setMode] = useState<Mode>("boot");
   const [ready, setReady] = useState(false);
@@ -460,10 +462,10 @@ export function TimelineExperience({ entries, eraStarts, initialId = null, child
           <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-3 sm:p-5">
             <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <Link href={LAB_PATH} className={chip + " text-muted-foreground hover:text-foreground"} data-testid="timeline-back">
-                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> {t("back")}
+                <Link href={LAB_LIVE ? LAB_PATH : "/pokedex"} className={chip + " text-muted-foreground hover:text-foreground"} data-testid="timeline-back">
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> {LAB_LIVE ? t("back") : tn("links.pokedex")}
                 </Link>
-                {WORLD_HISTORY_LIVE && (
+                {LAB_LIVE && WORLD_HISTORY_LIVE && (
                   <Link href={HISTORY_PATH} className={chip + " text-muted-foreground hover:text-foreground"} data-testid="timeline-world-history">
                     {t("inUniverse")}
                   </Link>

@@ -12,6 +12,7 @@ import { chromium } from "playwright";
 import fs from "fs";
 import { execFileSync } from "child_process";
 import { runIqTest } from "./e2e-iq-test.mjs";
+import { LAB_LIVE } from "./lab-live.mjs";
 import { runSizes } from "./e2e-sizes.mjs";
 import { runShinyMaker } from "./e2e-shiny-maker.mjs";
 import { runTierList } from "./e2e-tier-list.mjs";
@@ -2701,7 +2702,7 @@ step("pokédex Timeline: an entry's own link opens its panel, share copies it, t
   await context.close();
 }
 
-await runSizes({ browser, BASE, OUT, errors, step });
+if (LAB_LIVE) await runSizes({ browser, BASE, OUT, errors, step });
 await runShinyMaker({ browser, BASE, OUT, errors, step });
 await runTierList({ browser, BASE, OUT, errors, step });
 await runPokeballMaker({ browser, BASE, OUT, errors, step });
@@ -2711,14 +2712,14 @@ await runMovies({ browser, BASE, errors, step });
 await runCalc({ browser, BASE, OUT, errors, step });
 await runHunt({ browser, BASE, OUT, errors, step });
 await runMobile({ browser, BASE, OUT, errors, step });
-await runMassBattle({ browser, BASE, OUT, errors, step });
+if (LAB_LIVE) await runMassBattle({ browser, BASE, OUT, errors, step });
 await runRace({ browser, BASE, OUT, errors, step });
-await runGames({ browser, BASE, OUT, errors, step });
-await runWorldHistory({ browser, BASE, OUT, errors, step });
-await runPokemonStory({ browser, BASE, OUT, errors, step });
-await runLabDex({ browser, BASE, OUT, errors, step });
-await runLabPhone({ browser, BASE, errors, step });
-await runLabShare({ browser, BASE, errors, step });
+if (LAB_LIVE) await runGames({ browser, BASE, OUT, errors, step });
+if (LAB_LIVE) await runWorldHistory({ browser, BASE, OUT, errors, step });
+if (LAB_LIVE) await runPokemonStory({ browser, BASE, OUT, errors, step });
+if (LAB_LIVE) await runLabDex({ browser, BASE, OUT, errors, step });
+if (LAB_LIVE) await runLabPhone({ browser, BASE, errors, step });
+if (LAB_LIVE) await runLabShare({ browser, BASE, errors, step });
 
 step("trainer, leaderboard, pokémon page");
 // Quiz modes are off the leaderboard: an old quiz board link lands on the Daily, with no quiz tabs.
@@ -2731,8 +2732,8 @@ for (const path of ["/trainer", "/leaderboard?board=iq", "/pokemon/eevee", "/pok
   await page.screenshot({ path: `${OUT}/${path.slice(1).replace(/[^a-z0-9]+/gi, "_")}.png` });
 }
 
-step("3D Lab: the nav's tab, /lab's cards, a card opens its page, the trophy opens the leaderboard");
-{
+if (LAB_LIVE) {
+  step("3D Lab: the nav's tab, /lab's cards, a card opens its page, the trophy opens the leaderboard");
   await gotoSettled(page, `${BASE}/`);
   const labTab = page.getByRole("banner").getByRole("link", { name: "3D Lab", exact: true });
   await labTab.click();

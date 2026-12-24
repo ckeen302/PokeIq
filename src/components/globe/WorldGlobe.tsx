@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/ui/PlainLink";
 import { ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { REGION_ORIGINS } from "@/lib/region-origins";
-import { LAB_PATH } from "@/lib/lab";
+import { LAB_LIVE, LAB_PATH } from "@/lib/lab";
 import { isMuted, onMuteChange, setMuted } from "@/lib/sound";
 import { artUrl } from "@/lib/pokemon/art";
 import { placeSlug } from "@/lib/dex/places";
@@ -379,7 +379,7 @@ export function WorldGlobe({ regions, eras, local }: { regions: GlobeRegionCard[
         <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-between gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-6">
           <div className="min-w-0">
             <nav aria-label={t("breadcrumb")} className="mb-3 flex flex-wrap gap-2">
-              <Link href={LAB_PATH} className={btn} data-testid="globe-lab">{t("lab")}</Link>
+              {LAB_LIVE && <Link href={LAB_PATH} className={btn} data-testid="globe-lab">{t("lab")}</Link>}
               <Link href="/pokeguessr" className={btn}>PokéGuessr</Link>
             </nav>
             <h1 className="font-display text-xl font-bold uppercase tracking-tight sm:text-3xl">{t.rich("title", { accent: (chunks) => <span>{chunks}</span> })}</h1>

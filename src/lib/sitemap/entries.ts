@@ -5,7 +5,7 @@ import { NEA_CATEGORIES, NEA_PATH } from "@/lib/name-em-all/categories";
 import { ABILITIES, ITEMS, MOVES } from "@/lib/dex/data";
 import { SITE_URL } from "@/lib/site";
 import { TEMPLATES } from "@/lib/tier-list/templates";
-import { GAMES_LIVE, RACE_LIVE, LAB_DEX_LIVE, LAB_PATH, MASS_BATTLE_LIVE, POKEMON_STORY_LIVE, WORLD_HISTORY_LIVE } from "@/lib/lab";
+import { GAMES_LIVE, RACE_LIVE, LAB_DEX_LIVE, LAB_LIVE, LAB_PATH, MASS_BATTLE_LIVE, POKEMON_STORY_LIVE, WORLD_HISTORY_LIVE } from "@/lib/lab";
 import { CHAPTER_IDS as STORY_CHAPTER_IDS } from "@/lib/pokemon-story/data";
 import { STORY_PATH, chapterPath as storyChapterPath } from "@/lib/pokemon-story/deeplink";
 import { PRESETS as MASS_BATTLE_PRESETS } from "@/lib/mass-battle/presets";
@@ -67,24 +67,28 @@ export async function englishSitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/pokedex/abilities`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/pokedex/items`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/pokedex/places`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}${LAB_PATH}`, changeFrequency: "monthly", priority: 0.8 },
-    ...(LAB_DEX_LIVE ? [{ url: `${SITE_URL}/lab/pokedex`, changeFrequency: "monthly" as const, priority: 0.8 }] : []),
-    ...(MASS_BATTLE_LIVE
+    ...(LAB_LIVE ? [{ url: `${SITE_URL}${LAB_PATH}`, changeFrequency: "monthly" as const, priority: 0.8 }] : []),
+    ...(LAB_LIVE && LAB_DEX_LIVE ? [{ url: `${SITE_URL}/lab/pokedex`, changeFrequency: "monthly" as const, priority: 0.8 }] : []),
+    ...(LAB_LIVE && MASS_BATTLE_LIVE
       ? [
           { url: `${SITE_URL}${MASS_BATTLE_PATH}`, changeFrequency: "monthly" as const, priority: 0.8 },
           ...MASS_BATTLE_PRESETS.map((p) => ({ url: `${SITE_URL}${MASS_BATTLE_PATH}/${p.id}`, changeFrequency: "monthly" as const, priority: 0.6 })),
         ]
       : []),
-    ...(WORLD_HISTORY_LIVE ? [{ url: `${SITE_URL}${HISTORY_PATH}`, changeFrequency: "monthly" as const, priority: 0.8 }, ...CHAPTER_IDS.map((id) => ({ url: `${SITE_URL}${chapterPath(id)}`, changeFrequency: "yearly" as const, priority: 0.6 }))] : []),
-    ...(POKEMON_STORY_LIVE ? [{ url: `${SITE_URL}${STORY_PATH}`, changeFrequency: "monthly" as const, priority: 0.8 }, ...STORY_CHAPTER_IDS.map((id) => ({ url: `${SITE_URL}${storyChapterPath(id)}`, changeFrequency: "yearly" as const, priority: 0.6 }))] : []),
+    ...(LAB_LIVE && WORLD_HISTORY_LIVE ? [{ url: `${SITE_URL}${HISTORY_PATH}`, changeFrequency: "monthly" as const, priority: 0.8 }, ...CHAPTER_IDS.map((id) => ({ url: `${SITE_URL}${chapterPath(id)}`, changeFrequency: "yearly" as const, priority: 0.6 }))] : []),
+    ...(LAB_LIVE && POKEMON_STORY_LIVE ? [{ url: `${SITE_URL}${STORY_PATH}`, changeFrequency: "monthly" as const, priority: 0.8 }, ...STORY_CHAPTER_IDS.map((id) => ({ url: `${SITE_URL}${storyChapterPath(id)}`, changeFrequency: "yearly" as const, priority: 0.6 }))] : []),
     { url: `${SITE_URL}/pokedex/timeline`, changeFrequency: "monthly", priority: 0.7 },
     ...TIMELINE.map((e) => ({ url: `${SITE_URL}${entryPath(e.id)}`, changeFrequency: "yearly" as const, priority: 0.4 })),
-    { url: `${SITE_URL}${SIZES_PATH}`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}${SIZES_PATH}/compare`, changeFrequency: "monthly", priority: 0.6 },
-    ...PRESETS.filter((p) => p.id !== DEFAULT_PRESET.id).map((p) => ({ url: `${SITE_URL}${presetPath(p.id)}`, changeFrequency: "monthly" as const, priority: 0.6 })),
-    ...SIZE_ITEMS.filter((i) => i.kind !== "ref").map((i) => ({ url: `${SITE_URL}${itemPath(i.key)}`, changeFrequency: "yearly" as const, priority: 0.3 })),
+    ...(LAB_LIVE
+      ? [
+          { url: `${SITE_URL}${SIZES_PATH}`, changeFrequency: "monthly" as const, priority: 0.8 },
+          { url: `${SITE_URL}${SIZES_PATH}/compare`, changeFrequency: "monthly" as const, priority: 0.6 },
+          ...PRESETS.filter((p) => p.id !== DEFAULT_PRESET.id).map((p) => ({ url: `${SITE_URL}${presetPath(p.id)}`, changeFrequency: "monthly" as const, priority: 0.6 })),
+          ...SIZE_ITEMS.filter((i) => i.kind !== "ref").map((i) => ({ url: `${SITE_URL}${itemPath(i.key)}`, changeFrequency: "yearly" as const, priority: 0.3 })),
+        ]
+      : []),
     ...(RACE_LIVE ? [{ url: `${SITE_URL}${RACE_PATH}`, changeFrequency: "monthly" as const, priority: 0.8 }] : []),
-    ...(GAMES_LIVE
+    ...(LAB_LIVE && GAMES_LIVE
       ? [
           { url: `${SITE_URL}${GAMES_PATH}`, changeFrequency: "monthly" as const, priority: 0.8 },
           { url: `${SITE_URL}${GAMES_PLAY_PATH}`, changeFrequency: "monthly" as const, priority: 0.7 },

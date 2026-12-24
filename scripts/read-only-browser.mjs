@@ -3,6 +3,7 @@
  * live-load-check.mjs): the main routes, the dailies' first inputs (never
  * submitted), and the request blocking that keeps a browser read-only.
  */
+import { LAB_LIVE } from "./lab-live.mjs";
 
 /**
  * The main routes and what must show on each: `key` is a selector that must be
@@ -20,7 +21,7 @@ export const ROUTES = [
   { path: "/battle", key: "main h1" },
   { path: "/pokedex", key: "main h1" },
   { path: "/pokemon/pikachu", key: "main h1" },
-  { path: "/lab", key: '[data-testid="lab-page"]' },
+  ...(LAB_LIVE ? [{ path: "/lab", key: '[data-testid="lab-page"]' }] : []),
   { path: "/iq-test", key: "main h1" },
   { path: "/quiz/which-pokemon", key: "main h1" },
   { path: "/quiz/name-em-all", key: "main h1" },

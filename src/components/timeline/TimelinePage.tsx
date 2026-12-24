@@ -5,7 +5,7 @@ import { TIMELINE } from "@/lib/timeline/data";
 import { localTimeline } from "@/lib/timeline/localize";
 import { entryPath } from "@/lib/timeline/deeplink";
 import { ERAS, dateRows, formatDate, type TimelineEntry } from "@/lib/timeline/types";
-import { WORLD_HISTORY_LIVE } from "@/lib/lab";
+import { LAB_LIVE, WORLD_HISTORY_LIVE } from "@/lib/lab";
 import { HISTORY_PATH } from "@/lib/world-history/deeplink";
 import { ListHeader } from "@/components/pokedex/detail/DetailParts";
 import { ClientMessages } from "@/i18n/ClientMessages";
@@ -59,7 +59,7 @@ export function TimelinePage({ focus }: { focus?: TimelineEntry }) {
                 blurb={t("blurb")}
               />
             )}
-            {WORLD_HISTORY_LIVE && (
+            {LAB_LIVE && WORLD_HISTORY_LIVE && (
               <p className="text-center text-sm text-muted-foreground" data-testid="timeline-to-history">
                 {t.rich("toHistory", {
                   a: (c) => <Link href={HISTORY_PATH} prefetch={false} className="font-semibold text-foreground underline-offset-2 hover:underline">{c}</Link>,

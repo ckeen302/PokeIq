@@ -7,6 +7,14 @@
 export const LAB_PATH = "/lab";
 
 /**
+ * The whole 3D Lab and Pokémon Sizes, on or off. Off (for now): no 3D Lab tab or tile, no links from Pokémon pages, none
+ * of their pages in the sitemap, and every /lab and /pokedex/sizes address goes to the home page or the Pokédex with a temporary redirect (next.config.ts).
+ * All the code and pictures stay: set this to true to bring it all back exactly as it was. The other pages that live
+ * outside /lab (the World Globe, the Timeline, the Race) work either way.
+ */
+export const LAB_LIVE: boolean = false;
+
+/**
  * Pokémon Race (/pokedex/race): its card on /lab, its pages in the sitemap and in search, and the link from
  * Pokémon pages, only while this is true. Until then its pages work by URL.
  */
@@ -195,7 +203,8 @@ export const LAB_EXPERIENCES: LabExperience[] = [
 /** The experiences that have a page to open. */
 export const liveLabExperiences = () => LAB_EXPERIENCES.filter((e) => e.live);
 
-/** /lab itself and every experience's pages (the nav's 3D Lab tab is active on all of them). */
+/** /lab itself and every experience's pages (the nav's 3D Lab tab is active on all of them). None while the Lab is off: they belong to the Pokédex or PokéGuessr. */
 export function isLabPath(pathname: string): boolean {
+  if (!LAB_LIVE) return false;
   return [LAB_PATH, TIMELINE_CARD.href, ...LAB_EXPERIENCES.map((e) => e.href)].some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }

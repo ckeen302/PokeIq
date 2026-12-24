@@ -1,5 +1,6 @@
 import { BackButton } from "@/components/ui/BackButton";
 import type { Metadata } from "next";
+import { LAB_LIVE } from "@/lib/lab";
 import { SHARE_IMAGES, pageMetadata } from "@/lib/seo";
 import { serverT } from "@/i18n/server";
 import credits from "@/messages/credits";
@@ -62,11 +63,13 @@ export default function CreditsPage() {
           {t.rich("musicBody", { a: file("/audio/battle/CREDITS.md") })}
         </p>
       </Section>
-      <Section title={t("sizes")}>
-        <p>
-          {t.rich("sizesBody", { a: file("/sizes/CREDITS.md") })}
-        </p>
-      </Section>
+      {LAB_LIVE && (
+        <Section title={t("sizes")}>
+          <p>
+            {t.rich("sizesBody", { a: file("/sizes/CREDITS.md") })}
+          </p>
+        </Section>
+      )}
       <Section title={t("race")}>
         <p>
           {t.rich("raceBody", { a: file("/race/CREDITS.md") })}

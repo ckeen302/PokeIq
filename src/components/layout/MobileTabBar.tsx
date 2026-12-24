@@ -30,7 +30,7 @@ import { useProgress } from "@/lib/progress";
 import { openFriends, useCommunity } from "@/lib/friends-client";
 import { getTheme, setTheme, type Theme } from "@/lib/theme";
 import { isMuted, onMuteChange, play, setMuted } from "@/lib/sound";
-import { LAB_PATH, isLabPath } from "@/lib/lab";
+import { LAB_LIVE, LAB_PATH, isLabPath } from "@/lib/lab";
 import { Avatar } from "@/components/avatar/Avatar";
 // Links that fetch their page on touch on a phone, not whenever they are on screen: the bar is on every page.
 import Link from "@/components/ui/Link";
@@ -56,7 +56,7 @@ const MORE_TILES: { href: string; label: NavLabel; icon: LucideIcon; accent: str
   { href: "/pikadoku", label: "sudoku", icon: Grid3x3, accent: "190 90% 55%" },
   { href: "/quiz", label: "quizzes", icon: Gamepad2, accent: "24 95% 58%" },
   { href: "/pokedex", label: "pokedex", icon: BookOpen, accent: "214 90% 64%" },
-  { href: LAB_PATH, label: "lab", icon: Box, accent: "300 75% 68%" },
+  ...(LAB_LIVE ? [{ href: LAB_PATH, label: "lab" as const, icon: Box, accent: "300 75% 68%" }] : []),
   { href: "/tools", label: "tools", icon: Sparkles, accent: "48 96% 62%" },
 ];
 const MORE_LINKS: { href: string; label: NavLabel; icon: LucideIcon; testId: string }[] = [

@@ -27,6 +27,7 @@
 import { chromium } from "playwright";
 import fs from "fs";
 import path from "path";
+import { LAB_LIVE } from "./lab-live.mjs";
 
 const BASE = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
 const OUT = process.env.SWEEP_OUT ?? "e2e-screenshots/bug-sweep";
@@ -67,9 +68,9 @@ const EDGE_ROUTES = [
   "/battle/insights",
   "/battle/replay/import",
   "/quiz/which-pokemon/compare",
-  "/pokedex/sizes/compare?vs=wailord,eternatus,joltik",
+  ...(LAB_LIVE ? ["/pokedex/sizes/compare?vs=wailord,eternatus,joltik"] : []),
   "/pokedex/race/run",
-  "/lab/games/run",
+  ...(LAB_LIVE ? ["/lab/games/run"] : []),
   "/pokeguessr/history",
   "/email/confirm",
   "/email/unsubscribe",

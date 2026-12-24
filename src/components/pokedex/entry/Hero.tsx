@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Link from "@/components/ui/Link";
+import { LAB_LIVE } from "@/lib/lab";
 import { slugify } from "@/lib/dex/build";
 import { Box, Ruler, Sparkles, Volume2 } from "lucide-react";
 import { SIZE_FORM_IDS } from "@/lib/lab-dex/form-ids";
@@ -208,24 +209,26 @@ export function Hero({ data, form, onFormChange, types, abilities }: HeroProps) 
             <Fact label={t("hero.color")} value={titleCase(p.color)} />
             <Fact label={t("hero.shape")} value={p.shape ? titleCase(p.shape) : "—"} />
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href={`/lab/pokedex?pick=${form && SIZE_FORM_IDS.has(form.id) ? `${form.id}&forms=1` : p.id}`}
-              className="group inline-flex items-center gap-2 rounded-md border border-foreground/10 bg-shade/25 px-3 py-2 font-display text-[13px] font-bold uppercase tracking-wide transition-colors hover:border-screen/50 hover:text-screen"
-              data-testid="dex-lab"
-            >
-              <Box className="h-4 w-4 text-screen" aria-hidden /> {t("hero.lab")}
-              <span className="transition-transform group-hover:translate-x-0.5" aria-hidden>→</span>
-            </Link>
-            <Link
-              href={`/pokedex/sizes/${p.slug}`}
-              className="group inline-flex items-center gap-2 rounded-md border border-foreground/10 bg-shade/25 px-3 py-2 font-display text-[13px] font-bold uppercase tracking-wide transition-colors hover:border-screen/50 hover:text-screen"
-              data-testid="dex-sizes"
-            >
-              <Ruler className="h-4 w-4 text-screen" aria-hidden /> {t("hero.size")}
-              <span className="transition-transform group-hover:translate-x-0.5" aria-hidden>→</span>
-            </Link>
-          </div>
+          {LAB_LIVE && (
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href={`/lab/pokedex?pick=${form && SIZE_FORM_IDS.has(form.id) ? `${form.id}&forms=1` : p.id}`}
+                className="group inline-flex items-center gap-2 rounded-md border border-foreground/10 bg-shade/25 px-3 py-2 font-display text-[13px] font-bold uppercase tracking-wide transition-colors hover:border-screen/50 hover:text-screen"
+                data-testid="dex-lab"
+              >
+                <Box className="h-4 w-4 text-screen" aria-hidden /> {t("hero.lab")}
+                <span className="transition-transform group-hover:translate-x-0.5" aria-hidden>→</span>
+              </Link>
+              <Link
+                href={`/pokedex/sizes/${p.slug}`}
+                className="group inline-flex items-center gap-2 rounded-md border border-foreground/10 bg-shade/25 px-3 py-2 font-display text-[13px] font-bold uppercase tracking-wide transition-colors hover:border-screen/50 hover:text-screen"
+                data-testid="dex-sizes"
+              >
+                <Ruler className="h-4 w-4 text-screen" aria-hidden /> {t("hero.size")}
+                <span className="transition-transform group-hover:translate-x-0.5" aria-hidden>→</span>
+              </Link>
+            </div>
+          )}
 
           <div className="space-y-2">
             <div className="hud-label">{t("hero.abilities")}</div>

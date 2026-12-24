@@ -7,7 +7,7 @@ import { fieldFor, specFor } from "@/lib/race/lineup";
 import { displayTimes, formatGap, formatTime, kmh, makeRace } from "@/lib/race/race";
 import { motionAt } from "@/lib/race/model";
 import { HUB_PRESET, presetPath, vsPath } from "@/lib/race/deeplink";
-import { GAMES_LIVE, LAB_PATH } from "@/lib/lab";
+import { GAMES_LIVE, LAB_LIVE, LAB_PATH } from "@/lib/lab";
 import type { Entrant } from "@/lib/race/types";
 import type { Distance } from "@/lib/race/track";
 import { ListHeader } from "@/components/pokedex/detail/DetailParts";
@@ -71,7 +71,7 @@ export function RacePage({ preset = DEFAULT_PRESET, vs, distance, seed }: { pres
             </div>
           ) : preset.id === HUB_PRESET ? (
             <ListHeader
-              back={{ href: LAB_PATH, label: t("page.lab") }}
+              back={LAB_LIVE ? { href: LAB_PATH, label: t("page.lab") } : { href: "/pokedex" }}
               kicker={t("page.hubKicker")}
               title={t("page.hubTitle")}
               accent={t("page.hubAccent")}
@@ -158,7 +158,7 @@ export function RacePage({ preset = DEFAULT_PRESET, vs, distance, seed }: { pres
             <h2 id="race-how" className="mb-2 font-display text-lg font-bold uppercase tracking-wider">{t("how")}</h2>
             {raceInfoText(serverT(raceInfo))}
           </section>
-          {GAMES_LIVE && (
+          {LAB_LIVE && GAMES_LIVE && (
             <section aria-labelledby="race-games" className="rounded-lg border bg-card/40 p-4 text-sm" data-testid="race-games">
               <h2 id="race-games" className="font-display text-lg font-bold uppercase tracking-wider">{t("games.title")}</h2>
               <p className="mt-1 text-muted-foreground">{t("games.body")}</p>

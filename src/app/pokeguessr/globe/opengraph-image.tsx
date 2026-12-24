@@ -1,4 +1,5 @@
 /* eslint-disable jsx-a11y/alt-text -- Satori draws plain <img> */
+import { LAB_LIVE } from "@/lib/lab";
 import { C, OG_CONTENT_TYPE, OG_SIZE, hslHex, localImage, ogCard } from "@/lib/og/card";
 import { ogLocale, ogT } from "@/lib/og/i18n";
 import { getT } from "@/i18n/server";
@@ -26,7 +27,7 @@ export default async function Image(props: { params?: unknown }) {
   const shot = await localImage("public/lab/globe.webp", 940);
   const W = 470, H = 264;
   return ogCard({
-    eyebrow: "PokéIQ · 3D Lab",
+    eyebrow: LAB_LIVE ? "PokéIQ · 3D Lab" : "PokéIQ · PokéGuessr",
     title: words.length > 1 ? [words.slice(0, -1).join(" "), [words[words.length - 1], ACCENT]] : [[words[0], ACCENT]],
     subtitle: tl("cards.globe.pitch"),
     accent: ACCENT,

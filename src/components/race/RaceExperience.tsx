@@ -8,7 +8,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Clapperboard, Flag, Info, List, Minus, Play, Plus, RotateCcw, Share2, SkipForward, Trophy, Volume2, VolumeX, X } from "lucide-react";
 import { isMuted, onMuteChange, setMuted } from "@/lib/sound";
-import { LAB_PATH } from "@/lib/lab";
+import { LAB_LIVE, LAB_PATH } from "@/lib/lab";
 import { copyText } from "@/lib/share";
 import { fromRow, type Entrant, type EntrantRow } from "@/lib/race/types";
 import { PRESET_BY_ID, DEFAULT_PRESET } from "@/lib/race/presets";
@@ -27,6 +27,7 @@ import { RACE_CSS } from "./race-css";
 import { raceInfoText } from "./RaceInfo";
 import { useT } from "@/i18n/client";
 import raceNs from "@/messages/race";
+import nav from "@/messages/nav";
 import raceInfo from "@/messages/race-info";
 import { localizeEntrants, type RaceLocal } from "./local-names";
 import { fieldText, presetLabel } from "./words";
@@ -104,6 +105,7 @@ export interface RaceExperienceProps {
  */
 export function RaceExperience({ preset, vs = [], distance = null, seed = null, children, local }: RaceExperienceProps) {
   const tx = useT(raceNs);
+  const tn = useT(nav);
   const ti = useT(raceInfo);
   /** Another language: its names and the broadcast's words in it. */
   const other = !!process.env.LIVE_LOCALES && tx.locale !== "en";
@@ -877,8 +879,8 @@ export function RaceExperience({ preset, vs = [], distance = null, seed = null, 
           {/* Top bar. */}
           <div className="rc-ui pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-2 p-3 sm:p-4">
             <div className="flex min-w-0 items-center gap-2">
-              <Link href={LAB_PATH} className={cn(chip, "px-2.5")} aria-label={tx("exp.back")} data-testid="race-back">
-                <ArrowLeft className="h-4 w-4" aria-hidden /> <span className="hidden sm:inline">{tx("exp.lab")}</span>
+              <Link href={LAB_LIVE ? LAB_PATH : "/pokedex"} className={cn(chip, "px-2.5")} aria-label={LAB_LIVE ? tx("exp.back") : tn("links.pokedex")} data-testid="race-back">
+                <ArrowLeft className="h-4 w-4" aria-hidden /> <span className="hidden sm:inline">{LAB_LIVE ? tx("exp.lab") : tn("links.pokedex")}</span>
               </Link>
               <button type="button" className={cn(chip, "min-w-0 max-w-[44vw] sm:max-w-none")} onClick={() => setPicker(true)} disabled={!all} data-testid="race-title">
                 <span className="truncate">{title}</span>

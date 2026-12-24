@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import path from "node:path";
 import { LIVE_OTHER_LOCALES } from "./src/i18n/config";
 import { ROOM_MOVED } from "./src/lib/rooms";
+import { LAB_LIVE } from "./src/lib/lab";
 import { ORDERS } from "./src/lib/sizes/order";
 import { LEADERBOARD_BOARDS } from "./src/lib/leaderboard-boards";
 
@@ -198,6 +199,17 @@ const nextConfig: NextConfig = {
         // The Shiny Hunt Counter is gone: old links (shared hunts included) land on the Tools page.
         { source: "/tools/shiny-hunt-counter", destination: "/tools", permanent: true },
         { source: "/tools/shiny-hunt-counter/:path*", destination: "/tools", permanent: true },
+        // The 3D Lab and Pokémon Sizes are off for now (LAB_LIVE in src/lib/lab.ts): their pages go to the Pokédex or the home page. Temporary, so
+        // browsers and Google don't remember it. Paths with a dot are its pictures in public/lab, which other pages still show.
+        ...(LAB_LIVE
+          ? []
+          : [
+              { source: "/lab/pokedex", destination: "/pokedex", permanent: false },
+              { source: "/pokedex/sizes", destination: "/pokedex", permanent: false },
+              { source: "/pokedex/sizes/:path*", destination: "/pokedex", permanent: false },
+              { source: "/lab", destination: "/", permanent: false },
+              { source: "/lab/:path([^.]+)", destination: "/", permanent: false },
+            ]),
       ].flatMap(withLocales),
       // The old address forwards to playpokeiq.com, path and query kept. /api stays put so
       // webhooks, crons and OAuth callbacks registered on the old host keep working.
