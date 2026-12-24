@@ -6,6 +6,7 @@
  *   src/app/icon1.png                        32×32 tab icon (icon1: Next takes one file per name)
  *   src/app/apple-icon.png                   180×180 iOS home-screen icon
  *   public/icon-192.png, public/icon-512.png PWA / Android icons
+ *   public/icon-maskable-192.png, -512.png   the same with room for Android to crop
  *
  * Safari doesn't take an SVG favicon for its tabs: without a raster one it
  * asks for /favicon.ico and, when that's missing, draws a letter tile. The
@@ -36,7 +37,7 @@ async function tile(size: number, padding: number): Promise<Buffer> {
 
 /** The bare mark at `size`, transparent: drawn large and scaled down, which stays crisper at 16px than drawing it at 16. */
 function mark(size: number): Promise<Buffer> {
-  return sharp(Buffer.from(LOGO_SVG), { density: 72 * 8 })
+  return sharp(Buffer.from(LOGO_SVG))
     .resize(size, size, { kernel: "lanczos3" })
     .png()
     .toBuffer();
@@ -76,6 +77,8 @@ async function main() {
   fs.writeFileSync(path.join(root, "src/app/apple-icon.png"), await tile(180, 18));
   fs.writeFileSync(path.join(root, "public/icon-192.png"), await tile(192, 24));
   fs.writeFileSync(path.join(root, "public/icon-512.png"), await tile(512, 64));
+  fs.writeFileSync(path.join(root, "public/icon-maskable-192.png"), await tile(192, 38));
+  fs.writeFileSync(path.join(root, "public/icon-maskable-512.png"), await tile(512, 102));
   console.log("✓ icons generated");
 }
 

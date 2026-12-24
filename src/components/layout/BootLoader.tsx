@@ -20,19 +20,22 @@ export function BootLoader({ idPrefix, label = "Loading" }: { idPrefix: string; 
         </span>
         <svg viewBox="0 0 100 100" className="boot-ball relative h-full w-full overflow-visible" aria-hidden>
           <defs>
-            <linearGradient id={id("brain")} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ff8ab4" />
-              <stop offset="1" stopColor="#e2306f" />
+            <linearGradient id={id("brain")} x1=".35" y1="0" x2=".65" y2="1">
+              <stop offset="0" stopColor="#ff86ab" />
+              <stop offset=".55" stopColor="#fb5588" />
+              <stop offset="1" stopColor="#ec3673" />
             </linearGradient>
             <linearGradient id={id("shell")} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ffffff" />
-              <stop offset="1" stopColor="#d9d4f5" />
+              <stop offset="0" stopColor="#f8f7ff" />
+              <stop offset="1" stopColor="#d6d0f8" />
             </linearGradient>
-            <radialGradient id={id("core")} cx="0.5" cy="0.45" r="0.6">
-              <stop offset="0" stopColor="#ffffff" />
-              <stop offset="0.45" stopColor="#d6c8ff" />
-              <stop offset="1" stopColor="#8b5cf6" />
-            </radialGradient>
+            <linearGradient id={id("core")} x1=".3" y1=".1" x2=".7" y2=".95">
+              <stop offset=".5" stopColor="#fff" />
+              <stop offset="1" stopColor="#e6e2fa" />
+            </linearGradient>
+            <clipPath id={id("dome")}>
+              <path d="M96 620a524 524 0 0 1 1048 0z" />
+            </clipPath>
           </defs>
           <g className="boot-bottom">
             <path d="M5 50a45 45 0 0 0 90 0z" fill={`url(#${id("shell")})`} />
@@ -42,19 +45,24 @@ export function BootLoader({ idPrefix, label = "Loading" }: { idPrefix: string; 
           <ellipse className="boot-mouth" cx="50" cy="50" rx="43" ry="13" fill="#fff4f8" stroke="#120f24" strokeWidth="3" />
           <g className="boot-top">
           <path d="M5 50a45 45 0 0 1 90 0z" fill={`url(#${id("brain")})`} />
-          <g className="boot-gyri" fill="none" stroke="#7a0d3a" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" opacity="0.75">
-            {GYRI.map((d) => (
-              <path key={d} d={d} pathLength={1} />
-            ))}
+          {/* Folds and shine are drawn in the logo file's own 1240-unit space. */}
+          <g transform="scale(0.0806452)">
+            <g clipPath={`url(#${id("dome")})`}>
+              <g className="boot-gyri" fill="none" stroke="#970f3c" strokeWidth="35" strokeLinecap="round">
+                {GYRI.map((d) => (
+                  <path key={d} d={d} pathLength={1} />
+                ))}
+              </g>
+            </g>
+            <path d="M266 279C328 212 400 166 489 147" fill="none" stroke="#fff" strokeWidth="30" strokeLinecap="round" opacity=".45" />
           </g>
-          <path d="M20 22c6-8 15-12 24-13" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.45" />
           <path d="M5 50a45 45 0 0 1 90 0" fill="none" stroke="#120f24" strokeWidth="6" />
           <rect x="5" y="45.5" width="90" height="4.5" fill="#120f24" />
           </g>
           <rect x="5" y="50" width="90" height="4.5" fill="#120f24" />
           <circle cx="50" cy="50" r="15" fill="#120f24" />
-          <circle className="boot-core" cx="50" cy="50" r="10" fill={`url(#${id("core")})`} />
-          <circle cx="50" cy="50" r="10" fill="none" stroke="#a78bfa" strokeWidth="1.5" />
+          <circle cx="50" cy="50" r="10.2" fill="#d9d4f6" />
+          <circle className="boot-core" cx="50" cy="50" r="8.7" fill={`url(#${id("core")})`} />
         </svg>
       </div>
       <div className="text-center">
@@ -71,15 +79,9 @@ export function BootLoader({ idPrefix, label = "Loading" }: { idPrefix: string; 
 }
 
 const GYRI = [
-  "M50 8c-4 6 4 11 0 17s3 9 0 15",
-  "M42 11c-6 1-7 7-12 8s-9 6-6 11",
-  "M17 41c3-5 9-3 12-7s9-3 12 0",
-  "M30 26c4 2 8 0 10 4",
-  "M58 11c6 1 7 7 12 8s9 6 6 11",
-  "M83 41c-3-5-9-3-12-7s-9-3-12 0",
-  "M70 26c-4 2-8 0-10 4",
-  "M25 33c2-2 5-2 6 0",
-  "M75 33c-2-2-5-2-6 0",
-  "M37 41c1-3 4-4 6-2",
-  "M63 41c-1-3-4-4-6-2",
+  "M634 80C592 150 610 205 630 240S650 310 628 350 604 420 624 470",
+  "M236 411C262 341 322 314 387 302S512 256 526 178",
+  "M1004 411C978 341 918 314 853 302S728 256 714 178",
+  "M321 451C368 390 478 385 506 510",
+  "M919 451C872 390 762 385 734 510",
 ];
