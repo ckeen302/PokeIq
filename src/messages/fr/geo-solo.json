@@ -99,6 +99,8 @@
       "openParty": "Ouvrir un groupe"
     },
     "explore": {
+      "card": "Explorer",
+      "cta": "Explorer le monde",
       "eyebrow": "Le monde Pokémon",
       "title": "Explorer",
       "globeTag": "3D · Explorer",

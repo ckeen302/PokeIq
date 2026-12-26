@@ -99,6 +99,8 @@
       "openParty": "パーティーを開く"
     },
     "explore": {
+      "card": "探検",
+      "cta": "世界を探検",
       "eyebrow": "ポケモンの世界",
       "title": "探検",
       "globeTag": "3D・探検",

@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- tiny static SVG */
 import { cn } from "@/lib/utils";
+import wordmarkDark from "@/assets/guessr/wordmark-straight-dark.svg";
+import wordmarkLight from "@/assets/guessr/wordmark-straight-light.svg";
 
 /** Brain + Poké Ball mark with the PokéIQ wordmark. */
 export function Logo({ className }: { className?: string }) {
@@ -16,8 +18,9 @@ export function Logo({ className }: { className?: string }) {
         Poké<span className="text-primary">IQ</span>
       </span>
       {/* A phone on PokéGuessr's landing: the header carries the game's own name, so the page doesn't need a title row. */}
-      <span aria-hidden className="hidden font-display text-[1.55rem] font-bold uppercase italic leading-none tracking-tight max-md:[body:has(#gh-hub)_&]:block">
-        Poké<span className="text-primary">Guessr</span>
+      <span aria-hidden className="hidden shrink-0 max-md:[body:has(#gh-hub)_&]:block">
+        <img src={wordmarkDark.src} width={345} height={54} alt="" loading="lazy" className="h-auto w-[10.25rem] max-w-none [.light_&]:hidden" />
+        <img src={wordmarkLight.src} width={345} height={54} alt="" loading="lazy" className="hidden h-auto w-[10.25rem] max-w-none [.light_&]:block" />
       </span>
     </span>
   );

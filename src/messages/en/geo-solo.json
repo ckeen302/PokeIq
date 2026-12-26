@@ -99,6 +99,8 @@
       "openParty": "Open party"
     },
     "explore": {
+      "card": "Explorer",
+      "cta": "Explore the world",
       "eyebrow": "The Pokémon world",
       "title": "Explore",
       "globeTag": "3D · Explore",
